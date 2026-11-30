@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 6.0: Practical Work | DJJ40352</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+  
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="header-title-box">
+          <h1>DJJ40352 – C Programming</h1>
+          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
+        </div>
+      </a>
+      <div class="header-right">
+        <div class="header-search">
+          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
+          <span class="search-icon">🔍</span>
+        </div>
+        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+      </div>
+    </div>
+  </header>
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html" class="">Overview</a></li>
+        <li><a href="topic1.html" class="">Topic 1: Intro</a></li>
+        <li><a href="topic2.html" class="">Topic 2: Fundamentals</a></li>
+        <li><a href="topic3.html" class="">Topic 3: Control</a></li>
+        <li><a href="topic4.html" class="">Topic 4: Functions</a></li>
+        <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
+        <li><a href="topic6.html" class="active">Topic 6: Practical</a></li>
+        <li><a href="glossary.html" class="">Glossary</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Student Status Bar (Registration / Resume / Switch) -->
+  <div class="student-bar-wrapper">
+    <div class="student-bar-container" id="student-status-bar">
+      <div class="student-info">
+        <span>👤 Menyemak profil pelajar...</span>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="page-wrapper">
+    
+    <!-- Sidebar ToC -->
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        <span>Table of Contents</span>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>Topic 6 Progress</span>
+          <span id="progress-text-6">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-6" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <ul class="toc-list">
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-6-1" class="section-chk" data-topic="6" data-section="sec-6-1">
+            <a href="#sec-6-1" class="toc-link">6.1 Development Toolchains &amp; Verification</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-6-2" class="section-chk" data-topic="6" data-section="sec-6-2">
+            <a href="#sec-6-2" class="toc-link">6.2 Build Automation: make</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-6-3" class="section-chk" data-topic="6" data-section="sec-6-3">
+            <a href="#sec-6-3" class="toc-link">6.3 Version Control with Git</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-6-4" class="section-chk" data-topic="6" data-section="sec-6-4">
+            <a href="#sec-6-4" class="toc-link">6.4 Applied Engineering Project Workflow</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-6-notes" class="section-chk" data-topic="6" data-section="sec-6-notes">
+            <a href="#sec-6-notes" class="toc-link">📌 Hysteresis &amp; Industrial Spotlight</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-6-quiz" class="section-chk" data-topic="6" data-section="sec-6-quiz">
+            <a href="#sec-6-quiz" class="toc-link">📝 Knowledge Check Quiz</a>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <div class="topic-header">
+        <span class="topic-badge">Topic 6.0</span>
+        <h1 class="topic-title">Practical Work &amp; Applied Engineering</h1>
+        <p class="topic-meta">Toolchain setup • Build automation • Git version control • Applied microcontroller prototype requirements</p>
+      </div>
+
+      <!-- SECTION 6.1 -->
+      <section id="sec-6-1" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">6.1 Development Toolchains &amp; Verification Evidence</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="6" data-section="sec-6-1">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>
+            In mechanical and embedded engineering laboratory work, code correctness is proven through systematic verification:
+          </p>
+          <div style="background:var(--color-cream); border-left:4px solid var(--color-gold); padding:1rem; border-radius:var(--radius-sm); margin-bottom:1rem;">
+            <strong>Verification Evidence (Slide 47):</strong><br>
+            A C program is proven verified only when backed by four elements:
+            <ol style="margin:0.5rem 0 0 1.25rem;">
+              <li>The clean source code (<code>.c</code>).</li>
+              <li>A successful compilation report free of fatal errors and unexpected warnings.</li>
+              <li>A set of documented test cases representing nominal, edge, and out-of-range inputs.</li>
+              <li>Observed run outputs that match the expected manual calculations.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6.2 -->
+      <section id="sec-6-2" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">6.2 Automate Your Build with make (Slide 48)</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="6" data-section="sec-6-2">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div class="card-current-note">
+            <div class="card-note-title">📌 Current Note • Automate Your Build with make (Slide 48)</div>
+            <p>
+              A <code>Makefile</code> automates the compilation command, ensuring repeatability across development teams:
+            </p>
+            <pre class="code-pre" style="border-radius:4px; margin-bottom:0.75rem;"><code># Makefile (the recipe line starts with a TAB)
+CC = gcc
+CFLAGS = -std=c2x -Wall -Wextra
+
+app: main.c
+	$(CC) $(CFLAGS) main.c -o app</code></pre>
+            <div style="background:#0F161E; padding:0.75rem 1rem; border-radius:var(--radius-sm); font-family:var(--font-code); font-size:0.875rem; color:#8EC07C; margin-bottom:1rem;">
+              $ make<br>
+              gcc -std=c2x -Wall -Wextra main.c -o app<br>
+              $ ./app<br>
+              Hello, build!
+            </div>
+            <ul>
+              <li><strong>Repeatable:</strong> One command (<code>make</code>) builds the target with all compiler flags consistently.</li>
+              <li><strong>Smart:</strong> <code>make</code> inspects timestamps and only rebuilds when the source file has been modified.</li>
+              <li><strong>Quality:</strong> <code>-Wall -Wextra</code> enables comprehensive warnings to catch subtle logic bugs.</li>
+            </ul>
+            <div class="card-task" style="margin-top:1rem;">
+              <div class="card-task-header">
+                <span>Your Task (Slide 48)</span>
+                <span class="card-task-badge">Task</span>
+              </div>
+              <div class="card-task-body">
+                <p>Run <code>make</code> twice without editing <code>main.c</code>. Predict the second message, then check.</p>
+                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
+                <div class="task-hint-content">
+                  Because <code>main.c</code> has not changed, <code>make</code> skips compilation and reports: <code>make: 'app' is up to date.</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6.3 -->
+      <section id="sec-6-3" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">6.3 Source Control with Git: First Steps (Slide 49)</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="6" data-section="sec-6-3">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <div class="card-current-note">
+            <div class="card-note-title">📌 Current Note • Source Control with Git (Slide 49)</div>
+            <pre class="code-pre" style="border-radius:4px; margin-bottom:0.75rem;"><code>$ git init
+$ git add main.c
+$ git commit -m "First test program"
+
+# edit main.c, then:
+$ git commit -am "Add comment"
+$ git log --oneline</code></pre>
+            <div style="background:#0F161E; padding:0.75rem 1rem; border-radius:var(--radius-sm); font-family:var(--font-code); font-size:0.875rem; color:#8EC07C; margin-bottom:1rem;">
+              Expected output (2 lines, newest first):<br>
+              a1b2c3d Add comment<br>
+              e4f5g6h First test program
+            </div>
+            <ul>
+              <li><strong>Commit often:</strong> A commit is an immutable snapshot of working, tested code.</li>
+              <li><strong>Ignore binaries:</strong> Do not commit compiled executables or object files (<code>app</code>, <code>*.o</code>). Exclude them using a <code>.gitignore</code> file.</li>
+            </ul>
+            <div class="card-task" style="margin-top:1rem;">
+              <div class="card-task-header">
+                <span>Your Task (Slide 49)</span>
+                <span class="card-task-badge">Task</span>
+              </div>
+              <div class="card-task-body">
+                <p>After editing <code>main.c</code>, run <code>git status</code>. What does it tell you?</p>
+                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
+                <div class="task-hint-content">
+                  It reports <code>modified: main.c</code> under "Changes not staged for commit", indicating that changes are detected but not yet committed.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6.4 -->
+      <section id="sec-6-4" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">6.4 Applied Engineering Project Workflow</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="6" data-section="sec-6-4">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>
+            When planning an applied mechatronics or microcontroller project, engineers follow a systematic engineering lifecycle:
+          </p>
+          <ol style="padding-left:1.5rem; line-height:1.7;">
+            <li><strong>Requirements &amp; Block Diagram:</strong> Clearly specify inputs, processing thresholds, and outputs before touching wiring or code.</li>
+            <li><strong>Electrical Interface Inspection:</strong> Verify matching logic voltage levels (3.3V vs 5V), check pin current limits (never exceed ~20 mA), and connect pull-up or pull-down resistors for stable digital inputs.</li>
+            <li><strong>Common Ground &amp; Noise Protection:</strong> Always connect all power supplies and microcontroller grounds to a common GND line. Add flyback diodes across inductive coils (motors/relays).</li>
+            <li><strong>Sensors &rarr; Decision &rarr; Actuators:</strong> Write simple test firmware for each peripheral individually before integrating full control logic.</li>
+          </ol>
+
+          <div style="background:#FFF8E6; border:1px solid #E1AB37; padding:1rem; border-radius:var(--radius-sm); margin:1.25rem 0;">
+            <strong style="color:#7A5308;">⚠️ Course Practical Work Requirement:</strong><br>
+            <em>Only the practicals set by your lecturer are required. Never imply that more than three practicals are compulsory.</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: SPECIAL CARDS -->
+      <section id="sec-6-notes" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">📌 Hysteresis &amp; Industrial Firmware (Slide 50 &amp; 51)</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="6" data-section="sec-6-notes">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+
+          <!-- Application Spotlight: Hysteresis -->
+          <div class="card-spotlight">
+            <div class="card-spotlight-title">💡 Application Spotlight • Hysteresis for Threshold Control (Slide 50)</div>
+            
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">Dual Threshold Anti-Chatter Control</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int temp_c[] = { 70, 78, 82, 79, 76, 74, 78 };
+    int n = sizeof temp_c / sizeof temp_c[0];
+    int fan_on = 0;
+
+    for (int i = 0; i &lt; n; i++) {
+        if (temp_c[i] &gt;= 80) fan_on = 1;        // ON at 80 C
+        else if (temp_c[i] &lt;= 75) fan_on = 0;   // OFF at 75 C
+
+        printf("%d C -&gt; Fan %s\n", temp_c[i],
+               fan_on ? "ON" : "OFF");
+    }
+    return 0;
+}</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">70 C -> Fan OFF
+78 C -> Fan OFF
+82 C -> Fan ON
+79 C -> Fan ON
+76 C -> Fan ON
+74 C -> Fan OFF
+78 C -> Fan OFF</pre>
+    </div>
+  </div>
+  
+            <p>
+              <strong>Why Hysteresis:</strong> A single threshold causes "chatter" (rapid ON/OFF oscillations) when sensor noise hovers near the boundary. Two distinct thresholds create a dead-band between 75°C and 80°C where the actuator maintains its previous state.
+            </p>
+            <div class="card-task" style="margin-top:1rem;">
+              <div class="card-task-header">
+                <span>Your Task (Slide 50)</span>
+                <span class="card-task-badge">Task</span>
+              </div>
+              <div class="card-task-body">
+                <p>Change the OFF limit to 78. Predict the 79 C and 76 C lines, then run.</p>
+                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
+                <div class="task-hint-content">
+                  At 79°C (descending from 82°C), fan stays ON. At 76°C, since 76 &lt;= 78, the fan switches OFF earlier!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Application Spotlight: Where C Runs -->
+          <div class="card-spotlight">
+            <div class="card-spotlight-title">💡 Application Spotlight • Where C Firmware Runs (Slide 51)</div>
+            <ul>
+              <li><strong>GRBL (CNC Milling Control):</strong> Open-source, high-performance CNC controller written in highly optimized C that runs on a standard Arduino ATmega328p, generating stepper pulses with sub-microsecond precision.</li>
+              <li><strong>STM32N6 (Edge AI on an MCU):</strong> Dual Arm Cortex-M55 cores @ 800 MHz integrated with ST's Neural-ART NPU (600 GOPS) to run computer vision models directly in C firmware.</li>
+              <li><strong>ESP32 (Industrial Monitoring):</strong> Low-cost industrial condition-monitoring units processing accelerometer vibration signals with RMS and FFT in real time.</li>
+            </ul>
+          </div>
+
+          <!-- Sources -->
+          <div class="card-sources">
+            <div class="card-sources-title">📚 Sources for Topic 6 Updated Notes (Slide 52)</div>
+            <ul>
+              <li>Checked on 29 November 2026. Code compiled and run on a PC (GCC 13.3), not on a board. Make and git steps were also run.</li>
+              <li>GRBL: github.com/grbl/grbl • "written in optimized C that will run on a straight Arduino"</li>
+              <li>STM32N6: st.com/stm32n6 (Cortex-M55 at 800 MHz, Neural-ART NPU)</li>
+              <li>GCC options: GCC manual C dialect options and warning options</li>
+              <li>Git and make: git-scm.com documentation (git commit, git log) and GNU make manual</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: QUIZ -->
+      <section id="sec-6-quiz" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">📝 Topic 6 Knowledge Check Quiz</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="6" data-section="sec-6-quiz">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>Answer the 5 multiple-choice questions below taken directly from Topic 6 Exit Ticket (Slide 47):</p>
+          <div id="quiz-container-6" class="quiz-container"></div>
+          
+  <div class="card-sync-progress">
+    <div class="sync-info">
+      <strong>📤 Hantar Rekod Kemajuan &amp; Markah ke Pensyarah</strong>
+      <span>Klik untuk menghantar status penyiapan Topik 6 dan markah kuiz anda ke Google Sheet pensyarah.</span>
+      <div id="sync-status-6" class="sync-status-msg"></div>
+    </div>
+    <button type="button" class="btn-send-progress" id="btn-sync-6">
+      <span>📤 Hantar Kemajuan ke Pensyarah</span>
+    </button>
+  </div>
+  
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
+      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="search-modal">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <span>🔍</span>
+        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
+        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <ul id="modal-search-results" class="search-results-list"></ul>
+    </div>
+  </div>
+  
+
+  <script src="assets/js/tracker.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/search-data.js"></script>
+  <script>
+    const topic6Quiz = [
+      {
+        question: "What evidence is required to prove that a C program has been properly verified (Slide 47 Exit Ticket)?",
+        options: [
+          "Only submitting the source code text file.",
+          "Clean source code, a successful compilation report, documented test cases, and matching run outputs.",
+          "Running the program once on any computer.",
+          "Writing code without any comments."
+        ],
+        correct: 1,
+        explanation: "Verification requires four components: clean source code, error-free compilation, representative test cases, and confirmed run outputs matching calculations."
+      },
+      {
+        question: "Why should an applied microcontroller project begin with requirements and a block diagram (Slide 47)?",
+        options: [
+          "To satisfy formatting requirements of the IDE.",
+          "To clearly plan electrical interfaces, sensor inputs, and actuator requirements before wiring and writing code.",
+          "Because microcontrollers cannot compile code without an image file.",
+          "To avoid using C variables."
+        ],
+        correct: 1,
+        explanation: "Planning interfaces and logic on a block diagram prevents electrical short circuits, pin misallocations, and logic errors before assembly."
+      },
+      {
+        question: "What critical electrical interface precaution must be checked before connecting an external load to an MCU (Slide 47 &amp; Slide 50)?",
+        options: [
+          "Ensure the baud rate is set to 9600.",
+          "Verify logic voltage levels, pin current ratings (~20 mA limit), and use driver transistors with common ground.",
+          "Replace all resistors with capacitors.",
+          "Always power the motor directly from the MCU 3.3V pin."
+        ],
+        correct: 1,
+        explanation: "MCU pins cannot source high current and require compatible voltage levels and driver circuits to avoid destruction."
+      },
+      {
+        question: "How does hysteresis benefit threshold control in an automated cooling fan system (Slide 50)?",
+        options: [
+          "It forces the fan to run at double speed.",
+          "It prevents rapid ON/OFF chatter when temperature sensor noise hovers near the threshold by using separate turn-on and turn-off limits.",
+          "It allows the fan to run without electrical power.",
+          "It converts digital pulses into analog audio signals."
+        ],
+        correct: 1,
+        explanation: "Slide 50 explains that dual thresholds (e.g. ON at 80°C, OFF at 75°C) establish a dead-band that eliminates noisy relay or motor chatter."
+      },
+      {
+        question: "Regarding DJJ40352 course requirements, how many practicals are compulsory (Slide 51)?",
+        options: [
+          "All six practicals in the handbook.",
+          "Only the practicals set by the lecturer are required (never more than three compulsory practicals).",
+          "Exactly ten lab projects.",
+          "None; practical work is completely optional."
+        ],
+        correct: 1,
+        explanation: "Slide 51 and course rules state: 'Only the practicals set by your lecturer are required. Never imply that more than three practicals are compulsory.'"
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      DJMTracker.init(6);
+      DJMQuiz.init(6, topic6Quiz);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+================================================================================
+DJJ40352 C PROGRAMMING — TOPIC 5.0: MICROCONTROLLER FUNDAMENTALS
+Politeknik Merlimau Melaka (PMM)
+Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
+================================================================================
+
+--------------------------------------------------------------------------------
+PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
+--------------------------------------------------------------------------------
+Form Title: DJJ40352 Topic 5 Knowledge Check Quiz
+Form Description: Formative quiz for Topic 5: Microcontroller Fundamentals.
+
+[QUESTION 1]
+Type: Multiple Choice
+Question: What are the three core resources integrated onto a single microcontroller chip (Slide 49)?
+Option A: Monitor, keyboard, and mouse.
+Option B: CPU, memory (Flash and RAM), and input/output peripherals (GPIO, ADC, Timers).
+Option C: Hard disk drive, cooling fan, and power supply.
+Option D: Operating system, web browser, and compiler.
+Correct Answer: Option B
+Answer Feedback / Explanation: Slide 49 defines a microcontroller as integrating the CPU, on-chip memories (Flash for program, RAM for data), and hardware peripherals on one silicon die.
+
+[QUESTION 2]
+Type: Multiple Choice
+Question: Why should an MCU GPIO pin NOT drive a high-current DC motor directly (Slide 49)?
+Option A: Because GPIO pins only output AC voltages.
+Option B: Because MCU pins have low current ratings (~20 mA) and inductive spikes can damage the chip; a driver/transistor is required.
+Option C: Because DC motors only accept analog PWM signals.
+Option D: Because C code cannot control pins configured as outputs.
+Correct Answer: Option B
+Answer Feedback / Explanation: Exceeding the current limit of an MCU pin burns out the internal silicon driver. Interface drivers like transistors or H-bridges are mandatory.
+
+[QUESTION 3]
+Type: Multiple Choice
+Question: What is the primary role of the infinite main loop (while(1)) in embedded firmware (Slide 49 & 50)?
+Option A: To cause a intentional watchdog reset.
+Option B: To continuously repeat the read -> process -> output cycle so the controller never terminates.
+Option C: To format the SD card.
+Option D: To prevent the compiler from generating warning messages.
+Correct Answer: Option B
+Answer Feedback / Explanation: Embedded microcontrollers run continuously without an operating system to terminate into; the main loop maintains real-time monitoring and control.
+
+[QUESTION 4]
+Type: Multiple Choice
+Question: What does the 'volatile' keyword signify when declaring a shared flag in embedded C (Slide 52)?
+Option A: It marks the variable as read-only.
+Option B: It informs the compiler that the variable can be modified asynchronously (e.g. by an ISR or hardware), preventing register caching.
+Option C: It permanently stores the variable in Flash memory.
+Option D: It converts the variable into a fixed-width 64-bit integer.
+Correct Answer: Option B
+Answer Feedback / Explanation: volatile tells the compiler not to optimize away reads of the variable because its value can change outside the normal sequential program thread.
+
+[QUESTION 5]
+Type: Multiple Choice
+Question: According to Slide 51, how does the Arduino UNO Q (Oct 2025) differ from traditional single-chip MCU boards?
+Option A: It eliminates the CPU entirely in favor of cloud computing.
+Option B: It combines two processors: an MPU (Qualcomm QRB2210 running Linux) and an MCU (STM32U585) for deterministic real-time control.
+Option C: It only supports Python programming and cannot run C.
+Option D: It operates without any power supply.
+Correct Answer: Option B
+Answer Feedback / Explanation: Slide 51 highlights that UNO Q features dual processors: a Qualcomm MPU running Debian Linux alongside an STM32 MCU for real-time hardware I/O.
+
+
+--------------------------------------------------------------------------------
+PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
+--------------------------------------------------------------------------------
+HEADING: TOPIC 5.0 MICROCONTROLLER FUNDAMENTALS
+
+SECTION 5.1: MCU ARCHITECTURE & RESOURCES
+• Microcontroller (MCU): Integrates CPU, memory (Flash & RAM), and I/O peripherals on one silicon chip.
+• MCU vs MPU: MCU is low-power, single-chip, deterministic; MPU is high-performance, requires external RAM, and runs OS.
+• Flash: Non-volatile program memory.
+• RAM: Volatile data storage for runtime variables.
+
+SECTION 5.2: HARDWARE PERIPHERALS & INTERFACING
+• GPIO: Digital Input (reads HIGH/LOW) and Output (drives HIGH/LOW).
+  Electrical Rule: MCU pins handle ~20 mA max. Never drive motors directly; use interface transistors/drivers.
+• ADC: Converts continuous analog voltages into digital counts (10-bit: 0–1023, 12-bit: 0–4095).
+• PWM: Generates digital pulse trains with variable duty cycle to simulate analog power.
+• Timers & Interrupts: Hardware timers trigger ISRs without CPU polling overhead.
+
+SECTION 5.3: EMBEDDED C FIRMWARE STRUCTURE & volatile
+• Firmware Structure: Initialise hardware -> while(1) loop -> Read inputs -> Process control -> Write outputs.
+• volatile keyword: Tells compiler that a variable can be modified asynchronously (e.g. inside an ISR), preventing register caching.
+
+SECTION 5.4: FIXED-WIDTH TYPES & ADC SCALING
+• <stdint.h>: uint8_t (1 byte), uint16_t (2 bytes), uint32_t (4 bytes).
+• ADC Scaling: mv = (uint32_t)raw * 3300u / 4095u.
+
+CURRENT NOTE 2026:
+• Boards Today: Arduino UNO R4 (RA4M1 Cortex-M4), Arduino UNO Q (QRB2210 MPU + STM32U585 MCU), ESP32 replacing legacy ESP8266 (NRND).
+• Toolchains: Arduino CLI/IDE, STM32CubeIDE/MX2, ESP-IDF v6.0.

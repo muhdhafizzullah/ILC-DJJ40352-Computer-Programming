@@ -1,0 +1,91 @@
+================================================================================
+DJJ40352 C PROGRAMMING — TOPIC 6.0: PRACTICAL WORK & APPLIED ENGINEERING
+Politeknik Merlimau Melaka (PMM)
+Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
+================================================================================
+
+--------------------------------------------------------------------------------
+PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
+--------------------------------------------------------------------------------
+Form Title: DJJ40352 Topic 6 Knowledge Check Quiz
+Form Description: Formative quiz for Topic 6: Practical Work & Applied Engineering.
+
+[QUESTION 1]
+Type: Multiple Choice
+Question: What evidence is required to prove that a C program has been properly verified (Slide 47 Exit Ticket)?
+Option A: Only submitting the source code text file.
+Option B: Clean source code, a successful compilation report, documented test cases, and matching run outputs.
+Option C: Running the program once on any computer.
+Option D: Writing code without any comments.
+Correct Answer: Option B
+Answer Feedback / Explanation: Verification requires four components: clean source code, error-free compilation, representative test cases, and confirmed run outputs matching calculations.
+
+[QUESTION 2]
+Type: Multiple Choice
+Question: Why should an applied microcontroller project begin with requirements and a block diagram (Slide 47)?
+Option A: To satisfy formatting requirements of the IDE.
+Option B: To clearly plan electrical interfaces, sensor inputs, and actuator requirements before wiring and writing code.
+Option C: Because microcontrollers cannot compile code without an image file.
+Option D: To avoid using C variables.
+Correct Answer: Option B
+Answer Feedback / Explanation: Planning interfaces and logic on a block diagram prevents electrical short circuits, pin misallocations, and logic errors before assembly.
+
+[QUESTION 3]
+Type: Multiple Choice
+Question: What critical electrical interface precaution must be checked before connecting an external load to an MCU (Slide 47 & Slide 50)?
+Option A: Ensure the baud rate is set to 9600.
+Option B: Verify logic voltage levels, pin current ratings (~20 mA limit), and use driver transistors with common ground.
+Option C: Replace all resistors with capacitors.
+Option D: Always power the motor directly from the MCU 3.3V pin.
+Correct Answer: Option B
+Answer Feedback / Explanation: MCU pins cannot source high current and require compatible voltage levels and driver circuits to avoid destruction.
+
+[QUESTION 4]
+Type: Multiple Choice
+Question: How does hysteresis benefit threshold control in an automated cooling fan system (Slide 50)?
+Option A: It forces the fan to run at double speed.
+Option B: It prevents rapid ON/OFF chatter when temperature sensor noise hovers near the threshold by using separate turn-on and turn-off limits.
+Option C: It allows the fan to run without electrical power.
+Option D: It converts digital pulses into analog audio signals.
+Correct Answer: Option B
+Answer Feedback / Explanation: Slide 50 explains that dual thresholds (e.g. ON at 80°C, OFF at 75°C) establish a dead-band that eliminates noisy relay or motor chatter.
+
+[QUESTION 5]
+Type: Multiple Choice
+Question: Regarding DJJ40352 course requirements, how many practicals are compulsory (Slide 51)?
+Option A: All six practicals in the handbook.
+Option B: Only the practicals set by the lecturer are required (never more than three compulsory practicals).
+Option C: Exactly ten lab projects.
+Option D: None; practical work is completely optional.
+Correct Answer: Option B
+Answer Feedback / Explanation: Slide 51 and course rules state: 'Only the practicals set by your lecturer are required. Never imply that more than three practicals are compulsory.'
+
+
+--------------------------------------------------------------------------------
+PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
+--------------------------------------------------------------------------------
+HEADING: TOPIC 6.0 PRACTICAL WORK & APPLIED ENGINEERING
+
+SECTION 6.1: TOOLCHAINS & VERIFICATION EVIDENCE
+• Four Verification Pillars:
+  1. Clean source code (.c).
+  2. Successful compilation free of fatal errors/unexpected warnings.
+  3. Documented test cases (nominal, edge, out-of-range).
+  4. Confirmed run outputs matching calculations.
+
+SECTION 6.2: BUILD AUTOMATION: make
+• Makefile: Automates compilation flags and dependencies.
+• Smart Rebuilding: Rebuilds only when source files change.
+• Warnings: Uses -Wall -Wextra to catch errors early.
+
+SECTION 6.3: VERSION CONTROL: git
+• Commands: git init, git add, git commit -m "...", git log --oneline.
+• Best Practice: Commit frequently in small working steps; exclude compiled binaries using .gitignore.
+
+SECTION 6.4: APPLIED ENGINEERING PROJECT WORKFLOW
+• Systematic Lifecycle: Requirements & block diagram -> Interface checks -> Grounding/isolation -> Sensor-decision-actuator logic.
+• Compulsory Practicals Rule: Only the practicals set by the lecturer are required (never more than three).
+
+APPLICATION SPOTLIGHT:
+• Hysteresis Threshold Control: Dual thresholds (e.g. ON at 80°C, OFF at 75°C) eliminate rapid chatter from sensor noise.
+• Where C Runs: GRBL CNC milling controller on Arduino ATmega328p, STM32N6 edge AI with Neural-ART NPU, ESP32 condition monitoring.

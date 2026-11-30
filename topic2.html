@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic 2.0: C Fundamentals | DJJ40352</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+
+  
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="header-title-box">
+          <h1>DJJ40352 – C Programming</h1>
+          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
+        </div>
+      </a>
+      <div class="header-right">
+        <div class="header-search">
+          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
+          <span class="search-icon">🔍</span>
+        </div>
+        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+      </div>
+    </div>
+  </header>
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html" class="">Overview</a></li>
+        <li><a href="topic1.html" class="">Topic 1: Intro</a></li>
+        <li><a href="topic2.html" class="active">Topic 2: Fundamentals</a></li>
+        <li><a href="topic3.html" class="">Topic 3: Control</a></li>
+        <li><a href="topic4.html" class="">Topic 4: Functions</a></li>
+        <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
+        <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
+        <li><a href="glossary.html" class="">Glossary</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Student Status Bar (Registration / Resume / Switch) -->
+  <div class="student-bar-wrapper">
+    <div class="student-bar-container" id="student-status-bar">
+      <div class="student-info">
+        <span>👤 Menyemak profil pelajar...</span>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="page-wrapper">
+    
+    <!-- Sticky Sidebar ToC -->
+    <aside class="sidebar">
+      <div class="sidebar-title">
+        <span>Table of Contents</span>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>Topic 2 Progress</span>
+          <span id="progress-text-2">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-2" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <ul class="toc-list">
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-2-1" class="section-chk" data-topic="2" data-section="sec-2-1">
+            <a href="#sec-2-1" class="toc-link">2.1 Structure of C Program</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-2-2" class="section-chk" data-topic="2" data-section="sec-2-2">
+            <a href="#sec-2-2" class="toc-link">2.2 Compilation Pipeline</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-2-3" class="section-chk" data-topic="2" data-section="sec-2-3">
+            <a href="#sec-2-3" class="toc-link">2.3 Input and Output (I/O)</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-2-4" class="section-chk" data-topic="2" data-section="sec-2-4">
+            <a href="#sec-2-4" class="toc-link">2.4 String I/O: gets() vs fgets()</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-2-5" class="section-chk" data-topic="2" data-section="sec-2-5">
+            <a href="#sec-2-5" class="toc-link">2.5 Engineering Utilities</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-2-notes" class="section-chk" data-topic="2" data-section="sec-2-notes">
+            <a href="#sec-2-notes" class="toc-link">📌 Current Notes (C23 &amp; Toolchains)</a>
+          </div>
+        </li>
+        <li class="toc-item">
+          <div class="toc-link-wrapper">
+            <input type="checkbox" id="toc-chk-sec-2-quiz" class="section-chk" data-topic="2" data-section="sec-2-quiz">
+            <a href="#sec-2-quiz" class="toc-link">📝 Knowledge Check Quiz</a>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <div class="topic-header">
+        <span class="topic-badge">Topic 2.0</span>
+        <h1 class="topic-title">C Fundamentals</h1>
+        <p class="topic-meta">General C program architecture • Preprocessor directives • Formatted input/output • Engineering calculations</p>
+      </div>
+
+      <!-- SECTION 2.1 -->
+      <section id="sec-2-1" class="topic-section open">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">2.1 Structure of a C Program</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="2" data-section="sec-2-1">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>
+            Every complete C program follows an established anatomy consisting of preprocessor directives, the <code>main()</code> entry point, and a block of statements enclosed in braces.
+          </p>
+
+          
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">Minimal Complete C Program (Slide 9 &amp; 10)</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;  // Standard input/output declarations
+
+int main(void)        // Starts the main function
+{                     // Begins the function block
+    printf("Ready\n"); // Prints text and a newline
+    return 0;          // Returns success status
+}                     // Ends the function block</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Ready</pre>
+    </div>
+  </div>
+  
+
+          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1.25rem 0 0.5rem 0;">Key Structural Rules (Slide 11)</h3>
+          <ul>
+            <li><strong>Preprocessor Directive (<code>#include &lt;stdio.h&gt;</code>):</strong> Begins with a hash symbol (<code>#</code>) and is processed before compilation proper. It communicates standard function prototypes to the compiler. It is not an ordinary C statement and does not end with a semicolon.</li>
+            <li><strong><code>int main(void)</code>:</strong> Execution always begins in <code>main</code>. <code>void</code> indicates the function accepts no parameters.</li>
+            <li><strong>Braces (<code>{ ... }</code>):</strong> Enclose the block of executable C statements.</li>
+            <li><strong>Semicolon (<code>;</code>):</strong> Every individual C statement must terminate with a semicolon.</li>
+            <li><strong><code>return 0;</code>:</strong> Signals successful execution status back to the host operating system or runtime environment.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 2.2 -->
+      <section id="sec-2-2" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">2.2 Compilation Pipeline (Slide 16)</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="2" data-section="sec-2-2">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>
+            Translating a human-written C program into an executable binary involves distinct stages in the build pipeline:
+          </p>
+          <div style="background:var(--color-light); padding:1.25rem; border-radius:var(--radius-sm); border-left:4px solid var(--color-blue); margin-bottom:1rem; font-family:var(--font-code); font-size:0.9rem;">
+            Source (.c) &rarr; Preprocessing &rarr; Compilation & Assembly &rarr; Linking (.obj/.o + libraries) &rarr; Executable (.exe) &rarr; Run
+          </div>
+          <ul>
+            <li><strong>Source File:</strong> Human-readable file containing C instructions (extension <code>.c</code>).</li>
+            <li><strong>Preprocessing:</strong> Resolves <code>#include</code> and macro substitutions.</li>
+            <li><strong>Compilation &amp; Assembly:</strong> Translates high-level C code into CPU machine instructions.</li>
+            <li><strong>Linking:</strong> Combines compiled object modules with runtime system libraries (such as the standard I/O library).</li>
+            <li><strong>Execution:</strong> The binary is loaded into memory and CPU executes instructions starting at <code>main()</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 2.3 -->
+      <section id="sec-2-3" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">2.3 Input and Output (I/O) Operations</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="2" data-section="sec-2-3">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>
+            Standard input and output are managed using the standard C library functions declared in <code>&lt;stdio.h&gt;</code>:
+          </p>
+
+          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1rem 0 0.5rem 0;">Formatted Output: <code>printf()</code> (Slide 44)</h3>
+          <p>
+            <code>printf()</code> takes a format string containing text and conversion specifiers:
+          </p>
+          
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">Machining Data Output Example (Slide 44)</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;  // Enables printf()
+
+int main(void)
+{
+    double diameter = 50.0; // Workpiece diameter in mm
+    int rpm = 1200;         // Spindle speed in rpm
+
+    printf("Machining data\n"); // Print heading
+    printf("Diameter: %.1f mm\n", diameter); // Show diameter with 1 decimal place
+    printf("Speed: %d rpm\n", rpm);          // Show spindle speed
+    return 0; // Successful completion
+}</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Machining data
+Diameter: 50.0 mm
+Speed: 1200 rpm</pre>
+    </div>
+  </div>
+  
+
+          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1.25rem 0 0.5rem 0;">Formatted Input: <code>scanf()</code> (Slide 59)</h3>
+          <p>
+            <code>scanf()</code> reads formatted input from the keyboard. For primitive numeric variables, it requires the <strong>address-of operator (<code>&amp;</code>)</strong> to pass the memory location where the scanned value should be stored:
+          </p>
+
+          
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">Dimensional Deviation Program (Slide 59)</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;  // Standard I/O functions
+
+int main(void)
+{
+    double nominal_mm;   // Required nominal dimension
+    double measured_mm; // Actual measured dimension
+    double deviation;   // Difference in millimetres
+
+    printf("Nominal (mm): "); 
+    scanf("%lf", &amp;nominal_mm); // Read double into address of nominal_mm
+
+    printf("Measured (mm): "); 
+    scanf("%lf", &amp;measured_mm); // Read double into address of measured_mm
+
+    deviation = measured_mm - nominal_mm; // Calculate deviation
+    printf("Deviation: %.3f mm\n", deviation); // Display result with 3 decimals
+
+    return 0; // Successful completion
+}</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Nominal (mm): 25.0
+Measured (mm): 25.12
+Deviation: 0.120 mm</pre>
+    </div>
+  </div>
+  
+        </div>
+      </section>
+
+      <!-- SECTION 2.4 -->
+      <section id="sec-2-4" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">2.4 String I/O: gets() vs fgets() (Slide 74)</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="2" data-section="sec-2-4">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>
+            Topic 2 notes explicitly address string input functions:
+          </p>
+          <ul>
+            <li><strong><code>puts()</code> vs <code>printf()</code>:</strong> <code>puts()</code> prints a plain string and automatically appends a newline character (<code>
+</code>). Use <code>printf()</code> when you need formatted variables (e.g. <code>%d</code>, <code>%.2f</code>) or custom line control.</li>
+            <li><strong><code>gets()</code> vs <code>fgets()</code>:</strong> The historical function <code>gets()</code> reads a line from standard input but has no limit on the number of characters read, leading to buffer overflow vulnerabilities. <strong><code>gets()</code> was officially removed from standard C in C11.</strong> Modern programs must use bounded functions such as <code>fgets(buffer, sizeof buffer, stdin)</code>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 2.5 -->
+      <section id="sec-2-5" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">2.5 Engineering Utilities (Slide 69)</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="2" data-section="sec-2-5">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>
+            Engineers combine input, calculation formulas, and formatted output into single-purpose calculation utilities:
+          </p>
+          
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">Cutting Speed Engineering Calculator (Slide 69)</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;  // Standard I/O
+
+int main(void)
+{
+    double diameter_mm; // Workpiece diameter in mm
+    double rpm;         // Spindle speed in rpm
+    double pi = 3.141592653589793; // Approximation of pi
+    double cutting_speed; // Result in m/min
+
+    printf("Diameter (mm): ");
+    scanf("%lf", &amp;diameter_mm);
+
+    printf("Spindle speed (rpm): ");
+    scanf("%lf", &amp;rpm);
+
+    cutting_speed = pi * diameter_mm * rpm / 1000.0;
+    printf("Cutting speed: %.2f m/min\n", cutting_speed);
+
+    return 0; // Successful completion
+}</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Diameter (mm): 40.0
+Spindle speed (rpm): 800
+Cutting speed: 100.53 m/min</pre>
+    </div>
+  </div>
+  
+        </div>
+      </section>
+
+      <!-- SECTION: SPECIAL CARDS -->
+      <section id="sec-2-notes" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">📌 Current Notes (C23 &amp; Toolchains 2026)</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="2" data-section="sec-2-notes">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+
+          <!-- Current Note: C23 -->
+          <div class="card-current-note">
+            <div class="card-note-title">📌 Current Note • Compiling with Modern C (C23) (Slide 75)</div>
+            
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">C23 Modern Syntax Example</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    constexpr int LIMIT_C = 90;  // C23 constant
+    bool overheat = false;       // C23 keyword
+    int temp_c = 95;
+
+    if (temp_c &gt; LIMIT_C)
+        overheat = true;
+
+    printf("Overheat: %s\n", overheat ? "YES" : "NO");
+    return 0;
+}</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Overheat: YES</pre>
+    </div>
+  </div>
+  
+            <ul>
+              <li><code>constexpr</code> defines a compile-time constant.</li>
+              <li><code>bool</code>, <code>true</code>, and <code>false</code> are keywords (no <code>&lt;stdbool.h&gt;</code> required in C23).</li>
+              <li>Compile with <code>gcc -std=c23</code> (GCC 14+) or <code>-std=c2x</code> (GCC 13). With <code>-std=c17</code> this code will not compile.</li>
+              <li><em>Tested by us: GCC 13.3, -std=c2x, printed Overheat: YES.</em></li>
+            </ul>
+            <div class="card-task" style="margin-top:1rem;">
+              <div class="card-task-header">
+                <span>Your Task (Slide 75)</span>
+                <span class="card-task-badge">Task</span>
+              </div>
+              <div class="card-task-body">
+                <p>Change <code>temp_c</code> to 85. Predict the output, then compile and check.</p>
+                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
+                <div class="task-hint-content">
+                  Since 85 is not greater than LIMIT_C (90), <code>overheat</code> remains <code>false</code>. Expected output: <code>Overheat: NO</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Note: %b binary -->
+          <div class="card-current-note">
+            <div class="card-note-title">📌 Current Note • Printing Binary with %b (C23) (Slide 76)</div>
+            
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">Binary Printing in C23</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    unsigned int status = 0b00000101;
+    printf("status = %b\n", status);
+    printf("status = %08b\n", status);
+    return 0;
+}</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">status = 101
+status = 00000101</pre>
+    </div>
+  </div>
+  
+            <p>
+              <code>0b</code> before digits writes a binary literal in C23. <code>%b</code> prints in binary; <code>%08b</code> pads to 8 digits with leading zeros.
+            </p>
+            <div class="card-task" style="margin-top:1rem;">
+              <div class="card-task-header">
+                <span>Your Task (Slide 76)</span>
+                <span class="card-task-badge">Task</span>
+              </div>
+              <div class="card-task-body">
+                <p>Bit 0 = motor on, bit 2 = door closed. Set status so only the door bit is 1 and predict the output.</p>
+                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
+                <div class="task-hint-content">
+                  Door closed bit 2 is <code>0b00000100</code> (decimal 4). Output: <code>status = 100</code> and <code>status = 00000100</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Note: Safer Input -->
+          <div class="card-current-note">
+            <div class="card-note-title">📌 Current Note • Safer Input and Bug-Finding Tools (Slide 77)</div>
+            
+  <div class="code-block-wrapper">
+    <div class="code-header">
+      <span class="code-title">Robust Input Validation with fgets and strtol</span>
+      <div class="code-actions">
+        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
+          🌐 Open in an online C compiler
+        </a>
+        <button type="button" class="btn-copy-code">Copy</button>
+      </div>
+    </div>
+    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void)
+{
+    char line[32], *end;
+    printf("Enter part count: ");
+    if (fgets(line, sizeof line, stdin) == NULL)
+        return 1;
+
+    long count = strtol(line, &amp;end, 10);
+    if (end == line) {
+        puts("Not a number.");
+        return 1;
+    }
+
+    printf("Count = %ld\n", count);
+    return 0;
+}</code></pre>
+    
+    <div class="code-output">
+      <div class="code-output-title">Expected Output (from deck)</div>
+      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Input 42  -> Count = 42
+Input abc -> Not a number.</pre>
+    </div>
+  </div>
+  
+            <ul>
+              <li><code>fgets</code> limits input length to prevent buffer overruns.</li>
+              <li><code>strtol</code> converts text and indicates where parsing stopped via the end pointer.</li>
+              <li>Compile with <code>-Wall -Wextra</code> to surface helpful compiler warnings.</li>
+              <li>Add <code>-fsanitize=address,undefined</code> during testing to catch memory access bugs.</li>
+            </ul>
+          </div>
+
+          <!-- Sources -->
+          <div class="card-sources">
+            <div class="card-sources-title">📚 Sources for Topic 2 Updated Notes (Slide 78)</div>
+            <ul>
+              <li>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</li>
+              <li>C23 and GCC: gcc.gnu.org/gcc-15/porting_to.html • gcc.gnu.org/onlinedocs/gcc/Standards.html • en.cppreference.com/w/c/23</li>
+              <li>printf %b and 0b literals: open-std.org/jtc1/sc22/wg14/www/docs/n2630.pdf (WG14 proposal)</li>
+              <li>Sanitizer and warning flags: GCC manual Instrumentation Options and Warning Options</li>
+              <li>fgets and strtol: en.cppreference.com/w/c/io/fgets • en.cppreference.com/w/c/string/byte/strtol</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: QUIZ -->
+      <section id="sec-2-quiz" class="topic-section">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-toggle-icon">▶</span>
+            <h2 class="section-title">📝 Topic 2 Knowledge Check Quiz</h2>
+          </div>
+          <label class="section-done-control">
+            <input type="checkbox" class="section-chk" data-topic="2" data-section="sec-2-quiz">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body">
+          <p>Answer the 5 multiple-choice questions below taken directly from Topic 2 Exit Ticket (Slide 72):</p>
+          <div id="quiz-container-2" class="quiz-container"></div>
+          
+  <div class="card-sync-progress">
+    <div class="sync-info">
+      <strong>📤 Hantar Rekod Kemajuan &amp; Markah ke Pensyarah</strong>
+      <span>Klik untuk menghantar status penyiapan Topik 2 dan markah kuiz anda ke Google Sheet pensyarah.</span>
+      <div id="sync-status-2" class="sync-status-msg"></div>
+    </div>
+    <button type="button" class="btn-send-progress" id="btn-sync-2">
+      <span>📤 Hantar Kemajuan ke Pensyarah</span>
+    </button>
+  </div>
+  
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
+      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="search-modal">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <span>🔍</span>
+        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
+        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <ul id="modal-search-results" class="search-results-list"></ul>
+    </div>
+  </div>
+  
+
+  <script src="assets/js/tracker.js"></script>
+  <script src="assets/js/quiz.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/search-data.js"></script>
+  <script>
+    const topic2Quiz = [
+      {
+        question: "Why does the preprocessor directive #include &lt;stdio.h&gt; NOT end with a semicolon (Slide 11)?",
+        options: [
+          "Because it is processed before compilation proper and is not an ordinary C executable statement.",
+          "Because semicolons are only allowed inside functions.",
+          "Because it is an optional comment ignored by the compiler.",
+          "Because header files require commas instead of semicolons."
+        ],
+        correct: 0,
+        explanation: "Slide 11 notes that preprocessor directives begin with '#' and are handled before compilation; they are directives, not ordinary C statements."
+      },
+      {
+        question: "What is the difference between a syntax error and a logical error (Slide 72 Exit Ticket)?",
+        options: [
+          "Syntax errors occur when hardware breaks; logical errors occur when software crashes.",
+          "Syntax errors violate language grammar rules and prevent compilation; logical errors compile successfully but produce incorrect calculations or results.",
+          "Syntax errors only occur in C23; logical errors occur in older C standards.",
+          "Syntax errors produce runtime exceptions; logical errors are caught by the linker."
+        ],
+        correct: 1,
+        explanation: "A syntax error stops the compiler due to invalid code structure (e.g. missing semicolon), while a logical error compiles but produces wrong engineering output."
+      },
+      {
+        question: "When should printf() be used instead of puts() (Slide 72)?",
+        options: [
+          "Only when running code on an Arduino microcontroller.",
+          "When you need to format variables (e.g. %d, %.2f) or control exact line breaks without an automatic trailing newline.",
+          "puts() is faster, so printf() is completely obsolete in modern C.",
+          "printf() is only used for strings longer than 80 characters."
+        ],
+        correct: 1,
+        explanation: "puts() only prints plain strings followed by an automatic newline, whereas printf() provides format conversion specifiers for numbers and variables."
+      },
+      {
+        question: "Why is the address-of operator &amp; used with scanf() for numeric variables (Slide 72)?",
+        options: [
+          "To convert integers into floating-point numbers.",
+          "To provide scanf() with the memory address where the entered value must be stored.",
+          "To prevent the compiler from displaying unused variable warnings.",
+          "To encrypt the data read from the keyboard."
+        ],
+        correct: 1,
+        explanation: "scanf() needs the exact memory address of the variable so it can directly write the user's input into that storage location."
+      },
+      {
+        question: "What is the standard status of gets() in modern C programming (Slide 74 &amp; 77)?",
+        options: [
+          "It is the recommended input method for embedded firmware.",
+          "It was removed in C11 due to lack of buffer limits; safer bounded input like fgets() should be used instead.",
+          "It is restricted only to Arduino microcontrollers.",
+          "It was renamed to scanf_s() in C99."
+        ],
+        correct: 1,
+        explanation: "Slide 74 & 77 state: gets() has no buffer limit and was removed from standard C in C11. Prefer bounded input such as fgets()."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      DJMTracker.init(2);
+      DJMQuiz.init(2, topic2Quiz);
+    });
+  </script>
+</body>
+</html>

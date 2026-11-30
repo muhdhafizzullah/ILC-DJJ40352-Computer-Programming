@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Glossary | DJJ40352 C Programming</title>
+  
+  
+    <style>
+      /* DJJ40352 C Programming Interactive Learning Notes
+   Politeknik Merlimau Melaka (PMM)
+   Theme: Navy #14304E, Blue #1E69AA, Gold #E1AB37, Light #EFF6FB, Cream #FFF8E6
+   Code: #18222E, Text: #D6E2F0, Comments: #7FC49A
+*/
+
+:root {
+  --color-navy: #14304E;
+  --color-blue: #1E69AA;
+  --color-blue-dark: #154c7d;
+  --color-blue-light: #e3effa;
+  --color-gold: #E1AB37;
+  --color-gold-dark: #c28d1e;
+  --color-light: #EFF6FB;
+  --color-cream: #FFF8E6;
+  --color-border: #D0E1F0;
+  --color-text-main: #1D2A3A;
+  --color-text-muted: #4A5B70;
+  
+  --code-bg: #18222E;
+  --code-text: #D6E2F0;
+  --code-comment: #7FC49A;
+  --code-keyword: #5EB1EF;
+  --code-string: #F6C177;
+  --code-number: #EB6F92;
+  
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  --font-code: "Consolas", "Courier New", monospace;
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 2px 4px rgba(20, 48, 78, 0.06);
+  --shadow-md: 0 4px 12px rgba(20, 48, 78, 0.08);
+  --shadow-lg: 0 8px 24px rgba(20, 48, 78, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem; /* minimum 16px */
+  line-height: 1.65;
+  color: var(--color-text-main);
+  background-color: #F8FBFE;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Navigation */
+.site-header {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-md);
+  border-bottom: 3px solid var(--color-gold);
+}
+
+.header-container {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+.header-title-box h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.header-title-box .header-subtitle {
+  font-size: 0.8rem;
+  color: #C0D6EC;
+  font-weight: 400;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.header-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  background: #FFFFFF;
+  padding: 3px 6px;
+  border-radius: var(--radius-sm);
+}
+
+/* Search bar in header */
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  padding: 0.45rem 2rem 0.45rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  width: 170px;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  background-color: #FFFFFF;
+  color: var(--color-navy);
+  width: 230px;
+}
+
+.search-input::placeholder {
+  color: #BED2E8;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  font-size: 0.85rem;
+  color: #BED2E8;
+}
+
+/* Nav Menu Bar */
+.nav-bar {
+  background-color: #0E2339;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-container {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+}
+
+.nav-links li a {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  color: #C0D6EC;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.nav-links li a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.nav-links li a.active {
+  background-color: var(--color-blue);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Main Layout */
+.page-wrapper {
+  max-width: 1440px;
+  width: 100%;
+  margin: 1.25rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 1.75rem;
+  flex: 1;
+}
+
+.page-wrapper.full-width {
+  grid-template-columns: 1fr;
+  max-width: 1440px;
+}
+
+/* Sticky Sidebar (Table of Contents) */
+.sidebar {
+  position: sticky;
+  top: 130px;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-progress {
+  background-color: var(--color-light);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.825rem;
+  border-left: 3px solid var(--color-blue);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--color-navy);
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background: #DCE7F2;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--color-blue);
+  transition: width 0.3s ease;
+}
+
+.toc-list {
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.toc-item {
+  margin-bottom: 0.5rem;
+}
+
+.toc-link-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.toc-link {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  line-height: 1.4;
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  flex: 1;
+  transition: all 0.15s ease;
+}
+
+.toc-link:hover {
+  color: var(--color-blue);
+  background: var(--color-light);
+}
+
+.toc-link.active {
+  color: var(--color-navy);
+  font-weight: 600;
+  background: var(--color-light);
+}
+
+/* Content Area */
+.content-area {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  overflow-x: hidden;
+}
+
+.topic-header {
+  border-bottom: 2px solid var(--color-light);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.topic-badge {
+  display: inline-block;
+  background-color: var(--color-light);
+  color: var(--color-blue-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid #C9DFEE;
+  margin-bottom: 0.5rem;
+}
+
+.topic-title {
+  font-size: 1.85rem;
+  color: var(--color-navy);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.topic-meta {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* Sections */
+.topic-section {
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.topic-section:focus-within, .topic-section:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  background-color: var(--color-light);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid transparent;
+}
+
+.topic-section.open .section-header {
+  border-bottom-color: var(--color-border);
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-toggle-icon {
+  font-size: 0.8rem;
+  color: var(--color-blue);
+  transition: transform 0.2s ease;
+}
+
+.topic-section.open .section-toggle-icon {
+  transform: rotate(90deg);
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.section-done-control {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  background: #FFFFFF;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+}
+
+.section-done-control input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--color-blue);
+  width: 16px;
+  height: 16px;
+}
+
+.section-body {
+  padding: 1.5rem 1.25rem;
+  display: none;
+}
+
+.topic-section.open .section-body {
+  display: block;
+}
+
+.section-body p {
+  margin-bottom: 1rem;
+  color: var(--color-text-main);
+}
+
+.section-body ul, .section-body ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.section-body li {
+  margin-bottom: 0.4rem;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--color-navy);
+  color: #C0D6EC;
+  border-top: 3px solid var(--color-gold);
+  padding: 1.5rem 1rem;
+  margin-top: auto;
+  font-size: 0.875rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.footer-code {
+  font-family: var(--font-code);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 1px;
+}
+
+.footer-sub {
+  color: #8EABC7;
+  font-size: 0.8rem;
+}
+
+/* Responsive Multi-Device Breakpoints (Computer, Tablet, Phone) */
+@media (max-width: 1024px) {
+  /* Small laptops and landscape tablets */
+  .page-wrapper {
+    grid-template-columns: 260px 1fr;
+    gap: 1.25rem;
+    padding: 0 1rem;
+  }
+  .sidebar {
+    top: 110px;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 820px) {
+  /* Tablets (iPad portrait, Android tablets) */
+  .page-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 0 0.85rem;
+  }
+  
+  .sidebar {
+    position: static;
+    max-height: none;
+    margin-bottom: 1.25rem;
+  }
+  
+  .content-area {
+    padding: 1.25rem 1rem;
+  }
+  
+  .header-search {
+    display: none;
+  }
+  
+  .header-title-box h1 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 540px) {
+  /* Mobile Smartphones (iPhone, Android) */
+  html {
+    font-size: 15px;
+  }
+
+  .header-container {
+    flex-direction: row;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .header-brand {
+    gap: 0.5rem;
+  }
+
+  .header-title-box h1 {
+    font-size: 1rem;
+  }
+
+  .header-title-box .header-subtitle {
+    font-size: 0.725rem;
+  }
+  
+  .header-logo {
+    height: 34px;
+    padding: 2px 4px;
+  }
+  
+  .topic-title {
+    font-size: 1.35rem;
+  }
+
+  .topic-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+  
+  .section-done-control {
+    align-self: flex-end;
+  }
+
+  .section-body {
+    padding: 1.1rem 0.85rem;
+  }
+
+  .code-pre {
+    font-size: 0.875rem;
+    padding: 1rem 0.75rem;
+  }
+
+  .quiz-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-submit-quiz, .btn-retry-quiz {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+      /* Interactive Components for DJJ40352 C Programming
+   Politeknik Merlimau Melaka (PMM)
+*/
+
+/* 1. Code Blocks */
+.code-block-wrapper {
+  margin: 1.25rem 0 1.75rem 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--code-bg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid #233142;
+}
+
+.code-header {
+  background-color: #121922;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #233142;
+}
+
+.code-title {
+  color: #A0B3C6;
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.code-title::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+}
+
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-copy-code {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #D6E2F0;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-copy-code:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.btn-online-compiler {
+  color: #79B8FF;
+  font-size: 0.75rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(30, 105, 170, 0.2);
+  border: 1px solid rgba(30, 105, 170, 0.4);
+  transition: all 0.2s ease;
+}
+
+.btn-online-compiler:hover {
+  background: rgba(30, 105, 170, 0.4);
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-code);
+  font-size: 0.925rem; /* Consolas 14.8px -> min 14px */
+  line-height: 1.55;
+  color: var(--code-text);
+  white-space: pre;
+}
+
+.code-pre code {
+  font-family: inherit;
+}
+
+/* Syntax styling helpers */
+.code-comment { color: var(--code-comment); font-style: italic; }
+.code-keyword { color: var(--code-keyword); font-weight: bold; }
+.code-string  { color: var(--code-string); }
+.code-number  { color: var(--code-number); }
+
+/* Expected Output Display inside code block */
+.code-output {
+  background-color: #0F161E;
+  border-top: 1px dashed #2A3C4F;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  color: #8EC07C;
+}
+
+.code-output-title {
+  color: #86A1BC;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* 2. Predict the Output Widget */
+.predict-widget {
+  background: #FFFFFF;
+  border: 2px solid var(--color-blue);
+  border-radius: var(--radius-md);
+  margin: 1.5rem 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.predict-header {
+  background: var(--color-blue);
+  color: #FFFFFF;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.predict-body {
+  padding: 1.25rem;
+}
+
+.predict-prompt {
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 0.75rem;
+}
+
+.predict-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.predict-option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+}
+
+.predict-option-label:hover {
+  border-color: var(--color-blue);
+  background: #E4EFF9;
+}
+
+.predict-input {
+  width: 100%;
+  max-width: 450px;
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+}
+
+.predict-btn-reveal {
+  background-color: var(--color-blue);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.predict-btn-reveal:hover {
+  background-color: var(--color-blue-dark);
+}
+
+.predict-reveal-box {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--color-cream);
+  border-left: 4px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+}
+
+.predict-reveal-box.show {
+  display: block;
+}
+
+/* 3. Your Task Cards */
+.card-task {
+  background: #FFFFFF;
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  margin: 1.5rem 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-task-header {
+  background: #FFF2D1;
+  color: #7A5308;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #FFE4A0;
+}
+
+.card-task-badge {
+  background: var(--color-gold);
+  color: #14304E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.card-task-body {
+  padding: 1.25rem;
+}
+
+.card-task-body p {
+  margin-bottom: 0.75rem;
+}
+
+.btn-toggle-hint {
+  background: none;
+  border: 1px dashed var(--color-gold-dark);
+  color: #8C5D07;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-toggle-hint:hover {
+  background-color: #FFF9E9;
+}
+
+.task-hint-content {
+  display: none;
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--color-cream);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-gold);
+  font-size: 0.9rem;
+  color: #5C410A;
+}
+
+.task-hint-content.show {
+  display: block;
+}
+
+/* 4. Special Information Cards */
+/* Current Note 2026 */
+.card-current-note {
+  background: var(--color-cream);
+  border-left: 5px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-note-title {
+  color: #825807;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Application Spotlight */
+.card-spotlight {
+  background: var(--color-light);
+  border-left: 5px solid var(--color-blue);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin: 1.5rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-spotlight-title {
+  color: var(--color-blue-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Board Specific API Badge */
+.badge-board-specific {
+  display: inline-block;
+  background: #FFF3CD;
+  color: #856404;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  border: 1px solid #FFEBAA;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* Sources Card */
+.card-sources {
+  background: #F4F8FB;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+
+.card-sources-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card-sources ul {
+  padding-left: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* 5. 5-Question Quiz Module */
+.quiz-container {
+  background: #FFFFFF;
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  margin: 2.5rem 0 1.5rem 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.quiz-header {
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quiz-header-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.quiz-header-badge {
+  background-color: var(--color-gold);
+  color: #14304E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+}
+
+.quiz-body {
+  padding: 1.5rem;
+}
+
+.quiz-item {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.quiz-item:last-child {
+  border-bottom: none;
+  margin-bottom: 1rem;
+  padding-bottom: 0;
+}
+
+.quiz-question-text {
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quiz-option-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--color-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.925rem;
+  transition: all 0.15s ease;
+}
+
+.quiz-option-label:hover {
+  background: #E3F0FB;
+  border-color: var(--color-blue);
+}
+
+.quiz-option-label input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--color-blue);
+}
+
+.quiz-feedback {
+  display: none;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.quiz-feedback.correct {
+  display: block;
+  background-color: #E6F4EA;
+  color: #137333;
+  border-left: 4px solid #34A853;
+}
+
+.quiz-feedback.incorrect {
+  display: block;
+  background-color: #FCE8E6;
+  color: #C5221F;
+  border-left: 4px solid #EA4335;
+}
+
+.quiz-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.btn-submit-quiz {
+  background-color: var(--color-blue);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit-quiz:hover {
+  background-color: var(--color-blue-dark);
+}
+
+.btn-retry-quiz {
+  background-color: #ECEFF1;
+  color: var(--color-text-main);
+  border: 1px solid #CFD8DC;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-retry-quiz:hover {
+  background-color: #CFD8DC;
+}
+
+.quiz-score-banner {
+  display: none;
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.quiz-score-banner.show {
+  display: block;
+}
+
+/* 6. Search Modal Overlay */
+.search-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(14, 35, 57, 0.7);
+  z-index: 2000;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem 1rem 1rem;
+}
+
+.search-modal.active {
+  display: flex;
+}
+
+.search-modal-box {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.search-modal-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.search-modal-input {
+  flex: 1;
+  font-size: 1.1rem;
+  border: none;
+  outline: none;
+  padding: 0.25rem;
+}
+
+.search-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.search-results-list {
+  padding: 1rem;
+  overflow-y: auto;
+  list-style: none;
+  max-height: 60vh;
+}
+
+.search-result-item {
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.search-result-item a {
+  text-decoration: none;
+}
+
+.search-result-title {
+  color: var(--color-blue);
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.search-result-snippet {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* 7. Student Registration & Profile Bar */
+.student-bar-wrapper {
+  background: #0B1928;
+  border-bottom: 1px solid rgba(225, 171, 55, 0.3);
+  color: #C0D6EC;
+  font-size: 0.85rem;
+  padding: 0.4rem 1rem;
+}
+
+.student-bar-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.student-badge-logged {
+  background: rgba(30, 105, 170, 0.3);
+  border: 1px solid var(--color-blue);
+  color: #FFFFFF;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.btn-auth-action {
+  background: rgba(225, 171, 55, 0.15);
+  border: 1px solid var(--color-gold);
+  color: #FFE6A8;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-auth-action:hover {
+  background: var(--color-gold);
+  color: #14304E;
+}
+
+/* Auth Modal (Daftar / Resume) */
+.auth-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(14, 35, 57, 0.75);
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.auth-modal.active {
+  display: flex;
+}
+
+.auth-box {
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 2px solid var(--color-blue);
+}
+
+.auth-header {
+  background: var(--color-navy);
+  color: #FFFFFF;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--color-gold);
+}
+
+.auth-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.auth-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-light);
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 0.75rem;
+  text-align: center;
+  background: none;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  border-bottom: 3px solid transparent;
+}
+
+.auth-tab-btn.active {
+  color: var(--color-blue);
+  background: #FFFFFF;
+  border-bottom-color: var(--color-blue);
+}
+
+.auth-body {
+  padding: 1.5rem;
+}
+
+.auth-tab-panel {
+  display: none;
+}
+
+.auth-tab-panel.active {
+  display: block;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--color-navy);
+  margin-bottom: 0.35rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 2px rgba(30, 105, 170, 0.15);
+}
+
+.btn-submit-auth {
+  width: 100%;
+  background: var(--color-blue);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit-auth:hover {
+  background: var(--color-blue-dark);
+}
+
+/* Cloud Progress Sync Button */
+.card-sync-progress {
+  background: #FFFFFF;
+  border: 2px solid var(--color-blue);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 2rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-sm);
+}
+
+.sync-info strong {
+  color: var(--color-navy);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.sync-info span {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.btn-send-progress {
+  background: #2E7D32;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-send-progress:hover {
+  background: #1B5E20;
+}
+
+.sync-status-msg {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+
+    </style>
+  
+</head>
+<body>
+
+  
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <div class="header-title-box">
+          <h1>DJJ40352 – C Programming</h1>
+          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
+        </div>
+      </a>
+      <div class="header-right">
+        <div class="header-search">
+          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
+          <span class="search-icon">🔍</span>
+        </div>
+        <img src="data:image/png;base64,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" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+      </div>
+    </div>
+  </header>
+  <nav class="nav-bar">
+    <div class="nav-container">
+      <ul class="nav-links">
+        <li><a href="index.html" class="">Overview</a></li>
+        <li><a href="topic1.html" class="">Topic 1: Intro</a></li>
+        <li><a href="topic2.html" class="">Topic 2: Fundamentals</a></li>
+        <li><a href="topic3.html" class="">Topic 3: Control</a></li>
+        <li><a href="topic4.html" class="">Topic 4: Functions</a></li>
+        <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
+        <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
+        <li><a href="glossary.html" class="active">Glossary</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Student Status Bar (Registration / Resume / Switch) -->
+  <div class="student-bar-wrapper">
+    <div class="student-bar-container" id="student-status-bar">
+      <div class="student-info">
+        <span>👤 Menyemak profil pelajar...</span>
+      </div>
+    </div>
+  </div>
+  
+
+  <main class="page-wrapper full-width">
+    
+    <div class="topic-header">
+      <span class="topic-badge">Reference Guide</span>
+      <h1 class="topic-title">DJJ40352 Course Glossary</h1>
+      <p class="topic-meta">Authoritative definitions of key terminology, hardware components, and C language concepts from teaching decks Topics 1–6.</p>
+    </div>
+
+    <div style="margin-bottom:1.5rem;">
+      <input type="text" id="glossary-filter" class="search-input" placeholder="Filter terms (e.g. pointer, ADC, volatile)..." style="width:100%; max-width:400px; color:var(--color-navy); background:#FFFFFF; border:1px solid var(--color-border); padding:0.6rem 1rem;">
+    </div>
+
+    <div id="glossary-list">
+      
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">ADC (Analog-to-Digital Converter)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">An on-chip peripheral that converts continuous analog voltage signals into digital discrete integer numbers (e.g., 10-bit resolution gives 0–1023; 12-bit gives 0–4095).</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Algorithm</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Concept</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A step-by-step sequence of instructions designed to solve an engineering problem before translating it into code.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Argument</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">The actual value or variable passed into a function when it is invoked (contrasted with formal parameters).</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Array</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Data Structure</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A contiguous block of memory storing multiple elements of the identical data type, indexed from 0 to N-1.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Array Bounds</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Safety</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">The valid index boundaries (0 to size-1) of an array. Standard C does not check bounds; reading outside array bounds causes critical memory corruption bugs.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Assert</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Testing</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A macro defined in <assert.h> that tests an expression and terminates program execution with an error message if the condition evaluates to false.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Board-Specific API</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">Hardware control functions provided by vendor libraries (e.g. Arduino attachInterrupt, STM32 HAL_GPIO, ESP-IDF) that are not part of standard ISO C.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Call by Value</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A function argument passing mechanism where the function receives a local copy of the caller's value; changes inside the function do not affect the caller's variable.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Call by Reference (Pass by Pointer)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">Passing the memory address of a variable using & to a pointer parameter (*), allowing the function to directly modify the caller's variable.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Compiler</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Build Pipeline</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A software tool (e.g. GCC) that translates high-level C source code (.c) into machine code instructions executable by the CPU.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Constant</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Fundamentals</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A named identifier declared with the 'const' keyword (or C23 'constexpr') whose assigned value cannot be altered during program execution.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Flash Memory</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">Non-volatile memory integrated inside a microcontroller that permanently stores the compiled program firmware across power resets.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Flowchart</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Design Tool</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A graphical diagram representing algorithm flow using standardized ANSI geometric symbols (Terminal, Process, Decision, Input/Output).</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Function Prototype</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A function declaration placed before main() that declares the function name, return type, and parameter list so the compiler can validate calls.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">gets()</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">I/O</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A legacy standard I/O function that read a line without buffer bounds; removed in C11 due to severe buffer overflow risks. Replaced by fgets().</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">GPIO (General Purpose I/O)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">Configurable digital microcontroller pins used to read digital sensor signals (inputs) or control external actuators (outputs).</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Hysteresis</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Control</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A threshold control technique utilizing two distinct setpoints (e.g. ON at 80°C, OFF at 75°C) to prevent rapid output chatter caused by noisy sensor readings.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Identifier</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Fundamentals</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A programmer-defined name for variables, constants, and functions adhering to C syntax rules (cannot start with a digit, no spaces/hyphens, case-sensitive).</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">IPO Chart</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Design Tool</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A structured problem analysis table dividing a problem into Input data, Processing calculations/formulas, and Output results.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">ISR (Interrupt Service Routine)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A dedicated function automatically executed when an asynchronous hardware timer or external GPIO pin interrupt occurs.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Makefile (make)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Build Tool</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A build automation script specifying compilation rules, dependencies, and compiler flags to ensure consistent, repeatable compilation.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Microcontroller (MCU)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A single integrated circuit combining a CPU core, memory (Flash and RAM), and configurable I/O peripherals for dedicated embedded control.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">MISRA C</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Safety</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A set of software development guidelines for the C language in safety-critical, high-reliability embedded systems (e.g. MISRA C:2025).</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">Pointer</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Fundamentals</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A variable that holds the memory address of another variable, manipulated using the address-of operator (&) and dereference operator (*).</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">PWM (Pulse-Width Modulation)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A technique that varies the duty cycle of a digital square wave to simulate variable output voltages for motor speed and LED dimming.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">RAM (SRAM)</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">Volatile read/write memory in a computer or MCU used to store active runtime variables, execution stacks, and data buffers.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">scanf()</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">I/O</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">Standard formatted input function that reads keyboard data and requires the address operator (&) for primitive numeric variables.</p>
+      </div>
+    </div>
+  
+    <div class="topic-section open" style="margin-bottom:1rem;">
+      <div class="section-header" style="cursor:default; background:var(--color-light);">
+        <div class="section-title-wrap">
+          <strong style="color:var(--color-navy); font-size:1.1rem;">volatile</strong>
+        </div>
+        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Keywords</span>
+      </div>
+      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
+        <p style="margin:0; line-height:1.55;">A C type qualifier informing the compiler that a variable's value can change asynchronously outside normal flow, preventing register caching optimizations.</p>
+      </div>
+    </div>
+  
+    </div>
+
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
+      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="search-modal">
+    <div class="search-modal-box">
+      <div class="search-modal-header">
+        <span>🔍</span>
+        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
+        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+      </div>
+      <ul id="modal-search-results" class="search-results-list"></ul>
+    </div>
+  </div>
+  
+
+  <script>/**
+ * Progress Tracker & Student Cloud Sync for DJJ40352 C Programming
+ * Politeknik Merlimau Melaka
+ * Supports Local Persistence + Google Sheets Live Sync (doPost) & Resume (doGet)
+ */
+
+const DJMTracker = (function() {
+  const STORAGE_KEY = 'djj40352_progress_v2027';
+  const PROFILE_KEY = 'djj40352_student_profile';
+  const ENDPOINT_KEY = 'djj40352_google_script_url';
+
+  // Default endpoint placeholder; can be configured by lecturer
+  let googleScriptUrl = '';
+
+  function getStorageData() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const data = localStorage.getItem(STORAGE_KEY);
+        return data ? JSON.parse(data) : {};
+      }
+    } catch (e) {
+      console.warn('localStorage is blocked; running in memory.', e);
+    }
+    return window.__djm_memory_store || {};
+  }
+
+  function setStorageData(data) {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+    } catch (e) {
+      window.__djm_memory_store = data;
+    }
+  }
+
+  function getProfile() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const p = localStorage.getItem(PROFILE_KEY);
+        if (p) return JSON.parse(p);
+      }
+    } catch (e) {}
+    return window.__djm_memory_profile || null;
+  }
+
+  function setProfile(profile) {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        if (profile) {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+        } else {
+          localStorage.removeItem(PROFILE_KEY);
+        }
+      }
+    } catch (e) {}
+    window.__djm_memory_profile = profile;
+    updateStudentBar();
+  }
+
+  function getScriptUrl() {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const url = localStorage.getItem(ENDPOINT_KEY);
+        if (url) return url;
+      }
+    } catch (e) {}
+    return googleScriptUrl || '';
+  }
+
+  function setScriptUrl(url) {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        localStorage.setItem(ENDPOINT_KEY, url);
+      }
+    } catch (e) {}
+    googleScriptUrl = url;
+  }
+
+  function updateStudentBar() {
+    const bar = document.getElementById('student-status-bar');
+    if (!bar) return;
+
+    const profile = getProfile();
+    if (profile && profile.matric) {
+      bar.innerHTML = `
+        <div class="student-info">
+          <span>👤 Pelajar:</span>
+          <span class="student-badge-logged">${profile.name} (${profile.matric})</span>
+          <span style="color:#A0B8D0;">• Kelas: <strong>${profile.studentClass}</strong></span>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <button type="button" class="btn-auth-action" id="btn-change-student">Tukar / Log Keluar</button>
+        </div>
+      `;
+
+      const changeBtn = document.getElementById('btn-change-student');
+      if (changeBtn) {
+        changeBtn.addEventListener('click', () => {
+          if (confirm('Adakah anda ingin menukar profil pelajar pada komputer ini?')) {
+            setProfile(null);
+            showAuthModal('login');
+          }
+        });
+      }
+    } else {
+      bar.innerHTML = `
+        <div class="student-info">
+          <span>⚠️ Anda belum mendaftar profil pelajar.</span>
+        </div>
+        <div>
+          <button type="button" class="btn-auth-action" id="btn-open-register">Daftar / Log Masuk Pelajar</button>
+        </div>
+      `;
+
+      const regBtn = document.getElementById('btn-open-register');
+      if (regBtn) {
+        regBtn.addEventListener('click', () => {
+          showAuthModal('register');
+        });
+      }
+    }
+  }
+
+  function showAuthModal(defaultTab = 'register') {
+    let modal = document.getElementById('auth-modal');
+    if (!modal) {
+      modal = createAuthModalElement();
+    }
+    modal.classList.add('active');
+    switchAuthTab(defaultTab);
+  }
+
+  function hideAuthModal() {
+    const modal = document.getElementById('auth-modal');
+    if (modal) modal.classList.remove('active');
+  }
+
+  function switchAuthTab(tab) {
+    const tabReg = document.getElementById('tab-btn-register');
+    const tabLog = document.getElementById('tab-btn-login');
+    const panelReg = document.getElementById('panel-register');
+    const panelLog = document.getElementById('panel-login');
+
+    if (!tabReg || !panelReg) return;
+
+    if (tab === 'register') {
+      tabReg.classList.add('active');
+      tabLog.classList.remove('active');
+      panelReg.classList.add('active');
+      panelLog.classList.remove('active');
+    } else {
+      tabLog.classList.add('active');
+      tabReg.classList.remove('active');
+      panelLog.classList.add('active');
+      panelReg.classList.remove('active');
+    }
+  }
+
+  function createAuthModalElement() {
+    const div = document.createElement('div');
+    div.id = 'auth-modal';
+    div.className = 'auth-modal';
+    div.innerHTML = `
+      <div class="auth-box">
+        <div class="auth-header">
+          <h3>Profil Pelajar DJJ40352</h3>
+          <button type="button" id="auth-modal-close" style="background:none; border:none; color:#FFF; font-size:1.4rem; cursor:pointer;">&times;</button>
+        </div>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tab-btn-register">Daftar Baharu</button>
+          <button type="button" class="auth-tab-btn" id="tab-btn-login">Log Masuk / Resume</button>
+        </div>
+        <div class="auth-body">
+          <!-- Register Panel -->
+          <div class="auth-tab-panel active" id="panel-register">
+            <form id="form-register-student">
+              <div class="form-group">
+                <label for="reg-name">Nama Penuh Pelajar:</label>
+                <input type="text" id="reg-name" class="form-input" placeholder="Contoh: Muhammad Amirul bin Rosli" required>
+              </div>
+              <div class="form-group">
+                <label for="reg-matric">No. Pendaftaran (Matrik):</label>
+                <input type="text" id="reg-matric" class="form-input" placeholder="Contoh: 14DKM24F1001" style="text-transform:uppercase;" required>
+              </div>
+              <div class="form-group">
+                <label for="reg-class">Kelas / Seksyen:</label>
+                <input type="text" id="reg-class" class="form-input" placeholder="Contoh: DKM3A / DKM3B" style="text-transform:uppercase;" required>
+              </div>
+              <button type="submit" class="btn-submit-auth">Simpan &amp; Mulakan Pembelajaran</button>
+            </form>
+          </div>
+
+          <!-- Resume / Login Panel -->
+          <div class="auth-tab-panel" id="panel-login">
+            <p style="font-size:0.875rem; color:#4A5B70; margin-bottom:1rem;">
+              Masukkan No. Pendaftaran anda untuk memuat semula (resume) rekod pembelajaran di komputer ini:
+            </p>
+            <form id="form-login-student">
+              <div class="form-group">
+                <label for="login-matric">No. Pendaftaran (Matrik):</label>
+                <input type="text" id="login-matric" class="form-input" placeholder="Contoh: 14DKM24F1001" style="text-transform:uppercase;" required>
+              </div>
+              <div class="form-group">
+                <label for="login-name">Nama Penuh (Pilihan):</label>
+                <input type="text" id="login-name" class="form-input" placeholder="Nama anda">
+              </div>
+              <button type="submit" class="btn-submit-auth">Log Masuk &amp; Resume</button>
+              <div id="login-msg" style="margin-top:0.75rem; font-size:0.85rem; font-weight:600;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(div);
+
+    // Event listeners
+    document.getElementById('auth-modal-close').addEventListener('click', hideAuthModal);
+    document.getElementById('tab-btn-register').addEventListener('click', () => switchAuthTab('register'));
+    document.getElementById('tab-btn-login').addEventListener('click', () => switchAuthTab('login'));
+
+    // Register Form
+    document.getElementById('form-register-student').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const matric = document.getElementById('reg-matric').value.trim().toUpperCase();
+      const studentClass = document.getElementById('reg-class').value.trim().toUpperCase();
+
+      if (!name || !matric) return;
+      const profile = { name, matric, studentClass };
+      setProfile(profile);
+      hideAuthModal();
+      alert(`Selamat datang, ${name}! Profil anda telah disimpan.`);
+    });
+
+    // Login Form
+    document.getElementById('form-login-student').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const matric = document.getElementById('login-matric').value.trim().toUpperCase();
+      const name = document.getElementById('login-name').value.trim() || 'Pelajar';
+      const msg = document.getElementById('login-msg');
+
+      if (!matric) return;
+      msg.textContent = 'Menyemak rekod...';
+      msg.style.color = '#1E69AA';
+
+      const scriptUrl = getScriptUrl();
+      if (scriptUrl) {
+        fetch(`${scriptUrl}?matric=${encodeURIComponent(matric)}`)
+          .then(res => res.json())
+          .then(data => {
+            if (data.found && data.records && data.records.length > 0) {
+              setProfile({ name, matric, studentClass: 'PMM' });
+              msg.textContent = `✓ ${data.records.length} rekod kemajuan ditemui dan dimuat semula!`;
+              msg.style.color = '#2E7D32';
+              setTimeout(() => {
+                hideAuthModal();
+                location.reload();
+              }, 1200);
+            } else {
+              setProfile({ name, matric, studentClass: 'PMM' });
+              msg.textContent = '✓ Profil diaktifkan. Tiada rekod lama ditemui; mulakan topik baharu.';
+              msg.style.color = '#E1AB37';
+              setTimeout(() => { hideAuthModal(); }, 1200);
+            }
+          })
+          .catch(() => {
+            setProfile({ name, matric, studentClass: 'PMM' });
+            hideAuthModal();
+          });
+      } else {
+        setProfile({ name, matric, studentClass: 'PMM' });
+        hideAuthModal();
+      }
+    });
+
+    return div;
+  }
+
+  return {
+    getProfile: getProfile,
+    setProfile: setProfile,
+    getScriptUrl: getScriptUrl,
+    setScriptUrl: setScriptUrl,
+    showAuthModal: showAuthModal,
+
+    isSectionDone: function(topicId, sectionId) {
+      const data = getStorageData();
+      return !!(data[topicId] && data[topicId][sectionId]);
+    },
+
+    setSectionDone: function(topicId, sectionId, isDone) {
+      const data = getStorageData();
+      if (!data[topicId]) data[topicId] = {};
+      data[topicId][sectionId] = !!isDone;
+      setStorageData(data);
+      this.updateUI(topicId);
+    },
+
+    getTopicProgress: function(topicId) {
+      const checkboxes = document.querySelectorAll(`input.section-chk[data-topic="${topicId}"]`);
+      if (!checkboxes || checkboxes.length === 0) return 0;
+      
+      const data = getStorageData();
+      const topicData = data[topicId] || {};
+      let doneCount = 0;
+      checkboxes.forEach(cb => {
+        const secId = cb.getAttribute('data-section');
+        if (topicData[secId]) doneCount++;
+      });
+      return Math.round((doneCount / checkboxes.length) * 100);
+    },
+
+    sendProgressToCloud: function(topicId, scoreString = '') {
+      const profile = getProfile();
+      if (!profile || !profile.matric) {
+        showAuthModal('register');
+        return Promise.reject('Profile required');
+      }
+
+      const scriptUrl = getScriptUrl();
+      const progress = this.getTopicProgress(topicId);
+
+      const payload = {
+        matric: profile.matric,
+        name: profile.name,
+        studentClass: profile.studentClass,
+        topic: 'Topic ' + topicId,
+        progress: progress,
+        score: scoreString || 'Selesai Belajar'
+      };
+
+      if (!scriptUrl) {
+        const newUrl = prompt('Sila masukkan Web App URL Google Apps Script pensyarah (muhdhafizzullah@pmm.edu.my):\n(Tuan/pelajar boleh masukkan sekali sahaja, ia akan diingati)', '');
+        if (newUrl && newUrl.startsWith('http')) {
+          setScriptUrl(newUrl);
+          return this.sendProgressToCloud(topicId, scoreString);
+        } else {
+          alert('Rekod disimpan dalam peranti anda. Pautan Google Apps Script belum ditetapkan.');
+          return Promise.resolve({ local: true });
+        }
+      }
+
+      return fetch(scriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        return { success: true };
+      });
+    },
+
+    updateUI: function(topicId) {
+      const data = getStorageData();
+      const topicCheckboxes = document.querySelectorAll(`input.section-chk[data-topic="${topicId}"]`);
+      
+      topicCheckboxes.forEach(cb => {
+        const secId = cb.getAttribute('data-section');
+        const isDone = !!(data[topicId] && data[topicId][secId]);
+        cb.checked = isDone;
+
+        const tocChk = document.getElementById(`toc-chk-${secId}`);
+        if (tocChk) tocChk.checked = isDone;
+      });
+
+      const pct = this.getTopicProgress(topicId);
+      const textElem = document.getElementById(`progress-text-${topicId}`);
+      const barElem = document.getElementById(`progress-bar-${topicId}`);
+      if (textElem) textElem.textContent = `${pct}%`;
+      if (barElem) barElem.style.width = `${pct}%`;
+    },
+
+    init: function(topicId) {
+      updateStudentBar();
+
+      // Check if profile exists, if not, show modal on first visit
+      const profile = getProfile();
+      if (!profile) {
+        setTimeout(() => {
+          showAuthModal('register');
+        }, 800);
+      }
+
+      const data = getStorageData();
+      const checkboxes = document.querySelectorAll('input.section-chk');
+      checkboxes.forEach(cb => {
+        const tId = cb.getAttribute('data-topic');
+        const sId = cb.getAttribute('data-section');
+        if (data[tId] && data[tId][sId]) {
+          cb.checked = true;
+        }
+
+        cb.addEventListener('change', (e) => {
+          this.setSectionDone(tId, sId, e.target.checked);
+        });
+      });
+
+      if (topicId) {
+        this.updateUI(topicId);
+
+        // Setup Send Progress button if present
+        const syncBtn = document.getElementById(`btn-sync-${topicId}`);
+        const statusMsg = document.getElementById(`sync-status-${topicId}`);
+        if (syncBtn) {
+          syncBtn.addEventListener('click', () => {
+            syncBtn.disabled = true;
+            syncBtn.textContent = '⏳ Menghantar...';
+            if (statusMsg) statusMsg.textContent = '';
+
+            this.sendProgressToCloud(topicId)
+              .then(() => {
+                syncBtn.disabled = false;
+                syncBtn.textContent = '✓ Rekod Dihantar!';
+                if (statusMsg) {
+                  statusMsg.textContent = '✓ Rekod kemajuan berjaya dihantar ke Google Sheet pensyarah!';
+                  statusMsg.style.color = '#2E7D32';
+                }
+                setTimeout(() => {
+                  syncBtn.textContent = '📤 Hantar Kemajuan ke Pensyarah';
+                }, 3000);
+              })
+              .catch(err => {
+                syncBtn.disabled = false;
+                syncBtn.textContent = '📤 Hantar Kemajuan ke Pensyarah';
+              });
+          });
+        }
+      }
+    }
+  };
+})();
+</script>
+  <script>/**
+ * Main Application Logic for DJJ40352 C Programming Interactive Notes
+ * Politeknik Merlimau Melaka
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Collapsible Sections
+  const sectionHeaders = document.querySelectorAll('.section-header');
+  sectionHeaders.forEach(header => {
+    header.addEventListener('click', (e) => {
+      // Do not trigger toggle if clicked on the "Mark as done" checkbox/label
+      if (e.target.closest('.section-done-control')) return;
+      
+      const section = header.closest('.topic-section');
+      if (section) {
+        section.classList.toggle('open');
+      }
+    });
+  });
+
+  // 2. Copy Code Button
+  const copyButtons = document.querySelectorAll('.btn-copy-code');
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const wrapper = btn.closest('.code-block-wrapper');
+      if (!wrapper) return;
+      const codeElem = wrapper.querySelector('pre code');
+      if (!codeElem) return;
+
+      const codeText = codeElem.innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeText).then(() => {
+          const originalText = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.style.backgroundColor = '#28a745';
+          btn.style.color = '#FFFFFF';
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.backgroundColor = '';
+            btn.style.color = '';
+          }, 2000);
+        }).catch(err => {
+          fallbackCopyText(codeText, btn);
+        });
+      } else {
+        fallbackCopyText(codeText, btn);
+      }
+    });
+  });
+
+  function fallbackCopyText(text, btn) {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      const originalText = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = originalText; }, 2000);
+    } catch (err) {
+      alert('Could not copy automatically. Please select the code manually.');
+    }
+    document.body.removeChild(textArea);
+  }
+
+  // 3. Predict the Output Widgets
+  const predictBtns = document.querySelectorAll('.predict-btn-reveal');
+  predictBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const widget = btn.closest('.predict-widget');
+      if (!widget) return;
+      const revealBox = widget.querySelector('.predict-reveal-box');
+      if (!revealBox) return;
+
+      const isHidden = window.getComputedStyle(revealBox).display === 'none';
+      if (isHidden) {
+        revealBox.classList.add('show');
+        revealBox.style.display = 'block';
+        btn.textContent = 'Hide Answer';
+      } else {
+        revealBox.classList.remove('show');
+        revealBox.style.display = 'none';
+        btn.textContent = 'Reveal Expected Output';
+      }
+    });
+  });
+
+  // 4. Your Task - Hint Toggle
+  const hintBtns = document.querySelectorAll('.btn-toggle-hint');
+  hintBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card-task');
+      if (!card) return;
+      const hintContent = card.querySelector('.task-hint-content');
+      if (!hintContent) return;
+
+      const isHidden = window.getComputedStyle(hintContent).display === 'none';
+      if (isHidden) {
+        hintContent.classList.add('show');
+        hintContent.style.display = 'block';
+        btn.textContent = 'Hide Hint';
+      } else {
+        hintContent.classList.remove('show');
+        hintContent.style.display = 'none';
+        btn.textContent = '💡 Show Hint';
+      }
+    });
+  });
+
+  // 5. Global Search Functionality
+  const searchInput = document.getElementById('global-search-input');
+  const searchModal = document.getElementById('search-modal');
+  const modalInput = document.getElementById('modal-search-input');
+  const modalClose = document.getElementById('modal-search-close');
+  const resultsContainer = document.getElementById('modal-search-results');
+
+  function openSearchModal(initialQuery = '') {
+    if (!searchModal) return;
+    searchModal.classList.add('active');
+    if (modalInput) {
+      modalInput.value = initialQuery;
+      modalInput.focus();
+      renderSearchResults(initialQuery);
+    }
+  }
+
+  function closeSearchModal() {
+    if (!searchModal) return;
+    searchModal.classList.remove('active');
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('focus', () => {
+      openSearchModal(searchInput.value);
+    });
+  }
+
+  if (modalClose) {
+    modalClose.addEventListener('click', closeSearchModal);
+  }
+
+  if (searchModal) {
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) closeSearchModal();
+    });
+  }
+
+  // Keyboard shortcut '/'
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      openSearchModal();
+    } else if (e.key === 'Escape' && searchModal && searchModal.classList.contains('active')) {
+      closeSearchModal();
+    }
+  });
+
+  if (modalInput) {
+    modalInput.addEventListener('input', (e) => {
+      renderSearchResults(e.target.value);
+    });
+  }
+
+  function renderSearchResults(query) {
+    if (!resultsContainer) return;
+    const cleanQuery = (query || '').trim().toLowerCase();
+    if (!cleanQuery) {
+      resultsContainer.innerHTML = '<li class="search-result-item" style="color:#718096;">Type keyword to search topics, code, concepts, and glossary...</li>';
+      return;
+    }
+
+    if (typeof DJM_SEARCH_INDEX === 'undefined') {
+      resultsContainer.innerHTML = '<li class="search-result-item">Search index loading...</li>';
+      return;
+    }
+
+    const matches = DJM_SEARCH_INDEX.filter(item => {
+      return item.title.toLowerCase().includes(cleanQuery) ||
+             item.snippet.toLowerCase().includes(cleanQuery) ||
+             (item.keywords && item.keywords.toLowerCase().includes(cleanQuery));
+    }).slice(0, 10);
+
+    if (matches.length === 0) {
+      resultsContainer.innerHTML = `<li class="search-result-item" style="color:#718096;">No matching content found for "<strong>${cleanQuery}</strong>".</li>`;
+      return;
+    }
+
+    let html = '';
+    matches.forEach(m => {
+      html += `
+        <li class="search-result-item">
+          <a href="${m.url}">
+            <div class="search-result-title">${m.topic ? `<span class="badge" style="background:#EFF6FB;color:#1E69AA;font-size:0.75rem;padding:2px 6px;border-radius:4px;margin-right:6px;">${m.topic}</span>` : ''}${m.title}</div>
+            <div class="search-result-snippet">${m.snippet}</div>
+          </a>
+        </li>
+      `;
+    });
+    resultsContainer.innerHTML = html;
+  }
+});
+</script>
+  <script>/**
+ * Global Client-Side Search Index for DJJ40352 C Programming
+ * Politeknik Merlimau Melaka
+ */
+const DJM_SEARCH_INDEX = [
+  {
+    "topic": "Topic 1",
+    "title": "1.1 Programming Concepts & Terminology",
+    "url": "topic1.html#sec-1-1",
+    "snippet": "Problem analysis, algorithm design, coding, testing, compiler, source code, high-level language C.",
+    "keywords": "algorithm compiler high-level language source code machine code"
+  },
+  {
+    "topic": "Topic 1",
+    "title": "1.2 Problem Solving & Design Tools",
+    "url": "topic1.html#sec-1-2",
+    "snippet": "IPO Chart, pseudocode steps, flowchart ANSI symbols (Terminal, Process, Decision, Input/Output).",
+    "keywords": "ipo chart flowchart pseudocode algorithm temperature conversion"
+  },
+  {
+    "topic": "Topic 1",
+    "title": "1.3 Constants, Variables & Identifiers",
+    "url": "topic1.html#sec-1-3",
+    "snippet": "Naming rules for C identifiers, case sensitivity, const keyword, variable declarations.",
+    "keywords": "identifiers variables constants const naming rules reserved keywords"
+  },
+  {
+    "topic": "Topic 1",
+    "title": "1.4 Data Types in C",
+    "url": "topic1.html#sec-1-4",
+    "snippet": "int, float, double, char, format specifiers %d, %f, %lf, %c, memory sizes.",
+    "keywords": "data types int float double char format specifiers bytes"
+  },
+  {
+    "topic": "Topic 1",
+    "title": "1.5 Operators & Expressions",
+    "url": "topic1.html#sec-1-5",
+    "snippet": "Arithmetic, relational, logical operators, operator precedence, electrical energy calculation.",
+    "keywords": "operators arithmetic relational logical precedence electrical energy formula"
+  },
+  {
+    "topic": "Topic 1",
+    "title": "C Standards Timeline: C23 and GCC 15",
+    "url": "topic1.html#sec-1-notes",
+    "snippet": "C89, C99, C11, C17, C23 ISO/IEC 9899:2024, GCC 15 default dialect -std=gnu23.",
+    "keywords": "c23 standards gcc 15 timeline memory safety tiobe misra c 2025"
+  },
+  {
+    "topic": "Topic 1",
+    "title": "Embedded C in Malaysian Industry",
+    "url": "topic1.html#sec-1-notes",
+    "snippet": "New Industrial Master Plan NIMP 2030, National Semiconductor Strategy NSS, 3,000 smart factories.",
+    "keywords": "nimp 2030 nss semiconductor malaysia smart factories embedded c industry"
+  },
+  {
+    "topic": "Topic 1",
+    "title": "AI Coding Tools Survey 2025",
+    "url": "topic1.html#sec-1-notes",
+    "snippet": "Stack Overflow 2025 Developer Survey: 84% use AI, 46% do not trust accuracy, verify with IPO.",
+    "keywords": "ai tools stack overflow survey verification accuracy"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "2.1 Structure of a C Program",
+    "url": "topic2.html#sec-2-1",
+    "snippet": "Preprocessor directives #include, main(void), braces {}, statements terminated with semicolon, return 0.",
+    "keywords": "structure preprocessor include stdio.h main return 0 semicolon braces"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "2.2 Compilation Pipeline",
+    "url": "topic2.html#sec-2-2",
+    "snippet": "Source code (.c) -> Preprocessor -> Compiler -> Linker -> Executable binary.",
+    "keywords": "compilation pipeline build object file linker executable preprocessing"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "2.3 Input and Output: printf() & scanf()",
+    "url": "topic2.html#sec-2-3",
+    "snippet": "Formatted output with printf(), width/precision, formatted input with scanf(), address operator &.",
+    "keywords": "printf scanf input output format specifiers address operator dimensional deviation"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "2.4 String I/O: gets() vs fgets()",
+    "url": "topic2.html#sec-2-4",
+    "snippet": "gets() removed in C11 due to buffer overflow risks; prefer bounded input like fgets().",
+    "keywords": "gets fgets puts string io buffer overflow c11 removal"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "2.5 Engineering Utilities: Cutting Speed",
+    "url": "topic2.html#sec-2-5",
+    "snippet": "Machining data formatting, cutting speed calculator utility.",
+    "keywords": "cutting speed machining utility rpm diameter formula"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "Compiling with Modern C (C23)",
+    "url": "topic2.html#sec-2-notes",
+    "snippet": "constexpr constants, bool keywords true/false, -std=c23, GCC 13/14.",
+    "keywords": "c23 constexpr bool true false overheat limit"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "Printing Binary with %b (C23)",
+    "url": "topic2.html#sec-2-notes",
+    "snippet": "0b binary constants, %b binary format specifier, %08b padded binary.",
+    "keywords": "binary 0b literals %b printf status bits register"
+  },
+  {
+    "topic": "Topic 2",
+    "title": "Safer Input and Sanitizer Tools",
+    "url": "topic2.html#sec-2-notes",
+    "snippet": "fgets, strtol text parsing, -Wall -Wextra, -fsanitize=address,undefined.",
+    "keywords": "fgets strtol sanitizers address sanitizer warning flags"
+  },
+  {
+    "topic": "Topic 3",
+    "title": "3.1 Selection Statements",
+    "url": "topic3.html#sec-3-1",
+    "snippet": "if, if-else, nested if, compound logical conditions, switch-case-default.",
+    "keywords": "selection if if-else switch case default break condition"
+  },
+  {
+    "topic": "Topic 3",
+    "title": "switch as a Machine State Controller",
+    "url": "topic3.html#sec-3-1",
+    "snippet": "Finite state machine pattern: IDLE, RUNNING, FAULT states, switch execution.",
+    "keywords": "state machine switch idle running fault machine controller"
+  },
+  {
+    "topic": "Topic 3",
+    "title": "3.2 Looping Statements: for, while, do-while",
+    "url": "topic3.html#sec-3-2",
+    "snippet": "Counter-controlled for loop, pre-test while loop, post-test do-while loop.",
+    "keywords": "loops for while do-while counter pre-test post-test"
+  },
+  {
+    "topic": "Topic 3",
+    "title": "Loop Jump Statements: break & continue",
+    "url": "topic3.html#sec-3-2",
+    "snippet": "break exits loop completely; continue skips remainder of current iteration.",
+    "keywords": "break continue jump control iteration"
+  },
+  {
+    "topic": "Topic 3",
+    "title": "goto and Safety-Critical Guidelines (MISRA C)",
+    "url": "topic3.html#sec-3-3",
+    "snippet": "Why goto is taught vs discouraged, spaghetti code, MISRA C:2025 structured flow.",
+    "keywords": "goto misra c 2025 safety critical jump guidelines"
+  },
+  {
+    "topic": "Topic 3",
+    "title": "3.4 Array Data Structures & Bounds Safety",
+    "url": "topic3.html#sec-3-4",
+    "snippet": "Contiguous memory, zero-based indexing 0..N-1, array bounds checking, sizeof calculation.",
+    "keywords": "array array bounds indexing sizeof memory safety address sanitizer"
+  },
+  {
+    "topic": "Topic 3",
+    "title": "Arrays for Vibration Monitoring (RMS)",
+    "url": "topic3.html#sec-3-notes",
+    "snippet": "Condition monitoring accelerometer buffer, RMS acceleration calculation, ESP32 MEMS.",
+    "keywords": "vibration monitoring rms accelerometer alert threshold sqrt esp32"
+  },
+  {
+    "topic": "Topic 4",
+    "title": "4.1 Modular Programming with Functions",
+    "url": "topic4.html#sec-4-1",
+    "snippet": "Benefits of functions: code reuse, modularity, isolated testing, dividing tasks.",
+    "keywords": "functions modular programming modularity code reuse testing"
+  },
+  {
+    "topic": "Topic 4",
+    "title": "4.2 Function Prototype, Call & Definition",
+    "url": "topic4.html#sec-4-2",
+    "snippet": "Prototype declaration, call invocation, function definition body, C23 [[nodiscard]].",
+    "keywords": "prototype call definition nodiscard c23 attributes"
+  },
+  {
+    "topic": "Topic 4",
+    "title": "4.3 Parameters versus Arguments",
+    "url": "topic4.html#sec-4-3",
+    "snippet": "Formal parameters in definition vs actual arguments passed in caller invocation.",
+    "keywords": "parameters arguments formal actual function call"
+  },
+  {
+    "topic": "Topic 4",
+    "title": "4.4 Call by Value vs Call by Reference",
+    "url": "topic4.html#sec-4-4",
+    "snippet": "Call by value copies data; call by reference uses pointers (*) and addresses (&) to modify in place.",
+    "keywords": "call by value call by reference pass by pointer dereference address operator"
+  },
+  {
+    "topic": "Topic 4",
+    "title": "Hardware Callbacks & Board-Specific APIs",
+    "url": "topic4.html#sec-4-notes",
+    "snippet": "Function pointers, event callbacks, Board-specific not ISO C: attachInterrupt, HAL_GPIO.",
+    "keywords": "callbacks function pointers board-specific attachinterrupt hal_gpio esp-idf"
+  },
+  {
+    "topic": "Topic 4",
+    "title": "Unit Testing Functions with assert()",
+    "url": "topic4.html#sec-4-notes",
+    "snippet": "Automated function testing with <assert.h>, NDEBUG disabling, test vectors.",
+    "keywords": "assert testing unit test ndebug rpm_from_period"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "5.1 Microcontroller Architecture (MCU vs MPU)",
+    "url": "topic5.html#sec-5-1",
+    "snippet": "MCU integration (CPU + Flash + RAM + I/O) vs MPU, on-chip resources.",
+    "keywords": "mcu mpu microcontroller microprocessor flash ram sram architecture"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "5.2 Peripherals & Electrical Interfacing",
+    "url": "topic5.html#sec-5-2",
+    "snippet": "GPIO current limits (~20mA), ADC analog voltage conversion, PWM motor control, Timers.",
+    "keywords": "gpio adc pwm timers current limits transistor driver motor interface"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "5.3 Embedded C Firmware Structure & volatile",
+    "url": "topic5.html#sec-5-3",
+    "snippet": "setup() -> while(1) loop -> read/process/output, volatile keyword for ISR flags.",
+    "keywords": "firmware while(1) main loop volatile isr interrupt flag pattern"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "5.4 Fixed-Width Types & ADC Voltage Scaling",
+    "url": "topic5.html#sec-5-4",
+    "snippet": "uint8_t, uint16_t, uint32_t from <stdint.h>, 12-bit ADC scaling formula.",
+    "keywords": "fixed width uint8_t uint16_t uint32_t stdint.h adc scaling millivolts"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "Microcontroller Boards Today (UNO R4, UNO Q, ESP32)",
+    "url": "topic5.html#sec-5-notes",
+    "snippet": "Arduino UNO R4 (RA4M1), UNO Q (QRB2210 Linux + STM32U585 MCU), ESP8266 NRND vs ESP32.",
+    "keywords": "uno r4 uno q esp8266 esp32 nrnd stm32 cortex-m4"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "Embedded Toolchains in 2026",
+    "url": "topic5.html#sec-5-notes",
+    "snippet": "Arduino CLI, STM32CubeIDE, STM32CubeMX2 HAL, ESP-IDF v6.0.",
+    "keywords": "toolchains arduino cli stm32cubeide esp-idf v6.0 vs code"
+  },
+  {
+    "topic": "Topic 6",
+    "title": "6.1 Development Toolchains & Verification Evidence",
+    "url": "topic6.html#sec-6-1",
+    "snippet": "Verification elements: clean source, clean build, test cases, matching run outputs.",
+    "keywords": "verification evidence test cases run outputs toolchains"
+  },
+  {
+    "topic": "Topic 6",
+    "title": "6.2 Automate Your Build with make",
+    "url": "topic6.html#sec-6-2",
+    "snippet": "Makefile rules, CC, CFLAGS, target dependencies, automated rebuilds.",
+    "keywords": "make makefile build automation cflags gcc automated build"
+  },
+  {
+    "topic": "Topic 6",
+    "title": "6.3 Source Control with Git: First Steps",
+    "url": "topic6.html#sec-6-3",
+    "snippet": "git init, git add, git commit, git log --oneline, .gitignore for binaries.",
+    "keywords": "git version control commit git add status git log gitignore"
+  },
+  {
+    "topic": "Topic 6",
+    "title": "6.4 Applied Engineering Project Workflow",
+    "url": "topic6.html#sec-6-4",
+    "snippet": "System block diagram, requirements, interface electronics, compulsory practicals rule.",
+    "keywords": "project workflow block diagram electrical interface safety compulsory practicals"
+  },
+  {
+    "topic": "Topic 6",
+    "title": "Hysteresis for Threshold Control",
+    "url": "topic6.html#sec-6-notes",
+    "snippet": "Dual thresholds (ON at 80C, OFF at 75C) preventing sensor chatter in cooling fan.",
+    "keywords": "hysteresis chatter threshold cooling fan deadband dead band"
+  },
+  {
+    "topic": "Topic 6",
+    "title": "Where C Firmware Runs (GRBL, STM32N6, ESP32)",
+    "url": "topic6.html#sec-6-notes",
+    "snippet": "GRBL CNC on Arduino ATmega328p, STM32N6 AI with NPU 600 GOPS, ESP32 condition monitoring.",
+    "keywords": "grbl cnc stm32n6 neural-art npu edge ai firmware"
+  },
+  {
+    "topic": "Glossary",
+    "title": "ADC (Analog-to-Digital Converter)",
+    "url": "glossary.html",
+    "snippet": "Converts continuous analog voltage into digital discrete numbers (e.g. 10-bit 0–1023).",
+    "keywords": "adc analog digital voltage converter"
+  },
+  {
+    "topic": "Glossary",
+    "title": "Algorithm",
+    "url": "glossary.html",
+    "snippet": "Step-by-step sequence of instructions designed to solve a problem before writing code.",
+    "keywords": "algorithm definition problem solving"
+  },
+  {
+    "topic": "Glossary",
+    "title": "Call by Value vs Reference",
+    "url": "glossary.html",
+    "snippet": "Call by value copies data; call by reference uses pointers to modify caller variables.",
+    "keywords": "call by value reference pointers parameters"
+  },
+  {
+    "topic": "Glossary",
+    "title": "gets() function",
+    "url": "glossary.html",
+    "snippet": "Legacy unbounded input function removed in C11 due to buffer overflow risks. Use fgets().",
+    "keywords": "gets fgets buffer overflow c11"
+  },
+  {
+    "topic": "Glossary",
+    "title": "Hysteresis",
+    "url": "glossary.html",
+    "snippet": "Dual threshold technique that prevents rapid output chatter from sensor noise.",
+    "keywords": "hysteresis chatter deadband threshold"
+  },
+  {
+    "topic": "Glossary",
+    "title": "Microcontroller (MCU)",
+    "url": "glossary.html",
+    "snippet": "Single IC combining CPU, memory (Flash/RAM), and peripherals for embedded control.",
+    "keywords": "mcu microcontroller embedded cpu peripherals"
+  },
+  {
+    "topic": "Glossary",
+    "title": "volatile keyword",
+    "url": "glossary.html",
+    "snippet": "Informs compiler that a variable can change asynchronously (e.g. inside an ISR).",
+    "keywords": "volatile isr interrupts compiler optimization"
+  },
+  {
+    "topic": "Glossary",
+    "title": "PWM (Pulse-Width Modulation)",
+    "url": "glossary.html",
+    "snippet": "Technique that modulates duty cycle of digital pulse trains to simulate variable analog output.",
+    "keywords": "pwm duty cycle motor speed led dimming"
+  }
+];
+</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterInput = document.getElementById('glossary-filter');
+      const items = document.querySelectorAll('#glossary-list .topic-section');
+
+      if (filterInput) {
+        filterInput.addEventListener('input', (e) => {
+          const q = e.target.value.toLowerCase().trim();
+          items.forEach(item => {
+            const text = item.innerText.toLowerCase();
+            item.style.display = text.includes(q) ? 'block' : 'none';
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

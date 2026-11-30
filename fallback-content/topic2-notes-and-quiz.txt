@@ -1,0 +1,102 @@
+================================================================================
+DJJ40352 C PROGRAMMING — TOPIC 2.0: C FUNDAMENTALS
+Politeknik Merlimau Melaka (PMM)
+Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
+================================================================================
+
+--------------------------------------------------------------------------------
+PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
+--------------------------------------------------------------------------------
+Form Title: DJJ40352 Topic 2 Knowledge Check Quiz
+Form Description: Formative quiz for Topic 2: C Fundamentals.
+
+[QUESTION 1]
+Type: Multiple Choice
+Question: Why does the preprocessor directive #include <stdio.h> NOT end with a semicolon (Slide 11)?
+Option A: Because it is processed before compilation proper and is not an ordinary C executable statement.
+Option B: Because semicolons are only allowed inside functions.
+Option C: Because it is an optional comment ignored by the compiler.
+Option D: Because header files require commas instead of semicolons.
+Correct Answer: Option A
+Answer Feedback / Explanation: Slide 11 notes that preprocessor directives begin with '#' and are handled before compilation; they are directives, not ordinary C statements.
+
+[QUESTION 2]
+Type: Multiple Choice
+Question: What is the difference between a syntax error and a logical error (Slide 72 Exit Ticket)?
+Option A: Syntax errors occur when hardware breaks; logical errors occur when software crashes.
+Option B: Syntax errors violate language grammar rules and prevent compilation; logical errors compile successfully but produce incorrect calculations or results.
+Option C: Syntax errors only occur in C23; logical errors occur in older C standards.
+Option D: Syntax errors produce runtime exceptions; logical errors are caught by the linker.
+Correct Answer: Option B
+Answer Feedback / Explanation: A syntax error stops the compiler due to invalid code structure (e.g. missing semicolon), while a logical error compiles but produces wrong engineering output.
+
+[QUESTION 3]
+Type: Multiple Choice
+Question: When should printf() be used instead of puts() (Slide 72)?
+Option A: Only when running code on an Arduino microcontroller.
+Option B: When you need to format variables (e.g. %d, %.2f) or control exact line breaks without an automatic trailing newline.
+Option C: puts() is faster, so printf() is completely obsolete in modern C.
+Option D: printf() is only used for strings longer than 80 characters.
+Correct Answer: Option B
+Answer Feedback / Explanation: puts() only prints plain strings followed by an automatic newline, whereas printf() provides format conversion specifiers for numbers and variables.
+
+[QUESTION 4]
+Type: Multiple Choice
+Question: Why is the address-of operator & used with scanf() for numeric variables (Slide 72)?
+Option A: To convert integers into floating-point numbers.
+Option B: To provide scanf() with the memory address where the entered value must be stored.
+Option C: To prevent the compiler from displaying unused variable warnings.
+Option D: To encrypt the data read from the keyboard.
+Correct Answer: Option B
+Answer Feedback / Explanation: scanf() needs the exact memory address of the variable so it can directly write the user's input into that storage location.
+
+[QUESTION 5]
+Type: Multiple Choice
+Question: What is the standard status of gets() in modern C programming (Slide 74 & 77)?
+Option A: It is the recommended input method for embedded firmware.
+Option B: It was removed in C11 due to lack of buffer limits; safer bounded input like fgets() should be used instead.
+Option C: It is restricted only to Arduino microcontrollers.
+Option D: It was renamed to scanf_s() in C99.
+Correct Answer: Option B
+Answer Feedback / Explanation: Slide 74 & 77 state: gets() has no buffer limit and was removed from standard C in C11. Prefer bounded input such as fgets().
+
+
+--------------------------------------------------------------------------------
+PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
+--------------------------------------------------------------------------------
+HEADING: TOPIC 2.0 C FUNDAMENTALS
+
+SECTION 2.1: STRUCTURE OF C PROGRAM
+• Minimal Program Anatomy:
+  #include <stdio.h>  // Header declaration for I/O
+  int main(void)        // Execution entry point
+  {
+      printf("Ready\n"); // Prints text + newline
+      return 0;          // Exit status 0
+  }
+• Preprocessor Directives: Begin with #, handled before compilation, do NOT end with semicolon.
+• Functions: main() is entry point. Function body enclosed in {}. Statements end with semicolon.
+
+SECTION 2.2: COMPILATION PIPELINE
+• Pipeline stages: Source (.c) -> Preprocessing -> Compilation & Assembly -> Linking (.o/obj + libs) -> Executable -> Run.
+
+SECTION 2.3: INPUT AND OUTPUT (I/O)
+• printf(): Formatted output.
+  - %d: integer, %.1f: 1 decimal place, %.3f: 3 decimal places.
+  - Machining data example: Diameter: 50.0 mm, Speed: 1200 rpm.
+• scanf(): Formatted input.
+  - Requires address operator & for primitive numbers (e.g. scanf("%lf", &nominal_mm)).
+  - Dimensional deviation calculation: deviation = measured_mm - nominal_mm.
+
+SECTION 2.4: STRING I/O — gets() vs fgets()
+• puts(): Prints plain string with automatic trailing newline.
+• gets(): Removed in ISO C11 because it does not limit input characters, causing buffer overflows.
+• fgets(): Modern safe replacement that limits input to buffer size.
+
+SECTION 2.5: ENGINEERING UTILITY
+• Cutting Speed Formula: cutting_speed = pi * diameter_mm * rpm / 1000.0 (m/min).
+
+CURRENT NOTE 2026:
+• C23 Standard Features: constexpr constants, bool/true/false keywords.
+• Printing Binary with %b: 0b binary literals (e.g. 0b00000101) printed using %b or %08b.
+• Safer Input & Sanitizers: fgets with strtol for robust conversion. Compile with -Wall -Wextra -fsanitize=address,undefined.

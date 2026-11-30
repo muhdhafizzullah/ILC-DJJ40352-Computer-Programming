@@ -1,0 +1,88 @@
+================================================================================
+DJJ40352 C PROGRAMMING — TOPIC 4.0: FUNCTIONS & MODULAR DESIGN
+Politeknik Merlimau Melaka (PMM)
+Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
+================================================================================
+
+--------------------------------------------------------------------------------
+PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
+--------------------------------------------------------------------------------
+Form Title: DJJ40352 Topic 4 Knowledge Check Quiz
+Form Description: Formative quiz for Topic 4: Functions & Modular Design.
+
+[QUESTION 1]
+Type: Multiple Choice
+Question: What is a primary engineering benefit of using functions in C (Slide 63 Exit Ticket)?
+Option A: It forces the compiler to run twice as fast.
+Option B: It allows reusing tested logic, avoids repetitive code, and isolates debugging.
+Option C: It eliminates the need to declare data types.
+Option D: It allows variables to bypass memory limits.
+Correct Answer: Option B
+Answer Feedback / Explanation: Functions provide modularity, code reuse, and easier maintenance by isolating specific tasks into distinct testable blocks.
+
+[QUESTION 2]
+Type: Multiple Choice
+Question: What is the key distinction between a parameter and an argument (Slide 63)?
+Option A: Parameters are declared in the function header; arguments are the actual values passed in during the function call.
+Option B: Parameters are always integers; arguments are always floats.
+Option C: Arguments are placed before main(); parameters are inside main().
+Option D: There is no difference; they are exact synonyms in C.
+Correct Answer: Option A
+Answer Feedback / Explanation: Formal parameters receive data in the function definition, while actual arguments are the expressions passed at call time.
+
+[QUESTION 3]
+Type: Multiple Choice
+Question: In call by value, what happens to the caller's variable if the function modifies its parameter (Slide 63)?
+Option A: The caller's variable is modified automatically.
+Option B: The program terminates with a segmentation fault.
+Option C: The caller's variable remains unchanged because the function operates on a local copy.
+Option D: The variable becomes a global pointer.
+Correct Answer: Option C
+Answer Feedback / Explanation: Call by value copies the argument's data. Changes made inside the function affect only the local parameter variable.
+
+[QUESTION 4]
+Type: Multiple Choice
+Question: How can a C function modify a variable in the caller's scope (Slide 63 & Slide 67)?
+Option A: By using call by reference: passing the memory address (&) and using a pointer parameter (*) to dereference and modify.
+Option B: By calling puts() before returning.
+Option C: By marking the function with the C23 [[nodiscard]] attribute.
+Option D: By declaring all variables as double.
+Correct Answer: Option A
+Answer Feedback / Explanation: Passing a pointer (memory address) gives the function direct access to write to the caller's memory location.
+
+[QUESTION 5]
+Type: Multiple Choice
+Question: Which of the following functions is a standard ISO C library feature, and NOT a board-specific API (Slide 67 & 68)?
+Option A: attachInterrupt()
+Option B: HAL_GPIO_EXTI_Callback()
+Option C: assert() from <assert.h>
+Option D: esp_event_loop_create()
+Correct Answer: Option C
+Answer Feedback / Explanation: assert() is an ISO standard C library macro declared in <assert.h>. attachInterrupt() and HAL callbacks are board-specific APIs.
+
+
+--------------------------------------------------------------------------------
+PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
+--------------------------------------------------------------------------------
+HEADING: TOPIC 4.0 FUNCTIONS & MODULAR DESIGN
+
+SECTION 4.1: MODULAR PROGRAMMING
+• Benefits: Code reuse, isolation of bugs, modular testing, and clear architecture.
+
+SECTION 4.2: PROTOTYPE, CALL & DEFINITION
+• Function Prototype: Informs compiler before main() of function name, return type, and parameters.
+• Function Call: Invocation statement passing arguments.
+• Function Definition: The actual code implementation block.
+• C23 [[nodiscard]]: Attribute warning callers if returned values/status are ignored.
+
+SECTION 4.3: PARAMETERS VS ARGUMENTS
+• Parameter: Formal variable defined in function header.
+• Argument: Actual data/variable passed in function call.
+
+SECTION 4.4: CALL BY VALUE VS CALL BY REFERENCE
+• Call by Value: Passes value copies; caller variable is protected from modification.
+• Call by Reference (Pass by Pointer): Passes memory address (&) to pointer (*); allows modifying caller variable directly.
+
+APPLICATION SPOTLIGHT & TESTING:
+• Callbacks (Board-specific, not ISO C): Hardware interrupts using function pointers (Arduino attachInterrupt, STM32 HAL_GPIO_EXTI_Callback).
+• Unit Testing with assert(): <assert.h> tests functions automatically with test vectors.

@@ -1,0 +1,91 @@
+================================================================================
+DJJ40352 C PROGRAMMING — TOPIC 3.0: CONTROL STATEMENTS & ARRAYS
+Politeknik Merlimau Melaka (PMM)
+Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
+================================================================================
+
+--------------------------------------------------------------------------------
+PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
+--------------------------------------------------------------------------------
+Form Title: DJJ40352 Topic 3 Knowledge Check Quiz
+Form Description: Formative quiz for Topic 3: Control Statements & Arrays.
+
+[QUESTION 1]
+Type: Multiple Choice
+Question: Which C condition correctly checks whether variable 'x' is between 5 and 12 inclusive (Slide 84 Exit Ticket)?
+Option A: 5 <= x <= 12
+Option B: x >= 5 && x <= 12
+Option C: x == 5 || x == 12
+Option D: x >= 5 || x <= 12
+Correct Answer: Option B
+Answer Feedback / Explanation: In C, relational operators must be joined using logical AND (&&). Writing '5 <= x <= 12' evaluates incorrectly due to operator chaining.
+
+[QUESTION 2]
+Type: Multiple Choice
+Question: What is the key functional difference between a while loop and a do-while loop (Slide 84)?
+Option A: while loops only run once, while do-while loops run infinitely.
+Option B: while is a pre-test loop that may execute 0 times, whereas do-while is a post-test loop that is guaranteed to execute at least once.
+Option C: do-while loops can only count downwards.
+Option D: while loops do not require curly braces.
+Correct Answer: Option B
+Answer Feedback / Explanation: do-while tests its condition at the end of the iteration, guaranteeing that the body executes at least once before testing.
+
+[QUESTION 3]
+Type: Multiple Choice
+Question: What is the difference in behavior between break and continue inside a loop (Slide 84)?
+Option A: break terminates the entire loop immediately; continue skips the remainder of the current iteration and jumps to the next cycle.
+Option B: break pauses execution for 1 second; continue resumes normal CPU speed.
+Option C: continue exits the loop; break skips one iteration.
+Option D: Both statements perform identical operations in modern C.
+Correct Answer: Option A
+Answer Feedback / Explanation: break jumps completely out of the loop block; continue skips remaining code in that iteration and proceeds directly to the next loop test.
+
+[QUESTION 4]
+Type: Multiple Choice
+Question: What is the valid index range for an array declared as: int readings[7]; (Slide 84)?
+Option A: 1 to 7
+Option B: 0 to 6
+Option C: 0 to 7
+Option D: 1 to 6
+Correct Answer: Option B
+Answer Feedback / Explanation: C uses zero-based indexing. An array with 7 elements has indices starting at 0 up to 6 (size - 1).
+
+[QUESTION 5]
+Type: Multiple Choice
+Question: Why do safety-critical coding standards like MISRA C:2025 discourage the use of goto (Slide 88)?
+Option A: Because goto statements consume excessive microcontroller RAM.
+Option B: Because unconditional jumps make control flow difficult to trace, verify, and mathematically validate.
+Option C: Because goto was deleted from the C23 standard.
+Option D: Because goto only works with floating-point variables.
+Correct Answer: Option B
+Answer Feedback / Explanation: Slide 88 highlights that jumps make program flow harder to trace and test; structured loops and functions provide clear, provable flow.
+
+
+--------------------------------------------------------------------------------
+PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
+--------------------------------------------------------------------------------
+HEADING: TOPIC 3.0 CONTROL STATEMENTS & ARRAYS
+
+SECTION 3.1: SELECTION STATEMENTS
+• if and if-else: Branching based on conditional expressions.
+• Multiple conditions: Use logical AND (&&) and OR (||).
+• switch-case-default: Multi-way branching evaluating integer/enum values. Each branch ends with break;.
+• Application Spotlight: switch as a machine state controller (IDLE, RUNNING, FAULT).
+
+SECTION 3.2: LOOPING STATEMENTS
+• for loop: Counter-controlled iteration.
+• while loop: Pre-test loop (checks condition before loop body).
+• do-while loop: Post-test loop (executes body at least once).
+• break vs continue: break exits loop; continue skips to next iteration.
+
+SECTION 3.3: JUMP STATEMENTS & MISRA C
+• goto: Taught for syllabus and error clean-up; discouraged in safety-critical firmware because it disrupts structured flow. MISRA C:2025 encourages structured single-entry single-exit flow.
+
+SECTION 3.4: ARRAY DATA STRUCTURES
+• Single-dimensional array: Contiguous memory buffer of identical type.
+• Indexing: Zero-based (0 to N-1).
+• Array bounds: C does not check bounds! Accessing outside bounds corrupts memory. Use sizeof array / sizeof array[0].
+• Two-dimensional array: Matrices and tables accessed via nested loops (rows and columns).
+
+APPLICATION SPOTLIGHT:
+• Vibration Monitoring: Accelerometer buffer stored in array, RMS acceleration calculated to detect machine condition.
