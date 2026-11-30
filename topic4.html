@@ -37,6 +37,7 @@
         <li><a href="topic4.html" class="active">Topic 4: Functions</a></li>
         <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
         <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
+        <li><a href="interactive_slides.html" target="_blank" style="color:#F59E0B; font-weight:700;">🖥️ Classroom Slides (Laser &amp; Pen)</a></li>
         <li><a href="glossary.html" class="">Glossary</a></li>
       </ul>
     </div>
@@ -369,7 +370,10 @@ int main(void)
               </div>
               <div class="card-task-body">
                 <p>Add a function <code>on_part_rejected</code> with its own counter. Call it once and print both counts.</p>
+                <div class="task-action-btns">
                 <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
+                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">▶️ Run in Online C Compiler</a>
+              </div>
                 <div class="task-hint-content">
                   Define <code>static int reject_count = 0; void on_part_rejected(void) { reject_count++; }</code>. In <code>main</code>, invoke <code>sensor_event(on_part_rejected);</code> and print both.
                 </div>

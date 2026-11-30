@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Classroom Interactive Slide Viewer • DJJ40352</title>
+  <!-- PDF.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #121820;
+      --panel-bg: #1E2732;
+      --text-light: #F1F5F9;
+      --accent-blue: #38BDF8;
+      --accent-gold: #F59E0B;
+      --laser-red: #EF4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-light); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* Control Toolbar */
+    .viewer-toolbar {
+      background: var(--panel-bg);
+      border-bottom: 2px solid #2D3748;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 100;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; }
+    .select-topic {
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tool-btn {
+      background: #334155;
+      color: #FFFFFF;
+      border: 1px solid #475569;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .tool-btn:hover { background: #475569; }
+    .tool-btn.active {
+      background: var(--accent-blue);
+      color: #0F172A;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+    }
+    .color-picker {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      padding: 0;
+      background: none;
+    }
+    .page-indicator {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #94A3B8;
+      min-width: 90px;
+      text-align: center;
+    }
+
+    /* Presentation Workspace */
+    .presentation-container {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: auto;
+      background-color: #0B0F14;
+      padding: 15px;
+    }
+    .canvas-wrapper {
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    #pdf-canvas { display: block; }
+    #drawing-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: default;
+    }
+
+    /* Virtual Laser Pointer Dot */
+    #laser-pointer {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: radial-gradient(circle, #FF2E2E 35%, rgba(255, 46, 46, 0.8) 60%, rgba(255, 46, 46, 0) 100%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 14px 4px rgba(255, 46, 46, 0.9);
+      display: none;
+      z-index: 999;
+    }
+
+    /* Fullscreen Mode Enhancements */
+    :fullscreen .viewer-toolbar, :-webkit-full-screen .viewer-toolbar {
+      padding: 12px 24px;
+    }
+    :fullscreen .presentation-container, :-webkit-full-screen .presentation-container {
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Controls -->
+  <header class="viewer-toolbar">
+    <!-- Topic Selection -->
+    <div class="toolbar-group">
+      <label for="topicSelect" style="font-size:0.85rem; color:#94A3B8; font-weight:600;">TOPIC:</label>
+      <select id="topicSelect" class="select-topic">
+        <option value="slides/DJJ40352_Topic1_UPDATED_V2027-E1.pdf">Topic 1.0: Programming Concepts</option>
+        <option value="slides/DJJ40352_Topic2_UPDATED_V2027-E1.pdf">Topic 2.0: C Fundamentals & I/O</option>
+        <option value="slides/DJJ40352_Topic3_UPDATED_V2027-E1.pdf">Topic 3.0: Control Structures & Arrays</option>
+        <option value="slides/DJJ40352_Topic4_UPDATED_V2027-E1.pdf">Topic 4.0: Functions & Modular Design</option>
+        <option value="slides/DJJ40352_Topic5_UPDATED_V2027-E1.pdf">Topic 5.0: Microcontroller Architecture</option>
+      </select>
+    </div>
+
+    <!-- Slide Navigation -->
+    <div class="toolbar-group">
+      <button id="prevBtn" class="tool-btn">◀ Prev</button>
+      <span id="pageIndicator" class="page-indicator">Slide 1 / --</span>
+      <button id="nextBtn" class="tool-btn">Next ▶</button>
+    </div>
+
+    <!-- Interactive Tools (Laser, Pen, Eraser) -->
+    <div class="toolbar-group">
+      <button id="laserBtn" class="tool-btn" title="Laser Pointer Tool">🔴 Laser Pointer</button>
+      <button id="penBtn" class="tool-btn" title="Freehand Annotation Pen">✏️ Pen / Conteng</button>
+      <input type="color" id="penColor" class="color-picker" value="#DC2626" title="Choose Pen Color">
+      <button id="clearPenBtn" class="tool-btn" title="Clear All Annotations">🗑️ Clear Ink</button>
+      <button id="fullscreenBtn" class="tool-btn" title="Enter Fullscreen Mode">⛶ Full Screen</button>
+    </div>
+  </header>
+
+  <!-- Presentation Stage -->
+  <main class="presentation-container" id="presentationContainer">
+    <div class="canvas-wrapper" id="canvasWrapper">
+      <canvas id="pdf-canvas"></canvas>
+      <canvas id="drawing-canvas"></canvas>
+      <div id="laser-pointer"></div>
+    </div>
+  </main>
+
+  <script>
+    // PDF.js worker setup
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    let currentPdf = null;
+    let pageNum = 1;
+    let totalPages = 0;
+    let currentMode = 'normal'; // 'normal', 'laser', 'pen'
+    let isDrawing = false;
+    let penColor = '#DC2626';
+
+    const pdfCanvas = document.getElementById('pdf-canvas');
+    const pdfCtx = pdfCanvas.getContext('2d');
+    const drawCanvas = document.getElementById('drawing-canvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    const laser = document.getElementById('laser-pointer');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const topicSelect = document.getElementById('topicSelect');
+
+    const laserBtn = document.getElementById('laserBtn');
+    const penBtn = document.getElementById('penBtn');
+    const penColorInput = document.getElementById('penColor');
+    const clearPenBtn = document.getElementById('clearPenBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    // Load PDF Document
+    function loadPdf(url) {
+      pageIndicator.textContent = "Loading...";
+      pdfjsLib.getDocument(url).promise.then(pdf => {
+        currentPdf = pdf;
+        totalPages = pdf.numPages;
+        pageNum = 1;
+        renderPage(pageNum);
+      }).catch(err => {
+        console.error("Error loading PDF:", err);
+        pageIndicator.textContent = "Failed to load";
+      });
+    }
+
+    // Render Specified Page
+    function renderPage(num) {
+      if (!currentPdf) return;
+      currentPdf.getPage(num).then(page => {
+        // Fit slide viewport to container height while maintaining 16:9 ratio
+        const container = document.getElementById('presentationContainer');
+        const availableHeight = container.clientHeight - 40;
+        const availableWidth = container.clientWidth - 40;
+        
+        let viewport = page.getViewport({ scale: 1.0 });
+        const scale = Math.min(availableWidth / viewport.width, availableHeight / viewport.height, 1.8);
+        viewport = page.getViewport({ scale: scale });
+
+        pdfCanvas.height = viewport.height;
+        pdfCanvas.width = viewport.width;
+        drawCanvas.height = viewport.height;
+        drawCanvas.width = viewport.width;
+
+        const renderContext = {
+          canvasContext: pdfCtx,
+          viewport: viewport
+        };
+        page.render(renderContext).promise.then(() => {
+          pageIndicator.textContent = `Slide ${num} / ${totalPages}`;
+        });
+      });
+    }
+
+    // Navigation Events
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      if (pageNum > 1) {
+        pageNum--;
+        clearDrawings();
+        renderPage(pageNum);
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (pageNum < totalPages) {
+        pageNum++;
+        clearDrawings();
+        renderPage(pageNum);
+      }
+    });
+
+    // Keyboard Arrow Keys Navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'Space') {
+        if (pageNum < totalPages) { pageNum++; clearDrawings(); renderPage(pageNum); }
+      } else if (e.key === 'ArrowLeft') {
+        if (pageNum > 1) { pageNum--; clearDrawings(); renderPage(pageNum); }
+      }
+    });
+
+    // Topic Selection Changed
+    topicSelect.addEventListener('change', (e) => {
+      clearDrawings();
+      loadPdf(e.target.value);
+    });
+
+    // Tool Modes: Laser Pointer
+    laserBtn.addEventListener('click', () => {
+      if (currentMode === 'laser') {
+        setMode('normal');
+      } else {
+        setMode('laser');
+      }
+    });
+
+    // Tool Modes: Pen Conteng
+    penBtn.addEventListener('click', () => {
+      if (currentMode === 'pen') {
+        setMode('normal');
+      } else {
+        setMode('pen');
+      }
+    });
+
+    penColorInput.addEventListener('input', (e) => {
+      penColor = e.target.value;
+    });
+
+    clearPenBtn.addEventListener('click', clearDrawings);
+
+    function clearDrawings() {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      laserBtn.classList.toggle('active', mode === 'laser');
+      penBtn.classList.toggle('active', mode === 'pen');
+      
+      if (mode === 'laser') {
+        laser.style.display = 'block';
+        drawCanvas.style.cursor = 'none';
+      } else if (mode === 'pen') {
+        laser.style.display = 'none';
+        drawCanvas.style.cursor = 'crosshair';
+      } else {
+        laser.style.display = 'none';
+        drawCanvas.style.cursor = 'default';
+      }
+    }
+
+    // Canvas Mouse & Touch Interaction
+    drawCanvas.addEventListener('mousemove', (e) => {
+      const rect = drawCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (currentMode === 'laser') {
+        laser.style.left = `${x}px`;
+        laser.style.top = `${y}px`;
+      } else if (currentMode === 'pen' && isDrawing) {
+        drawCtx.strokeStyle = penColor;
+        drawCtx.lineWidth = 3.5;
+        drawCtx.lineCap = 'round';
+        drawCtx.lineJoin = 'round';
+        drawCtx.lineTo(x, y);
+        drawCtx.stroke();
+      }
+    });
+
+    drawCanvas.addEventListener('mousedown', (e) => {
+      if (currentMode === 'pen') {
+        isDrawing = true;
+        const rect = drawCanvas.getBoundingClientRect();
+        drawCtx.beginPath();
+        drawCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDrawing) {
+        isDrawing = false;
+        drawCtx.closePath();
+      }
+    });
+
+    drawCanvas.addEventListener('mouseleave', () => {
+      if (currentMode === 'laser') {
+        laser.style.display = 'none';
+      }
+      isDrawing = false;
+    });
+
+    drawCanvas.addEventListener('mouseenter', () => {
+      if (currentMode === 'laser') {
+        laser.style.display = 'block';
+      }
+    });
+
+    // Touch Support for Tablets & Phones
+    drawCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const rect = drawCanvas.getBoundingClientRect();
+      const x = touch.clientX - rect.left;
+      const y = touch.clientY - rect.top;
+
+      if (currentMode === 'laser') {
+        laser.style.display = 'block';
+        laser.style.left = `${x}px`;
+        laser.style.top = `${y}px`;
+      } else if (currentMode === 'pen' && isDrawing) {
+        drawCtx.strokeStyle = penColor;
+        drawCtx.lineWidth = 4;
+        drawCtx.lineCap = 'round';
+        drawCtx.lineTo(x, y);
+        drawCtx.stroke();
+      }
+    }, { passive: false });
+
+    drawCanvas.addEventListener('touchstart', (e) => {
+      if (currentMode === 'pen') {
+        isDrawing = true;
+        const touch = e.touches[0];
+        const rect = drawCanvas.getBoundingClientRect();
+        drawCtx.beginPath();
+        drawCtx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+      }
+    });
+
+    window.addEventListener('touchend', () => {
+      if (isDrawing) {
+        isDrawing = false;
+        drawCtx.closePath();
+      }
+    });
+
+    // Fullscreen Mode Trigger
+    fullscreenBtn.addEventListener('click', () => {
+      const elem = document.documentElement;
+      if (!document.fullscreenElement) {
+        elem.requestFullscreen().catch(err => alert(`Fullscreen error: ${err.message}`));
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Window Resize Handling
+    window.addEventListener('resize', () => {
+      if (currentPdf) renderPage(pageNum);
+    });
+
+    // Initial Load
+    loadPdf(topicSelect.value);
+  </script>
+</body>
+</html>

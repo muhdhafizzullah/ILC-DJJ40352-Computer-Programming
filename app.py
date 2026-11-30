@@ -215,6 +215,7 @@ with st.sidebar:
     # Navigation Menu - Strictly Ordered from Beginner to Advanced
     nav_options = [
         "🏠 Course Overview",
+        "🖥️ Classroom Slides (Laser & Pen)",
         "📘 Topic 1.0: Programming Concepts & Algorithms",
         "📘 Topic 2.0: C Fundamentals & I/O Pipeline",
         "📘 Topic 3.0: Control Structures & Arrays",
@@ -327,6 +328,32 @@ if selected_nav == "🏠 Course Overview":
                 <p style="font-size: 0.82rem; color: #64748B; line-height: 1.4;">{t_data['summary'][:120]}...</p>
             </div>
             """, unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------
+# Page: Classroom Slides with Laser & Pen
+# ---------------------------------------------------------
+elif selected_nav == "🖥️ Classroom Slides (Laser & Pen)":
+    render_header(
+        "Interactive Classroom Slides & Digital Whiteboard",
+        "Live In-Class Slide Projection with Virtual Laser Pointer & Freehand Annotation"
+    )
+    
+    st.markdown("""
+    💡 **Classroom Presentation Guide:**
+    Use this module on your projector or smart TV, or let students follow along on their personal devices.
+    - Click **🔴 Laser Pointer** to activate the glowing laser dot.
+    - Click **✏️ Pen / Conteng** to draw freehand diagrams or circle code syntax.
+    - Use **⛶ Full Screen** for a completely distraction-free lecture display.
+    """)
+    
+    viewer_path = os.path.join(os.path.dirname(__file__), "interactive_slides.html")
+    if os.path.exists(viewer_path):
+        with open(viewer_path, "r", encoding="utf-8") as vf:
+            viewer_html = vf.read()
+            st.components.v1.html(viewer_html, height=720, scrolling=False)
+    else:
+        st.error("interactive_slides.html viewer not found.")
 
 
 # ---------------------------------------------------------
