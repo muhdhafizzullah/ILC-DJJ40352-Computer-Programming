@@ -841,3 +841,46 @@
   font-weight: 600;
   margin-top: 0.35rem;
 }
+
+
+/* Visual Concept & Architecture Infographic Styling */
+.visual-infographic-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 18px 20px 24px 20px;
+  margin: 1.5rem 0 2rem 0;
+  box-shadow: 0 4px 14px rgba(20, 48, 78, 0.08);
+  text-align: center;
+}
+
+.infographic-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #14304E 0%, #1E69AA 100%);
+  color: #E1AB37;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(20, 48, 78, 0.15);
+}
+
+.concept-diagram-img {
+  width: 100%;
+  max-width: 920px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+  border: 1px solid #E2E8F0;
+}
+
+.infographic-caption {
+  font-size: 0.82rem;
+  color: #64748B;
+  margin-top: 10px;
+  font-style: italic;
+}

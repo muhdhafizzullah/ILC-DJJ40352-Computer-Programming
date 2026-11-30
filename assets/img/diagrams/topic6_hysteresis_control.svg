@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="headerGrad6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14304E"/>
+      <stop offset="100%" stop-color="#1E69AA"/>
+    </linearGradient>
+    <filter id="shadow6" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#14304E" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#EFF6FB" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Title Banner -->
+  <rect x="24" y="20" width="912" height="60" rx="10" fill="url(#headerGrad6)"/>
+  <text x="44" y="48" font-family="'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">TOPIC 6.0: HYSTERESIS CONTROL WAVEFORM &amp; PROFESSIONAL BUILD TOOLCHAINS</text>
+  <text x="44" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#E1AB37">Dead-Band Noise Rejection (Slide 50), make Automation, Git Version Control &amp; Verification Evidence</text>
+
+  <!-- TOP PANEL: Hysteresis Temperature Curve Waveform -->
+  <g transform="translate(30, 95)" filter="url(#shadow6)">
+    <rect width="900" height="215" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="24" y="26" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#14304E">DUAL-THRESHOLD HYSTERESIS CURVE: PREVENTING RELAY CONTACT CHATTER (SLIDE 50)</text>
+
+    <!-- Graph Axis -->
+    <g transform="translate(60, 45)">
+      <!-- Y-Axis -->
+      <line x1="40" y1="15" x2="40" y2="135" stroke="#64748B" stroke-width="2"/>
+      <text x="30" y="15" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748B" text-anchor="end">Temp (°C)</text>
+
+      <!-- X-Axis -->
+      <line x1="40" y1="135" x2="680" y2="135" stroke="#64748B" stroke-width="2"/>
+      <text x="680" y="148" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748B">Time (t)</text>
+
+      <!-- Threshold 1: ON at 80°C (Red Dashed Line) -->
+      <line x1="40" y1="40" x2="680" y2="40" stroke="#EF4444" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="35" y="44" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#DC2626" text-anchor="end">80°C</text>
+      <rect x="690" y="30" width="165" height="22" rx="4" fill="#FEF2F2" stroke="#EF4444"/>
+      <text x="772" y="45" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626" text-anchor="middle">Turn-ON Threshold (80°C)</text>
+
+      <!-- Dead-Band Shaded Region (75°C to 80°C) -->
+      <rect x="40" y="40" width="640" height="35" fill="#FFFBEB" opacity="0.7"/>
+      <text x="360" y="62" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#D97706" text-anchor="middle">HYSTERESIS DEAD-BAND ZONE (5°C BUFFER - ELIMINATES CHATTER)</text>
+
+      <!-- Threshold 2: OFF at 75°C (Blue Dashed Line) -->
+      <line x1="40" y1="75" x2="680" y2="75" stroke="#1E69AA" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="35" y="79" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E69AA" text-anchor="end">75°C</text>
+      <rect x="690" y="65" width="165" height="22" rx="4" fill="#EFF6FB" stroke="#1E69AA"/>
+      <text x="772" y="80" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#1E69AA" text-anchor="middle">Turn-OFF Threshold (75°C)</text>
+
+      <!-- Actual Temperature Sine Wave with Noise -->
+      <path d="M 40 110 Q 120 120, 200 60 T 320 25 T 440 60 T 540 85 T 640 120" 
+            fill="none" stroke="#14304E" stroke-width="3"/>
+
+      <!-- Annotations on Curve -->
+      <circle cx="280" cy="40" r="5" fill="#EF4444"/>
+      <text x="280" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#DC2626" text-anchor="middle">Fan TURNS ON</text>
+
+      <circle cx="510" cy="75" r="5" fill="#1E69AA"/>
+      <text x="510" y="100" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#1E69AA" text-anchor="middle">Fan TURNS OFF</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM PANEL: Professional Toolchain & Git Workflow -->
+  <g transform="translate(30, 325)" filter="url(#shadow6)">
+    <rect width="900" height="175" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="24" y="26" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#14304E">PROFESSIONAL BUILD AUTOMATION (make) &amp; GIT VERSION CONTROL</text>
+
+    <!-- Pillar 1: Clean Code -->
+    <g transform="translate(30, 45)">
+      <rect width="185" height="110" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <rect width="185" height="26" rx="8" fill="#14304E"/>
+      <text x="92" y="18" font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1. Clean Source Code</text>
+      <text x="14" y="48" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#334155">• Formatted indentations</text>
+      <text x="14" y="66" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#334155">• Descriptive variables</text>
+      <text x="14" y="84" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" fill="#334155">• Documented functions</text>
+      <text x="14" y="100" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="600" fill="#059669">MISRA C:2025 aligned</text>
+    </g>
+
+    <!-- Pillar 2: Makefile -->
+    <g transform="translate(245, 45)">
+      <rect width="195" height="110" rx="8" fill="#F8FAFC" stroke="#1E69AA" stroke-width="1.5"/>
+      <rect width="195" height="26" rx="8" fill="#1E69AA"/>
+      <text x="97" y="18" font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2. Build with make</text>
+      <text x="12" y="48" font-family="Consolas, monospace" font-size="8.5" fill="#1E69AA">CC = gcc</text>
+      <text x="12" y="64" font-family="Consolas, monospace" font-size="8.5" fill="#DC2626">CFLAGS = -Wall -Wextra</text>
+      <text x="12" y="80" font-family="Consolas, monospace" font-size="8.5" fill="#475569">all: $(TARGET)</text>
+      <text x="12" y="98" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#059669">Smart recompilation ✓</text>
+    </g>
+
+    <!-- Pillar 3: Git Version Control -->
+    <g transform="translate(470, 45)">
+      <rect width="195" height="110" rx="8" fill="#F8FAFC" stroke="#E1AB37" stroke-width="1.5"/>
+      <rect width="195" height="26" rx="8" fill="#E1AB37"/>
+      <text x="97" y="18" font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#14304E" text-anchor="middle">3. Git Version Control</text>
+      <text x="12" y="48" font-family="Consolas, monospace" font-size="8.5" fill="#14304E">git init</text>
+      <text x="12" y="64" font-family="Consolas, monospace" font-size="8.5" fill="#14304E">git add .</text>
+      <text x="12" y="80" font-family="Consolas, monospace" font-size="8.5" fill="#14304E">git commit -m "..."</text>
+      <text x="12" y="98" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#B45309">Always track changes!</text>
+    </g>
+
+    <!-- Pillar 4: Assessment Rule -->
+    <g transform="translate(695, 45)">
+      <rect width="180" height="110" rx="8" fill="#FFF8E6" stroke="#D97706" stroke-width="1.5"/>
+      <rect width="180" height="26" rx="8" fill="#D97706"/>
+      <text x="90" y="18" font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4. Practicals Policy</text>
+      <text x="10" y="50" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#92400E">• DJJ40352 Rule:</text>
+      <text x="10" y="66" font-family="'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#78350F">Only practicals set by</text>
+      <text x="10" y="80" font-family="'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#78350F">your lecturer are</text>
+      <text x="10" y="94" font-family="'Segoe UI', Roboto, sans-serif" font-size="8.5" font-weight="700" fill="#B45309">required (&lt;= 3 max).</text>
+    </g>
+  </g>
+</svg>

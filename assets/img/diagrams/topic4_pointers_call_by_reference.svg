@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="headerGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14304E"/>
+      <stop offset="100%" stop-color="#1E69AA"/>
+    </linearGradient>
+    <filter id="shadow4" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#14304E" flood-opacity="0.08"/>
+    </filter>
+    <marker id="ptrArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#EFF6FB" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Title Banner -->
+  <rect x="24" y="20" width="912" height="60" rx="10" fill="url(#headerGrad4)"/>
+  <text x="44" y="48" font-family="'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">TOPIC 4.0: CALL BY VALUE VS. CALL BY REFERENCE (POINTER PASSING)</text>
+  <text x="44" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#E1AB37">How Pointers Directly Access and Modify the Caller's Memory in RAM (Slide 63 &amp; 67)</text>
+
+  <!-- LEFT PANEL: CALL BY VALUE -->
+  <g transform="translate(30, 95)" filter="url(#shadow4)">
+    <rect width="435" height="400" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect width="435" height="34" rx="12" fill="#64748B"/>
+    <rect y="24" width="435" height="10" fill="#64748B"/>
+    <text x="217" y="23" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">MECHANISM A: CALL BY VALUE (PASSING DATA COPIES)</text>
+
+    <!-- Caller main() Box -->
+    <rect x="25" y="50" width="385" height="135" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="40" y="74" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#14304E">In main() Stack Frame:</text>
+    <rect x="40" y="85" width="160" height="50" rx="6" fill="#EFF6FB" stroke="#1E69AA" stroke-width="1.5"/>
+    <text x="50" y="105" font-family="Consolas, monospace" font-size="10" fill="#1E69AA">int count = 14;</text>
+    <text x="50" y="123" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748B">RAM Addr: 0x1000</text>
+
+    <text x="220" y="112" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#475569">Call: <tspan font-family="Consolas" font-weight="700">test(count);</tspan></text>
+
+    <!-- Arrow passing copy -->
+    <path d="M 120 135 L 120 220" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow3)"/>
+    <text x="130" y="178" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748B">Copies value 14</text>
+
+    <!-- Function Box -->
+    <rect x="25" y="210" width="385" height="130" rx="8" fill="#FFF8E6" stroke="#E1AB37" stroke-width="1.5"/>
+    <text x="40" y="234" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#B45309">In test(int val) Stack Frame:</text>
+    <rect x="40" y="245" width="160" height="50" rx="6" fill="#FFFFFF" stroke="#E1AB37" stroke-width="1.5"/>
+    <text x="50" y="265" font-family="Consolas, monospace" font-size="10" fill="#B45309">val = 0; // Modified</text>
+    <text x="50" y="283" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748B">RAM Addr: 0x1080 (Separate!)</text>
+
+    <text x="220" y="270" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#78350F">Only local parameter</text>
+    <text x="220" y="286" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#78350F">copy is zeroed out!</text>
+
+    <!-- Bottom Result -->
+    <rect x="25" y="355" width="385" height="30" rx="6" fill="#F1F5F9"/>
+    <text x="35" y="375" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#DC2626">Result: </text>
+    <text x="82" y="375" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#334155">Caller's <tspan font-family="Consolas">count</tspan> in main() is <tspan font-weight="700">STILL 14</tspan> (Unchanged).</text>
+  </g>
+
+  <!-- RIGHT PANEL: CALL BY REFERENCE (PASS BY POINTER) -->
+  <g transform="translate(495, 95)" filter="url(#shadow4)">
+    <rect width="435" height="400" rx="12" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <rect width="435" height="34" rx="12" fill="#10B981"/>
+    <rect y="24" width="435" height="10" fill="#10B981"/>
+    <text x="217" y="23" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">MECHANISM B: PASS BY POINTER (CALL BY REFERENCE)</text>
+
+    <!-- Caller main() Box -->
+    <rect x="25" y="50" width="385" height="135" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="40" y="74" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#14304E">In main() Stack Frame:</text>
+    <rect x="40" y="85" width="180" height="50" rx="6" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2"/>
+    <text x="50" y="105" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#1E69AA">int count = 14 -&gt; 0!</text>
+    <text x="50" y="123" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#DC2626">Address: 0x1000 (&amp;count)</text>
+
+    <text x="235" y="112" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#047857">Call: <tspan font-family="Consolas" font-weight="700">reset(&amp;count);</tspan></text>
+
+    <!-- Function Box -->
+    <rect x="25" y="210" width="385" height="130" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+    <text x="40" y="234" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#059669">In reset(int *ptr) Stack Frame:</text>
+    <rect x="40" y="245" width="180" height="50" rx="6" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <text x="50" y="265" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">ptr = 0x1000</text>
+    <text x="50" y="283" font-family="Consolas, monospace" font-size="10" font-weight="700" fill="#DC2626">*ptr = 0; // Writes to RAM!</text>
+
+    <!-- POINTER ARROW (The crucial visual!) -->
+    <path d="M 130 245 C 90 190, 80 160, 100 145" fill="none" stroke="#DC2626" stroke-width="3" marker-end="url(#ptrArrow)"/>
+    <rect x="6" y="172" width="105" height="24" rx="4" fill="#FEF2F2" stroke="#DC2626" stroke-width="1"/>
+    <text x="58" y="188" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#DC2626" text-anchor="middle">Direct RAM Pointer!</text>
+
+    <text x="235" y="265" font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#047857">Dereference operator *</text>
+    <text x="235" y="281" font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#047857">writes 0 directly to</text>
+    <text x="235" y="297" font-family="'Segoe UI', Roboto, sans-serif" font-size="10.5" fill="#047857">original address 0x1000!</text>
+
+    <!-- Bottom Result -->
+    <rect x="25" y="355" width="385" height="30" rx="6" fill="#ECFDF5"/>
+    <text x="35" y="375" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#059669">Result: </text>
+    <text x="82" y="375" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#065F46">Caller's <tspan font-family="Consolas">count</tspan> in main() is <tspan font-weight="700">MODIFIED TO 0</tspan> ✓</text>
+  </g>
+</svg>

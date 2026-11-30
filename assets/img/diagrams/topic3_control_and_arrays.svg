@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="headerGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14304E"/>
+      <stop offset="100%" stop-color="#1E69AA"/>
+    </linearGradient>
+    <filter id="shadow3" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#14304E" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1E69AA"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#EFF6FB" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Title Banner -->
+  <rect x="24" y="20" width="912" height="60" rx="10" fill="url(#headerGrad3)"/>
+  <text x="44" y="48" font-family="'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">TOPIC 3.0: FINITE STATE MACHINES (FSM) &amp; CONTIGUOUS ARRAY BOUNDS SAFETY</text>
+  <text x="44" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#E1AB37">Decision Structures (if, switch), Industrial State Automation &amp; Zero-Based Array Indexing</text>
+
+  <!-- TOP PANEL: Industrial Finite State Machine (Slide 87) -->
+  <g transform="translate(30, 95)" filter="url(#shadow3)">
+    <rect width="900" height="190" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="24" y="26" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#14304E">INDUSTRIAL FINITE STATE MACHINE (FSM) AUTOMATION PATTERN (SLIDE 87)</text>
+
+    <!-- State 1: IDLE -->
+    <g transform="translate(40, 50)">
+      <circle cx="65" cy="55" r="45" fill="#EFF6FB" stroke="#1E69AA" stroke-width="3"/>
+      <text x="65" y="52" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#1E69AA" text-anchor="middle">MODE_IDLE</text>
+      <text x="65" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#64748B" text-anchor="middle">Awaiting trigger</text>
+    </g>
+
+    <!-- Transition 1 -> 2 -->
+    <path d="M 155 90 Q 235 60 315 90" fill="none" stroke="#1E69AA" stroke-width="2.5" marker-end="url(#arrow3)"/>
+    <text x="235" y="65" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" fill="#1E69AA" text-anchor="middle">Start Pressed (Sensor=1)</text>
+
+    <!-- Transition 2 -> 1 -->
+    <path d="M 315 115 Q 235 145 155 115" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow3)"/>
+    <text x="235" y="145" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" fill="#64748B" text-anchor="middle">Process Finished</text>
+
+    <!-- State 2: RUNNING -->
+    <g transform="translate(320, 50)">
+      <circle cx="65" cy="55" r="45" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+      <text x="65" y="52" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#059669" text-anchor="middle">MODE_RUNNING</text>
+      <text x="65" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#047857" text-anchor="middle">Motor ON, Pump ON</text>
+    </g>
+
+    <!-- Transition 2 -> 3 -->
+    <path d="M 435 105 L 595 105" fill="none" stroke="#EF4444" stroke-width="2.5" marker-end="url(#arrow3)"/>
+    <text x="515" y="98" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">OVERTEMP &gt; 85°C!</text>
+
+    <!-- State 3: ERROR -->
+    <g transform="translate(600, 50)">
+      <circle cx="65" cy="55" r="45" fill="#FEF2F2" stroke="#EF4444" stroke-width="3"/>
+      <text x="65" y="52" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#DC2626" text-anchor="middle">MODE_ERROR</text>
+      <text x="65" y="68" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#991B1B" text-anchor="middle">Trips breaker</text>
+    </g>
+
+    <!-- Code Callout on right -->
+    <rect x="735" y="45" width="145" height="125" rx="6" fill="#18222E"/>
+    <text x="745" y="64" font-family="Consolas, monospace" font-size="8.5" fill="#D6E2F0">switch (state) {</text>
+    <text x="750" y="80" font-family="Consolas, monospace" font-size="8.5" fill="#10B981">  case IDLE:</text>
+    <text x="755" y="94" font-family="Consolas, monospace" font-size="8" fill="#7FC49A">    break;</text>
+    <text x="750" y="110" font-family="Consolas, monospace" font-size="8.5" fill="#38BDF8">  case RUN:</text>
+    <text x="755" y="124" font-family="Consolas, monospace" font-size="8" fill="#7FC49A">    break;</text>
+    <text x="750" y="140" font-family="Consolas, monospace" font-size="8.5" fill="#F87171">  case ERR:</text>
+    <text x="755" y="154" font-family="Consolas, monospace" font-size="8" fill="#7FC49A">    break;</text>
+    <text x="745" y="165" font-family="Consolas, monospace" font-size="8.5" fill="#D6E2F0">}</text>
+  </g>
+
+  <!-- BOTTOM PANEL: Array Contiguous Memory & Bounds Safety -->
+  <g transform="translate(30, 300)" filter="url(#shadow3)">
+    <rect width="900" height="200" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="24" y="26" font-family="'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#14304E">ARRAY CONTIGUOUS MEMORY ALLOCATION &amp; OUT-OF-BOUNDS DEFENSE</text>
+    <text x="24" y="46" font-family="Consolas, monospace" font-size="11" fill="#1E69AA">float pressures[4] = {101.3, 102.5, 99.8, 100.4}; // Array of Size = 4</text>
+
+    <!-- Memory Cells Graphic -->
+    <!-- Cell 0 -->
+    <g transform="translate(40, 60)">
+      <rect width="130" height="70" rx="6" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2"/>
+      <text x="65" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#1E69AA" text-anchor="middle">Index [0]</text>
+      <text x="65" y="46" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#14304E" text-anchor="middle">101.3</text>
+      <text x="65" y="62" font-family="Consolas, monospace" font-size="9" fill="#64748B" text-anchor="middle">Addr: 0x1000 (4B)</text>
+    </g>
+
+    <!-- Cell 1 -->
+    <g transform="translate(180, 60)">
+      <rect width="130" height="70" rx="6" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2"/>
+      <text x="65" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#1E69AA" text-anchor="middle">Index [1]</text>
+      <text x="65" y="46" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#14304E" text-anchor="middle">102.5</text>
+      <text x="65" y="62" font-family="Consolas, monospace" font-size="9" fill="#64748B" text-anchor="middle">Addr: 0x1004 (4B)</text>
+    </g>
+
+    <!-- Cell 2 -->
+    <g transform="translate(320, 60)">
+      <rect width="130" height="70" rx="6" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2"/>
+      <text x="65" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#1E69AA" text-anchor="middle">Index [2]</text>
+      <text x="65" y="46" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#14304E" text-anchor="middle">99.8</text>
+      <text x="65" y="62" font-family="Consolas, monospace" font-size="9" fill="#64748B" text-anchor="middle">Addr: 0x1008 (4B)</text>
+    </g>
+
+    <!-- Cell 3 -->
+    <g transform="translate(460, 60)">
+      <rect width="130" height="70" rx="6" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2"/>
+      <text x="65" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#1E69AA" text-anchor="middle">Index [3] (Last valid!)</text>
+      <text x="65" y="46" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#14304E" text-anchor="middle">100.4</text>
+      <text x="65" y="62" font-family="Consolas, monospace" font-size="9" fill="#64748B" text-anchor="middle">Addr: 0x100C (4B)</text>
+    </g>
+
+    <!-- Cell 4: ILLEGAL ACCESS -->
+    <g transform="translate(600, 60)">
+      <rect width="140" height="70" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="70" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="700" fill="#DC2626" text-anchor="middle">Index [4] ❌ ILLEGAL!</text>
+      <text x="70" y="46" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#991B1B" text-anchor="middle">OUT OF BOUNDS!</text>
+      <text x="70" y="62" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" fill="#DC2626" text-anchor="middle">Overwrites other variables</text>
+    </g>
+
+    <g transform="translate(755, 60)">
+      <rect width="125" height="70" rx="6" fill="#FFF8E6" stroke="#E1AB37" stroke-width="1.5"/>
+      <text x="62" y="22" font-family="'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="700" fill="#B45309" text-anchor="middle">MISRA C:2025</text>
+      <text x="62" y="38" font-family="'Segoe UI', Roboto, sans-serif" font-size="8.5" fill="#78350F" text-anchor="middle">Rule 17.5 &amp; 18.1:</text>
+      <text x="62" y="52" font-family="'Segoe UI', Roboto, sans-serif" font-size="8" fill="#451A03" text-anchor="middle">All array accesses</text>
+      <text x="62" y="64" font-family="'Segoe UI', Roboto, sans-serif" font-size="8" fill="#451A03" text-anchor="middle">must have bound guards</text>
+    </g>
+
+    <!-- Bottom summary banner -->
+    <rect x="20" y="150" width="860" height="32" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+    <text x="32" y="171" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" fill="#059669">✓ GOLDEN RULE:</text>
+    <text x="135" y="171" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" fill="#065F46">For any array of size N, valid indices are always 0 to N-1. Index N is OUT OF BOUNDS!</text>
+  </g>
+</svg>

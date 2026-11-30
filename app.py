@@ -329,6 +329,29 @@ elif selected_nav.startswith("📘 Topic"):
     render_header(topic_data['title'], f"{COURSE_INFO['code']} • {COURSE_INFO['institution']}")
     st.info(f"🎯 **Learning Objective:** {topic_data['summary']}")
     
+    # ---------------------------------------------------------
+    # Visual Architecture & Concept Infographic
+    # ---------------------------------------------------------
+    diagram_files = {
+        1: ("topic1_workflow.svg", "The Engineering Algorithm & Programming Workflow"),
+        2: ("topic2_compilation_pipeline.svg", "The C Compilation Pipeline & RAM Memory Address Mechanics"),
+        3: ("topic3_control_and_arrays.svg", "Finite State Machines (FSM) & Array Bounds Safety"),
+        4: ("topic4_pointers_call_by_reference.svg", "Call by Value vs. Call by Reference (Pointer Passing)"),
+        5: ("topic5_mcu_architecture_interfacing.svg", "Microcontroller Architecture & Safe Electrical Driver Interfacing"),
+        6: ("topic6_hysteresis_control.svg", "Dual-Threshold Hysteresis Curve & Build Toolchains")
+    }
+    
+    diagram_info = diagram_files.get(topic_num)
+    if diagram_info:
+        diagram_filename, diagram_title = diagram_info
+        diagram_path = os.path.join(os.path.dirname(__file__), "assets", "img", "diagrams", diagram_filename)
+        if os.path.exists(diagram_path):
+            with open(diagram_path, "r", encoding="utf-8") as f:
+                svg_code = f.read()
+            with st.expander(f"🖼️ Visual Concept & Architecture Infographic: {diagram_title}", expanded=True):
+                st.markdown(f'<div style="background: white; padding: 14px; border-radius: 10px; border: 1px solid #CBD5E1; box-shadow: 0 4px 12px rgba(20,48,78,0.06); text-align: center; margin-bottom: 8px;">{svg_code}</div>', unsafe_allow_html=True)
+                st.caption("💡 **Visual Learning Aid:** Review this architecture diagram to visualize the underlying hardware & memory flow before studying the code below.")
+    
     # Student completion status for this topic
     completed_sections = set()
     if st.session_state.student:
