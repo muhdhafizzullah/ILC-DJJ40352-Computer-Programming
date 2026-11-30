@@ -155,17 +155,17 @@ def get_lecturer_gradebook_df():
     conn = get_connection()
     query = """
     SELECT 
-        s.matric AS "No. Pendaftaran",
-        s.name AS "Nama Pelajar",
-        s.student_class AS "Kelas",
-        s.last_active AS "Aktiviti Terakhir",
-        COUNT(DISTINCT p.topic_id || '-' || p.section_id) AS "Jumlah Seksyen Selesai",
-        MAX(CASE WHEN q.topic_id = 1 THEN q.score || '/' || q.total END) AS "Kuiz Topik 1",
-        MAX(CASE WHEN q.topic_id = 2 THEN q.score || '/' || q.total END) AS "Kuiz Topik 2",
-        MAX(CASE WHEN q.topic_id = 3 THEN q.score || '/' || q.total END) AS "Kuiz Topik 3",
-        MAX(CASE WHEN q.topic_id = 4 THEN q.score || '/' || q.total END) AS "Kuiz Topik 4",
-        MAX(CASE WHEN q.topic_id = 5 THEN q.score || '/' || q.total END) AS "Kuiz Topik 5",
-        MAX(CASE WHEN q.topic_id = 6 THEN q.score || '/' || q.total END) AS "Kuiz Topik 6"
+        s.matric AS "Registration No.",
+        s.name AS "Student Name",
+        s.student_class AS "Class",
+        s.last_active AS "Last Active",
+        COUNT(DISTINCT p.topic_id || '-' || p.section_id) AS "Sections Completed",
+        MAX(CASE WHEN q.topic_id = 1 THEN q.score || '/' || q.total END) AS "Topic 1 Quiz",
+        MAX(CASE WHEN q.topic_id = 2 THEN q.score || '/' || q.total END) AS "Topic 2 Quiz",
+        MAX(CASE WHEN q.topic_id = 3 THEN q.score || '/' || q.total END) AS "Topic 3 Quiz",
+        MAX(CASE WHEN q.topic_id = 4 THEN q.score || '/' || q.total END) AS "Topic 4 Quiz",
+        MAX(CASE WHEN q.topic_id = 5 THEN q.score || '/' || q.total END) AS "Topic 5 Quiz",
+        MAX(CASE WHEN q.topic_id = 6 THEN q.score || '/' || q.total END) AS "Topic 6 Quiz"
     FROM students s
     LEFT JOIN topic_progress p ON s.matric = p.matric
     LEFT JOIN quiz_records q ON s.matric = q.matric

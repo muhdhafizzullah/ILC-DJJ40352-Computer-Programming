@@ -143,7 +143,7 @@ if "quiz_submitted" not in st.session_state:
 # Sidebar: Branding & Student Authentication
 # ---------------------------------------------------------
 with st.sidebar:
-    # Logo
+    # Institution Logo
     logo_path = os.path.join(os.path.dirname(__file__), "pmm-logo.png")
     if os.path.exists(logo_path):
         st.image(logo_path, use_container_width=True)
@@ -154,59 +154,59 @@ with st.sidebar:
 
     # Student Auth Block
     if st.session_state.student is None:
-        st.markdown("#### 👤 Pendaftaran / Log Masuk Pelajar")
-        auth_mode = st.radio("Pilih Mod:", ["Log Masuk (Resume)", "Daftar Baru"], horizontal=True, label_visibility="collapsed")
+        st.markdown("#### 👤 Student Registration & Login")
+        auth_mode = st.radio("Select Mode:", ["Login (Resume)", "Register New Student"], horizontal=True, label_visibility="collapsed")
         
-        if auth_mode == "Daftar Baru":
+        if auth_mode == "Register New Student":
             with st.form("form_register"):
-                new_matric = st.text_input("No. Pendaftaran (Contoh: 14DKM23F1001)").strip().upper()
-                new_name = st.text_input("Nama Penuh Pelajar").strip()
-                new_class = st.text_input("Kelas (Contoh: DKM3A / DKM3B)").strip().upper()
-                submit_reg = st.form_submit_button("Daftar Sekarang", use_container_width=True)
+                new_matric = st.text_input("Registration No. (e.g. 14DKM23F1001)").strip().upper()
+                new_name = st.text_input("Full Name").strip()
+                new_class = st.text_input("Class (e.g. DKM3A / DKM3B)").strip().upper()
+                submit_reg = st.form_submit_button("Register Now", use_container_width=True)
                 
                 if submit_reg:
                     if not new_matric or not new_name or not new_class:
-                        st.error("Sila lengkapkan semua maklumat.")
+                        st.error("Please complete all registration fields.")
                     else:
                         student_obj = db.register_student(new_matric, new_name, new_class)
                         st.session_state.student = student_obj
-                        st.success(f"Selamat datang, {new_name}!")
+                        st.success(f"Welcome, {new_name}!")
                         st.rerun()
                         
-        else: # Log Masuk (Resume)
+        else: # Login (Resume)
             with st.form("form_login"):
-                login_matric = st.text_input("No. Pendaftaran Pelajar").strip().upper()
-                submit_login = st.form_submit_button("Muat Semula Kemajuan", use_container_width=True)
+                login_matric = st.text_input("Registration No.").strip().upper()
+                submit_login = st.form_submit_button("Resume Progress", use_container_width=True)
                 
                 if submit_login:
                     if not login_matric:
-                        st.error("Sila masukkan No. Pendaftaran anda.")
+                        st.error("Please enter your Registration Number.")
                     else:
                         found_student = db.get_student(login_matric)
                         if found_student:
                             st.session_state.student = found_student
-                            st.success(f"Kemajuan dimuatkan untuk {found_student['name']}!")
+                            st.success(f"Progress loaded for {found_student['name']}!")
                             st.rerun()
                         else:
-                            st.warning("No. Pendaftaran tidak dijumpai. Sila pilih 'Daftar Baru'.")
+                            st.warning("Registration Number not found. Please choose 'Register New Student'.")
                             
-        st.info("💡 **Petua:** Daftar sekali sahaja menggunakan No. Pendaftaran anda. Selepas ini, masukkan nombor matrik untuk menyambung semula dari mana-mana peranti.")
+        st.info("💡 **Tip:** Register once with your Registration Number. Afterward, simply enter your number to resume progress from any phone, tablet, or laptop.")
         
     else:
         # Student Logged In Status
         cur_student = st.session_state.student
-        st.markdown(f"#### 👤 Pelajar: {cur_student['name']}")
-        st.write(f"**No. Pendaftaran:** `{cur_student['matric']}`")
-        st.write(f"**Kelas:** `{cur_student['student_class']}`")
+        st.markdown(f"#### 👤 Student: {cur_student['name']}")
+        st.write(f"**Registration No.:** `{cur_student['matric']}`")
+        st.write(f"**Class:** `{cur_student['student_class']}`")
         
         # Display best quiz records summary
         best_quizzes = db.get_student_best_quizzes(cur_student['matric'])
         if best_quizzes:
-            with st.expander("🏆 Rekod Kuiz Terbaik Anda"):
+            with st.expander("🏆 Your Best Quiz Scores"):
                 for tid in sorted(best_quizzes.keys()):
-                    st.write(f"Topik {tid}: **{best_quizzes[tid]}**")
+                    st.write(f"Topic {tid}: **{best_quizzes[tid]}**")
                     
-        if st.button("🚪 Log Keluar / Tukar Pelajar", use_container_width=True):
+        if st.button("🚪 Logout / Switch Student", use_container_width=True):
             st.session_state.student = None
             st.rerun()
 
@@ -214,24 +214,24 @@ with st.sidebar:
     
     # Navigation Menu - Strictly Ordered from Beginner to Advanced
     nav_options = [
-        "🏠 Pengenalan Kursus (Overview)",
-        "📘 Topik 1.0: Konsep & Algoritma (Asas)",
-        "📘 Topik 2.0: Struktur C & Saluran I/O",
-        "📘 Topik 3.0: Kawalan Aliran & Tatasusunan",
-        "📘 Topik 4.0: Fungsi & Reka Bentuk Modular",
-        "📘 Topik 5.0: Mikropengawal & Sistem Terbenam",
-        "📘 Topik 6.0: Amali Kejuruteraan, Git & Make",
-        "📚 Glosari Kejuruteraan C",
-        "📊 Dashboard Pensyarah"
+        "🏠 Course Overview",
+        "📘 Topic 1.0: Programming Concepts & Algorithms",
+        "📘 Topic 2.0: C Fundamentals & I/O Pipeline",
+        "📘 Topic 3.0: Control Structures & Arrays",
+        "📘 Topic 4.0: Functions & Modular Design",
+        "📘 Topic 5.0: Microcontroller Architecture & Peripherals",
+        "📘 Topic 6.0: Practical Engineering, Git & Make",
+        "📚 C Engineering Glossary",
+        "📊 Lecturer Portal & Gradebook"
     ]
     
-    selected_nav = st.radio("Pilih Modul Pembelajaran:", nav_options, index=0)
+    selected_nav = st.radio("Select Learning Module:", nav_options, index=0)
     st.markdown("---")
     
     # External Compiler Link
-    st.markdown(f"[🌐 Buka Online C Compiler]({COURSE_INFO['compiler_url']})")
-    st.caption("Uji dan jalankan kod latihan secara terus dalam talian.")
-    st.caption(f"Versi Dokumen: {COURSE_INFO['version']}")
+    st.markdown(f"[🌐 Open Online C Compiler]({COURSE_INFO['compiler_url']})")
+    st.caption("Use the cloud compiler to write, compile, and execute lab code.")
+    st.caption(f"Document Version: {COURSE_INFO['version']}")
 
 
 # ---------------------------------------------------------
@@ -249,8 +249,8 @@ def render_footer():
     st.markdown(f"""
     <div class="footer-text">
         <strong>{COURSE_INFO['institution']}</strong> • {COURSE_INFO['department']}<br>
-        Modul Pembelajaran Interaktif <strong>{COURSE_INFO['code']} {COURSE_INFO['name']}</strong><br>
-        Kod Versi Dokumen: <code>{COURSE_INFO['version']}</code>
+        Interactive Learning Platform <strong>{COURSE_INFO['code']} {COURSE_INFO['name']}</strong><br>
+        Document Version Code: <code>{COURSE_INFO['version']}</code>
     </div>
     """, unsafe_allow_html=True)
 
@@ -258,54 +258,54 @@ def render_footer():
 # ---------------------------------------------------------
 # Page 1: Overview
 # ---------------------------------------------------------
-if selected_nav == "🏠 Pengenalan Kursus (Overview)":
+if selected_nav == "🏠 Course Overview":
     render_header(
         f"{COURSE_INFO['code']} - {COURSE_INFO['name']}",
-        "Diploma Kejuruteraan Mekanikal • Politeknik Merlimau Melaka"
+        "Diploma in Mechanical Engineering • Politeknik Merlimau Melaka"
     )
     
     col1, col2 = st.columns([2, 1])
     
     with col1:
         st.markdown("""
-        ### Selamat Datang ke Modul Pembelajaran Interaktif C Programming
-        Modul ini direka khas untuk pelajar Diploma Kejuruteraan Mekanikal di **Politeknik Merlimau Melaka**. 
-        Kandungan disusun rapi mengikut **jujukan tangga pedagogi (Asas $\\rightarrow$ Pertengahan $\\rightarrow$ Lanjutan)** bermula daripada konsep asas algoritma sehingga aplikasi sistem mikropengawal terbenam (*embedded firmware*).
+        ### Welcome to the DJJ40352 C Programming Interactive Platform
+        This platform is specifically designed for Diploma in Mechanical Engineering students at **Politeknik Merlimau Melaka**. 
+        The curriculum is structured following an engineering **pedagogical ladder (Fundamentals $\\rightarrow$ Intermediate $\\rightarrow$ Advanced)** spanning computational algorithm design to embedded microcontroller firmware.
         
-        #### 🎯 Hasil Pembelajaran Kursus (CLO):
-        1. **Menganalisis Masalah Kejuruteraan:** Membina carta IPO, carta alir (*flowchart*), dan pseudokod yang berstruktur.
-        2. **Membina Kod C Standard:** Mengaplikasikan sintaks C moden (C11/C23) termasuk pembolehubah, pengendali (*operators*), kawalan aliran, dan tatasusunan (*arrays*).
-        3. **Reka Bentuk Modular & Penunjuk (*Pointers*):** Membangunkan fungsi modular, manipulasi alamat memori perkakasan, dan kawalan sistem automasi industri.
+        #### 🎯 Course Learning Outcomes (CLO):
+        1. **Analyse Engineering Problems:** Construct structured IPO charts, ANSI standard flowcharts, and clear pseudocode algorithms.
+        2. **Develop Standard C Code:** Apply modern C syntax (C11/C23) including variables, operators, selection statements, iteration loops, and array memory buffers.
+        3. **Modular Design & Pointers:** Implement modular functions, hardware address manipulation via pointers, and industrial automation firmware.
         """)
         
         st.markdown("""
-        #### 📋 Struktur Penilaian & Amali
-        - **Pentaksiran Berterusan (PB): 50%**
-          - Tugasan Teori, Ujian & Kuiz
-          - Laporan Amali & Pengesahan Kod (*Hanya amali yang ditetapkan oleh pensyarah adalah wajib — tidak melebihi 3 amali wajib*)
-        - **Penilaian Akhir (PA): 50%**
+        #### 📋 Assessment Structure & Practicals
+        - **Continuous Assessment (CA): 50%**
+          - Theory Assignments, Tests & Topic Quizzes
+          - Lab Practical Verification (*Only the practicals set by your lecturer are required — never imply more than three compulsory practicals*)
+        - **Final Examination (FE): 50%**
         """)
         
     with col2:
         st.markdown("""
         <div class="card-box">
-            <h4 style="color: #14304E; margin-top:0;">🚀 Panduan Memulakan</h4>
+            <h4 style="color: #14304E; margin-top:0;">🚀 Quick Start Guide</h4>
             <ol style="font-size: 0.9rem; line-height: 1.6; padding-left: 20px;">
-                <li>Daftar No. Matrik & Nama di menu sebelah kiri.</li>
-                <li>Ikuti pembelajaran mengikut urutan dari <strong>Topik 1.0 hingga Topik 6.0</strong>.</li>
-                <li>Tandakan kotak <strong>Tandakan Selesai</strong> bagi setiap seksyen yang dipelajari.</li>
-                <li>Uji ramalan output kod menggunakan widget interaktif.</li>
-                <li>Jawab <strong>Kuiz 5 Soalan</strong> di akhir setiap topik untuk merekodkan markah anda.</li>
+                <li>Register your Name and Registration No. in the sidebar.</li>
+                <li>Study each module sequentially from <strong>Topic 1.0 to Topic 6.0</strong>.</li>
+                <li>Check the <strong>Mark as Completed</strong> box for each completed section.</li>
+                <li>Test your code output predictions using the interactive widgets.</li>
+                <li>Submit the <strong>5-Question Quiz</strong> at the end of each topic to log your score.</li>
             </ol>
         </div>
         """, unsafe_allow_html=True)
         
         if st.session_state.student:
-            st.success(f"Status: Log Masuk sebagai **{st.session_state.student['name']}** ({st.session_state.student['student_class']})")
+            st.success(f"Status: Logged in as **{st.session_state.student['name']}** ({st.session_state.student['student_class']})")
         else:
-            st.warning("⚠️ Anda belum mendaftar. Sila daftar di menu sebelah kiri untuk menyimpan rekod kemajuan dan markah kuiz anda.")
+            st.warning("⚠️ You are not logged in. Register in the sidebar to permanently track your progress and quiz marks.")
 
-    st.markdown("### 🗺️ Peta Jujukan Pembelajaran Kursus")
+    st.markdown("### 🗺️ Curriculum Progression Roadmap")
     topic_cols = st.columns(3)
     for idx, (t_id, t_data) in enumerate(TOPICS.items()):
         with topic_cols[idx % 3]:
@@ -321,13 +321,13 @@ if selected_nav == "🏠 Pengenalan Kursus (Overview)":
 # ---------------------------------------------------------
 # Page 2 to 7: Topics 1 to 6
 # ---------------------------------------------------------
-elif selected_nav.startswith("📘 Topik"):
-    # Extract topic number from nav string (e.g. "📘 Topik 1.0: ...")
-    topic_num = int(selected_nav.split("Topik ")[1].split(".0")[0])
+elif selected_nav.startswith("📘 Topic"):
+    # Extract topic number from nav string (e.g. "📘 Topic 1.0: ...")
+    topic_num = int(selected_nav.split("Topic ")[1].split(".0")[0])
     topic_data = TOPICS[topic_num]
     
     render_header(topic_data['title'], f"{COURSE_INFO['code']} • {COURSE_INFO['institution']}")
-    st.info(f"🎯 **Objektif Pembelajaran:** {topic_data['summary']}")
+    st.info(f"🎯 **Learning Objective:** {topic_data['summary']}")
     
     # Student completion status for this topic
     completed_sections = set()
@@ -336,14 +336,14 @@ elif selected_nav.startswith("📘 Topik"):
         total_sec = len(topic_data['sections'])
         done_sec = len(completed_sections)
         prog_pct = int((done_sec / total_sec) * 100) if total_sec > 0 else 0
-        st.progress(prog_pct / 100, text=f"Kemajuan Topik {topic_num}: {done_sec}/{total_sec} Seksyen Selesai ({prog_pct}%)")
+        st.progress(prog_pct / 100, text=f"Topic {topic_num} Progress: {done_sec}/{total_sec} Sections Completed ({prog_pct}%)")
     else:
-        st.info("💡 **Peringatan:** Daftar atau log masuk di menu kiri supaya kemajuan dan jawapan kuiz anda direkodkan ke portal pensyarah.")
+        st.info("💡 **Note:** Register or log in via the sidebar to record your section progress and quiz scores into the lecturer gradebook.")
 
     st.markdown("---")
     
     # Render Subtopic Sections
-    st.markdown("### 📖 Kandungan Nota & Latihan Interaktif")
+    st.markdown("### 📖 Topic Notes & Hands-on Activities")
     
     for sec_idx, sec in enumerate(topic_data['sections']):
         is_done = sec['id'] in completed_sections
@@ -355,43 +355,43 @@ elif selected_nav.startswith("📘 Topik"):
             
             # Code snippet if present
             if sec.get("code"):
-                st.markdown(f"**💻 Contoh Kod C: {sec.get('code_title', 'Kod Sumber')}**")
+                st.markdown(f"**💻 C Source Code Example: {sec.get('code_title', 'Code Snippet')}**")
                 st.code(sec["code"], language="c")
                 
                 if sec.get("output"):
-                    with st.expander("🖥️ Paparan Output Sebenar", expanded=False):
+                    with st.expander("🖥️ Actual Program Output", expanded=False):
                         st.code(sec["output"])
             
             # Predict Output interactive widget
             if sec.get("predict_prompt"):
                 st.markdown("---")
-                st.markdown("##### 🧠 Uji Minda: Ramal Output Kod (*Predict Output*)")
+                st.markdown("##### 🧠 Mind Check: Predict the Output")
                 st.caption(sec["predict_prompt"])
                 
                 pred_key = f"pred_in_{topic_num}_{sec['id']}"
-                st.text_input("Taipkan ramalan output anda di sini:", key=pred_key, placeholder="Contoh: 10, atau Nilai X: 5")
+                st.text_input("Type your predicted output here:", key=pred_key, placeholder="e.g., 10, or Value: 5")
                 
-                with st.expander("🔍 Klik untuk Semak Jawapan & Huraian Output"):
-                    st.success(f"**Output Dijangka:**\n\n```\n{sec['predict_answer']}\n```")
+                with st.expander("🔍 Click to Check Expected Output & Explanation"):
+                    st.success(f"**Expected Output:**\n\n```\n{sec['predict_answer']}\n```")
             
             # Hands-on Task if present
             if sec.get("task"):
                 st.markdown(f"""
                 <div class="card-task">
-                    <strong style="color: #1E69AA;">🛠️ Tugasan Praktikal Pelajar:</strong><br>
+                    <strong style="color: #1E69AA;">🛠️ Hands-on Student Task:</strong><br>
                     {sec['task']}
                 </div>
                 """, unsafe_allow_html=True)
                 
                 if sec.get("hint"):
-                    with st.expander("💡 Petunjuk / Cadangan Penyelesaian"):
+                    with st.expander("💡 Hint / Solution Guide"):
                         st.info(sec["hint"])
             
             # Section Completion Checkbox
             st.markdown("---")
             chk_key = f"chk_sec_{topic_num}_{sec['id']}"
             checked = st.checkbox(
-                f"Tandakan Seksyen {sec['id']} sebagai Selesai",
+                f"Mark Section {sec['id']} as Completed",
                 value=is_done,
                 key=chk_key,
                 disabled=(st.session_state.student is None)
@@ -404,7 +404,7 @@ elif selected_nav.startswith("📘 Topik"):
 
     # Spotlight & Current Notes Cards
     st.markdown("---")
-    st.markdown("### 🔍 Nota Semasa & Sorotan Industri")
+    st.markdown("### 🔍 Current Notes & Industrial Spotlight")
     
     col_a, col_b = st.columns(2)
     with col_a:
@@ -433,7 +433,7 @@ elif selected_nav.startswith("📘 Topik"):
         sources_list_html = "".join([f"<li>{s}</li>" for s in topic_data['sources']])
         st.markdown(f"""
         <div class="card-sources">
-            <strong>📚 Sumber Rujukan Slaid Rasmi:</strong>
+            <strong>📚 Official Slide References:</strong>
             <ul style="margin: 6px 0 0 0; padding-left: 20px;">
                 {sources_list_html}
             </ul>
@@ -444,8 +444,8 @@ elif selected_nav.startswith("📘 Topik"):
     # Topic Quiz (5 Questions)
     # ---------------------------------------------------------
     st.markdown("---")
-    st.markdown(f"### 📝 Kuiz Pengukuhan Topik {topic_num} (5 Soalan)")
-    st.caption("Uji kefahaman anda terhadap topik ini. Setiap jawapan betul bernilai 1 markah.")
+    st.markdown(f"### 📝 Topic {topic_num} Knowledge Check Quiz (5 Questions)")
+    st.caption("Test your understanding. Each correct question is awarded 1 mark.")
 
     quiz_list = topic_data['quiz']
     user_answers = {}
@@ -453,9 +453,9 @@ elif selected_nav.startswith("📘 Topik"):
     # Form for Quiz
     with st.form(f"quiz_form_{topic_num}"):
         for q_idx, q_item in enumerate(quiz_list):
-            st.markdown(f"**Soalan {q_idx + 1}:** {q_item['q']}")
+            st.markdown(f"**Question {q_idx + 1}:** {q_item['q']}")
             user_answers[q_idx] = st.radio(
-                f"Pilihan Jawapan Soalan {q_idx + 1}:",
+                f"Answer Options for Question {q_idx + 1}:",
                 options=list(range(len(q_item['options']))),
                 format_func=lambda opt_i, opts=q_item['options']: opts[opt_i],
                 key=f"q_{topic_num}_{q_idx}",
@@ -463,7 +463,7 @@ elif selected_nav.startswith("📘 Topik"):
             )
             st.markdown("<br>", unsafe_allow_html=True)
             
-        submit_quiz = st.form_submit_button("Hantar Jawapan Kuiz", use_container_width=True)
+        submit_quiz = st.form_submit_button("Submit Quiz Answers", use_container_width=True)
 
     # Handle Submission
     if submit_quiz:
@@ -502,49 +502,49 @@ elif selected_nav.startswith("📘 Topik"):
         total = res['total']
         pct = round((score / total) * 100, 1)
         
-        st.markdown(f"#### 📊 Keputusan Kuiz Topik {topic_num}: {score} / {total} ({pct}%)")
+        st.markdown(f"#### 📊 Topic {topic_num} Quiz Results: {score} / {total} ({pct}%)")
         
         if score == total:
             st.balloons()
-            st.success(f"Tahniah! Markah cemerlang 100%! Semua {total} soalan dijawab dengan betul.")
+            st.success(f"Congratulations! Perfect 100% score! All {total} questions answered correctly.")
         elif score >= 3:
-            st.info(f"Bagus! Anda melepasi markah lulus dengan {score}/{total}.")
+            st.info(f"Good job! You passed with {score}/{total}.")
         else:
-            st.warning(f"Teruskan usaha! Anda mendapat {score}/{total}. Sila ulang kaji dan cuba semula.")
+            st.warning(f"Keep practicing! You scored {score}/{total}. Review the notes and try again.")
             
         if st.session_state.student:
-            st.caption("✅ Markah anda telah direkodkan ke dalam pangkalan data pensyarah.")
+            st.caption("✅ Your score has been officially recorded in the lecturer gradebook.")
         else:
-            st.warning("⚠️ Markah tidak direkodkan kerana anda belum mendaftar.")
+            st.warning("⚠️ Score not recorded because you are not logged in.")
             
         # Display answer explanations
-        with st.expander("🔍 Semak Jawapan Terperinci & Huraian", expanded=True):
+        with st.expander("🔍 Review Detailed Answers & Explanations", expanded=True):
             for i, item in enumerate(res['breakdown']):
                 if item['is_correct']:
-                    st.success(f"**Soalan {i+1}: Betul ✅**\n\nJawapan anda: {item['selected']}\n\n*Huraian:* {item['explanation']}")
+                    st.success(f"**Question {i+1}: Correct ✅**\n\nYour answer: {item['selected']}\n\n*Explanation:* {item['explanation']}")
                 else:
-                    st.error(f"**Soalan {i+1}: Kurang Tepat ❌**\n\nJawapan anda: {item['selected']}\n\n**Jawapan Sebenar:** {item['correct']}\n\n*Huraian:* {item['explanation']}")
+                    st.error(f"**Question {i+1}: Incorrect ❌**\n\nYour answer: {item['selected']}\n\n**Correct Answer:** {item['correct']}\n\n*Explanation:* {item['explanation']}")
 
 
 # ---------------------------------------------------------
 # Page 8: Glossary
 # ---------------------------------------------------------
-elif selected_nav == "📚 Glosari Kejuruteraan C":
+elif selected_nav == "📚 C Engineering Glossary":
     render_header(
-        "Glosari Istilah Kejuruteraan C",
-        "Rujukan Komprehensif Terminologi, Perkakasan & Konsep C Moden"
+        "C Engineering Terminology Glossary",
+        "Comprehensive Reference for Modern C, Hardware & Embedded Concepts"
     )
     
     # Search and Filter
     col1, col2 = st.columns([2, 1])
     with col1:
-        search_query = st.text_input("🔍 Cari istilah, perkataan atau definisi:", "").strip().lower()
+        search_query = st.text_input("🔍 Search terms, definitions, or keywords:", "").strip().lower()
     with col2:
-        categories = ["Semua"] + sorted(list(set(t["cat"] for t in GLOSSARY_TERMS)))
-        selected_cat = st.selectbox("Tapis mengikut Kategori:", categories)
+        categories = ["All"] + sorted(list(set(t["cat"] for t in GLOSSARY_TERMS)))
+        selected_cat = st.selectbox("Filter by Category:", categories)
         
     filtered_terms = GLOSSARY_TERMS
-    if selected_cat != "Semua":
+    if selected_cat != "All":
         filtered_terms = [t for t in filtered_terms if t["cat"] == selected_cat]
     if search_query:
         filtered_terms = [
@@ -552,7 +552,7 @@ elif selected_nav == "📚 Glosari Kejuruteraan C":
             if search_query in t["term"].lower() or search_query in t["def"].lower()
         ]
         
-    st.caption(f"Menunjukkan {len(filtered_terms)} daripada {len(GLOSSARY_TERMS)} istilah.")
+    st.caption(f"Showing {len(filtered_terms)} of {len(GLOSSARY_TERMS)} engineering terms.")
     st.markdown("---")
     
     # Display Glossary Cards
@@ -571,74 +571,74 @@ elif selected_nav == "📚 Glosari Kejuruteraan C":
 # ---------------------------------------------------------
 # Page 9: Lecturer Dashboard (Password-Protected)
 # ---------------------------------------------------------
-elif selected_nav == "📊 Dashboard Pensyarah":
+elif selected_nav == "📊 Lecturer Portal & Gradebook":
     render_header(
-        "Portal & Dashboard Pensyarah",
-        "Pemantauan Kemajuan & Rekod Prestasi Pelajar DJJ40352"
+        "Lecturer Portal & Gradebook",
+        "Student Progress Monitoring & Performance Analytics for DJJ40352"
     )
     
-    PIN_PENSYARAH = "pmm2027"
+    PIN_LECTURER = "pmm2027"
     
     if "lecturer_authenticated" not in st.session_state:
         st.session_state.lecturer_authenticated = False
         
     if not st.session_state.lecturer_authenticated:
         with st.form("form_lecturer_pin"):
-            st.markdown("#### 🔒 Pengesahan Akses Pensyarah")
-            st.write("Sila masukkan PIN Keselamatan untuk melihat dashboard dan memuat turun rekod markah pelajar.")
-            pin_input = st.text_input("PIN Pensyarah", type="password")
-            submit_pin = st.form_submit_button("Buka Portal Pensyarah", use_container_width=True)
+            st.markdown("#### 🔒 Lecturer Access Authentication")
+            st.write("Please enter the Security PIN to view the gradebook and download student performance records.")
+            pin_input = st.text_input("Lecturer PIN", type="password")
+            submit_pin = st.form_submit_button("Unlock Lecturer Portal", use_container_width=True)
             
             if submit_pin:
-                if pin_input == PIN_PENSYARAH:
+                if pin_input == PIN_LECTURER:
                     st.session_state.lecturer_authenticated = True
-                    st.success("Akses Dibenarkan!")
+                    st.success("Access Granted!")
                     st.rerun()
                 else:
-                    st.error("PIN tidak sah. Sila hubungi penyelaras kursus.")
+                    st.error("Invalid PIN. Please contact the course coordinator.")
                     
-            st.caption("*(PIN lalai sesi ini: `pmm2027`)*")
+            st.caption("*(Default session PIN: `pmm2027`)*")
             
     else:
         # Authenticated Lecturer View
-        st.sidebar.button("🔒 Kunci Semula Dashboard", on_click=lambda: st.session_state.update(lecturer_authenticated=False))
+        st.sidebar.button("🔒 Lock Lecturer Portal", on_click=lambda: st.session_state.update(lecturer_authenticated=False))
         
         # Fetch Gradebook DataFrame
         df_gradebook = db.get_lecturer_gradebook_df()
         
         # Summary Metrics
         total_students = len(df_gradebook)
-        total_sections_done = df_gradebook["Jumlah Seksyen Selesai"].sum() if total_students > 0 else 0
-        classes_list = sorted(list(df_gradebook["Kelas"].dropna().unique())) if total_students > 0 else []
+        total_sections_done = df_gradebook["Sections Completed"].sum() if total_students > 0 else 0
+        classes_list = sorted(list(df_gradebook["Class"].dropna().unique())) if total_students > 0 else []
         
         m_col1, m_col2, m_col3 = st.columns(3)
         with m_col1:
-            st.metric("Jumlah Pelajar Berdaftar", f"{total_students} Orang")
+            st.metric("Total Registered Students", f"{total_students}")
         with m_col2:
-            st.metric("Jumlah Seksyen Diselesaikan", f"{total_sections_done}")
+            st.metric("Total Sections Completed", f"{total_sections_done}")
         with m_col3:
-            st.metric("Bilangan Kelas Aktif", f"{len(classes_list)} Kelas")
+            st.metric("Active Classes", f"{len(classes_list)}")
             
         st.markdown("---")
         
         if total_students == 0:
-            st.info("ℹ️ Belum ada pelajar yang mendaftar. Kongsikan pautan aplikasi ini kepada pelajar anda untuk mula merekodkan kemajuan.")
+            st.info("ℹ️ No students have registered yet. Share the application link with your students to begin tracking progress.")
         else:
             # Filter by Class
             f_col1, f_col2 = st.columns([1, 2])
             with f_col1:
-                class_filter = st.selectbox("Tapis Mengikut Kelas:", ["Semua Kelas"] + classes_list)
+                class_filter = st.selectbox("Filter by Class:", ["All Classes"] + classes_list)
                 
             filtered_df = df_gradebook
-            if class_filter != "Semua Kelas":
-                filtered_df = df_gradebook[df_gradebook["Kelas"] == class_filter]
+            if class_filter != "All Classes":
+                filtered_df = df_gradebook[df_gradebook["Class"] == class_filter]
                 
-            st.markdown(f"##### Senarai Markah & Kemajuan Pelajar ({len(filtered_df)} Pelajar)")
+            st.markdown(f"##### Student Marks & Progress Table ({len(filtered_df)} Students)")
             st.dataframe(filtered_df, use_container_width=True, hide_index=True)
             
             # Export Options
-            st.markdown("#### 📥 Muat Turun Rekod Kemajuan (Excel / CSV)")
-            st.caption("Eksport data penuh untuk simpanan rekod fail kursus atau analisis markah.")
+            st.markdown("#### 📥 Download Gradebook (Excel / CSV)")
+            st.caption("Export full assessment records for course file audits or grading compilation.")
             
             d_col1, d_col2 = st.columns(2)
             
@@ -646,7 +646,7 @@ elif selected_nav == "📊 Dashboard Pensyarah":
             csv_data = filtered_df.to_csv(index=False).encode('utf-8')
             with d_col1:
                 st.download_button(
-                    label="📄 Muat Turun Format CSV",
+                    label="📄 Download CSV Format",
                     data=csv_data,
                     file_name=f"DJJ40352_Gradebook_{class_filter.replace(' ', '_')}.csv",
                     mime="text/csv",
@@ -656,12 +656,12 @@ elif selected_nav == "📊 Dashboard Pensyarah":
             # Excel Download
             excel_buffer = io.BytesIO()
             with pd.ExcelWriter(excel_buffer, engine='openpyxl') as writer:
-                filtered_df.to_excel(writer, index=False, sheet_name='Prestasi_Pelajar')
+                filtered_df.to_excel(writer, index=False, sheet_name='Student_Performance')
             excel_data = excel_buffer.getvalue()
             
             with d_col2:
                 st.download_button(
-                    label="📊 Muat Turun Format Excel (.xlsx)",
+                    label="📊 Download Excel Format (.xlsx)",
                     data=excel_data,
                     file_name=f"DJJ40352_Gradebook_{class_filter.replace(' ', '_')}.xlsx",
                     mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

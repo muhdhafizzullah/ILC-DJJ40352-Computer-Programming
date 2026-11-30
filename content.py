@@ -1,5 +1,5 @@
 # Course Content Data for DJJ40352 C Programming
-# Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal
+# Politeknik Merlimau Melaka • Department of Mechanical Engineering
 # Document Version: PMM/DJJ40352/JMHZ/V2027-E1
 # All content, code, expected outputs, tasks, and quizzes strictly extracted from teaching decks Topics 1–6.
 
@@ -7,7 +7,7 @@ COURSE_INFO = {
     "code": "DJJ40352",
     "name": "C Programming",
     "institution": "Politeknik Merlimau Melaka",
-    "department": "Jabatan Kejuruteraan Mekanikal (JKM)",
+    "department": "Department of Mechanical Engineering (JKM)",
     "version": "PMM/DJJ40352/JMHZ/V2027-E1",
     "compiler_url": "https://www.onlinegdb.com/online_c_compiler"
 }
@@ -16,183 +16,183 @@ TOPICS = {
     1: {
         "id": 1,
         "title": "Topic 1.0: Introduction to Programming Concepts",
-        "badge": "Topik 1.0 (Asas)",
-        "summary": "Membina asas penyelesaian masalah kejuruteraan kepada kod program C yang berfungsi. Merangkumi analisis masalah, reka bentuk algoritma, carta IPO, carta alir standard, pseudokod, pembolehubah, jenis data asas, dan keutamaan operator.",
+        "badge": "Topic 1.0 (Fundamentals)",
+        "summary": "From an engineering problem to a working C program. Covers problem analysis, algorithm design, IPO charts, ANSI standard flowcharts, pseudocode, variables, basic data types, and operator precedence.",
         "sections": [
             {
                 "id": "1.1",
                 "title": "1.1 Programming Concepts & Terminology",
                 "content": """
-### 1.1 Aliran Kerja Pengaturcaraan (*The Programming Workflow*)
-Sebelum menulis sebarang baris kod C, jurutera mesti melalui tiga fasa berstruktur:
-1. **Analisis Masalah (*Analyse the Problem*):** Kenal pasti apa yang diketahui (**Input**), formula yang perlu dikira (**Process**), dan keputusan yang diperlukan (**Output**).
-2. **Reka Bentuk Algoritma (*Design the Algorithm*):** Susun penyelesaian menggunakan Carta IPO, pseudokod, atau carta alir sebelum membuka compiler.
-3. **Pengekodan & Pengesahan (*Code & Verify*):** Terjemahkan reka bentuk kepada sintaks C, kompil kod, uji dengan pelbagai set data (*test vectors*), dan baiki ralat (*debug*).
+### 1.1 The Programming Workflow
+Before writing code in an editor, engineers follow a systematic three-stage workflow:
+1. **Analyse the Problem:** Identify what is known (**Input**), what must be calculated (**Process**), and what result is required (**Output**).
+2. **Design the Algorithm:** Organise the solution using IPO charts, pseudocode, or flowcharts before opening a compiler.
+3. **Code & Verify:** Translate the design into C syntax, compile it, test with representative test vectors, and debug errors.
 
-> **Konsep Kunci (Slide 8):** Komputer memproses arahan secara **harfiah (*verbatim*)**; ia tidak mengagak atau memahami apa yang 'diniatkan' oleh pengaturcara. Bahasa C ialah bahasa peringkat tinggi (*high-level*) yang memberikan keseimbangan antara kebolehbacaan manusia dan kawalan terus ke atas memori dan perkakasan.
+> **Key Concept (Slide 8):** A computer executes instructions **verbatim**; it does not infer what the programmer intended. C is a high-level language that balances human readability with low-level control over memory addresses and hardware registers.
                 """,
-                "code_title": "Program C Lengkap Pertama (Slide 16)",
+                "code_title": "First Complete C Program (Slide 16)",
                 "code": """#include <stdio.h>
-// Menyediakan pengisytiharan fungsi printf()
+// Provides the printf() function declaration
 
 int main(void)
-// Titik permulaan pelaksanaan program
+// Program execution begins in main
 {
     int a = 2, b = 3;
-    // Isytihar dan berikan nilai awal kepada dua pembolehubah integer
+    // Declare and initialise two integer variables
 
     int result = a + b;
-    // Jumlahkan nilai dan simpan ke dalam pembolehubah result
+    // Add the values and store in result
 
     printf("%d\\n", result);
-    // Paparkan keputusan diikuti baris baharu
+    // Display the result followed by a new line
 
     return 0;
-    // Laporkan pelaksanaan berjaya (kod 0) kepada sistem operasi
+    // Report successful completion (exit code 0) to operating system
 }""",
                 "output": "5",
-                "predict_prompt": "Activity 0 (Slide 8): Tanpa menjalankan program pada komputer, apakah paparan output kod berikut?\nprintf(\"C is fun!\\n\");",
-                "predict_answer": "C is fun!\n\n(Huraian Pensyarah: printf mencetak teks di dalam tanda petik dua secara tepat, dan '\\n' mengalihkan kursor ke baris baharu.)"
+                "predict_prompt": "Activity 0 (Slide 8): Without running a program, predict what the following code displays:\nprintf(\"C is fun!\\n\");",
+                "predict_answer": "C is fun!\n\n(Lecturer Note: printf prints text inside double quotes verbatim, and '\\n' moves the cursor to a new line.)"
             },
             {
                 "id": "1.2",
                 "title": "1.2 Problem Solving & Design Tools",
                 "content": """
-### 1.2 Alat Reka Bentuk Algoritma
-Sebelum menulis kod, jurutera menggunakan 3 alat reka bentuk standard:
-* **Carta IPO (Input-Process-Output):** Memisahkan data masukan, formula pengiraan, dan hasil keluaran dalam bentuk jadual yang jelas.
-* **Pseudokod (*Pseudocode*):** Langkah-langkah penyelesaian logik menggunakan bahasa harian yang ringkas dan tersusun.
-* **Carta Alir (*Flowchart*):** Gambar rajah grafik yang menggunakan simbol geometri piawai ANSI:
-  * **Bujur / Oval (*Terminal*):** MULA (*START*) atau TAMAT (*STOP*).
-  * **Segi Empat Selari / Parallelogram (*Input/Output*):** Operasi membaca input atau memaparkan output.
-  * **Segi Empat Tepat / Rectangle (*Process*):** Pengiraan matematik dan penetapan nilai pembolehubah.
-  * **Berlian / Diamond (*Decision*):** Pencabangan bersyarat (Benar / Palsu).
+### 1.2 Algorithm Design Tools
+Before coding, engineers use 3 standardized design tools:
+* **IPO Chart (Input-Process-Output):** A structured table dividing a problem into incoming data, processing calculations, and output results.
+* **Pseudocode:** Plain-English, step-by-step logic organized sequentially.
+* **Flowchart:** A visual diagram representing algorithm flow using standardized ANSI geometric symbols:
+  * **Oval (Terminal):** START or STOP.
+  * **Parallelogram (Input/Output):** Reading sensor inputs or displaying outputs.
+  * **Rectangle (Process):** Calculations, math formulas, and data assignments.
+  * **Diamond (Decision):** Conditional branching (True / False evaluations).
                 """,
-                "task": "Aktiviti 1 (Slide 31): Reka Bentuk Sebelum Mengkod.\nSensor makmal membaca suhu dalam Celsius (°C). Tuliskan langkah penukaran ke Fahrenheit (°F) menggunakan formula: F = (C * 9/5) + 32.",
-                "hint": "Gunakan floating-point 9.0 / 5.0 dalam formula C untuk mengelakkan pemotongan nombor bulat (integer truncation). Uji nilai: 0 °C -> 32 °F; 100 °C -> 212 °F."
+                "task": "Activity 1 (Slide 31): Design It Before Coding.\nA laboratory temperature sensor reads Celsius (°C). Design the conversion logic to Fahrenheit (°F) using the formula: F = (C * 9/5) + 32.",
+                "hint": "Use floating-point 9.0 / 5.0 in C to avoid integer truncation. Test values: 0 °C -> 32 °F; 100 °C -> 212 °F."
             },
             {
                 "id": "1.3",
                 "title": "1.3 Constants, Variables & Identifiers",
                 "content": """
-### 1.3 Pembolehubah, Pemalar & Peraturan Penamaan
-* **Pembolehubah (*Variable*):** Lokasi memori bernama yang nilainya boleh berubah sepanjang pelaksanaan program.
-* **Pemalar (*Constant*):** Nilai tetap yang diisytiharkan menggunakan kata kunci `const` (atau C23 `constexpr`) yang tidak boleh diubah nilainya selepas ditetapkan.
+### 1.3 Variables, Constants & Naming Rules
+* **Variable:** A named memory location whose value can change during program execution.
+* **Constant:** A fixed value declared with the `const` keyword (or C23 `constexpr`) whose value cannot be altered after initialization.
 
-#### Peraturan Menamakan Pengecam C (*Identifier Rules - Slide 39*):
-1. Mesti bermula dengan **huruf** (a–z, A–Z) atau **garis bawah (*underscore* `_`)**.
-2. **TIDAK BOLEH** bermula dengan nombor digit (contoh: `2ndValue` adalah **TIDAK SAH**).
-3. **TIDAK BOLEH** mengandungi ruang kosong (*space*) atau tanda sempang (*hyphen*) (contoh: `room-temp` adalah **TIDAK SAH**).
-4. **TIDAK BOLEH** menggunakan kata kunci terpelihara C (contoh: `float`, `int`, `return`).
-5. C adalah **sensitif huruf besar/kecil (*case-sensitive*)**: `RoomTemp`, `roomTemp`, dan `roomtemp` adalah tiga pengecam yang berbeza.
+#### C Identifier Naming Rules (Slide 39):
+1. Must begin with a **letter** (a–z, A–Z) or an **underscore (`_`)**.
+2. **CANNOT** begin with a digit (e.g., `2ndValue` is **INVALID**).
+3. **CANNOT** contain spaces or hyphens (e.g., `room-temp` is **INVALID**).
+4. **CANNOT** be a reserved C keyword (e.g., `float`, `int`, `return`).
+5. C is **case-sensitive**: `RoomTemp`, `roomTemp`, and `roomtemp` are three completely distinct identifiers.
                 """
             },
             {
                 "id": "1.4",
                 "title": "1.4 Data Types in C",
                 "content": """
-### 1.4 Jenis Data Asas C
-Bahasa C memperuntukkan jumlah bait memori yang tepat berdasarkan jenis data:
-* **`int` (Penentu format `%d`):** Nombor bulat tanpa perpuluhan (2 atau 4 bait). Contoh: Pembilang gelung, bilangan gigi gear, bacaan RPM.
-* **`float` (Penentu format `%f`):** Nombor perpuluhan ketepatan tunggal (*single-precision*, 4 bait, 6–7 digit tepat). Contoh: Bacaan voltan penderia.
-* **`double` (Penentu format `%lf`):** Nombor perpuluhan ketepatan berganda (*double-precision*, 8 bait, 15–17 digit tepat). Contoh: Pengiraan kejuruteraan berketepatan tinggi.
-* **`char` (Penentu format `%c`):** Aksara ASCII tunggal (1 bait). Contoh: Huruf gred `'A'`, status pensuisan `'Y'`.
+### 1.4 Fundamental C Data Types
+C allocates exact bytes in memory based on the declared data type:
+* **`int` (Format specifier `%d`):** Whole numbers without decimals (2 or 4 bytes). Examples: Loop counters, gear teeth, RPM readings.
+* **`float` (Format specifier `%f`):** Single-precision decimal numbers (4 bytes, 6–7 significant digits). Example: Sensor voltage readings.
+* **`double` (Format specifier `%lf`):** Double-precision floating-point numbers (8 bytes, 15–17 significant digits). Example: High-precision engineering calculations.
+* **`char` (Format specifier `%c`):** Single ASCII character (1 byte). Example: Status flags `'Y'`, grade letter `'A'`.
                 """
             },
             {
                 "id": "1.5",
                 "title": "1.5 Operators & Expressions",
                 "content": """
-### 1.5 Pengendali (*Operators*) & Keutamaan (*Precedence*)
-1. **Pengendali Aritmetik:** `+` (tambah), `-` (tolak), `*` (darab), `/` (bahagi), `%` (modulus / baki pembahagian nombor bulat).
-2. **Pengendali Hubungan (*Relational*):** `==` (sama dengan), `!=` (tidak sama), `>`, `<`, `>=`, `<=`.
-3. **Pengendali Logik:** `&&` (DAN / AND), `||` (ATAU / OR), `!` (BUKAN / NOT).
+### 1.5 Operators & Operator Precedence
+1. **Arithmetic Operators:** `+` (add), `-` (subtract), `*` (multiply), `/` (divide), `%` (modulus / integer remainder).
+2. **Relational Operators:** `==` (equal to), `!=` (not equal), `>`, `<`, `>=`, `<=`.
+3. **Logical Operators:** `&&` (logical AND), `||` (logical OR), `!` (logical NOT).
 
-#### Keutamaan Pengendali (Slide 55):
-Pendaraban dan pembahagian sentiasa dinilai **sebelum** penambahan dan penolakan:
-* `int x = 2 + 3 * 4;` -> Menghasilkan `x = 14` (kerana `3 * 4 = 12`, kemudian `2 + 12 = 14`).
-* `int y = (2 + 3) * 4;` -> Menghasilkan `y = 20` (kurungan dinilai dahulu).
+#### Operator Precedence (Slide 55):
+Multiplication and division precede addition and subtraction:
+* `int x = 2 + 3 * 4;` -> Results in `x = 14` (since `3 * 4 = 12`, then `2 + 12 = 14`).
+* `int y = (2 + 3) * 4;` -> Results in `y = 20` (parentheses evaluate first).
                 """,
-                "code_title": "Contoh Pengiraan Tenaga Elektrik (Slide 53)",
+                "code_title": "Electrical Energy Calculation Example (Slide 53)",
                 "code": """#include <stdio.h>
 
 int main(void)
 {
-    double power = 1000.0;    // Kuasa dalam Watt
-    double time = 2.0;         // Masa dalam jam
-    double energy = power * time; // Tenaga dalam Watt-jam (Wh)
+    double power = 1000.0;    // Power in Watts
+    double time = 2.0;         // Time in hours
+    double energy = power * time; // Energy in Watt-hours (Wh)
 
-    printf("Tenaga Elektrik = %.2f Wh\\n", energy);
+    printf("Electrical Energy = %.2f Wh\\n", energy);
     return 0;
 }""",
-                "output": "Tenaga Elektrik = 2000.00 Wh",
-                "task": "Aktiviti 2 (Slide 64): Lengkapkan atur cara penukaran suhu Celsius ke Fahrenheit menggunakan scanf() dan printf(). Uji nilai 0, 25, dan 100 °C.",
-                "hint": "Pastikan anda menggunakan operator alamat (&) dalam scanf(\"%f\", &celsius)."
+                "output": "Electrical Energy = 2000.00 Wh",
+                "task": "Activity 2 (Slide 64): Complete the temperature conversion program using scanf() and printf(). Test inputs 0, 25, and 100 °C.",
+                "hint": "Remember that scanf(\"%f\", &celsius) requires the address-of operator &."
             }
         ],
         "current_notes": [
             {
-                "title": "Garis Masa Piawaian C: Di Mana C23 Berada (Slide 76)",
-                "body": "Piawaian ISO/IEC 9899:2024 (C23) memperkenalkan bool, true, false, nullptr, constexpr, dan nombor perduaan 0b secara terbina. GCC 15 (April 2025) telah menetapkan -std=gnu23 sebagai dialek lalai. Semua modul ini menggunakan piawaian standard ISO C."
+                "title": "C Standards Timeline: Where C23 Fits (Slide 76)",
+                "body": "C23 (ISO/IEC 9899:2024) introduces bool, true, false, nullptr, constexpr, and 0b binary literals natively. GCC 15 (April 2025) set -std=gnu23 as its default dialect. All course modules adhere to standard ISO C."
             },
             {
-                "title": "Keselamatan Memori & Kaji Selidik AI 2025 (Slide 77 & 79)",
-                "body": "Indeks TIOBE meletakkan C di tangga #2 dunia (2026). Agensi keselamatan CISA/NSA menggesa amalan pengekodan selamat kerana C tidak memeriksa had memori secara automatik; industri menggunakan piawaian MISRA C:2025. Kaji selidik Stack Overflow 2025 mendapati 84% pembangun menggunakan alatan AI tetapi 46% tidak mempercayai ketepatan kod AI tanpa semakan manual."
+                "title": "Memory Safety & AI Coding Survey 2025 (Slide 77 & 79)",
+                "body": "TIOBE ranks C #2 globally in 2026. CISA/NSA guidance urges memory safety; safety-critical industries enforce MISRA C:2025. Stack Overflow 2025 survey: 84% use AI tools, but 46% do not trust accuracy. Always verify code with IPO charts and test vectors."
             }
         ],
         "spotlight": {
-            "title": "Embedded C dalam Industri Pembuatan & Semikonduktor Malaysia (Slide 78)",
-            "body": "Pelan Induk Perindustrian Baharu (NIMP 2030) menyasarkan 3,000 kilang pintar menjelang 2030. Strategi Semikonduktor Kebangsaan (NSS, dilancarkan Mei 2024) membangunkan 110 syarikat reka bentuk teknologi tempatan bernilai tinggi. Bahasa C kekal sebagai bahasa pengaturcaraan teras perisian tegar (firmware) mikropengawal industri.",
+            "title": "Embedded C in Malaysian Manufacturing & Semiconductors (Slide 78)",
+            "body": "The New Industrial Master Plan (NIMP 2030) targets 3,000 smart factories by 2030. The National Semiconductor Strategy (NSS, May 2024) develops 110 high-value local tech firms. Embedded C remains the core language for industrial firmware and sensors.",
             "board_specific": False
         },
         "sources": [
             "gcc.gnu.org/gcc-15/porting_to.html • C23 Standard & GCC 15",
-            "TIOBE Index (Mei 2026 Global Ranking)",
-            "CISA / NSA Joint Guidance: Memory Safe Languages (Jun 2025)",
-            "MISRA C:2025 Guidelines (Mac 2025)",
-            "MIDA National Semiconductor Strategy (NSS, Jun 2024)",
+            "TIOBE Index (May 2026 Global Ranking)",
+            "CISA / NSA Joint Guidance: Memory Safe Languages (June 2025)",
+            "MISRA C:2025 Guidelines (March 2025)",
+            "MIDA National Semiconductor Strategy (NSS, June 2024)",
             "Stack Overflow 2025 Developer Survey (~49,000 respondents)"
         ],
         "quiz": [
             {
-                "q": "Berdasarkan Slaid 2 dan Slaid 50, apakah definisi dan peranan utama algoritma dalam pengaturcaraan?",
+                "q": "Based on Slide 2 and Slide 50, what is the definition and primary role of an algorithm in programming?",
                 "options": [
-                    "Satu set peraturan sintaks C yang dihafal oleh pengaturcara.",
-                    "Satu jujukan langkah logik yang disusun teratur untuk menyelesaikan masalah sebelum menulis kod.",
-                    "Kod mesin binari yang disimpan di dalam memori mikropengawal.",
-                    "Alat diagnostik perkakasan untuk menguji litar elektronik."
+                    "A collection of C syntax rules memorised by the programmer.",
+                    "A step-by-step sequence of instructions designed to solve a problem before coding.",
+                    "The compiled machine code binary stored on a microcontroller.",
+                    "A hardware diagnostic tool used to test electrical wiring."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 2 & 50 menyatakan algoritma ialah reka bentuk penyelesaian yang tersusun (melalui IPO, pseudokod atau carta alir) sebelum memulakan fasa pengekodan."
+                "explanation": "Slide 2 & 50 state that an algorithm is an organized solution design (via IPO, pseudocode, or flowchart) that plans how to solve the problem before writing code."
             },
             {
-                "q": "Apakah output tepat bagi arahan: printf(\"%d\", 9 / 4); (Slaid 50 Exit Ticket)?",
+                "q": "What is the exact output of: printf(\"%d\", 9 / 4); (Slide 50 Exit Ticket)?",
                 "options": ["2.25", "2", "2.0", "1"],
                 "answer": 1,
-                "explanation": "Dalam C, pembahagian dua integer menghasilkan pembahagian nombor bulat di mana bahagian pecahan dibuang (truncated), menghasilkan nilai 2."
+                "explanation": "In C, dividing two integers performs integer division, which truncates the fractional part, resulting in 2."
             },
             {
-                "q": "Antara nama pengecam (*identifier*) berikut, yang manakah TIDAK SAH dalam C mengikut Slaid 39?",
+                "q": "Which of the following identifier names is INVALID in C according to Slide 39?",
                 "options": ["student_mark", "_sensor", "2ndValue", "roomTemp"],
                 "answer": 2,
-                "explanation": "Pengecam C tidak boleh bermula dengan digit nombor. '2ndValue' tidak sah kerana bermula dengan nombor 2."
+                "explanation": "C identifiers cannot begin with a digit. '2ndValue' is invalid because it begins with '2'."
             },
             {
-                "q": "Menurut Slaid 55, apakah hasil penilaian ungkapan berikut: int x = 2 + 3 * 4;?",
+                "q": "According to Slide 55, what is the evaluated result of the expression: int x = 2 + 3 * 4;?",
                 "options": ["20", "14", "24", "10"],
                 "answer": 1,
-                "explanation": "Mengikut keutamaan operator, operasi darab (3 * 4 = 12) dilakukan terlebih dahulu sebelum operasi tambah (2 + 12 = 14)."
+                "explanation": "Due to operator precedence, multiplication (3 * 4 = 12) is evaluated before addition (2 + 12 = 14)."
             },
             {
-                "q": "Apakah yang diukur oleh indeks TIOBE mengikut Nota Semasa Slaid 77?",
+                "q": "What does the TIOBE index measure according to Current Note Slide 77?",
                 "options": [
-                    "Kadar kelajuan pelaksanaan kod bahasa C berbanding bahasa lain.",
-                    "Kekerapan carian enjin carian global bagi mengukur keterlihatan dan populariti bahasa pengaturcaraan.",
-                    "Jumlah baris kod yang ditulis dalam projek aeroangkasa.",
-                    "Bilangan mikropengawal yang dijual di pasaran dunia."
+                    "The execution speed benchmark of C versus other languages.",
+                    "Search-engine results indicating language visibility, not the volume or quality of code in use.",
+                    "The number of lines of code written in aerospace projects.",
+                    "The total number of microcontrollers sold globally."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 77 menyatakan: Indeks TIOBE mengira hasil enjin carian yang menunjukkan tahap populariti dan keterlihatan sesebuah bahasa pengaturcaraan."
+                "explanation": "Slide 77 highlights: 'TIOBE counts search-engine results. It shows visibility, not code quality or the amount of code in use.'"
             }
         ]
     },
@@ -200,57 +200,57 @@ int main(void)
     2: {
         "id": 2,
         "title": "Topic 2.0: C Fundamentals & I/O Pipeline",
-        "badge": "Topik 2.0 (Asas)",
-        "summary": "Membongkar struktur lengkap program C, direktif pra-pemproses #include, fungsi main(), mekanik input/output terformat (printf dan scanf), keselamatan penimbal string (pemansuhan gets() vs kewajipan fgets()), dan pengiraan mekanikal kejuruteraan.",
+        "badge": "Topic 2.0 (Fundamentals)",
+        "summary": "Anatomy of a C program, #include preprocessor directives, main() function, formatted I/O mechanics (printf and scanf), buffer safety (removal of gets() vs mandatory fgets()), and mechanical engineering cutting speed calculations.",
         "sections": [
             {
                 "id": "2.1",
                 "title": "2.1 Structure of a C Program",
                 "content": """
-### 2.1 Struktur Asas Program C
-Setiap fail kod sumber C (`.c`) mengandungi blok binaan asas berikut:
-1. **Arahan Pra-pemproses (*Preprocessor Directive*):** Bermula dengan `#` (contoh: `#include <stdio.h>`). Ia memuatkan fail pengepala (*header file*) sebelum kompilasi bermula dan **tidak** diakhiri dengan semikolon (`;`).
-2. **Fungsi Utama `main()`:** Pintu masuk pelaksanaan program (`int main(void)`).
-3. **Blok Tubuh Fungsi `{ ... }`:** Mengandungi pengisytiharan pembolehubah dan penyataan arahan yang diakhiri dengan semikolon (`;`).
-4. **Penyataan Pulangan `return 0;`:** Menghantar isyarat kod status 0 kepada sistem operasi bahawa program telah tamat dengan jayanya.
-5. **Komen Program:** Memberikan dokumentasi: `//` untuk komen sebaris, dan `/* ... */` untuk komen pelbagai baris.
+### 2.1 Fundamental Structure of a C Program
+Every C source file (`.c`) contains the following structural building blocks:
+1. **Preprocessor Directive:** Begins with `#` (e.g., `#include <stdio.h>`). It includes the standard header declarations before compilation and does **not** end with a semicolon (`;`).
+2. **Main Function `main()`:** The execution entry point (`int main(void)`).
+3. **Function Body `{ ... }`:** Contains variable declarations and executable statements, each terminated with a semicolon (`;`).
+4. **Return Statement `return 0;`:** Returns exit status code 0 to the host operating system indicating successful termination.
+5. **Comments:** Internal documentation: `//` for single-line comments, and `/* ... */` for multi-line comment blocks.
                 """,
-                "code_title": "Program C Minimum Lengkap (Slide 9 & 10)",
+                "code_title": "Minimal Complete C Program (Slide 9 & 10)",
                 "code": """#include <stdio.h>
 
 int main(void)
 {
-    printf("Selamat Datang ke DJJ40352\\n");
+    printf("Welcome to DJJ40352\\n");
     return 0;
 }""",
-                "output": "Selamat Datang ke DJJ40352",
-                "predict_prompt": "Activity (Slide 12): Apakah yang berlaku jika arahan #include <stdio.h> diakhiri dengan tanda semikolon (;)?",
-                "predict_answer": "Ralat kompilasi atau amaran akan berlaku kerana direktif pra-pemproses tidak menggunakan tanda semikolon."
+                "output": "Welcome to DJJ40352",
+                "predict_prompt": "Activity (Slide 12): What happens if the preprocessor line #include <stdio.h> is terminated with a semicolon (;)?",
+                "predict_answer": "A compiler error or warning will occur because preprocessor directives do not use semicolons."
             },
             {
                 "id": "2.2",
                 "title": "2.2 Compilation Pipeline",
                 "content": """
-### 2.2 Saluran Kompilasi C (*The Compilation Pipeline - Slide 16*)
-Pengkompil C (seperti GCC) menukar kod teks kepada fail binari melalui 4 peringkat:
-1. **Pra-pemproses (*Preprocessor*):** Menghapuskan komen, mengembangkan fail `#include`, dan menggantikan makro `#define`. Menghasilkan fail teks `.i`.
-2. **Pengkompil (*Compiler*):** Menterjemahkan kod C kepada arahan bahasa himpunan (*Assembly code*). Menghasilkan fail `.s`.
-3. **Penghimpun (*Assembler*):** Menukar bahasa himpunan kepada kod objek binari mesin (*machine code*). Menghasilkan fail `.o`.
-4. **Penyambung (*Linker*):** Menggabungkan fail objek dengan pustaka sistem C (seperti libc) untuk menghasilkan fail binari akhir yang boleh dieksekusi (`.exe` pada Windows atau ELF pada Linux).
+### 2.2 The Compilation Pipeline (Slide 16)
+The C compiler (such as GCC) transforms source text into machine code through 4 distinct stages:
+1. **Preprocessor:** Strips comments, expands `#include` header files, and replaces `#define` macros. Produces an intermediate `.i` file.
+2. **Compiler:** Translates preprocessed C into architecture-specific Assembly code. Produces a `.s` file.
+3. **Assembler:** Converts assembly code into binary machine code object files. Produces a `.o` file.
+4. **Linker:** Resolves external references and bundles object files with standard C runtime libraries (e.g., libc) into a final executable binary (`.exe` on Windows or ELF on Linux).
                 """
             },
             {
                 "id": "2.3",
                 "title": "2.3 Input and Output (I/O)",
                 "content": """
-### 2.3 Operasi Input dan Output Terformat
-* **`printf()`:** Memaparkan data terformat ke skrin monitor.
-* **`puts()`:** Memaparkan rentetan teks biasa diikuti baris baharu secara automatik (tidak boleh format angka).
-* **`scanf()`:** Membaca input dari papan kekunci.
+### 2.3 Formatted Input and Output Operations
+* **`printf()`:** Displays formatted data to standard output (screen).
+* **`puts()`:** Prints plain text strings with an automatic trailing newline (cannot format numbers).
+* **`scanf()`:** Reads formatted input from standard input (keyboard).
 
-> **Peraturan Kritikal (Slide 72):** Untuk membaca pembolehubah primitif (`int`, `float`, `double`), anda **WAJIB** meletakkan operator alamat `&` sebelum nama pembolehubah (contoh: `scanf("%d", &rpm);`). Operator `&` memberikan alamat memori sebenar supaya `scanf` boleh menulis nilai terus ke dalam RAM.
+> **Critical Rule (Slide 72):** When reading primitive numeric variables (`int`, `float`, `double`), you **MUST** precede the variable name with the address-of operator `&` (e.g., `scanf("%d", &rpm);`). The `&` operator passes the exact RAM memory address so `scanf` can store the input directly.
                 """,
-                "code_title": "Program Pengiraan Sisihan Dimensi (Slide 59)",
+                "code_title": "Dimensional Deviation Program (Slide 59)",
                 "code": """#include <stdio.h>
 
 int main(void)
@@ -258,74 +258,74 @@ int main(void)
     double nominal = 50.00;
     double actual;
 
-    printf("Masukkan dimensi sebenar (mm): ");
+    printf("Enter measured dimension (mm): ");
     scanf("%lf", &actual);
 
     double deviation = actual - nominal;
-    printf("Nominal: %.2f mm | Sebenar: %.2f mm\\n", nominal, actual);
-    printf("Sisihan Dimensi: %+.2f mm\\n", deviation);
+    printf("Nominal: %.2f mm | Measured: %.2f mm\\n", nominal, actual);
+    printf("Dimensional Deviation: %+.2f mm\\n", deviation);
 
     return 0;
 }""",
-                "output": "Masukkan dimensi sebenar (mm): 50.05\nNominal: 50.00 mm | Sebenar: 50.05 mm\nSisihan Dimensi: +0.05 mm",
-                "task": "Aktiviti Pembuatan: Tuliskan kod untuk membaca nilai diameter aci nominal dan sebenar, kemudian hitung nilai sisihan (deviation) dalam unit mm.",
-                "hint": "Gunakan penentu format %lf untuk double dan cetak tanda +/- menggunakan %+ .2f."
+                "output": "Enter measured dimension (mm): 50.05\nNominal: 50.00 mm | Measured: 50.05 mm\nDimensional Deviation: +0.05 mm",
+                "task": "Manufacturing Task: Write a program to read nominal and actual shaft diameters, then calculate the dimensional deviation in mm.",
+                "hint": "Use format specifier %lf for double and display signs using %+ .2f."
             },
             {
                 "id": "2.4",
                 "title": "2.4 String I/O: gets() vs fgets()",
                 "content": """
-### 2.4 Keselamatan Input Rentetan: gets() vs fgets() (Slide 74)
-* **`gets()` (BAHAYA & TELAH DIMANSUHKAN):** Fungsi lama yang membaca teks tanpa memeriksa saiz penimbal (*buffer size*). Jika pengguna menaip teks melebihi had susunan memori, ia menimpa memori bersebelahan (*buffer overflow attack*). Piawaian **C11 telah memansuhkan `gets()` sepenuhnya** daripada perpustakaan standard ISO C.
-* **`fgets()` (STANDARD MODEN SELAMAT):** Memeriksa had saiz penimbal secara ketat:
+### 2.4 String Input Safety: gets() vs fgets() (Slide 74)
+* **`gets()` (DANGEROUS & OBSOLETE):** A legacy C function that read input lines without checking buffer boundaries. Excessive input characters overflowed into adjacent memory locations (**buffer overflow**). **The ISO C11 standard officially removed `gets()` entirely** from the C standard library.
+* **`fgets()` (MODERN SECURE STANDARD):** Enforces strict buffer size limits:
   ```c
-  char nama[50];
-  fgets(nama, sizeof(nama), stdin);
+  char name[50];
+  fgets(name, sizeof(name), stdin);
   ```
-  `fgets()` memastikan tidak lebih daripada 49 aksara dibaca ke dalam memori, menjamin keselamatan sistem daripada limpahan memori.
+  `fgets()` guarantees that no more than 49 characters are read into memory, preventing memory corruption vulnerabilities.
                 """
             },
             {
                 "id": "2.5",
                 "title": "2.5 Engineering Utilities: Cutting Speed",
                 "content": """
-### 2.5 Utiliti Kejuruteraan Mekanikal: Kelajuan Memotong (Slide 69)
-Dalam proses pemesinan mesin larik (*lathe machining*), formula mengira kelajuan pemotongan ialah:
+### 2.5 Mechanical Engineering Utility: Cutting Speed (Slide 69)
+In lathe machining and CNC operations, the cutting speed formula is:
 $$V_c = \\frac{\\pi \\times D \\times N}{1000}$$
-Di mana:
-* $V_c$ = Kelajuan memotong (*Cutting speed*) dalam meter seminit (m/min)
-* $D$ = Diameter bahan kerja (*Workpiece diameter*) dalam milimeter (mm)
-* $N$ = Kelajuan putaran spindel (*Spindle speed*) dalam RPM
+Where:
+* $V_c$ = Cutting speed in meters per minute (m/min)
+* $D$ = Workpiece diameter in millimeters (mm)
+* $N$ = Spindle rotational speed in revolutions per minute (RPM)
                 """,
-                "code_title": "Kalkulator Kelajuan Memotong (Slide 69)",
+                "code_title": "Lathe Cutting Speed Calculator (Slide 69)",
                 "code": """#include <stdio.h>
 #define PI 3.141592653589793
 
 int main(void)
 {
-    double diameter = 50.0;   // Diameter bahan kerja = 50 mm
-    double rpm = 636.0;        // Spindel RPM = 636 rev/min
+    double diameter = 50.0;   // Workpiece diameter = 50 mm
+    double rpm = 636.0;        // Spindle speed = 636 RPM
 
     double cutting_speed = (PI * diameter * rpm) / 1000.0;
 
-    printf("Diameter Bahan Kerja: %.1f mm\\n", diameter);
-    printf("Kelajuan Spindel: %.0f RPM\\n", rpm);
-    printf("Kelajuan Memotong (Vc): %.2f m/min\\n", cutting_speed);
+    printf("Workpiece Diameter: %.1f mm\\n", diameter);
+    printf("Spindle Speed: %.0f RPM\\n", rpm);
+    printf("Cutting Speed (Vc): %.2f m/min\\n", cutting_speed);
 
     return 0;
 }""",
-                "output": "Diameter Bahan Kerja: 50.0 mm\nKelajuan Spindel: 636 RPM\nKelajuan Memotong (Vc): 99.90 m/min"
+                "output": "Workpiece Diameter: 50.0 mm\nSpindle Speed: 636 RPM\nCutting Speed (Vc): 99.90 m/min"
             }
         ],
         "current_notes": [
             {
-                "title": "Pemansuhan gets() dalam Piawaian C11 & C23 (Slide 74 & 77)",
-                "body": "Fungsi gets() telah disingkirkan secara rasmi bermula C11 kerana kecacatan reka bentuk keselamatan memori yang kritikal. Pengkompil moden seperti GCC mengeluarkan ralat amaran 'gets is deprecated/removed'. Gunakan fgets() dengan stdin untuk sebarang input rentetan."
+                "title": "Official Removal of gets() in C11 & C23 (Slide 74 & 77)",
+                "body": "gets() was removed from standard C starting in C11 due to severe buffer overflow vulnerabilities. Modern compilers like GCC flag gets() with fatal errors or deprecation warnings. Always use fgets() with stdin."
             }
         ],
         "spotlight": {
-            "title": "Kawalan Kualiti Pembuatan Berasaskan Komputer (Slide 78)",
-            "body": "Penderia tolok digital dan mikrometer laser di kilang pembuatan menghantar data dimensi bahan kerja melalui protokol komunikasi bersiri UART/RS-485. Kod C memproses perbezaan toleransi nominal dan sebenar secara masa nyata bagi memastikan piawaian ISO 9001 dipatuhi.",
+            "title": "Computer-Aided Quality Control in Manufacturing (Slide 78)",
+            "body": "Digital gauges and laser micrometers in precision manufacturing transmit measured dimensions over industrial RS-485/UART serial buses. C firmware validates dimensional tolerances in real-time to maintain ISO 9001 compliance.",
             "board_specific": False
         },
         "sources": [
@@ -335,59 +335,59 @@ int main(void)
         ],
         "quiz": [
             {
-                "q": "Mengapakah arahan pra-pemproses #include <stdio.h> TIDAK diakhiri dengan tanda semikolon (Slaid 11)?",
+                "q": "Why does the preprocessor directive #include <stdio.h> NOT end with a semicolon (Slide 11)?",
                 "options": [
-                    "Kerana arahan pra-pemproses diproses sebelum peringkat kompilasi dan bukan penyataan bahasa C.",
-                    "Kerana fungsi printf() tidak memerlukan semikolon.",
-                    "Kerana bahasa C mengabaikan semua aksara semikolon pada permulaan fail.",
-                    "Kerana ia merupakan arahan gelung tanpa syarat."
+                    "Because preprocessor directives are processed before compilation and are not C language statements.",
+                    "Because printf() does not require semicolons.",
+                    "Because the C language ignores semicolons at the start of a file.",
+                    "Because it is an unconditional loop statement."
                 ],
                 "answer": 0,
-                "explanation": "Slaid 11 menyatakan bahawa direktif pra-pemproses bermula dengan simbol '#' dan dikendalikan sebelum pengkompil C memproses penyataan sintaks."
+                "explanation": "Slide 11 notes that preprocessor directives begin with '#' and are handled before the C compiler parses code statements."
             },
             {
-                "q": "Apakah perbezaan antara ralat sintaks (*syntax error*) dan ralat logik (*logical error*) (Slaid 72 Exit Ticket)?",
+                "q": "What is the difference between a syntax error and a logical error (Slide 72 Exit Ticket)?",
                 "options": [
-                    "Ralat sintaks berlaku semasa program berjalan; ralat logik menghalang kompilasi.",
-                    "Ralat sintaks melanggar tatabahasa kod C dan menghalang kompilasi; ralat logik membolehkan program berjalan tetapi menghasilkan output yang salah.",
-                    "Ralat sintaks hanya berlaku pada nombor bulat; ralat logik hanya berlaku pada rentetan.",
-                    "Tiada perbezaan antara kedua-duanya."
+                    "Syntax errors occur at runtime; logical errors halt compilation.",
+                    "A syntax error violates C grammar and halts compilation, while a logical error compiles successfully but produces incorrect output.",
+                    "Syntax errors only occur in integers; logical errors only occur in strings.",
+                    "There is no difference between them."
                 ],
                 "answer": 1,
-                "explanation": "Ralat sintaks dikesan oleh compiler kerana melanggar tatabahasa bahasa C. Ralat logik lulus kompilasi tetapi algoritma menghasilkan keputusan yang tidak tepat."
+                "explanation": "A syntax error violates compiler grammar rules. A logical error compiles cleanly but the underlying algorithm calculates incorrect results."
             },
             {
-                "q": "Bilakah arahan printf() wajar digunakan berbanding puts() (Slaid 72)?",
+                "q": "When should printf() be used instead of puts() (Slide 72)?",
                 "options": [
-                    "Apabila hanya ingin memaparkan sebaris teks tanpa sebarang format.",
-                    "Apabila perlu memformatkan nombor perpuluhan, integer atau mencetak pembolehubah menggunakan penentu format.",
-                    "Apabila program hendak dihentikan dengan serta-merta.",
-                    "Apabila memori RAM telah kehabisan ruang."
+                    "When only displaying a single string with an automatic newline.",
+                    "When numbers, floating-point decimals, or variables must be formatted using format specifiers.",
+                    "When the program needs to terminate immediately.",
+                    "When system RAM is completely exhausted."
                 ],
                 "answer": 1,
-                "explanation": "puts() hanya mampu memaparkan teks rentetan biasa. printf() menyokong pemformatan data angka (%d, %f, %lf, dsb.)."
+                "explanation": "puts() only prints plain strings followed by an automatic newline, whereas printf() supports formatted data printing (%d, %f, %lf, etc.)."
             },
             {
-                "q": "Mengapakah operator alamat & digunakan bersama scanf() untuk pembolehubah angka (Slaid 72)?",
+                "q": "Why is the address-of operator & used with scanf() for numeric variables (Slide 72)?",
                 "options": [
-                    "Untuk menukar pembolehubah tersebut menjadi pemalar const.",
-                    "Kerana scanf() memerlukan alamat memori fizikal pembolehubah untuk menulis data input secara langsung.",
-                    "Untuk menggandakan nilai input sebanyak dua kali ganda.",
-                    "Untuk melindungi pembolehubah daripada dipadam oleh sistem."
+                    "To convert the variable into a const constant.",
+                    "Because scanf() requires the exact memory address of the variable so it can directly write the input value into RAM.",
+                    "To multiply the input value by two.",
+                    "To protect the variable from being overwritten."
                 ],
                 "answer": 1,
-                "explanation": "scanf() memerlukan alamat memori pembolehubah (&) supaya ia boleh meletakkan nilai yang ditaip oleh pengguna terus ke dalam lokasi RAM yang diperuntukkan."
+                "explanation": "scanf() needs the exact memory address of the variable (&) so it can write the keyboard input directly into the allocated memory location."
             },
             {
-                "q": "Apakah status standard fungsi gets() dalam pengaturcaraan C moden (Slaid 74 & 77)?",
+                "q": "What is the standard status of gets() in modern C programming (Slide 74 & 77)?",
                 "options": [
-                    "Masih digalakkan untuk semua sistem pemprosesan teks berkelajuan tinggi.",
-                    "Telah dimansuhkan sepenuhnya dalam standard C11 kerana kelemahan keselamatan limpahan memori (buffer overflow) dan digantikan dengan fgets().",
-                    "Dinaik taraf menjadi fungsi pemprosesan grafik dalam standard C23.",
-                    "Digunakan secara eksklusif dalam sistem automasi mikropengawal ESP32."
+                    "Still recommended for all high-speed text processing applications.",
+                    "Removed entirely in ISO C11 due to critical buffer overflow security vulnerabilities and replaced by fgets().",
+                    "Upgraded into a 2D graphics function in C23.",
+                    "Exclusively used in ESP32 microcontroller automation."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 74 & 77 menerangkan gets() tiada pemeriksaan saiz penimbal dan telah disingkirkan daripada standard C bermula C11; fgets() mesti digunakan sebagai ganti."
+                "explanation": "Slide 74 & 77 state: gets() has no buffer limit and was removed from standard C in C11. fgets() must be used instead."
             }
         ]
     },
@@ -395,23 +395,23 @@ int main(void)
     3: {
         "id": 3,
         "title": "Topic 3.0: Control Structures & Arrays",
-        "badge": "Topik 3.0 (Pertengahan)",
-        "summary": "Menguasai struktur kawalan aliran keputusan (if, if-else, switch-case, Finite State Machine), struktur pengulangan gelung (for, while, do-while), keselamatan peraturan MISRA C:2025 bagi goto, serta struktur data tatasusunan (1D Arrays) dan keselamatan had memori.",
+        "badge": "Topic 3.0 (Intermediate)",
+        "summary": "Mastering conditional decision-making (if, if-else, switch-case, Finite State Machines), iteration loops (for, while, do-while), MISRA C:2025 guidelines regarding goto, and single-dimensional arrays with bounds safety.",
         "sections": [
             {
                 "id": "3.1",
                 "title": "3.1 Selection Statements",
                 "content": """
-### 3.1 Struktur Pilihan & Keputusan (*Selection Statements*)
-Program kejuruteraan membuat keputusan berdasarkan syarat logik:
-* **`if`:** Melaksanakan blok arahan hanya apabila syarat dinilai **BENAR (*true*)**.
-* **`if-else`:** Memilih antara dua laluan alternatif (Benar atau Palsu).
-* **`if-else if-else`:** Menguji pelbagai tahap julat syarat (contoh: penggredan suhu zon selamat, amaran, atau bahaya).
-* **`switch-case`:** Menguji satu pembolehubah integer/char terhadap senarai nilai tetap (`case`). Setiap `case` mesti diakhiri dengan `break;` untuk mengelakkan *fall-through*.
+### 3.1 Conditional Selection Statements
+Engineering control algorithms make decisions based on logical conditions:
+* **`if`:** Executes a block only when the condition evaluates to **TRUE**.
+* **`if-else`:** Chooses between two mutually exclusive execution paths.
+* **`if-else if-else`:** Tests a cascade of threshold ranges (e.g., Safe, Warning, Alarm temperature states).
+* **`switch-case`:** Evaluates an integer or character variable against constant values. Each `case` must terminate with `break;` to prevent fall-through.
 
-> **Corak Reka Bentuk Industri (*Finite State Machine - FSM*):** Dalam automasi kilang, `switch-case` digunakan untuk membina mesin keadaan (contoh: `STATE_IDLE`, `STATE_PUMPING`, `STATE_COOLING`, `STATE_EMERGENCY_STOP`).
+> **Industrial Design Pattern (Finite State Machine - FSM):** In factory automation, `switch-case` constructs state machines (e.g., `STATE_IDLE`, `STATE_RUNNING`, `STATE_COOLING`, `STATE_EMERGENCY_STOP`).
                 """,
-                "code_title": "Corak Mesin Keadaan Terhingga FSM (Slide 87)",
+                "code_title": "Finite State Machine Pattern (Slide 87)",
                 "code": """#include <stdio.h>
 
 typedef enum {
@@ -426,60 +426,60 @@ int main(void)
 
     switch (current_state) {
         case MODE_IDLE:
-            printf("Sistem Bersedia: Menunggu isyarat sensor...\\n");
+            printf("System Idle: Awaiting sensor trigger...\\n");
             break;
         case MODE_RUNNING:
-            printf("Sistem Beroperasi: Motor dan pam dihidupkan.\\n");
+            printf("System Operating: Motor and pump active.\\n");
             break;
         case MODE_ERROR:
-            printf("RALAT KRITIKAL: Mengaktifkan pemutus litar!\\n");
+            printf("CRITICAL ERROR: Tripping circuit breaker!\\n");
             break;
         default:
-            printf("Keadaan tidak sah.\\n");
+            printf("Invalid state.\\n");
             break;
     }
     return 0;
 }""",
-                "output": "Sistem Beroperasi: Motor dan pam dihidupkan."
+                "output": "System Operating: Motor and pump active."
             },
             {
                 "id": "3.2",
                 "title": "3.2 Looping Statements & Controls",
                 "content": """
-### 3.2 Gelung Pengulangan (*Iteration Statements*)
-* **`for` Loop:** Digunakan apabila bilangan lelaran **diketahui terlebih dahulu** (contoh: membaca 10 penderia):
+### 3.2 Iteration Statements (Loops)
+* **`for` Loop:** Ideal when the number of iterations is **known beforehand** (e.g., iterating through sensor readings):
   ```c
   for (int i = 0; i < 10; i++) { ... }
   ```
-* **`while` Loop:** Menguji syarat di **permulaan** gelung; kod tidak akan dilaksanakan langsung jika syarat palsu pada awalnya.
-* **`do-while` Loop:** Menguji syarat di **akhir** lelaran; menjamin kod dilaksanakan **sekurang-kurangnya sekali** (sesuai untuk menu interaktif).
-* **`break`:** Melompat keluar sepenuhnya dari gelung dengan serta-merta.
-* **`continue`:** Menghentikan lelaran semasa dan melompat terus ke lelaran seterusnya.
+* **`while` Loop:** Evaluates its condition at the **beginning** of the loop; skips execution if false initially.
+* **`do-while` Loop:** Evaluates its condition at the **end**; guarantees the block executes **at least once** (ideal for user menus).
+* **`break`:** Terminates the enclosing loop immediately.
+* **`continue`:** Skips the remainder of the current iteration and jumps to the loop update step.
                 """
             },
             {
                 "id": "3.3",
                 "title": "3.3 goto and MISRA C:2025 Guidelines",
                 "content": """
-### 3.3 Arahan goto & Piawaian Keselamatan MISRA C:2025 (Slide 88)
-* Arahan `goto` membolehkan lompatan tanpa syarat ke label lain dalam fungsi yang sama.
-* **Bahaya Kejuruteraan:** Penggunaan `goto` yang tidak terkawal menghasilkan *spaghetti code* yang sukar dikesan aliran logiknya, menyukarkan ujian verifikasi keselamatan.
-* **Piawaian MISRA C:2025 (Peraturan 15.1):** Menegaskan bahawa `goto` hendaklah dihadkan atau dielakkan sama sekali dalam perisian automotif, avionik dan perubatan. Struktur gelung tersusun (`for`, `while`) adalah wajib digunakan.
+### 3.3 The goto Statement & MISRA C:2025 Safety (Slide 88)
+* The `goto` keyword performs an unconditional jump to a labeled statement within the same function.
+* **Engineering Hazard:** Unrestrained use of `goto` produces "spaghetti code" that is difficult to trace, verify, and unit-test.
+* **MISRA C:2025 (Rule 15.1):** Mandates that `goto` should be avoided or severely restricted in automotive, avionics, and medical software. Structured loop constructs (`for`, `while`) are required.
                 """
             },
             {
                 "id": "3.4",
                 "title": "3.4 Array Data Structures & Bounds Safety",
                 "content": """
-### 3.4 Tatasusunan (Array) & Keselamatan Had Memori
-* **Tatasusunan (*Array*):** Blok memori bersebelahan yang menyimpan beberapa elemen daripada jenis data yang sama:
+### 3.4 Array Data Structures & Bounds Safety
+* **Array:** A contiguous block of memory holding multiple elements of the identical data type:
   ```c
-  double readings[5]; // Menyimpan 5 bacaan suhu
+  double readings[5]; // Stores 5 temperature readings
   ```
-* **Indeks Berasaskan Sifar (*Zero-Based Indexing*):** Jika tatasusunan bersaiz $N$, indeks yang sah ialah dari **$0$ hingga $N-1$**. Untuk `readings[5]`, indeks yang sah ialah `0, 1, 2, 3, 4`.
-* **Pencegahan Ralat Had Memori (*Out-of-Bounds Error*):** Bahasa C standard tidak memeriksa sempadan tatasusunan semasa program berjalan. Menulis ke `readings[5]` (elemen ke-6) akan menimpa data pembolehubah lain dalam memori, mengakibatkan kerosakan memori atau kegagalan sistem.
+* **Zero-Based Indexing:** An array of size $N$ has valid indices from **$0$ to $N-1$**. For `readings[5]`, valid indices are `0, 1, 2, 3, 4`.
+* **Out-of-Bounds Hazard:** Standard C does not perform runtime array bounds checking. Writing to `readings[5]` (the 6th element) overwrites adjacent variables, risking memory corruption or system crashes.
                 """,
-                "code_title": "Pemeriksaan Sempadan Tatasusunan Selamat (Slide 89)",
+                "code_title": "Safe Array Bounds Traversal (Slide 89)",
                 "code": """#include <stdio.h>
 #define SIZE 4
 
@@ -497,13 +497,13 @@ int main(void)
         ],
         "current_notes": [
             {
-                "title": "Piawaian Keselamatan Memori MISRA C:2025 (Slide 88)",
-                "body": "Piawaian keselamatan perisian automotif MISRA C:2025 mewajibkan semua gelung dan tatasusunan mematuhi had yang telah ditentukan. Pelanggaran had tatasusunan (out-of-bounds access) merupakan punca utama lebih 70% kerentanan keselamatan siber perkakasan terbenam."
+                "title": "MISRA C:2025 Memory Bounds Guidelines (Slide 88)",
+                "body": "Automotive safety standard MISRA C:2025 requires all arrays to be traversed with compile-time or runtime bound checks. Buffer overflows and out-of-bounds accesses represent over 70% of firmware security vulnerabilities."
             }
         ],
         "spotlight": {
-            "title": "Sistem Kawalan Logik Boleh Diprogram (PLC) Industri (Slide 87)",
-            "body": "Dalam pengaturcaraan sistem automasi industri, mesin keadaan terhingga (FSM) yang dibina menggunakan switch-case digunakan untuk menguruskan turutan langkah lengan robotik dan pemula motor elektrik secara selamat dan berjadual.",
+            "title": "Industrial Programmable Logic Controllers (PLC) (Slide 87)",
+            "body": "In factory automation, finite state machines implemented with switch-case statements coordinate robotic arms, safety interlocks, and conveyor belts deterministically and safely.",
             "board_specific": False
         },
         "sources": [
@@ -512,7 +512,7 @@ int main(void)
         ],
         "quiz": [
             {
-                "q": "Syarat C yang manakah memeriksa sama ada pembolehubah 'x' berada antara 5 dan 12 inklusif dengan betul (Slaid 84 Exit Ticket)?",
+                "q": "Which C condition correctly checks whether variable 'x' is between 5 and 12 inclusive (Slide 84 Exit Ticket)?",
                 "options": [
                     "5 <= x <= 12",
                     "x >= 5 && x <= 12",
@@ -520,51 +520,51 @@ int main(void)
                     "x == 5 && 12"
                 ],
                 "answer": 1,
-                "explanation": "Dalam C, ungkapan matematik '5 <= x <= 12' tidak berfungsi secara berantai; ia mesti dipisahkan menggunakan operator logik AND (&&) iaitu 'x >= 5 && x <= 12'."
+                "explanation": "In C, relational operators must be joined using logical AND (&&). Writing '5 <= x <= 12' evaluates (5 <= x) to 0 or 1, which is then compared against 12."
             },
             {
-                "q": "Apakah perbezaan fungsi utama antara gelung while dan gelung do-while (Slaid 84)?",
+                "q": "What is the key functional difference between a while loop and a do-while loop (Slide 84)?",
                 "options": [
-                    "Gelung while hanya berfungsi untuk nombor positif.",
-                    "Gelung do-while sentiasa melaksanakan blok kodnya sekurang-kurangnya sekali kerana syaratnya diuji di akhir lelaran.",
-                    "Gelung do-while berjalan dua kali lebih pantas daripada while.",
-                    "Gelung while tidak memerlukan pembilang lelaran."
+                    "A while loop only works with positive integers.",
+                    "A do-while loop always executes its body at least once because its condition is tested at the end.",
+                    "A do-while loop executes twice as fast as a while loop.",
+                    "A while loop does not require loop counter variables."
                 ],
                 "answer": 1,
-                "explanation": "do-while menguji syarat logik di penghujung gelung, memastikan blok tubuhnya dijalankan sekurang-kurangnya satu kali sebelum syarat dinilai."
+                "explanation": "do-while tests its condition at the end of the iteration, guaranteeing that the body executes at least once."
             },
             {
-                "q": "Apakah perbezaan kelakuan antara arahan break dan continue di dalam gelung (Slaid 84)?",
+                "q": "What is the difference in behavior between break and continue inside a loop (Slide 84)?",
                 "options": [
-                    "break melompat keluar sepenuhnya dari gelung; continue melangkau baki kod semasa dan beralih ke lelaran seterusnya.",
-                    "break mematikan komputer; continue memulakan semula program dari awal.",
-                    "continue menamatkan gelung; break menambah nilai pembilang.",
-                    "Kedua-duanya mempunyai fungsi yang sama persis."
+                    "break jumps completely out of the loop block; continue skips remaining code in the current iteration and jumps to the next cycle.",
+                    "break shuts down the computer; continue restarts the program.",
+                    "continue exits the loop; break increments the counter.",
+                    "Both keywords perform identical functions."
                 ],
                 "answer": 0,
-                "explanation": "break menamatkan pelaksanaan gelung dengan serta-merta; continue melangkau baki baris dalam lelaran semasa dan terus ke pusingan lelaran berikutnya."
+                "explanation": "break terminates the loop immediately; continue skips the rest of the current iteration and advances to the next iteration."
             },
             {
-                "q": "Apakah julat indeks yang sah bagi tatasusunan yang diisytiharkan sebagai: int readings[7]; (Slaid 84)?",
+                "q": "What is the valid index range for an array declared as: int readings[7]; (Slide 84)?",
                 "options": [
-                    "1 hingga 7",
-                    "0 hingga 6",
-                    "0 hingga 7",
-                    "-1 hingga 6"
+                    "1 to 7",
+                    "0 to 6",
+                    "0 to 7",
+                    "-1 to 6"
                 ],
                 "answer": 1,
-                "explanation": "Tatasusunan dalam C menggunakan indeks berasaskan 0. Tatasusunan bersaiz 7 mempunyai indeks dari 0 hingga 6 (7 elemen)."
+                "explanation": "C uses zero-based indexing. An array with 7 elements has indices starting at 0 up to 6 (total 7 elements)."
             },
             {
-                "q": "Mengapakah piawaian keselamatan seperti MISRA C:2025 melarang penggunaan arahan goto (Slaid 88)?",
+                "q": "Why do safety-critical coding standards like MISRA C:2025 discourage the use of goto (Slide 88)?",
                 "options": [
-                    "Kerana arahan goto tidak disokong oleh pengkompil GCC.",
-                    "Kerana lompatan tidak berstruktur menyukarkan pembuktian aliran logik, analisis statik dan pengujian keselamatan sistem.",
-                    "Kerana goto memadamkan kandungan memori mikropengawal secara rawak.",
-                    "Kerana goto menggunakan kuasa elektrik bateri yang terlalu tinggi."
+                    "Because goto is not supported by GCC compilers.",
+                    "Because arbitrary jumps make program flow harder to trace, analyze statically, and test for safety-critical verification.",
+                    "Because goto deletes random memory addresses.",
+                    "Because goto consumes excessive battery power."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 88 menyatakan lompatan sebarangan (spaghetti logic) menyukarkan verifikasi keselamatan; struktur terkawal (for, while) menjamin kestabilan perisian."
+                "explanation": "Slide 88 highlights that unstructured jumps (spaghetti code) make program flow difficult to verify; structured loops guarantee system stability."
             }
         ]
     },
@@ -572,100 +572,100 @@ int main(void)
     4: {
         "id": 4,
         "title": "Topic 4.0: Functions & Modular Design",
-        "badge": "Topik 4.0 (Pertengahan)",
-        "summary": "Mempelajari pengaturcaraan modular C, pengisytiharan prototaip fungsi, perbezaan parameter formal vs argumen sebenar, mekanik Call by Value vs Call by Reference (penunjuk/pointer), serta pengesahan unit automatik menggunakan assert().",
+        "badge": "Topic 4.0 (Intermediate)",
+        "summary": "Modular C programming, function declarations and prototypes, formal parameters versus actual arguments, Call by Value versus Call by Reference (pointers), and automated unit testing using assert().",
         "sections": [
             {
                 "id": "4.1",
                 "title": "4.1 Modular Programming with Functions",
                 "content": """
-### 4.1 Pengaturcaraan Modular
-**Fungsi (*Function*)** ialah blok kod yang serba lengkap yang direka untuk melaksanakan satu sub-tugasan kejuruteraan yang khusus.
-* **Kebolehgunaan Semula (*Reusability*):** Tulis algoritma formula sekali sahaja dan panggil berulang kali dari mana-mana bahagian atur cara.
-* **Penyelenggaraan (*Maintainability*):** Memecahkan sistem kompleks kepada fungsi kecil memudahkan pencarian punca ralat (*debugging*).
-* **Pengujian Kendiri (*Testability*):** Setiap fungsi boleh diuji secara berasingan (*unit testing*) dengan vektor ujian sebelum digabungkan.
+### 4.1 Modular Programming
+A **function** is an independent, self-contained block of C statements designed to execute a specific sub-task.
+* **Reusability:** Write complex engineering equations once and invoke them repeatedly across the application.
+* **Maintainability:** Decomposing large programs into modular functions isolates bugs and accelerates debugging.
+* **Testability:** Each function can be tested independently (**unit testing**) with known input vectors before system integration.
                 """
             },
             {
                 "id": "4.2",
                 "title": "4.2 Function Prototype, Call & Definition",
                 "content": """
-### 4.2 Tiga Komponen Pengurusan Fungsi C
-1. **Prototaip Fungsi (*Function Prototype*):** Diletakkan **sebelum** `main()`. Memberitahu pengkompil tentang nama fungsi, jenis data pulangan (*return type*), dan senarai parameter supaya pengkompil boleh menyemak ketepatan sintaks sebelum fungsi itu dipanggil.
-2. **Panggilan Fungsi (*Function Call*):** Arahan di dalam `main()` atau fungsi lain yang memulakan pelaksanaan fungsi tersebut dan menghantar argumen.
-3. **Definisi Fungsi (*Function Definition*):** Blok kod sebenar yang mengandungi kenyataan arahan dan pemulangan keputusan (*return value*).
+### 4.2 Three Stages of Function Implementation
+1. **Function Prototype:** Placed **before** `main()`. Notifies the compiler of the function name, return type, and parameter list so calls can be validated.
+2. **Function Call:** The statement inside `main()` or other functions that invokes execution and passes arguments.
+3. **Function Definition:** The actual implementation block containing declarations, calculations, and the `return` statement.
                 """,
-                "code_title": "Mekanik Prototaip & Panggilan Fungsi (Slide 22)",
+                "code_title": "Cylinder Area Function Mechanics (Slide 22)",
                 "code": """#include <stdio.h>
 
-// 1. Prototaip Fungsi
-double kira_luas_silinder(double jejari, double tinggi);
+// 1. Function Prototype
+double calculate_cylinder_area(double radius, double height);
 
 int main(void)
 {
-    // 2. Panggilan Fungsi
-    double luas = kira_luas_silinder(7.0, 10.0);
-    printf("Luas Silinder: %.2f cm2\\n", luas);
+    // 2. Function Call
+    double area = calculate_cylinder_area(7.0, 10.0);
+    printf("Cylinder Surface Area: %.2f cm2\\n", area);
     return 0;
 }
 
-// 3. Definisi Fungsi
-double kira_luas_silinder(double jejari, double tinggi)
+// 3. Function Definition
+double calculate_cylinder_area(double radius, double height)
 {
     const double PI = 3.14159265;
-    return 2.0 * PI * jejari * (jejari + tinggi);
+    return 2.0 * PI * radius * (radius + height);
 }""",
-                "output": "Luas Silinder: 747.70 cm2"
+                "output": "Cylinder Surface Area: 747.70 cm2"
             },
             {
                 "id": "4.3",
                 "title": "4.3 Parameters versus Arguments",
                 "content": """
-### 4.3 Parameter Formal vs Argumen Sebenar (Slide 63)
-* **Parameter Formal (*Formal Parameters*):** Pembolehubah tempatan yang diisytiharkan dalam kepala fungsi (*function header*) untuk **menerima data**.
-* **Argumen Sebenar (*Actual Arguments*):** Nilai atau pembolehubah sebenar yang **dihantar masuk** semasa arahan panggilan fungsi dilaksanakan.
+### 4.3 Formal Parameters vs Actual Arguments (Slide 63)
+* **Formal Parameters:** Local variables declared in the function header that **receive incoming data**.
+* **Actual Arguments:** The real values or variables **passed into** the function when the call statement is executed.
                 """
             },
             {
                 "id": "4.4",
                 "title": "4.4 Call by Value vs Call by Reference (Pass by Pointer)",
                 "content": """
-### 4.4 Mekanik Penghantaran Data: Nilai vs Rujukan (Slide 63 & 67)
-* **Panggilan Mengikut Nilai (*Call by Value*):** Nilai argumen disalin ke dalam pembolehubah parameter tempatan. Sebarang perubahan nilai di dalam fungsi **TIDAK** mempengaruhi nilai pembolehubah pemanggil di `main()`.
-* **Panggilan Mengikut Rujukan (*Call by Reference / Pass by Pointer*):** Menghantar **alamat memori (`&`)** pembolehubah ke parameter **penunjuk (*pointer `*`*)**. Ini membolehkan fungsi mengubah nilai pembolehubah pemanggil secara terus dalam memori RAM!
+### 4.4 Data Passing Mechanics: Value vs Reference (Slide 63 & 67)
+* **Call by Value:** A copy of the argument value is passed to the parameter. Modifications inside the function **DO NOT** affect the caller's variable in `main()`.
+* **Call by Reference (Pass by Pointer):** Passes the **memory address (`&`)** to a **pointer parameter (`*`)**. This allows the function to dereference the pointer and modify the caller's variable in RAM directly!
                 """,
-                "code_title": "Pengubahsuaian Nilai Melalui Penunjuk (Slide 67)",
+                "code_title": "Modifying Variables via Pointers (Slide 67)",
                 "code": """#include <stdio.h>
 
-// Parameter ptr ialah penunjuk yang memegang alamat memori integer
+// Parameter ptr is a pointer holding the memory address of an int
 void reset_sensor(int *ptr)
 {
-    *ptr = 0; // Menyah-rujuk (dereference) dan menulis 0 terus ke RAM asal
+    *ptr = 0; // Dereferences and writes 0 directly to the caller's RAM
 }
 
 int main(void)
 {
     int sensor_error_count = 14;
-    printf("Sebelum reset: %d\\n", sensor_error_count);
+    printf("Before reset: %d\\n", sensor_error_count);
 
-    // Hantar alamat memori menggunakan operator &
+    // Pass the memory address using the address-of operator &
     reset_sensor(&sensor_error_count);
 
-    printf("Selepas reset: %d\\n", sensor_error_count);
+    printf("After reset: %d\\n", sensor_error_count);
     return 0;
 }""",
-                "output": "Sebelum reset: 14\nSelepas reset: 0"
+                "output": "Before reset: 14\nAfter reset: 0"
             }
         ],
         "current_notes": [
             {
-                "title": "Ujian Unit Automatik Menggunakan assert() (Slide 68)",
-                "body": "Piawaian ISO C menyediakan makro assert() dalam <assert.h>. Jurutera meletakkan assert(kira_luas(7, 10) > 740) dalam kod ujian untuk membuktikan fungsi sentiasa memberikan keputusan yang tepat mengikut spesifikasi sebelum diserahkan kepada pelanggan."
+                "title": "Automated Unit Testing with assert() (Slide 68)",
+                "body": "The ISO C standard library provides the assert() macro in <assert.h>. Engineers place assertions like assert(calculate_cylinder_area(7, 10) > 740) in automated verification suites to mathematically validate functions against test vectors."
             }
         ],
         "spotlight": {
-            "title": "Panggilan Balik Perkakasan (Hardware Callbacks)",
-            "body": "Dalam pengaturcaraan mikropengawal masa nyata (seperti Arduino attachInterrupt atau STM32 HAL_GPIO_EXTI_Callback), penunjuk fungsi (function pointers) dihantar kepada modul perkakasan supaya rutin kecemasan dilaksanakan secara automatik apabila penderia mengesan bahaya.",
+            "title": "Hardware Interrupt Callbacks (Slide 67)",
+            "body": "In real-time microcontroller programming (such as Arduino attachInterrupt or STM32 HAL_GPIO_EXTI_Callback), function pointers pass callback functions to hardware peripherals for instantaneous emergency responses.",
             "board_specific": True
         },
         "sources": [
@@ -674,59 +674,59 @@ int main(void)
         ],
         "quiz": [
             {
-                "q": "Apakah faedah kejuruteraan utama menggunakan fungsi modular dalam C (Slaid 63 Exit Ticket)?",
+                "q": "What is a primary engineering benefit of using functions in C (Slide 63 Exit Ticket)?",
                 "options": [
-                    "Ia membolehkan pengkompil berjalan dua kali lebih pantas.",
-                    "Ia membolehkan logik yang telah diuji diguna semula, mengelakkan pertindihan kod, dan mengasingkan punca ralat.",
-                    "Ia menghapuskan keperluan mengisytiharkan jenis data pembolehubah.",
-                    "Ia memintas had kapasiti bateri sistem."
+                    "It forces the compiler to run twice as fast.",
+                    "It allows reusing tested logic, avoids repetitive code, and isolates debugging.",
+                    "It eliminates the need to declare data types.",
+                    "It allows variables to bypass memory limits."
                 ],
                 "answer": 1,
-                "explanation": "Fungsi menyediakan reka bentuk modular, kebolehgunaan semula kod, dan penyelenggaraan yang cekap dengan mengasingkan setiap sub-tugasan."
+                "explanation": "Functions provide modularity, code reuse, and easier maintenance by isolating specific tasks into distinct testable blocks."
             },
             {
-                "q": "Apakah perbezaan utama antara parameter dan argumen (Slaid 63)?",
+                "q": "What is the key distinction between a parameter and an argument (Slide 63)?",
                 "options": [
-                    "Parameter diisytiharkan pada kepala fungsi; argumen ialah nilai sebenar yang dihantar semasa panggilan fungsi.",
-                    "Parameter sentiasa integer; argumen sentiasa nombor perpuluhan.",
-                    "Argumen diletakkan sebelum main(); parameter berada di dalam main().",
-                    "Tiada perbezaan; kedua-duanya istilah yang sama."
+                    "Parameters are declared in the function header; arguments are the actual values passed in during the function call.",
+                    "Parameters are always integers; arguments are always floats.",
+                    "Arguments are placed before main(); parameters are inside main().",
+                    "There is no difference; they are exact synonyms in C."
                 ],
                 "answer": 0,
-                "explanation": "Parameter formal menerima data dalam definisi fungsi; argumen sebenar ialah nilai atau pembolehubah yang disalurkan semasa pemanggilan fungsi."
+                "explanation": "Formal parameters receive data in the function definition, while actual arguments are the expressions passed at call time."
             },
             {
-                "q": "Dalam penghantaran Call by Value, apakah yang berlaku kepada pembolehubah asal pemanggil jika fungsi mengubah nilai parameternya (Slaid 63)?",
+                "q": "In call by value, what happens to the caller's variable if the function modifies its parameter (Slide 63)?",
                 "options": [
-                    "Pembolehubah asal pemanggil akan berubah secara automatik.",
-                    "Program akan mengalami ralat segmentation fault.",
-                    "Pembolehubah asal pemanggil kekal tidak berubah kerana fungsi beroperasi pada salinan tempatan.",
-                    "Pembolehubah tersebut bertukar menjadi penunjuk global."
+                    "The caller's variable is modified automatically.",
+                    "The program terminates with a segmentation fault.",
+                    "The caller's variable remains unchanged because the function operates on a local copy.",
+                    "The variable becomes a global pointer."
                 ],
                 "answer": 2,
-                "explanation": "Call by value menyalin nilai data argumen. Pengubahsuaian di dalam fungsi hanya memberi kesan kepada pembolehubah tempatan fungsi itu sahaja."
+                "explanation": "Call by value copies the argument's data. Changes made inside the function affect only the local parameter variable."
             },
             {
-                "q": "Bagaimanakah fungsi C boleh mengubah nilai pembolehubah di dalam skop pemanggil (Slaid 63 & Slaid 67)?",
+                "q": "How can a C function modify a variable in the caller's scope (Slide 63 & Slide 67)?",
                 "options": [
-                    "Dengan menggunakan Call by Reference: menghantar alamat memori (&) dan menggunakan parameter penunjuk (*) untuk menyah-rujuk dan menulis data.",
-                    "Dengan memanggil fungsi puts() sebelum nilai dipulangkan.",
-                    "Dengan menetapkan atribut nodiscard pada fungsi.",
-                    "Dengan mengisytiharkan semua pembolehubah sebagai double."
+                    "By using call by reference: passing the memory address (&) and using a pointer parameter (*) to dereference and modify.",
+                    "By calling puts() before returning.",
+                    "By marking the function with the C23 [[nodiscard]] attribute.",
+                    "By declaring all variables as double."
                 ],
                 "answer": 0,
-                "explanation": "Menghantar alamat memori (&) membolehkan parameter penunjuk (*) mengakses dan mengubah suai nilai asal di dalam RAM pemanggil secara langsung."
+                "explanation": "Passing a pointer (memory address) gives the function direct access to write to the caller's memory location."
             },
             {
-                "q": "Antara berikut, yang manakah fungsi standard ISO C dan BUKAN API khusus perkakasan papan (Slaid 67 & 68)?",
+                "q": "Which of the following functions is a standard ISO C library feature, and NOT a board-specific API (Slide 67 & 68)?",
                 "options": [
                     "attachInterrupt()",
                     "HAL_GPIO_EXTI_Callback()",
-                    "assert() daripada <assert.h>",
+                    "assert() from <assert.h>",
                     "esp_event_loop_create()"
                 ],
                 "answer": 2,
-                "explanation": "assert() ialah makro standard perpustakaan ISO C (<assert.h>). attachInterrupt() dan fungsi panggilan balik HAL merupakan API khusus perkakasan papan."
+                "explanation": "assert() is an ISO standard C library macro declared in <assert.h>. attachInterrupt() and HAL callbacks are board-specific APIs."
             }
         ]
     },
@@ -734,46 +734,46 @@ int main(void)
     5: {
         "id": 5,
         "title": "Topic 5.0: Microcontroller Architecture & Peripherals",
-        "badge": "Topik 5.0 (Lanjutan)",
-        "summary": "Mempelajari integrasi perkakasan mikropengawal (MCU vs MPU), pengurusan memori (Flash, SRAM, EEPROM), periferal perkakasan (GPIO, ADC, PWM, Timers, Interrupts), struktur firmware terbenam, penskalaan formula ADC, dan peranan kata kunci volatile.",
+        "badge": "Topic 5.0 (Advanced)",
+        "summary": "Embedded microcontroller architecture (MCU vs MPU), memory partitioning (Flash, SRAM, EEPROM), hardware peripherals (GPIO, ADC, PWM, Timers, Interrupts), embedded firmware execution loops, ADC scaling equations, and the volatile qualifier.",
         "sections": [
             {
                 "id": "5.1",
                 "title": "5.1 Microcontroller Architecture (MCU vs MPU)",
                 "content": """
-### 5.1 Seni Bina Mikropengawal (MCU vs MPU - Slide 49)
-* **Mikropengawal (*Microcontroller - MCU*):** Satu cip litar bersepadu (*single silicon chip*) yang mengintegrasikan teras CPU, memori (Flash dan RAM), serta periferal I/O. Direka untuk tugas kawalan perkakasan khusus, penggunaan kuasa rendah, dan tindak balas masa nyata (*deterministic*).
-* **Pemproses Mikro (*Microprocessor - MPU*):** Mengandungi hanya teras CPU; memerlukan cip memori RAM dan storan luaran. Direka untuk pengkomputeran berprestasi tinggi dan menjalankan sistem operasi seperti Linux (contoh: cip komputer riba atau Raspberry Pi).
-* **Jenis Memori MCU:**
-  * **Flash Memory (Non-volatile):** Menyimpan kod perisian tegar (*firmware*) yang telah dikompilasi secara kekal walaupun bekalan kuasa diputuskan.
-  * **SRAM (Volatile):** Menyimpan pembolehubah operasi semasa, timbunan fungsi (*stack*), dan data dinamik; data hilang apabila bekalan kuasa terputus.
-  * **EEPROM (Non-volatile):** Menyimpan tetapan penentukuran penderia (*calibration values*) yang boleh ditulis dan dipadam semula secara elektrik.
+### 5.1 Microcontroller Architecture (MCU vs MPU - Slide 49)
+* **Microcontroller (MCU):** A single silicon chip integrating a CPU core, on-chip memories (Flash and RAM), and configurable I/O peripherals. Optimized for dedicated control, low power, and deterministic real-time responses.
+* **Microprocessor (MPU):** Contains only the CPU core; relies on external RAM and flash storage. Designed for high computing throughput running full operating systems like Linux (e.g., Raspberry Pi).
+* **MCU Memory Types:**
+  * **Flash Memory (Non-volatile):** Stores compiled firmware permanently across power resets.
+  * **SRAM (Volatile):** Stores active runtime variables, stack frames, and buffers; cleared on power down.
+  * **EEPROM (Non-volatile):** Retains sensor calibration values that can be electrically updated during runtime.
                 """
             },
             {
                 "id": "5.2",
                 "title": "5.2 Peripherals & Electrical Interfacing",
                 "content": """
-### 5.2 Periferal Perkakasan & Antaramuka Elektrik
-* **GPIO (General Purpose Input/Output):** Pin digital yang boleh dikonfigurasi sebagai Masukan (membaca logik `HIGH`/`LOW`) atau Keluaran (memacu logik `HIGH`/`LOW`).
-  > **AMARAN ELEKTRIKAL MUTLAK (Slide 49 & 50):** Pin MCU hanya mampu membekalkan arus kecil (kira-kira **20 mA** sahaja). **JANGAN SEKALI-KALI** memacu beban arus tinggi (seperti motor DC, geganti solenoid, atau pemanas) terus dari pin MCU! Gunakan litar antaramuka pensuisan seperti transistor MOSFET atau litar pemacu geganti.
-* **ADC (Analog-to-Digital Converter):** Menukar voltan analog berterusan (contoh: 0.0 V hingga 3.3 V / 5.0 V dari sensor suhu) kepada nombor digital diskret integer (resolusi 10-bit: nilai 0–1023; resolusi 12-bit: nilai 0–4095).
-* **PWM (Pulse-Width Modulation):** Menghasilkan isyarat gelombang segiempat digital dengan kitaran tugas (*duty cycle*) yang boleh diubah untuk mensimulasikan voltan analog (contoh: kawalan kelajuan motor DC atau keamatan kecerahan lampu LED).
-* **Pemasa (*Timers*) & Sampukan (*Interrupts / ISR*):** Pemasa perkakasan mengira masa secara bebas tanpa membebankan CPU. Rutin Khidmat Sampukan (*Interrupt Service Routine - ISR*) bertindak balas serta-merta apabila peristiwa perkakasan berlaku.
+### 5.2 Hardware Peripherals & Electrical Interfacing
+* **GPIO (General Purpose I/O):** Digital pins configured as Inputs (reading HIGH/LOW logic) or Outputs (driving HIGH/LOW logic).
+  > **ABSOLUTE ELECTRICAL LIMIT (Slide 49 & 50):** An MCU pin handles only small currents (**~20 mA maximum**). **NEVER** drive high-current loads (such as DC motors, solenoids, or heaters) directly from an MCU pin! Use driver circuits such as MOSFET transistors or relay modules.
+* **ADC (Analog-to-Digital Converter):** Converts continuous analog voltages (0.0 V to 3.3 V / 5.0 V) into discrete digital integers (10-bit resolution: 0–1023; 12-bit resolution: 0–4095).
+* **PWM (Pulse-Width Modulation):** Generates digital square waves with variable duty cycle to simulate analog power (used for motor speed control and LED dimming).
+* **Timers & Interrupts (ISR):** Hardware timers count clock cycles independently of the CPU. An Interrupt Service Routine (ISR) executes immediately when an external event or timer overflow occurs.
                 """
             },
             {
                 "id": "5.3",
                 "title": "5.3 Embedded C Firmware Structure & volatile",
                 "content": """
-### 5.3 Struktur Perisian Tegar (*Firmware*) & Kata Kunci volatile
-Perisian tegar mikropengawal tidak pernah tamat (`return`); ia beroperasi secara berterusan:
+### 5.3 Embedded Firmware Architecture & the volatile Keyword
+Microcontroller firmware runs indefinitely inside a continuous super-loop:
 ```c
 int main(void) {
-    // 1. Persediaan Perkakasan (Konfigurasi GPIO, ADC, PWM)
+    // 1. Hardware Initialization (Configure GPIO, ADC, Timers)
     setup_hardware();
 
-    // 2. Gelung Infinite Super-Loop
+    // 2. Infinite Super-Loop
     while (1) {
         read_sensors();
         process_control_logic();
@@ -782,83 +782,83 @@ int main(void) {
 }
 ```
 
-#### Peranan Kata Kunci `volatile` (Slide 52):
-Kata kunci `volatile` memberitahu pengkompil bahawa nilai sesuatu pembolehubah boleh berubah pada bila-bila masa di luar aliran kod biasa (contohnya diubah oleh isyarat perkakasan di dalam ISR). Ia **menghalang pengkompil daripada memadam atau mengoptimumkan bacaan pembolehubah tersebut** ke dalam daftar CPU.
+#### Role of the `volatile` Keyword (Slide 52):
+The `volatile` type qualifier informs the compiler that a variable's value can change asynchronously outside the normal program flow (e.g., modified by a hardware ISR). It **prevents the compiler from optimizing away reads** or caching the value in CPU registers.
                 """,
-                "code_title": "Pengendali Bendera Sampukan Selamat (Slide 52)",
+                "code_title": "Safe Interrupt Flag Handler (Slide 52)",
                 "code": """#include <stdio.h>
 #include <stdint.h>
 
-// volatile wajib untuk pembolehubah yang dikongsi dengan rutin ISR
+// volatile is mandatory for variables shared with an ISR
 volatile uint8_t event_flag = 0;
 
 void simulated_hardware_isr(void)
 {
-    event_flag = 1; // Dicetuskan oleh sensor kecemasan perkakasan
+    event_flag = 1; // Triggered asynchronously by external hardware
 }
 
 int main(void)
 {
-    printf("Sistem aktif. Menunggu isyarat perkakasan...\\n");
+    printf("System active. Monitoring hardware line...\\n");
 
-    // Simulasi isyarat sampukan luaran
+    // Simulate an external hardware interrupt occurring
     simulated_hardware_isr();
 
     if (event_flag == 1) {
-        printf("AMARAN: Sampukan perkakasan dikesan! Melaksanakan tindakan segera.\\n");
-        event_flag = 0; // Set semula bendera
+        printf("ALERT: Hardware interrupt detected! Executing service task.\\n");
+        event_flag = 0; // Reset flag
     }
     return 0;
 }""",
-                "output": "Sistem aktif. Menunggu isyarat perkakasan...\nAMARAN: Sampukan perkakasan dikesan! Melaksanakan tindakan segera."
+                "output": "System active. Monitoring hardware line...\nALERT: Hardware interrupt detected! Executing service task."
             },
             {
                 "id": "5.4",
                 "title": "5.4 Fixed-Width Types & ADC Scaling",
                 "content": """
-### 5.4 Jenis Data Lebar Tetap `<stdint.h>` & Penskalaan ADC (Slide 53)
-Dalam pengaturcaraan mikropengawal, jurutera menggunakan jenis data integer dengan bilangan bit yang tepat dari pustaka `<stdint.h>`:
-* `uint8_t`: Integer tanpa tanda 8-bit (1 bait, julat: 0 hingga 255).
-* `uint16_t`: Integer tanpa tanda 16-bit (2 bait, julat: 0 hingga 65,535).
-* `uint32_t`: Integer tanpa tanda 32-bit (4 bait, julat: 0 hingga 4,294,967,295).
+### 5.4 Fixed-Width Types `<stdint.h>` & ADC Scaling (Slide 53)
+In embedded firmware, engineers rely on exact bit-width integer types from `<stdint.h>`:
+* `uint8_t`: Unsigned 8-bit integer (1 byte, range: 0 to 255).
+* `uint16_t`: Unsigned 16-bit integer (2 bytes, range: 0 to 65,535).
+* `uint32_t`: Unsigned 32-bit integer (4 bytes, range: 0 to 4,294,967,295).
 
-#### Formula Penskalaan Voltan ADC (Resolusi 12-bit):
-Voltan sebenar dalam milivolt ($mV$) dihitung mengikut perkadaran nilai digital ($0 - 4095$) dan voltan rujukan ($V_{ref} = 3300\\ mV$):
-$$V_{mV} = \\frac{\\text{Nilai ADC} \\times 3300}{4095}$$
+#### ADC Voltage Scaling Formula (12-bit Resolution):
+Actual voltage in millivolts ($mV$) is calculated from digital counts ($0 - 4095$) and the reference voltage ($V_{ref} = 3300\\ mV$):
+$$V_{mV} = \\frac{\\text{Raw ADC Counts} \\times 3300}{4095}$$
                 """,
-                "code_title": "Penskalaan Sensor Suhu Analog ADC (Slide 53)",
+                "code_title": "Analog Temperature ADC Scaling (Slide 53)",
                 "code": """#include <stdio.h>
 #include <stdint.h>
 
 int main(void)
 {
-    uint16_t adc_raw = 2048; // Nilai bacaan 12-bit (separuh skala)
-    uint32_t v_ref_mv = 3300; // Voltan rujukan 3.3V = 3300 mV
+    uint16_t adc_raw = 2048; // 12-bit half-scale reading
+    uint32_t v_ref_mv = 3300; // 3.3V reference = 3300 mV
 
-    // Pengiraan voltan dalam unit mV
+    // Calculate voltage in mV
     uint32_t voltage_mv = ((uint32_t)adc_raw * v_ref_mv) / 4095;
 
-    // Contoh: Sensor TMP36 menghasilkan 10 mV bagi setiap darjah Celsius
+    // Example: Sensor produces 10 mV per degree Celsius
     float temperature_c = (float)voltage_mv / 100.0f;
 
-    printf("Nilai Mentah ADC (12-bit): %u\\n", adc_raw);
-    printf("Voltan Dikesan: %u mV\\n", voltage_mv);
-    printf("Suhu Ditukar: %.1f deg C\\n", temperature_c);
+    printf("Raw ADC Reading (12-bit): %u\\n", adc_raw);
+    printf("Calculated Voltage: %u mV\\n", voltage_mv);
+    printf("Measured Temperature: %.1f deg C\\n", temperature_c);
 
     return 0;
 }""",
-                "output": "Nilai Mentah ADC (12-bit): 2048\nVoltan Dikesan: 1651 mV\nSuhu Ditukar: 16.5 deg C"
+                "output": "Raw ADC Reading (12-bit): 2048\nCalculated Voltage: 1651 mV\nMeasured Temperature: 16.5 deg C"
             }
         ],
         "current_notes": [
             {
-                "title": "Papan Pembangunan Moden 2026 (Slide 51 & 54)",
-                "body": "Ekosistem perkakasan kini beralih kepada pemprosesan berkeupayaan tinggi: Arduino UNO R4 menggunakan mikropengawal Renesas RA4M1 (ARM Cortex-M4 32-bit), manakala Arduino UNO Q (dilancarkan Oktober 2025) menggabungkan pemproses Qualcomm MPU (Debian Linux) dan mikropengawal STM32U585. Dalam arena IoT industri, ESP32 telah menggantikan sepenuhnya cip lama ESP8266 (kini berstatus Not Recommended for New Designs)."
+                "title": "Modern Microcontroller Boards 2026 (Slide 51 & 54)",
+                "body": "The embedded landscape has transitioned to powerful 32-bit cores: Arduino UNO R4 features the Renesas RA4M1 (ARM Cortex-M4), while Arduino UNO Q (Oct 2025) combines a Qualcomm MPU running Debian Linux with an STM32U585 MCU. In IoT, ESP32 has fully supplanted the legacy ESP8266 (now Not Recommended for New Designs)."
             }
         ],
         "spotlight": {
-            "title": "Pengasingan Elektrik & Litar Pemacu Transistor",
-            "body": "Dalam aplikasi industri kawalan pam hidraulik atau pemanas relau, mikropengawal disambungkan kepada litar optocoupler dan transistor MOSFET. Pengasingan optik ini melindungi pin CPU daripada lonjakan voltan aruhan balik elektromagnetik (back-EMF).",
+            "title": "Electrical Isolation & Driver Circuits",
+            "body": "In industrial automated pumps or heaters, microcontrollers interface through optocouplers and MOSFETs. Optical isolation protects sensitive MCU pins against high-voltage inductive transients (back-EMF).",
             "board_specific": True
         },
         "sources": [
@@ -868,59 +868,59 @@ int main(void)
         ],
         "quiz": [
             {
-                "q": "Apakah tiga sumber perkakasan teras yang diintegrasikan di atas satu cip mikropengawal (Slaid 49)?",
+                "q": "What are the three core resources integrated onto a single microcontroller chip (Slide 49)?",
                 "options": [
-                    "Papan kekunci, monitor luaran dan kad grafik berasingan.",
-                    "Teras CPU, memori atas-cip (Flash & RAM), dan periferal I/O.",
-                    "Sistem penyejuk cecair, cakera keras mekanikal dan bekalan kuasa voltan tinggi.",
-                    "Modul pemacu enjin petrol, tayar dan brek hidraulik."
+                    "A keyboard, external monitor, and discrete graphics card.",
+                    "CPU core, on-chip memories (Flash & RAM), and I/O peripherals.",
+                    "A liquid cooling system, mechanical hard drive, and high-voltage supply.",
+                    "An engine block, wheels, and hydraulic brakes."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 49 mendefinisikan mikropengawal sebagai cip silikon tunggal yang mengintegrasikan CPU, memori dalaman (Flash/RAM), dan periferal antaramuka I/O."
+                "explanation": "Slide 49 defines a microcontroller as integrating the CPU, on-chip memories (Flash and RAM), and configurable I/O peripherals onto a single silicon chip."
             },
             {
-                "q": "Mengapakah pin GPIO mikropengawal TIDAK BOLEH memandu motor DC secara langsung (Slaid 49)?",
+                "q": "Why should an MCU GPIO pin NOT drive a high-current DC motor directly (Slide 49)?",
                 "options": [
-                    "Kerana motor DC hanya boleh diprogramkan dalam bahasa Python.",
-                    "Kerana pin MCU hanya mampu membekalkan arus terhad (~20 mA) dan lebihan arus beban akan membakar litar dalaman cip.",
-                    "Kerana motor DC tidak memerlukan tenaga elektrik.",
-                    "Kerana kod C tidak mampu menghantar isyarat putaran."
+                    "Because DC motors can only be programmed in Python.",
+                    "Because MCU pins have strict current limits (~20 mA) and excessive motor current burns out the chip's internal silicon driver.",
+                    "Because DC motors do not consume electrical energy.",
+                    "Because C code cannot output rotational signals."
                 ],
                 "answer": 1,
-                "explanation": "Arus operasi motor melebihi had arus maksimum pin mikropengawal (~20 mA) dan boleh merosakkan litar dalaman cip; transistor pemandu atau geganti diperlukan."
+                "explanation": "Exceeding the current limit of an MCU pin burns out the internal silicon driver. Interface drivers (transistors/relays) are required."
             },
             {
-                "q": "Apakah peranan utama gelung infinite (while(1)) dalam perisian tegar mikropengawal (Slaid 49 & 50)?",
+                "q": "What is the primary role of the infinite main loop (while(1)) in embedded firmware (Slide 49 & 50)?",
                 "options": [
-                    "Untuk menyebabkan program mengalami kegagalan crash.",
-                    "Untuk memastikan mikropengawal beroperasi secara berterusan membaca sensor dan mengawal output tanpa henti.",
-                    "Untuk memadamkan fail kod sumber yang lama.",
-                    "Untuk meningkatkan kelajuan jam pemproses dua kali ganda."
+                    "To force the program to crash repeatedly.",
+                    "To ensure the microcontroller executes continuously without an operating system, constantly sampling sensors and driving actuators.",
+                    "To delete old source code files.",
+                    "To increase CPU clock frequency."
                 ],
                 "answer": 1,
-                "explanation": "Sistem terbenam beroperasi berterusan tanpa sistem pengoperasian hos; gelung super while(1) memastikan sistem kekal aktif memantau perkakasan sepanjang masa."
+                "explanation": "Embedded microcontrollers run continuously without an operating system to terminate into; the super-loop while(1) keeps the system actively responding to hardware."
             },
             {
-                "q": "Apakah maksud kata kunci 'volatile' apabila mengisytiharkan pembolehubah bendera dalam perisian tegar terbenam (Slaid 52)?",
+                "q": "What does the 'volatile' keyword signify when declaring a shared flag in embedded C (Slide 52)?",
                 "options": [
-                    "Ia menukar nilai pembolehubah menjadi teks rentetan.",
-                    "Ia mengarahkan pengkompil supaya tidak mengoptimumkan atau memadam bacaan pembolehubah kerana nilainya boleh berubah pada bila-bila masa melalui perkakasan/ISR.",
-                    "Ia menyulitkan data pembolehubah dengan kata laluan sulit.",
-                    "Ia mengunci pembolehubah supaya tidak boleh ditulis semula."
+                    "It converts the variable into a string.",
+                    "It tells the compiler not to optimize away or register-cache reads of the variable because its value can change asynchronously outside normal flow (e.g. inside an ISR).",
+                    "It encrypts the variable with a secret password.",
+                    "It prevents the variable from ever being modified."
                 ],
                 "answer": 1,
-                "explanation": "volatile memberitahu compiler bahawa nilai pembolehubah boleh diubah secara asinkronus oleh perkakasan luar/ISR, menghalangnya daripada menyimpan nilai dalam daftar statik."
+                "explanation": "volatile tells the compiler not to optimize away reads of the variable because its value can be modified asynchronously by hardware or ISRs."
             },
             {
-                "q": "Menurut Slaid 51, bagaimanakah papan Arduino UNO Q (Oktober 2025) berbeza daripada papan mikropengawal tunggal konvensional?",
+                "q": "According to Slide 51, how does the Arduino UNO Q (Oct 2025) differ from traditional single-chip MCU boards?",
                 "options": [
-                    "Ia menggunakan kabel penyambung telefon berputar mekanikal.",
-                    "Ia menampilkan dwi-pemproses: cip MPU Qualcomm menjalankan sistem operasi Debian Linux bersama mikropengawal STM32 untuk kawalan I/O masa nyata.",
-                    "Ia tidak mempunyai sebarang pin sambungan perkakasan.",
-                    "Ia hanya boleh diprogramkan menggunakan kad tebuk kertas purba."
+                    "It uses a rotary telephone cable.",
+                    "It features dual processors: a Qualcomm MPU running Debian Linux alongside an STM32 MCU for real-time hardware I/O.",
+                    "It has zero electrical hardware pins.",
+                    "It can only be programmed using punched paper tape."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 51 menekankan UNO Q mengintegrasikan MPU Qualcomm berprestasi tinggi bersama mikropengawal STM32 untuk pemprosesan masa nyata perkakasan."
+                "explanation": "Slide 51 highlights that UNO Q features dual processors: a Qualcomm MPU running Debian Linux alongside an STM32 MCU for real-time hardware I/O."
             }
         ]
     },
@@ -928,40 +928,40 @@ int main(void)
     6: {
         "id": 6,
         "title": "Topic 6.0: Practical Engineering, Git & Make",
-        "badge": "Topik 6.0 (Lanjutan)",
-        "summary": "Memantapkan kemahiran praktikal kejuruteraan perisian profesional: toolchain pengkompil, bendera amaran ketat (-Wall -Wextra), automasi pembinaan kod menggunakan make (Makefile), kawalan versi menggunakan Git, serta reka bentuk sistem kawalan suhu automatik berhisteresis dan garis panduan pentaksiran amali.",
+        "badge": "Topic 6.0 (Advanced)",
+        "summary": "Professional development workflows: strict compiler warnings (-Wall -Wextra), build automation using make (Makefile), version control using Git, industrial hysteresis temperature control, and course practical requirements.",
         "sections": [
             {
                 "id": "6.1",
                 "title": "6.1 Development Toolchains & Verification Evidence",
                 "content": """
-### 6.1 Rangka Kerja Pembangunan Profesional & Bukti Verifikasi
-Dalam amalan kejuruteraan piawai, penyerahan kod C memerlukan **Empat Tiang Bukti Verifikasi (*Four Pillars of Verification Evidence - Slide 47*)**:
-1. **Kod Sumber Bersih (*Clean Source Code*):** Mengikut gaya kod tersusun, komen yang bermakna, dan penamaan pengecam deskriptif.
-2. **Kompilasi Bebas Amaran (*Warning-Free Compilation*):** Dikompilasi menggunakan bendera amaran ketat pengkompil:
+### 6.1 Professional Toolchains & Verification Evidence
+In professional engineering practice, submitting code requires the **Four Pillars of Verification Evidence (Slide 47)**:
+1. **Clean Source Code:** Formatted with consistent indentation, meaningful comments, and clear identifier names.
+2. **Warning-Free Compilation:** Compiled with strict diagnostic compiler flags:
    ```bash
    gcc -Wall -Wextra -pedantic -std=c11 program.c -o program
    ```
-   Bendera `-Wall` dan `-Wextra` mengaktifkan amaran pengkompil untuk mengesan potensi pepijat (*bug*) sebelum perisian dilancarkan ke industri.
-3. **Ujian Kes Didokumentasikan (*Documented Test Cases*):** Meliputi kes nominal (normal), kes sempadan (*edge cases*), dan input tidak sah (*out-of-range*).
-4. **Output Pelaksanaan Sebenar (*Execution Proof*):** Tangkapan skrin log pelaksanaan program membuktikan output sepadan dengan pengiraan manual.
+   `-Wall` and `-Wextra` activate comprehensive compiler diagnostics to catch potential logic flaws before deployment.
+3. **Documented Test Cases:** Covering nominal cases, edge boundary limits, and invalid out-of-range inputs.
+4. **Execution Proof:** Terminal run logs and screenshots verifying that program outputs match manual engineering calculations.
                 """
             },
             {
                 "id": "6.2",
                 "title": "6.2 Automate Your Build with make (Slide 48)",
                 "content": """
-### 6.2 Automasi Pembinaan Kod dengan make
-* **Fail `Makefile`:** Skrip automasi yang menetapkan peraturan kompilasi, kebergantungan fail (*dependencies*), dan bendera pengkompil.
-* **Pembinaan Pintar (*Smart Rebuilding*):** Perintah `make` membandingkan cap masa (*timestamps*) antara fail sumber `.c` dan fail objek `.o`. Ia **hanya mengkompil semula fail yang telah diubah suai**, menjimatkan masa pembangunan projek besar secara signifikan.
+### 6.2 Build Automation with make
+* **`Makefile`:** An automation build script specifying compiler flags, targets, and file dependencies.
+* **Smart Rebuilding:** `make` compares timestamps between source files (`.c`) and object files (`.o`). It **recompiles only modified files**, significantly speeding up large software builds.
                 """,
-                "code_title": "Contoh Struktur Fail Makefile (Slide 48)",
-                "code": """# Pembolehubah Pengkompil & Bendera Amaran Ketat
+                "code_title": "Makefile Structure Example (Slide 48)",
+                "code": """# Compiler & Flags
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -O2
 TARGET = main
 
-# Sasaran Utama
+# Primary Build Target
 all: $(TARGET)
 
 $(TARGET): main.o sensor.o
@@ -973,43 +973,43 @@ main.o: main.c
 sensor.o: sensor.c
 \t$(CC) $(CFLAGS) -c sensor.c
 
-# Pembersihan Fail Binari
+# Clean Binary Artifacts
 clean:
 \trm -f *.o $(TARGET)""",
-                "output": "$ make\ngcc -Wall -Wextra -std=c11 -O2 -c main.c\ngcc -Wall -Wextra -std=c11 -O2 -c sensor.c\ngcc -Wall -Wextra -std=c11 -O2 -o main main.o sensor.o\n[Build Selesai dengan Jayanya]"
+                "output": "$ make\ngcc -Wall -Wextra -std=c11 -O2 -c main.c\ngcc -Wall -Wextra -std=c11 -O2 -c sensor.c\ngcc -Wall -Wextra -std=c11 -O2 -o main main.o sensor.o\n[Build Complete Successfully]"
             },
             {
                 "id": "6.3",
                 "title": "6.3 Source Control with Git: First Steps (Slide 49)",
                 "content": """
-### 6.3 Kawalan Versi Kod Sumber dengan Git
-Sistem kawalan versi Git menjejaki sejarah perubahan kod kejuruteraan:
-1. `git init`: Memulakan repositori Git baharu di dalam folder projek.
-2. `git add .`: Menandakan fail yang telah disunting ke kawasan persediaan (*staging area*).
-3. `git commit -m "Mesej jelas"`: Menyimpan rekod kekal perubahan kod bersama mesej penerangan.
-4. `git status`: Memeriksa status fail yang belum dijejaki atau diubah suai.
-5. `git log --oneline`: Melihat sejarah perubahan kod secara ringkas.
+### 6.3 Source Code Version Control with Git
+Git tracks the evolutionary history of software development:
+1. `git init`: Initializes a brand new Git repository in the local folder.
+2. `git add .`: Stages modified files for inclusion in the next commit.
+3. `git commit -m "Descriptive message"`: Permanently snapshots the staged changes.
+4. `git status`: Displays tracked and uncommitted modifications.
+5. `git log --oneline`: Displays the project commit history concisely.
 
-> **Amalan Terbaik (.gitignore):** Sentiasa masukkan fail objek binari (`*.o`, `*.exe`) dan pangkalan data ke dalam fail `.gitignore` supaya repositori kekal ringan dan bersih.
+> **Best Practice (.gitignore):** Always exclude binary object files (`*.o`, `*.exe`) and databases in `.gitignore` to keep repositories clean and lightweight.
                 """
             },
             {
                 "id": "6.4",
                 "title": "6.4 Applied Engineering Project Workflow",
                 "content": """
-### 6.4 Aliran Kerja Projek Kejuruteraan Terapan & Kawalan Histeresis
-Dalam mereka bentuk projek kejuruteraan automasi (seperti sistem penyejukan kipas automatik):
-* **Langkah 1: Spesifikasi Masalah & Gambar Rajah Blok:** Rancang sambungan antara sensor, unit pemproses MCU, dan pemacu beban.
-* **Langkah 2: Pemeriksaan Had Elektrikal & Sambungan Bumi (GND):** Pastikan titik rujukan bumi (*ground*) dikongsi bersama antara sumber bekalan 5V dan litar pemacu luaran 12V/24V.
-* **Langkah 3: Logik Kawalan Histeresis (*Hysteresis Threshold Control* - Slide 50):**
-  Menggunakan dua setpoint berasingan bagi mengelakkan gegaran suis (*relay chatter*):
-  * Hidupkan kipas apabila suhu **melebihi 80 °C**.
-  * Matikan kipas hanya apabila suhu **turun di bawah 75 °C**.
-  Julat 75°C hingga 80°C ialah *dead-band* yang menghalang gegaran suis akibat hingar penderia (*sensor noise*).
+### 6.4 Applied Engineering Project Workflow & Hysteresis
+When designing automated control systems (such as automated cooling fans):
+* **Step 1: Specifications & Block Diagram:** Map interfaces between sensors, MCU processing, and actuators.
+* **Step 2: Electrical Interface Limits & Common Ground (GND):** Ensure common ground reference between 5V MCU logic and 12V/24V external actuator drivers.
+* **Step 3: Hysteresis Threshold Control (Slide 50):**
+  Using dual separate setpoints to eliminate relay contact chatter:
+  * Turn the fan ON when temperature **rises above 80 °C**.
+  * Turn the fan OFF only when temperature **drops below 75 °C**.
+  The 75°C to 80°C dead-band prevents relay switching chatter caused by noisy sensor readings.
 
-> **PERATURAN PENTAKSIRAN KURSUS DJJ40352 (Slide 51):** Hanya amali yang ditetapkan oleh pensyarah anda sahaja yang wajib disempurnakan. **Jangan sesekali menganggap bahawa lebih daripada tiga amali adalah wajib.**
+> **DJJ40352 COURSE REQUIREMENT (Slide 51):** Only the practicals set by your lecturer are required. **Never imply that more than three practicals are compulsory.**
                 """,
-                "code_title": "Logik Kawalan Histeresis Sistem Penyejukan (Slide 50)",
+                "code_title": "Cooling Fan Hysteresis Simulation (Slide 50)",
                 "code": """#include <stdio.h>
 #include <stdbool.h>
 
@@ -1021,7 +1021,7 @@ int main(void)
     float test_temperatures[] = {74.0, 78.0, 81.5, 79.0, 76.0, 74.5};
     bool fan_state = false;
 
-    printf("=== SIMULASI KAWALAN HISTERESIS KIPAS ===\\n");
+    printf("=== COOLING FAN HYSTERESIS SIMULATION ===\\n");
     for (int i = 0; i < 6; i++) {
         float current_temp = test_temperatures[i];
 
@@ -1031,23 +1031,23 @@ int main(void)
             fan_state = false;
         }
 
-        printf("Suhu: %.1f deg C -> Status Kipas: %s\\n", 
-               current_temp, fan_state ? "HIDUP (ON) [Meniup Udara]" : "PADAM (OFF)");
+        printf("Temp: %.1f deg C -> Fan Status: %s\\n", 
+               current_temp, fan_state ? "ON [Blowing Air]" : "OFF");
     }
     return 0;
 }""",
-                "output": "=== SIMULASI KAWALAN HISTERESIS KIPAS ===\nSuhu: 74.0 deg C -> Status Kipas: PADAM (OFF)\nSuhu: 78.0 deg C -> Status Kipas: PADAM (OFF)\nSuhu: 81.5 deg C -> Status Kipas: HIDUP (ON) [Meniup Udara]\nSuhu: 79.0 deg C -> Status Kipas: HIDUP (ON) [Meniup Udara]\nSuhu: 76.0 deg C -> Status Kipas: HIDUP (ON) [Meniup Udara]\nSuhu: 74.5 deg C -> Status Kipas: PADAM (OFF)"
+                "output": "=== COOLING FAN HYSTERESIS SIMULATION ===\nTemp: 74.0 deg C -> Fan Status: OFF\nTemp: 78.0 deg C -> Fan Status: OFF\nTemp: 81.5 deg C -> Fan Status: ON [Blowing Air]\nTemp: 79.0 deg C -> Fan Status: ON [Blowing Air]\nTemp: 76.0 deg C -> Fan Status: ON [Blowing Air]\nTemp: 74.5 deg C -> Fan Status: OFF"
             }
         ],
         "current_notes": [
             {
-                "title": "Perisian Tegar Industri Sebenar: Di Mana C Beroperasi (Slide 51)",
-                "body": "Pengawal mesin ukir CNC milling GRBL ditulis dalam bahasa C standard untuk cip ATmega328p. Pemproses AI pinggir industri STM32N6 (Neural-ART NPU) menggunakan C untuk pemantauan gegaran motor industri secara masa nyata. Kawalan versi Git dan pembinaan automatik make memastikan integriti perisian industri ini kekal boleh dipercayai."
+                "title": "Industrial Firmware in Action: Where C Runs (Slide 51)",
+                "body": "The open-source GRBL CNC milling motion controller is written in standard C for the ATmega328p. Industrial edge AI processors like the STM32N6 (Neural-ART NPU) run C for real-time motor vibration diagnostics. Version control with Git and build automation with make ensure software safety."
             }
         ],
         "spotlight": {
-            "title": "Kawalan Histeresis Mencegah Gegaran Geganti (Relay Chatter)",
-            "body": "Dalam sistem dandang dan penyejuk beku industri, turun naik hingar elektrik pada wayar sensor boleh menyebabkan suis geganti hidup dan mati beratus kali seminit jika hanya satu nilai ambang digunakan. Kawalan histeresis dwitahap menyelesaikan masalah ini sepenuhnya dan memanjangkan jangka hayat mekanikal suis.",
+            "title": "Hysteresis Control Eliminates Relay Contact Chatter",
+            "body": "In industrial boilers and chillers, electrical noise on sensor wires causes single-threshold relays to toggle hundreds of times per minute. Dual-threshold hysteresis completely eliminates chatter and maximizes mechanical switch lifespan.",
             "board_specific": False
         },
         "sources": [
@@ -1057,91 +1057,91 @@ int main(void)
         ],
         "quiz": [
             {
-                "q": "Apakah empat tiang bukti yang diperlukan untuk membuktikan atur cara C telah diverifikasi dengan sempurna (Slaid 47 Exit Ticket)?",
+                "q": "What evidence is required to prove that a C program has been properly verified (Slide 47 Exit Ticket)?",
                 "options": [
-                    "Warna teks, saiz fon, fail PDF, dan cetakan berwarna.",
-                    "Kod sumber bersih, kompilasi bebas amaran/ralat, set kes ujian didokumentasikan, dan log bukti output pelaksanaan yang sepadan.",
-                    "Hanya fail binari yang dihantar melalui emel.",
-                    "Pengesahan cap jari pengguna."
+                    "Font color, page size, PDF file, and color prints.",
+                    "Clean source code, error-free compilation, documented test cases, and confirmed run outputs matching calculations.",
+                    "Only a binary file sent over email.",
+                    "A biometric thumbprint verification."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 47 menyenaraikan 4 bukti verifikasi: kod sumber bersih, kompilasi bebas ralat, kes ujian nominal/sempadan, dan output pelaksanaan yang terbukti."
+                "explanation": "Slide 47 requires four verification components: clean source code, error-free compilation, documented test cases (nominal, edge, out-of-range), and confirmed run outputs."
             },
             {
-                "q": "Mengapakah projek pembangunan mikropengawal gunaan mesti dimulakan dengan penetapan keperluan dan gambar rajah blok (Slaid 47)?",
+                "q": "Why should an applied microcontroller project begin with requirements and a block diagram (Slide 47)?",
                 "options": [
-                    "Supaya pengkompil boleh memilih papan litar secara automatik.",
-                    "Untuk merancang antaramuka elektrik, keperluan voltan dan logik aliran data secara jelas bagi mengelakkan litar pintas dan kesilapan pengekodan.",
-                    "Kerana lukisan rajah blok wajib dihantar kepada pihak berkuasa tempatan.",
-                    "Untuk membolehkan mikropengawal berfungsi tanpa sambungan bekalan elektrik."
+                    "So the compiler can choose circuit boards automatically.",
+                    "To plan interfaces, electrical limits, and data flow clearly to prevent short circuits and design bugs.",
+                    "Because drawing block diagrams is required by municipal authorities.",
+                    "To allow microcontrollers to run without electrical connections."
                 ],
                 "answer": 1,
-                "explanation": "Perancangan awal melalui gambar rajah blok mengelakkan salah sambungan elektrikal, mengasingkan bekalan kuasa, dan memastikan aliran data penderia difahami dengan jelas."
+                "explanation": "Planning interfaces and logic on a block diagram prevents electrical short circuits, isolates voltages, and clarifies sensor-to-actuator logic."
             },
             {
-                "q": "Apakah langkah keselamatan elektrik kritikal yang mesti disemak sebelum menyambungkan beban luaran kepada pin mikropengawal (Slaid 47 & Slaid 50)?",
+                "q": "What critical electrical interface precaution must be checked before connecting an external load to an MCU (Slide 47 & Slide 50)?",
                 "options": [
-                    "Memastikan beban disapu cat penebat kalis haba.",
-                    "Memastikan arus beban tidak melebihi had pin (~20 mA) serta menggunakan litar pemacu perantaraan (transistor/geganti) dan menyambungkan titik rujukan bumi (GND) bersama.",
-                    "Menggunakan kabel gentian optik audio.",
-                    "Menetapkan semua nilai pembolehubah kepada 0."
+                    "Coat the load in thermal paint.",
+                    "Verify current limits (~20 mA), connect proper driver circuits (transistors/relays), and establish a common ground (GND).",
+                    "Use optical fiber audio cables.",
+                    "Initialize all variables to 0."
                 ],
                 "answer": 1,
-                "explanation": "Pin MCU tidak mampu membekalkan arus tinggi secara langsung; semakan keserasian voltan, litar pemacu, dan perkongsian bumi (GND) adalah wajib."
+                "explanation": "MCU pins cannot source high current and require compatible voltage levels, driver transistors/relays, and a common ground reference."
             },
             {
-                "q": "Bagaimanakah teknik histeresis memberi manfaat kepada kawalan ambang dalam sistem kipas penyejuk automatik (Slaid 50)?",
+                "q": "How does hysteresis benefit threshold control in an automated cooling fan system (Slide 50)?",
                 "options": [
-                    "Ia memaksa kipas berputar pada kelajuan dua kali ganda.",
-                    "Ia menghalang gegaran buka/tutup suis (relay chatter) yang disebabkan oleh hingar sensor dengan menggunakan nilai ambang hidup dan mati yang berasingan.",
-                    "Ia membolehkan kipas berputar tanpa sebarang penggunaan kuasa elektrik.",
-                    "Ia menukar denyutan digital menjadi gelombang radio FM."
+                    "It forces the fan to run at double speed.",
+                    "It prevents rapid ON/OFF chatter when temperature sensor noise hovers near the threshold by using separate turn-on and turn-off limits.",
+                    "It allows the fan to run without electrical power.",
+                    "It converts digital pulses into analog audio signals."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 50 menjelaskan nilai ambang dwi-tahap (contoh: HIDUP pada 80°C, MATI pada 75°C) mewujudkan zon penampan (dead-band) yang menyingkirkan gegaran suis geganti."
+                "explanation": "Slide 50 explains that dual thresholds (e.g. ON at 80°C, OFF at 75°C) establish a dead-band that eliminates noisy relay or motor chatter."
             },
             {
-                "q": "Mengenai keperluan amali kursus DJJ40352, berapakah bilangan amali yang WAJIB disempurnakan (Slaid 51)?",
+                "q": "Regarding DJJ40352 course requirements, how many practicals are compulsory (Slide 51)?",
                 "options": [
-                    "Semua enam amali yang disenaraikan dalam buku panduan amali.",
-                    "Hanya amali yang ditetapkan oleh pensyarah anda sahaja yang wajib (jangan sesekali menganggap melebihi tiga amali adalah wajib).",
-                    "Tepat sepuluh projek makmal secara berkumpulan.",
-                    "Tiada; kerja amali adalah pilihan semata-mata."
+                    "All six practicals in the handbook.",
+                    "Only the practicals set by the lecturer are required (never more than three compulsory practicals).",
+                    "Exactly ten lab projects.",
+                    "None; practical work is completely optional."
                 ],
                 "answer": 1,
-                "explanation": "Slaid 51 dan peraturan kursus menegaskan: 'Hanya amali yang ditetapkan oleh pensyarah anda sahaja yang wajib. Jangan sesekali menganggap melebihi tiga amali adalah wajib.'"
+                "explanation": "Slide 51 and course rules state: 'Only the practicals set by your lecturer are required. Never imply that more than three practicals are compulsory.'"
             }
         ]
     }
 }
 
 GLOSSARY_TERMS = [
-    {"term": "ADC (Analog-to-Digital Converter)", "cat": "Hardware", "def": "Periferal mikropengawal yang menukar voltan analog berterusan kepada nilai integer diskret digital (contoh: resolusi 10-bit menghasilkan 0–1023; 12-bit menghasilkan 0–4095)."},
-    {"term": "Algoritma (*Algorithm*)", "cat": "Concept", "def": "Jujukan langkah-langkah logik tersusun yang direka khusus untuk menyelesaikan masalah kejuruteraan sebelum diterjemahkan kepada kod sumber."},
-    {"term": "Argumen (*Argument*)", "cat": "Functions", "def": "Nilai atau pembolehubah sebenar yang disalurkan masuk ke dalam fungsi semasa arahan pemanggilan fungsi dilaksanakan."},
-    {"term": "Tatasusunan (*Array*)", "cat": "Data Structure", "def": "Blok memori bersebelahan yang menyimpan beberapa elemen daripada jenis data yang sama secara berturutan, diakses menggunakan indeks dari 0 hingga N-1."},
-    {"term": "Had Tatasusunan (*Array Bounds*)", "cat": "Safety", "def": "Sempadan indeks yang sah (0 hingga saiz-1). Bahasa C tidak memeriksa had secara automatik; membaca atau menulis di luar had tatasusunan menyebabkan kerosakan memori yang kritikal."},
-    {"term": "assert()", "cat": "Testing", "def": "Makro standard dalam <assert.h> yang menguji kesahihan syarat logik dan menamatkan program dengan mesej ralat jika syarat tersebut dinilai sebagai palsu."},
-    {"term": "API Khusus Papan (*Board-Specific API*)", "cat": "Hardware", "def": "Fungsi kawalan perkakasan yang disediakan oleh pustaka pengeluar papan (seperti Arduino attachInterrupt, STM32 HAL_GPIO, ESP-IDF) dan bukan sebahagian daripada standard ISO C."},
-    {"term": "Call by Value", "cat": "Functions", "def": "Mekanisme penghantaran data di mana fungsi menerima salinan nilai tempatan; pengubahsuaian di dalam fungsi tidak memberi sebarang kesan kepada pembolehubah asal pemanggil."},
-    {"term": "Call by Reference (Pass by Pointer)", "cat": "Functions", "def": "Mekanisme penghantaran alamat memori (&) ke parameter penunjuk (*), membolehkan fungsi mengubah nilai pembolehubah asal pemanggil secara langsung dalam RAM."},
-    {"term": "Pengkompil (*Compiler*)", "cat": "Build Pipeline", "def": "Perisian (contohnya GCC atau Clang) yang menterjemahkan kod sumber teks C (.c) kepada arahan kod mesin binari yang boleh dilaksanakan oleh CPU."},
-    {"term": "Pemalar (*Constant*)", "cat": "Fundamentals", "def": "Pengecam bernama yang diisytiharkan dengan kata kunci 'const' (atau C23 'constexpr') yang nilainya tidak boleh diubah sepanjang atur cara berjalan."},
-    {"term": "Memori Flash (*Flash Memory*)", "cat": "Hardware", "def": "Memori bukan meruap (non-volatile) dalam cip mikropengawal yang menyimpan kod perisian tegar (firmware) secara kekal merentasi pemotongan bekalan kuasa."},
-    {"term": "Carta Alir (*Flowchart*)", "cat": "Design Tool", "def": "Rajah grafik yang mewakili aliran langkah algoritma menggunakan simbol geometri standard piawai ANSI (Terminal, Proses, Keputusan, Input/Output)."},
-    {"term": "Prototaip Fungsi (*Function Prototype*)", "cat": "Functions", "def": "Pengisytiharan fungsi sebelum main() yang memaklumkan nama fungsi, jenis pulangan, dan senarai jenis parameter kepada pengkompil untuk tujuan pengesahan sintaks."},
-    {"term": "gets()", "cat": "I/O", "def": "Fungsi input rentetan lama tanpa had penimbal yang telah dimansuhkan sepenuhnya bermula standard C11 kerana kecacatan limpahan memori (buffer overflow); digantikan oleh fgets()."},
-    {"term": "GPIO (General Purpose I/O)", "cat": "Hardware", "def": "Pin fizikal mikropengawal yang boleh dikonfigurasi melalui perisian sebagai input digital (membaca isyarat sensor) atau output digital (mengawal penggerak)."},
-    {"term": "Histeresis (*Hysteresis*)", "cat": "Control", "def": "Teknik kawalan ambang dwi-tahap (contoh: HIDUP pada 80°C, MATI pada 75°C) untuk menyingkirkan gegaran suis geganti (relay chatter) akibat hingar elektrik sensor."},
-    {"term": "Pengecam (*Identifier*)", "cat": "Fundamentals", "def": "Nama yang dicipta oleh pengaturcara untuk pembolehubah, pemalar dan fungsi yang mematuhi tatabahasa C (tidak boleh mula dengan nombor, tiada ruang kosong, sensitif huruf besar/kecil)."},
-    {"term": "Carta IPO (*IPO Chart*)", "cat": "Design Tool", "def": "Jadual analisis masalah berstruktur yang membahagikan sesuatu tugasan kepada Masukan (Input), Proses Pengiraan (Process), dan Keputusan Keluaran (Output)."},
-    {"term": "ISR (Interrupt Service Routine)", "cat": "Hardware", "def": "Fungsi pengendalian khas yang dilaksanakan secara automatik oleh perkakasan CPU apabila sampukan pemasa atau pin luaran dicetuskan."},
-    {"term": "Makefile (make)", "cat": "Build Tool", "def": "Skrip automasi kompilasi yang menguruskan bendera pengkompil dan kebergantungan fail objek untuk membina perisian berskala besar dengan cekap."},
-    {"term": "Mikropengawal (*MCU*)", "cat": "Hardware", "def": "Cip litar bersepadu tunggal yang menggabungkan CPU, memori (Flash dan RAM), dan periferal I/O untuk aplikasi kawalan sistem terbenam."},
-    {"term": "MISRA C", "cat": "Safety", "def": "Garis panduan standard pembangunan perisian bahasa C untuk sistem keselamatan kritikal berkebolehpercayaan tinggi (contoh: automotif, aeroangkasa, perubatan)."},
-    {"term": "Penunjuk (*Pointer*)", "cat": "Fundamentals", "def": "Pembolehubah yang menyimpan alamat memori fizikal bagi pembolehubah lain, dimanipulasi menggunakan operator alamat (&) dan penyah-rujuk (*)."},
-    {"term": "PWM (Pulse-Width Modulation)", "cat": "Hardware", "def": "Teknik memodulasikan nisbah kitaran tugas gelombang segiempat digital bagi mensimulasikan voltan analog untuk kawalan kelajuan motor dan kecerahan lampu."},
-    {"term": "RAM (SRAM)", "cat": "Hardware", "def": "Memori meruap (volatile) berkelajuan tinggi yang digunakan untuk menyimpan pembolehubah operasi semasa dan timbunan fungsi sepanjang pelaksanaan atur cara."},
-    {"term": "scanf()", "cat": "I/O", "def": "Fungsi input terformat standard yang membaca data papan kekunci dan memerlukan operator alamat (&) bagi pembolehubah nombor primitif."},
-    {"term": "volatile", "cat": "Keywords", "def": "Pengubah jenis data C yang memberitahu pengkompil bahawa nilai pembolehubah boleh berubah pada bila-bila masa di luar aliran biasa, menghalangnya daripada dioptimumkan secara salah."}
+    {"term": "ADC (Analog-to-Digital Converter)", "cat": "Hardware", "def": "An on-chip peripheral that converts continuous analog voltages into digital integer counts (e.g., 10-bit resolution gives 0–1023; 12-bit gives 0–4095)."},
+    {"term": "Algorithm", "cat": "Concept", "def": "A step-by-step sequence of instructions designed to solve an engineering problem before translating it into source code."},
+    {"term": "Argument", "cat": "Functions", "def": "The actual value or variable passed into a function when it is invoked during runtime."},
+    {"term": "Array", "cat": "Data Structure", "def": "A contiguous block of memory storing multiple elements of the identical data type, indexed sequentially from 0 to N-1."},
+    {"term": "Array Bounds", "cat": "Safety", "def": "The valid index boundaries (0 to size-1) of an array. Standard C does not check bounds; accessing outside bounds causes critical memory corruption bugs."},
+    {"term": "assert()", "cat": "Testing", "def": "A macro defined in <assert.h> that tests a logical condition and terminates execution with an error message if the condition evaluates to false."},
+    {"term": "Board-Specific API", "cat": "Hardware", "def": "Hardware control functions provided by vendor libraries (e.g., Arduino attachInterrupt, STM32 HAL_GPIO, ESP-IDF) that are not part of standard ISO C."},
+    {"term": "Call by Value", "cat": "Functions", "def": "A function argument passing mechanism where the function receives a local copy; changes inside the function do not affect the caller's variable in main()."},
+    {"term": "Call by Reference (Pass by Pointer)", "cat": "Functions", "def": "Passing the memory address of a variable using & to a pointer parameter (*), allowing the function to modify the caller's variable directly in RAM."},
+    {"term": "Compiler", "cat": "Build Pipeline", "def": "A software tool (e.g., GCC or Clang) that translates high-level C source code (.c) into machine code instructions executable by the CPU."},
+    {"term": "Constant", "cat": "Fundamentals", "def": "A named identifier declared with the 'const' keyword (or C23 'constexpr') whose assigned value cannot be altered during program execution."},
+    {"term": "Flash Memory", "cat": "Hardware", "def": "Non-volatile memory integrated inside a microcontroller that permanently stores the compiled program firmware across power resets."},
+    {"term": "Flowchart", "cat": "Design Tool", "def": "A graphical diagram representing algorithm flow using standardized ANSI geometric symbols (Terminal, Process, Decision, Input/Output)."},
+    {"term": "Function Prototype", "cat": "Functions", "def": "A function declaration placed before main() that declares the function name, return type, and parameter list so the compiler can validate calls."},
+    {"term": "gets()", "cat": "I/O", "def": "A legacy standard I/O function that read a line without buffer bounds; removed in C11 due to severe buffer overflow risks. Replaced by fgets()."},
+    {"term": "GPIO (General Purpose I/O)", "cat": "Hardware", "def": "Configurable digital microcontroller pins used to read digital sensor signals (inputs) or control external actuators (outputs)."},
+    {"term": "Hysteresis", "cat": "Control", "def": "A threshold control technique utilizing two distinct setpoints (e.g., ON at 80°C, OFF at 75°C) to prevent rapid output chatter caused by noisy sensor readings."},
+    {"term": "Identifier", "cat": "Fundamentals", "def": "A programmer-defined name for variables, constants, and functions adhering to C syntax rules (cannot start with a digit, no spaces/hyphens, case-sensitive)."},
+    {"term": "IPO Chart", "cat": "Design Tool", "def": "A structured problem analysis table dividing a problem into Input data, Processing calculations/formulas, and Output results."},
+    {"term": "ISR (Interrupt Service Routine)", "cat": "Hardware", "def": "A dedicated function automatically executed when an asynchronous hardware timer or external GPIO pin interrupt occurs."},
+    {"term": "Makefile (make)", "cat": "Build Tool", "def": "A build automation script specifying compilation rules, dependencies, and compiler flags to ensure consistent, repeatable compilation."},
+    {"term": "Microcontroller (MCU)", "cat": "Hardware", "def": "A single integrated circuit combining a CPU core, memory (Flash and RAM), and configurable I/O peripherals for dedicated embedded control."},
+    {"term": "MISRA C", "cat": "Safety", "def": "A set of software development guidelines for the C language in safety-critical, high-reliability embedded systems (e.g., MISRA C:2025)."},
+    {"term": "Pointer", "cat": "Fundamentals", "def": "A variable that holds the memory address of another variable, manipulated using the address-of operator (&) and dereference operator (*)."},
+    {"term": "PWM (Pulse-Width Modulation)", "cat": "Hardware", "def": "A technique that varies the duty cycle of a digital square wave to simulate variable output voltages for motor speed and LED dimming."},
+    {"term": "RAM (SRAM)", "cat": "Hardware", "def": "Volatile read/write memory in a computer or MCU used to store active runtime variables, execution stacks, and data buffers."},
+    {"term": "scanf()", "cat": "I/O", "def": "Standard formatted input function that reads keyboard data and requires the address operator (&) for primitive numeric variables."},
+    {"term": "volatile", "cat": "Keywords", "def": "A C type qualifier informing the compiler that a variable's value can change asynchronously outside normal flow, preventing register caching optimizations."}
 ]
