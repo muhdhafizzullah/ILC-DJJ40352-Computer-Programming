@@ -444,9 +444,25 @@ elif selected_nav.startswith("📘 Topic"):
                 </div>
                 """, unsafe_allow_html=True)
                 
-                if sec.get("hint"):
-                    with st.expander("💡 Hint / Solution Guide"):
-                        st.info(sec["hint"])
+                t_col1, t_col2 = st.columns([1, 1])
+                with t_col1:
+                    if sec.get("hint"):
+                        with st.expander("💡 Hint / Solution Guide"):
+                            st.info(sec["hint"])
+                with t_col2:
+                    with st.expander("⚡ Live Code & Run In-Page (Cloud Compiler)", expanded=False):
+                        st.caption("Write your C code, provide inputs, and click Run below:")
+                        st.components.v1.html(
+                            """
+                            <iframe src="https://onecompiler.com/embed/c?listenToEvents=true&hideNew=true&hideTitle=true" 
+                                    width="100%" 
+                                    height="450px" 
+                                    frameborder="0" 
+                                    style="border-radius:6px; border:1px solid #334155;"></iframe>
+                            """,
+                            height=470,
+                            scrolling=False
+                        )
             
             # Section Completion Checkbox
             st.markdown("---")

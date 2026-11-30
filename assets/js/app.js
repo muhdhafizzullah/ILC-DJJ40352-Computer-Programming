@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Your Task - Hint Toggle
+  // 4. Your Task - Hint Toggle & Live Embedded Compiler Toggle
   const hintBtns = document.querySelectorAll('.btn-toggle-hint');
   hintBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -107,6 +107,53 @@ document.addEventListener('DOMContentLoaded', () => {
         hintContent.classList.remove('show');
         hintContent.style.display = 'none';
         btn.textContent = '💡 Show Hint';
+      }
+    });
+  });
+
+  // Toggle Live Embedded Cloud Compiler
+  const compilerToggleBtns = document.querySelectorAll('.btn-toggle-compiler');
+  compilerToggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card-task');
+      if (!card) return;
+      let compBox = card.querySelector('.live-compiler-box');
+      
+      if (!compBox) {
+        // Create live embedded compiler container
+        compBox = document.createElement('div');
+        compBox.className = 'live-compiler-box';
+        compBox.style.marginTop = '1rem';
+        compBox.style.borderRadius = '8px';
+        compBox.style.overflow = 'hidden';
+        compBox.style.border = '1px solid #334155';
+        compBox.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+        
+        // OneCompiler embed iframe
+        compBox.innerHTML = `
+          <div style="background:#1E293B; color:#94A3B8; padding:8px 12px; font-size:0.8rem; display:flex; justify-content:space-between; align-items:center;">
+            <span>⚡ <strong>Integrated C Cloud Compiler</strong> (Type, Edit & Run Directly)</span>
+            <span style="font-size:0.75rem; color:#38BDF8;">Powered by OneCompiler Engine</span>
+          </div>
+          <iframe src="https://onecompiler.com/embed/c?listenToEvents=true&hideNew=true&hideTitle=true" 
+                  width="100%" 
+                  height="450px" 
+                  frameborder="0" 
+                  style="display:block; background:#1E1E1E;"></iframe>
+        `;
+        card.querySelector('.card-task-body').appendChild(compBox);
+        btn.innerHTML = '🔽 Close Live Compiler';
+        btn.classList.add('active');
+      } else {
+        if (compBox.style.display === 'none') {
+          compBox.style.display = 'block';
+          btn.innerHTML = '🔽 Close Live Compiler';
+          btn.classList.add('active');
+        } else {
+          compBox.style.display = 'none';
+          btn.innerHTML = '⚡ Live Code &amp; Run Here';
+          btn.classList.remove('active');
+        }
       }
     });
   });

@@ -307,6 +307,32 @@
   box-shadow: 0 2px 5px rgba(0,0,0,0.15);
 }
 
+.btn-toggle-compiler {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #059669;
+  color: #FFFFFF !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-toggle-compiler:hover {
+  background-color: #047857;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.btn-toggle-compiler.active {
+  background-color: #DC2626;
+}
+
 .btn-toggle-hint {
   background: none;
   border: 1px dashed var(--color-gold-dark);
