@@ -244,6 +244,17 @@ def render_header(title, subtitle):
         <p>{subtitle}</p>
     </div>
     """, unsafe_allow_html=True)
+    
+    # Persistent student status banner & quick logout bar on main screen
+    if st.session_state.student is not None:
+        s = st.session_state.student
+        c1, c2 = st.columns([4, 1])
+        with c1:
+            st.info(f"👤 Logged in as: **{s['name']}** ({s['matric']} • Class {s['student_class']})")
+        with c2:
+            if st.button("🚪 Logout", key=f"btn_logout_top_{title[:10]}", use_container_width=True, help="Logout current student session"):
+                st.session_state.student = None
+                st.rerun()
 
 def render_footer():
     st.markdown(f"""
@@ -600,7 +611,7 @@ elif selected_nav == "📊 Lecturer Portal & Gradebook":
         "Student Progress Monitoring & Performance Analytics for DJJ40352"
     )
     
-    PIN_LECTURER = "pmm2027"
+    PASSWORD_LECTURER = "Pmm2022@hafiz"
     
     if "lecturer_authenticated" not in st.session_state:
         st.session_state.lecturer_authenticated = False
@@ -608,23 +619,29 @@ elif selected_nav == "📊 Lecturer Portal & Gradebook":
     if not st.session_state.lecturer_authenticated:
         with st.form("form_lecturer_pin"):
             st.markdown("#### 🔒 Lecturer Access Authentication")
-            st.write("Please enter the Security PIN to view the gradebook and download student performance records.")
-            pin_input = st.text_input("Lecturer PIN", type="password")
+            st.write("Please enter your Lecturer Password to view the gradebook and download student performance records.")
+            pin_input = st.text_input("Lecturer Password", type="password", placeholder="Enter lecturer password")
             submit_pin = st.form_submit_button("Unlock Lecturer Portal", use_container_width=True)
             
             if submit_pin:
-                if pin_input == PIN_LECTURER:
+                if pin_input == PASSWORD_LECTURER:
                     st.session_state.lecturer_authenticated = True
                     st.success("Access Granted!")
                     st.rerun()
                 else:
-                    st.error("Invalid PIN. Please contact the course coordinator.")
-                    
-            st.caption("*(Default session PIN: `pmm2027`)*")
+                    st.error("Invalid password. Please check your credentials or contact the administrator.")
             
     else:
         # Authenticated Lecturer View
-        st.sidebar.button("🔒 Lock Lecturer Portal", on_click=lambda: st.session_state.update(lecturer_authenticated=False))
+        col_hdr, col_btn = st.columns([3, 1])
+        with col_hdr:
+            st.markdown("### 🎓 Lecturer Management Console")
+        with col_btn:
+            if st.button("🔒 Logout Lecturer", key="btn_lecturer_logout_top", use_container_width=True):
+                st.session_state.lecturer_authenticated = False
+                st.rerun()
+
+        st.sidebar.button("🔒 Logout Lecturer", key="btn_lecturer_logout_side", on_click=lambda: st.session_state.update(lecturer_authenticated=False))
         
         # Fetch Gradebook DataFrame
         df_gradebook = db.get_lecturer_gradebook_df()
