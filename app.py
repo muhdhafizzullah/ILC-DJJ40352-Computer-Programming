@@ -1,9 +1,11 @@
 import streamlit as st
 import os
+import datetime
 import pandas as pd
 import io
 from content import COURSE_INFO, TOPICS, GLOSSARY_TERMS
 import database as db
+import auth_client
 
 # ---------------------------------------------------------
 # Page Configuration & Custom Branding
@@ -133,86 +135,163 @@ st.markdown("""
 # ---------------------------------------------------------
 # Session State Initialization
 # ---------------------------------------------------------
+if "auth_user" not in st.session_state:
+    st.session_state.auth_user = None
+if "auth_token" not in st.session_state:
+    st.session_state.auth_token = None
+if "tac_sent_email" not in st.session_state:
+    st.session_state.tac_sent_email = None
 if "student" not in st.session_state:
     st.session_state.student = None
-
 if "quiz_submitted" not in st.session_state:
     st.session_state.quiz_submitted = {}
 
 # ---------------------------------------------------------
-# Sidebar: Branding & Student Authentication
+# TRUE SERVER-SIDE ACCESS GATE (Blocks 100% of content before login)
+# ---------------------------------------------------------
+if st.session_state.auth_user is None:
+    logo_path = os.path.join(os.path.dirname(__file__), "pmm-logo.png")
+    c_left, c_mid, c_right = st.columns([1, 2.2, 1])
+    with c_mid:
+        if os.path.exists(logo_path):
+            st.image(logo_path, width=160)
+        st.markdown(f"""
+        <div class="main-header" style="margin-bottom: 16px;">
+            <h1>🔒 {COURSE_INFO['code']} – Computer Programming</h1>
+            <p>Restricted Course Portal • Politeknik Merlimau Melaka • Login or Register with Email TAC</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        tab_login, tab_reg = st.tabs(["🔓 Login", "📧 Register (Email TAC)"])
+
+        with tab_login:
+            with st.form("form_gate_login"):
+                email_in = st.text_input("Registered Email", placeholder="e.g. student@gmail.com or muhdhafizzullah@pmm.edu.my").strip()
+                pass_in = st.text_input("Password", type="password", placeholder="Enter your password")
+                btn_login = st.form_submit_button("🔓 Login to Full Access", use_container_width=True)
+                if btn_login:
+                    if not email_in or not pass_in:
+                        st.error("Please enter both email and password.")
+                    else:
+                        with st.spinner("Verifying credentials..."):
+                            resp = auth_client.call_auth_api({"action": "login", "email": email_in, "password": pass_in})
+                        if resp.get("ok"):
+                            u = resp["user"]
+                            st.session_state.auth_user = u
+                            st.session_state.auth_token = resp.get("token")
+                            role_str = str(u.get("role", "")).lower()
+                            if "admin" in role_str or "staff" in role_str:
+                                st.session_state.lecturer_authenticated = True
+                            st.session_state.student = db.register_student(
+                                u.get("matric", "USER"), u.get("name", u["email"]), u.get("student_class", "PMM")
+                            )
+                            st.rerun()
+                        else:
+                            st.error(resp.get("error", "Login failed."))
+
+        with tab_reg:
+            st.caption("Step 1: Enter No. Pendaftaran Pelajar, Lecturer Access Code, and Email to request a 6-digit TAC. Step 2: Enter the TAC from your email to complete registration.")
+            rc_top1, rc_top2 = st.columns(2)
+            with rc_top1:
+                reg_matric_top = st.text_input("No. Pendaftaran Pelajar", placeholder="e.g. 14DKM24F1001", key="gate_reg_matric").strip().upper()
+            with rc_top2:
+                reg_code_top = st.text_input("🔑 Kod Akses Pensyarah", placeholder="Kod akses dari pensyarah", key="gate_reg_code").strip().upper()
+            reg_email = st.text_input("Active Email Address (TAC will be sent here)", key="gate_reg_email").strip()
+            if st.button("📧 Step 1: Send 6-Digit TAC to Email", use_container_width=True):
+                if not reg_matric_top or not reg_code_top or not reg_email:
+                    st.error("Please enter No. Pendaftaran Pelajar, Lecturer Access Code, and Email first.")
+                else:
+                    with st.spinner(f"Validating Access Code & sending TAC to {reg_email}..."):
+                        r_tac = auth_client.call_auth_api({
+                            "action": "request_tac",
+                            "email": reg_email,
+                            "matric": reg_matric_top,
+                            "access_code": reg_code_top,
+                        })
+                    if r_tac.get("ok"):
+                        st.session_state.tac_sent_email = reg_email
+                        st.success(r_tac.get("message", "TAC sent! Check your Inbox/Spam folder."))
+                    else:
+                        st.error(r_tac.get("error", "Failed to send TAC."))
+
+            with st.form("form_gate_verify_register"):
+                reg_name = st.text_input("Full Name", placeholder="e.g. Muhammad Amirul bin Rosli").strip()
+                reg_class = st.text_input("Class", placeholder="e.g. DKM3A").strip().upper()
+                reg_pass = st.text_input("Create Password (min 6 chars)", type="password")
+                reg_tac = st.text_input("6-Digit TAC from Email", max_chars=6, placeholder="e.g. 482910").strip()
+                btn_reg = st.form_submit_button("✅ Step 2: Verify TAC & Complete Registration", use_container_width=True)
+
+                if btn_reg:
+                    target_email = reg_email or (st.session_state.tac_sent_email or "")
+                    if not all([target_email, reg_name, reg_matric_top, reg_class, reg_code_top, reg_pass, reg_tac]):
+                        st.error("Please fill in all fields including No. Pendaftaran, Lecturer Access Code, and 6-digit TAC.")
+                    else:
+                        with st.spinner("Verifying Access Code & TAC..."):
+                            r_ver = auth_client.call_auth_api({
+                                "action": "verify_register",
+                                "email": target_email,
+                                "name": reg_name,
+                                "matric": reg_matric_top,
+                                "student_class": reg_class,
+                                "access_code": reg_code_top,
+                                "password": reg_pass,
+                                "tac": reg_tac,
+                            })
+                        if r_ver.get("ok"):
+                            u = r_ver["user"]
+                            st.session_state.auth_user = u
+                            st.session_state.auth_token = r_ver.get("token")
+                            st.session_state.student = db.register_student(reg_matric_top, reg_name, reg_class)
+                            st.success("Registration verified! Welcome to DJJ40352.")
+                            st.rerun()
+                        else:
+                            st.error(r_ver.get("error", "TAC verification failed."))
+
+        st.info("ℹ️ Only registered students, staff, and administrators can access course notes, interactive slides, and quizzes.")
+    st.stop()
+
+# Authenticated user role flags
+cur_auth = st.session_state.auth_user
+cur_role_str = str(cur_auth.get("role", "student")).lower()
+IS_ADMIN = "admin" in cur_role_str
+IS_STAFF = "staff" in cur_role_str or IS_ADMIN
+if IS_STAFF:
+    st.session_state.lecturer_authenticated = True
+
+# ---------------------------------------------------------
+# Sidebar: Branding & Authenticated Account Status
 # ---------------------------------------------------------
 with st.sidebar:
-    # Institution Logo
     logo_path = os.path.join(os.path.dirname(__file__), "pmm-logo.png")
     if os.path.exists(logo_path):
         st.image(logo_path, use_container_width=True)
-    
-    st.markdown(f"### {COURSE_INFO['code']} • {COURSE_INFO['name']}")
+
+    st.markdown(f"### {COURSE_INFO['code']} • Computer Programming")
     st.caption(f"{COURSE_INFO['department']}\n{COURSE_INFO['institution']}")
     st.markdown("---")
 
-    # Student Auth Block
-    if st.session_state.student is None:
-        st.markdown("#### 👤 Student Registration & Login")
-        auth_mode = st.radio("Select Mode:", ["Login (Resume)", "Register New Student"], horizontal=True, label_visibility="collapsed")
-        
-        if auth_mode == "Register New Student":
-            with st.form("form_register"):
-                new_matric = st.text_input("Registration No. (e.g. 14DKM23F1001)").strip().upper()
-                new_name = st.text_input("Full Name").strip()
-                new_class = st.text_input("Class (e.g. DKM3A / DKM3B)").strip().upper()
-                submit_reg = st.form_submit_button("Register Now", use_container_width=True)
-                
-                if submit_reg:
-                    if not new_matric or not new_name or not new_class:
-                        st.error("Please complete all registration fields.")
-                    else:
-                        student_obj = db.register_student(new_matric, new_name, new_class)
-                        st.session_state.student = student_obj
-                        st.success(f"Welcome, {new_name}!")
-                        st.rerun()
-                        
-        else: # Login (Resume)
-            with st.form("form_login"):
-                login_matric = st.text_input("Registration No.").strip().upper()
-                submit_login = st.form_submit_button("Resume Progress", use_container_width=True)
-                
-                if submit_login:
-                    if not login_matric:
-                        st.error("Please enter your Registration Number.")
-                    else:
-                        found_student = db.get_student(login_matric)
-                        if found_student:
-                            st.session_state.student = found_student
-                            st.success(f"Progress loaded for {found_student['name']}!")
-                            st.rerun()
-                        else:
-                            st.warning("Registration Number not found. Please choose 'Register New Student'.")
-                            
-        st.info("💡 **Tip:** Register once with your Registration Number. Afterward, simply enter your number to resume progress from any phone, tablet, or laptop.")
-        
-    else:
-        # Student Logged In Status
-        cur_student = st.session_state.student
-        st.markdown(f"#### 👤 Student: {cur_student['name']}")
-        st.write(f"**Registration No.:** `{cur_student['matric']}`")
-        st.write(f"**Class:** `{cur_student['student_class']}`")
-        
-        # Display best quiz records summary
-        best_quizzes = db.get_student_best_quizzes(cur_student['matric'])
+    role_badge = "🛡️ Administrator & Staff" if (IS_ADMIN and IS_STAFF) else ("🎓 Staff" if IS_STAFF else "👤 Student")
+    st.markdown(f"#### {role_badge}")
+    st.write(f"**{cur_auth.get('name', '')}**")
+    st.caption(f"`{cur_auth.get('email', '')}` • `{cur_auth.get('matric', '')}` ({cur_auth.get('student_class', '')})")
+
+    if st.session_state.student:
+        best_quizzes = db.get_student_best_quizzes(st.session_state.student['matric'])
         if best_quizzes:
             with st.expander("🏆 Your Best Quiz Scores"):
                 for tid in sorted(best_quizzes.keys()):
                     st.write(f"Topic {tid}: **{best_quizzes[tid]}**")
-                    
-        if st.button("🚪 Logout / Switch Student", use_container_width=True):
-            st.session_state.student = None
-            st.rerun()
+
+    if st.button("🚪 Logout", use_container_width=True):
+        st.session_state.auth_user = None
+        st.session_state.auth_token = None
+        st.session_state.student = None
+        st.session_state.lecturer_authenticated = False
+        st.rerun()
 
     st.markdown("---")
-    
-    # Navigation Menu - Strictly Ordered from Beginner to Advanced
+
+    # Role-based Navigation Menu
     nav_options = [
         "🏠 Course Overview",
         "🖥️ Classroom Slides (Laser & Pen)",
@@ -223,13 +302,13 @@ with st.sidebar:
         "📘 Topic 5.0: Microcontroller Architecture & Peripherals",
         "📘 Topic 6.0: Practical Engineering, Git & Make",
         "📚 C Engineering Glossary",
-        "📊 Lecturer Portal & Gradebook"
     ]
-    
+    if IS_STAFF:
+        nav_options.append("📊 Lecturer Portal & Gradebook")
+
     selected_nav = st.radio("Select Learning Module:", nav_options, index=0)
     st.markdown("---")
-    
-    # External Compiler Link
+
     st.markdown(f"[🌐 Open Online C Compiler]({COURSE_INFO['compiler_url']})")
     st.caption("Use the cloud compiler to write, compile, and execute lab code.")
     st.caption(f"Document Version: {COURSE_INFO['version']}")
@@ -725,7 +804,47 @@ elif selected_nav == "📊 Lecturer Portal & Gradebook":
                 st.rerun()
 
         st.sidebar.button("🔒 Logout Lecturer", key="btn_lecturer_logout_side", on_click=lambda: st.session_state.update(lecturer_authenticated=False))
-        
+
+        # Admin Access Code Manager (Custom Expiry)
+        if IS_ADMIN:
+            with st.expander("🔑 Manage Student Access Codes & Expiry (Kod Akses & Tempoh Luput)", expanded=False):
+                with st.form("form_admin_access_code"):
+                    ac1, ac2, ac3 = st.columns([1.5, 1.2, 1])
+                    with ac1:
+                        new_code = st.text_input("Access Code (e.g. DKM3A-W1)").strip().upper()
+                    with ac2:
+                        exp_date = st.date_input("Expiry Date", value=datetime.date.today() + datetime.timedelta(days=7))
+                    with ac3:
+                        exp_time = st.time_input("Expiry Time", value=datetime.time(23, 59))
+                    new_label = st.text_input("Label / Class Note", value="Sesi 2026/2027").strip()
+                    save_code_btn = st.form_submit_button("💾 Save / Update Access Code", use_container_width=True)
+                    if save_code_btn:
+                        if not new_code:
+                            st.error("Please enter an Access Code.")
+                        else:
+                            exp_iso = datetime.datetime.combine(exp_date, exp_time).isoformat() + "+08:00"
+                            res_c = auth_client.call_auth_api({
+                                "action": "admin_create_access_code",
+                                "token": st.session_state.auth_token,
+                                "code": new_code,
+                                "label": new_label,
+                                "expires_at": exp_iso,
+                            })
+                            if res_c.get("ok"):
+                                st.success(res_c.get("message", "Access Code saved!"))
+                            else:
+                                st.error(res_c.get("error", "Failed to save Access Code."))
+
+                if st.button("🔄 Refresh Access Codes List"):
+                    res_list = auth_client.call_auth_api({
+                        "action": "admin_list_access_codes",
+                        "token": st.session_state.auth_token,
+                    })
+                    if res_list.get("ok"):
+                        st.dataframe(pd.DataFrame(res_list.get("codes", [])), use_container_width=True, hide_index=True)
+                    else:
+                        st.warning(res_list.get("error", "Configure AUTH_API_URL to manage live access codes."))
+
         # Fetch Gradebook DataFrame
         df_gradebook = db.get_lecturer_gradebook_df()
         
