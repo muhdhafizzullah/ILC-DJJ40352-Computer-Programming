@@ -350,15 +350,51 @@
             <td>${u.matric} (${u.student_class})</td>
             <td><strong>${u.role}</strong></td>
             <td>${u.status}</td>
+            <td><button type="button" class="djj-bar-btn" style="background:#1E69AA;" data-reset-user="${u.email}">🔑 Reset Pass</button></td>
           </tr>
         `).join('');
         bodyEl.innerHTML = `
           <p style="margin-bottom:8px;font-size:0.88rem;">Total registered accounts: <strong>${(resp.users || []).length}</strong></p>
+          <div id="djj-admin-user-msg" class="djj-msg"></div>
           <table class="djj-admin-table">
-            <thead><tr><th>Name</th><th>Email</th><th>Matric / Class</th><th>Role</th><th>Status</th></tr></thead>
+            <thead><tr><th>Name</th><th>Email</th><th>Matric / Class</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
             <tbody>${rows}</tbody>
           </table>
         `;
+        bodyEl.querySelectorAll('[data-reset-user]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const targetEmail = btn.getAttribute('data-reset-user');
+            const newPass = prompt(`Enter new temporary password for ${targetEmail} (min 6 characters):`);
+            if (!newPass) return;
+            if (newPass.length < 6) {
+              alert('Password must be at least 6 characters.');
+              return;
+            }
+            const notify = confirm(`Also email the new temporary password to ${targetEmail}?`);
+            const msgEl = document.getElementById('djj-admin-user-msg');
+            msgEl.className = 'djj-msg info';
+            msgEl.textContent = `Resetting password for ${targetEmail}...`;
+            try {
+              const r = await apiCall({
+                action: 'admin_reset_password',
+                token,
+                target_email: targetEmail,
+                new_password: newPass,
+                notify_email: notify
+              });
+              if (!r.ok) {
+                msgEl.className = 'djj-msg error';
+                msgEl.textContent = r.error || 'Reset failed.';
+              } else {
+                msgEl.className = 'djj-msg ok';
+                msgEl.textContent = r.message || `Password reset for ${targetEmail}.`;
+              }
+            } catch (err) {
+              msgEl.className = 'djj-msg error';
+              msgEl.textContent = 'Error: ' + err.message;
+            }
+          });
+        });
       } catch (e) {
         bodyEl.innerHTML = `<div class="djj-msg error" style="display:block;">Error loading users: ${e.message}</div>`;
       }
@@ -397,7 +433,31 @@
               <input type="password" id="djj-login-pass" placeholder="Enter your password" required>
             </div>
             <button type="submit" class="djj-btn djj-btn-primary" id="djj-login-submit">🔓 Login to Full Access</button>
+            <button type="button" id="djj-open-reset-btn" style="background:none;border:none;color:#1E69AA;font-weight:700;font-size:0.86rem;cursor:pointer;margin-top:10px;width:100%;text-decoration:underline;">🔑 Forgot / Reset Password?</button>
             <div id="djj-login-msg" class="djj-msg"></div>
+          </form>
+
+          <!-- Self-Service Reset Password (Email TAC) Panel -->
+          <form id="djj-reset-form" style="display:none;">
+            <p style="font-size:0.84rem;color:#46586C;margin-bottom:10px;">Enter your registered email to receive a 6-digit Reset TAC.</p>
+            <div class="djj-field">
+              <label for="djj-reset-email">Registered Email</label>
+              <input type="email" id="djj-reset-email" placeholder="Enter your registered email" required>
+            </div>
+            <button type="button" class="djj-btn djj-btn-gold" id="djj-send-reset-tac-btn">📧 Step 1: Send Reset TAC to Email</button>
+            <div id="djj-reset-step2" style="display:none;margin-top:12px;padding-top:12px;border-top:1px dashed #C9DCEB;">
+              <div class="djj-field">
+                <label for="djj-reset-tac">6-Digit Reset TAC from Email</label>
+                <input type="text" id="djj-reset-tac" maxlength="6" inputmode="numeric" placeholder="e.g. 482910" style="letter-spacing:4px;font-weight:700;text-align:center;">
+              </div>
+              <div class="djj-field">
+                <label for="djj-reset-newpass">New Password (min 6 characters)</label>
+                <input type="password" id="djj-reset-newpass" minlength="6" placeholder="Enter new password">
+              </div>
+              <button type="submit" class="djj-btn djj-btn-primary">✅ Step 2: Confirm New Password</button>
+            </div>
+            <button type="button" id="djj-back-login-btn" style="background:none;border:none;color:#46586C;font-weight:600;font-size:0.84rem;cursor:pointer;margin-top:10px;width:100%;">&larr; Back to Login</button>
+            <div id="djj-reset-msg" class="djj-msg"></div>
           </form>
 
           <!-- Register + Email TAC Panel -->
@@ -452,8 +512,10 @@
     const tabReg = document.getElementById('djj-tab-register');
     const loginForm = document.getElementById('djj-login-form');
     const regForm = document.getElementById('djj-reg-form');
+    const resetForm = document.getElementById('djj-reset-form');
     const loginMsg = document.getElementById('djj-login-msg');
     const regMsg = document.getElementById('djj-reg-msg');
+    const resetMsg = document.getElementById('djj-reset-msg');
 
     function showMsg(el, type, text) {
       el.className = 'djj-msg ' + type;
@@ -465,12 +527,66 @@
       tabReg.classList.remove('active');
       loginForm.style.display = 'block';
       regForm.style.display = 'none';
+      resetForm.style.display = 'none';
     });
     tabReg.addEventListener('click', () => {
       tabReg.classList.add('active');
       tabLogin.classList.remove('active');
       regForm.style.display = 'block';
       loginForm.style.display = 'none';
+      resetForm.style.display = 'none';
+    });
+
+    document.getElementById('djj-open-reset-btn').addEventListener('click', () => {
+      loginForm.style.display = 'none';
+      regForm.style.display = 'none';
+      resetForm.style.display = 'block';
+      resetMsg.className = 'djj-msg';
+    });
+    document.getElementById('djj-back-login-btn').addEventListener('click', () => {
+      resetForm.style.display = 'none';
+      loginForm.style.display = 'block';
+    });
+
+    document.getElementById('djj-send-reset-tac-btn').addEventListener('click', async () => {
+      const email = document.getElementById('djj-reset-email').value.trim();
+      if (!email) {
+        showMsg(resetMsg, 'error', 'Please enter your registered email.');
+        return;
+      }
+      showMsg(resetMsg, 'info', 'Sending 6-digit Reset TAC to ' + email + '...');
+      try {
+        const resp = await apiCall({ action: 'request_reset_tac', email });
+        if (!resp.ok) {
+          showMsg(resetMsg, 'error', resp.error || 'Failed to send Reset TAC.');
+          return;
+        }
+        document.getElementById('djj-reset-step2').style.display = 'block';
+        showMsg(resetMsg, 'ok', resp.message || 'Reset TAC sent! Check your email.');
+      } catch (err) {
+        showMsg(resetMsg, 'error', 'Connection error: ' + err.message);
+      }
+    });
+
+    resetForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('djj-reset-email').value.trim();
+      const tac = document.getElementById('djj-reset-tac').value.trim();
+      const newPassword = document.getElementById('djj-reset-newpass').value;
+      showMsg(resetMsg, 'info', 'Verifying Reset TAC & updating password...');
+      try {
+        const resp = await apiCall({ action: 'verify_reset_password', email, tac, new_password: newPassword });
+        if (!resp.ok) {
+          showMsg(resetMsg, 'error', resp.error || 'Password reset failed.');
+          return;
+        }
+        resetForm.style.display = 'none';
+        loginForm.style.display = 'block';
+        document.getElementById('djj-login-email').value = email;
+        showMsg(loginMsg, 'ok', resp.message || 'Password reset successful! Please log in with your new password.');
+      } catch (err) {
+        showMsg(resetMsg, 'error', 'Connection error: ' + err.message);
+      }
     });
 
     loginForm.addEventListener('submit', async (e) => {

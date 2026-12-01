@@ -46,8 +46,6 @@ function getSheets_() {
     codeSheet = ss.insertSheet('Access_Codes');
     codeSheet.appendRow(['code', 'label', 'expires_at', 'status', 'created_at']);
     codeSheet.getRange(1, 1, 1, 5).setFontWeight('bold');
-    const defExp = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-    codeSheet.appendRow(['DJJ40352-PMM', 'Default Semester Code (Change in Admin)', defExp, 'active', new Date().toISOString()]);
   }
 
   // Ensure Administrator + Staff account exists
@@ -427,6 +425,130 @@ function doPost(e) {
         }
       }
       return jsonOut_({ ok: false, error: 'Access Code not found.' });
+    }
+
+    // 9. SELF-SERVICE: REQUEST PASSWORD RESET TAC (EMAIL)
+    if (action === 'request_reset_tac') {
+      const email = String(body.email || '').trim().toLowerCase();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return jsonOut_({ ok: false, error: 'Please enter a valid registered email address.' });
+      }
+      const found = findUserRow_(usersSheet, email);
+      if (!found) {
+        return jsonOut_({ ok: false, error: 'Email not found. Please register first or contact your lecturer.' });
+      }
+      if (String(found.row[8]).toLowerCase() !== 'active') {
+        return jsonOut_({ ok: false, error: 'This account is suspended. Please contact your lecturer.' });
+      }
+
+      const tac = String(Math.floor(100000 + Math.random() * 900000));
+      const now = new Date();
+      const expires = new Date(now.getTime() + TAC_EXPIRY_MINUTES * 60 * 1000);
+      tacSheet.appendRow([email, tac, 'reset', expires.toISOString(), 'FALSE', now.toISOString()]);
+
+      const subject = `[${COURSE_TITLE}] Kod TAC Reset Kata Laluan: ${tac}`;
+      const plainBody =
+        `Assalamualaikum / Salam Sejahtera,\n\n` +
+        `Kod TAC 6-digit untuk menetapkan semula kata laluan akaun ${COURSE_TITLE} anda ialah:\n\n` +
+        `    ${tac}\n\n` +
+        `Kod ini sah selama ${TAC_EXPIRY_MINUTES} minit.\n` +
+        `Jika anda tidak meminta reset kata laluan, sila abaikan emel ini.\n\n` +
+        `Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal`;
+
+      MailApp.sendEmail({ to: email, subject: subject, body: plainBody });
+      return jsonOut_({
+        ok: true,
+        message: `A 6-digit Reset TAC has been sent to ${email} (valid ${TAC_EXPIRY_MINUTES} minutes).`
+      });
+    }
+
+    // 10. SELF-SERVICE: VERIFY RESET TAC & UPDATE PASSWORD
+    if (action === 'verify_reset_password') {
+      const email = String(body.email || '').trim().toLowerCase();
+      const tac = String(body.tac || '').trim();
+      const newPassword = String(body.new_password || '');
+      if (!email || !tac || !newPassword) {
+        return jsonOut_({ ok: false, error: 'Email, 6-digit Reset TAC, and new password are required.' });
+      }
+      if (newPassword.length < 6) {
+        return jsonOut_({ ok: false, error: 'New password must be at least 6 characters.' });
+      }
+      const found = findUserRow_(usersSheet, email);
+      if (!found) {
+        return jsonOut_({ ok: false, error: 'Account not found.' });
+      }
+
+      const tacData = tacSheet.getDataRange().getValues();
+      let matchedRow = -1;
+      const nowMs = Date.now();
+      for (let i = tacData.length - 1; i >= 1; i--) {
+        const rEmail = String(tacData[i][0]).trim().toLowerCase();
+        const rTac = String(tacData[i][1]).trim();
+        const rPurpose = String(tacData[i][2]).trim().toLowerCase();
+        const rExp = Date.parse(tacData[i][3]);
+        const rUsed = String(tacData[i][4]).toUpperCase() === 'TRUE';
+        if (rEmail === email && rTac === tac && rPurpose === 'reset' && !rUsed) {
+          if (nowMs <= rExp) {
+            matchedRow = i + 1;
+          } else {
+            return jsonOut_({ ok: false, error: 'Reset TAC has expired. Please request a new TAC.' });
+          }
+          break;
+        }
+      }
+
+      if (matchedRow === -1) {
+        return jsonOut_({ ok: false, error: 'Invalid Reset TAC code. Please check your email and try again.' });
+      }
+
+      tacSheet.getRange(matchedRow, 5).setValue('TRUE');
+      const salt = Utilities.getUuid().slice(0, 12);
+      const hash = hashPassword_(newPassword, salt);
+      usersSheet.getRange(found.rowIndex, 2).setValue(hash);
+      usersSheet.getRange(found.rowIndex, 3).setValue(salt);
+
+      return jsonOut_({ ok: true, message: 'Password has been reset successfully. You may now log in.' });
+    }
+
+    // 11. ADMIN: DIRECTLY RESET ANY USER PASSWORD
+    if (action === 'admin_reset_password') {
+      const auth = verifyToken_(body.token);
+      if (!auth || !auth.role.includes('admin')) {
+        return jsonOut_({ ok: false, error: 'Administrator access required.' });
+      }
+      const targetEmail = String(body.target_email || '').trim().toLowerCase();
+      const newPassword = String(body.new_password || '');
+      const notifyEmail = body.notify_email !== false;
+
+      if (!targetEmail || newPassword.length < 6) {
+        return jsonOut_({ ok: false, error: 'Target email and new password (min 6 characters) are required.' });
+      }
+      const found = findUserRow_(usersSheet, targetEmail);
+      if (!found) {
+        return jsonOut_({ ok: false, error: 'Target user not found.' });
+      }
+
+      const salt = Utilities.getUuid().slice(0, 12);
+      const hash = hashPassword_(newPassword, salt);
+      usersSheet.getRange(found.rowIndex, 2).setValue(hash);
+      usersSheet.getRange(found.rowIndex, 3).setValue(salt);
+
+      if (notifyEmail) {
+        try {
+          MailApp.sendEmail({
+            to: targetEmail,
+            subject: `[${COURSE_TITLE}] Kata Laluan Anda Telah Ditetapkan Semula oleh Pentadbir`,
+            body:
+              `Assalamualaikum / Salam Sejahtera,\n\n` +
+              `Kata laluan akaun ${COURSE_TITLE} anda (${targetEmail}) telah ditetapkan semula oleh Pentadbir/Pensyarah.\n\n` +
+              `Kata laluan baharu sementara: ${newPassword}\n\n` +
+              `Sila log masuk dan anda boleh menukarnya melalui fungsi Reset Password jika perlu.\n\n` +
+              `Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal`
+          });
+        } catch (mailErr) {}
+      }
+
+      return jsonOut_({ ok: true, message: `Password for ${targetEmail} has been reset.` });
     }
 
     return jsonOut_({ ok: false, error: 'Unknown action.' });

@@ -162,7 +162,7 @@ if st.session_state.auth_user is None:
         </div>
         """, unsafe_allow_html=True)
 
-        tab_login, tab_reg = st.tabs(["🔓 Login", "📧 Register (Email TAC)"])
+        tab_login, tab_reg, tab_reset = st.tabs(["🔓 Login", "📧 Register (Email TAC)", "🔑 Reset Password"])
 
         with tab_login:
             with st.form("form_gate_login"):
@@ -246,6 +246,40 @@ if st.session_state.auth_user is None:
                             st.rerun()
                         else:
                             st.error(r_ver.get("error", "TAC verification failed."))
+
+        with tab_reset:
+            st.caption("Forgot your password? Request a 6-digit Reset TAC to your registered email, then set a new password.")
+            rst_email = st.text_input("Registered Email Address", key="gate_reset_email").strip()
+            if st.button("📧 Step 1: Send Reset TAC to Email", use_container_width=True):
+                if not rst_email:
+                    st.error("Please enter your registered email address.")
+                else:
+                    with st.spinner(f"Sending Reset TAC to {rst_email}..."):
+                        r_rtac = auth_client.call_auth_api({"action": "request_reset_tac", "email": rst_email})
+                    if r_rtac.get("ok"):
+                        st.success(r_rtac.get("message", "Reset TAC sent! Check your Inbox/Spam folder."))
+                    else:
+                        st.error(r_rtac.get("error", "Failed to send Reset TAC."))
+
+            with st.form("form_gate_verify_reset"):
+                rst_tac = st.text_input("6-Digit Reset TAC from Email", max_chars=6, placeholder="e.g. 482910").strip()
+                rst_new_pass = st.text_input("New Password (min 6 chars)", type="password")
+                btn_rst = st.form_submit_button("✅ Step 2: Confirm New Password", use_container_width=True)
+                if btn_rst:
+                    if not all([rst_email, rst_tac, rst_new_pass]):
+                        st.error("Please enter your registered email, 6-digit Reset TAC, and new password.")
+                    else:
+                        with st.spinner("Updating password..."):
+                            r_upd = auth_client.call_auth_api({
+                                "action": "verify_reset_password",
+                                "email": rst_email,
+                                "tac": rst_tac,
+                                "new_password": rst_new_pass,
+                            })
+                        if r_upd.get("ok"):
+                            st.success(r_upd.get("message", "Password updated! Please switch to the Login tab."))
+                        else:
+                            st.error(r_upd.get("error", "Password reset failed."))
 
         st.info("ℹ️ Only registered students, staff, and administrators can access course notes, interactive slides, and quizzes.")
     st.stop()
@@ -844,6 +878,31 @@ elif selected_nav == "📊 Lecturer Portal & Gradebook":
                         st.dataframe(pd.DataFrame(res_list.get("codes", [])), use_container_width=True, hide_index=True)
                     else:
                         st.warning(res_list.get("error", "Configure AUTH_API_URL to manage live access codes."))
+
+            with st.expander("🔑 Admin: Reset User Password (Bantu Reset Kata Laluan Pelajar/Staf)", expanded=False):
+                with st.form("form_admin_reset_user_pass"):
+                    rp1, rp2 = st.columns(2)
+                    with rp1:
+                        target_user_email = st.text_input("User Registered Email", placeholder="e.g. student@gmail.com").strip()
+                    with rp2:
+                        temp_new_pass = st.text_input("New Temporary Password (min 6 chars)", type="password")
+                    notify_user = st.checkbox("Email the new temporary password directly to the user", value=True)
+                    btn_adm_reset = st.form_submit_button("🔑 Reset User Password Now", use_container_width=True)
+                    if btn_adm_reset:
+                        if not target_user_email or len(temp_new_pass) < 6:
+                            st.error("Please enter the user's email and a new password (minimum 6 characters).")
+                        else:
+                            res_rp = auth_client.call_auth_api({
+                                "action": "admin_reset_password",
+                                "token": st.session_state.auth_token,
+                                "target_email": target_user_email,
+                                "new_password": temp_new_pass,
+                                "notify_email": notify_user,
+                            })
+                            if res_rp.get("ok"):
+                                st.success(res_rp.get("message", f"Password reset for {target_user_email}."))
+                            else:
+                                st.error(res_rp.get("error", "Failed to reset password."))
 
         # Fetch Gradebook DataFrame
         df_gradebook = db.get_lecturer_gradebook_df()
