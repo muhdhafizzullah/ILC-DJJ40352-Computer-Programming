@@ -335,23 +335,63 @@ if selected_nav == "🏠 Course Overview":
 # ---------------------------------------------------------
 elif selected_nav == "🖥️ Classroom Slides (Laser & Pen)":
     render_header(
-        "Interactive Classroom Slides & Digital Whiteboard",
-        "Live In-Class Slide Projection with Virtual Laser Pointer & Freehand Annotation"
+        "Interactive Classroom Slides & Live Sync",
+        "Real-Time Slide Projection, Laser Pointer, Pen Annotation & Page Focus (Synced with GitHub Pages)"
     )
-    
+
     st.markdown("""
-    💡 **Classroom Presentation Guide:**
-    Use this module on your projector or smart TV, or let students follow along on their personal devices.
-    - Click **🔴 Laser Pointer** to activate the glowing laser dot.
-    - Click **✏️ Pen / Conteng** to draw freehand diagrams or circle code syntax.
-    - Use **⛶ Full Screen** for a completely distraction-free lecture display.
+    💡 **Live Classroom Sync & Zoom Guide (4" Phone → 48" Smart TV):**
+    - **Lecturer (Broadcast):** Flip slides, use **🔴 Laser** or **✏️ Pen**, or click **📌 Push Note** — all connected students on **Streamlit** and **GitHub Pages** see your exact slide, laser pointer, and drawings in real time.
+    - **Zoom & Pan Anywhere:** Use **Mouse Wheel**, **2-Finger Pinch**, **Double-Click / Double-Tap**, or **➕ / ➖** (up to **500%**), then drag to pan around any code block or diagram. On phones, swipe left/right to flip slides.
+    - **Full Screen on Phones (4"–6.5"):** Tap **⛶** inside the viewer for immersive full-screen mode, or open the standalone full-screen link below.
     """)
-    
+
+    c_role, c_room, c_pin = st.columns([2, 1.5, 1.5])
+    with c_role:
+        live_mode = st.radio(
+            "Classroom Mode:",
+            ["👀 Student (Follow Live)", "🎓 Lecturer (Broadcast Live)", "📖 Offline Self-Study"],
+            horizontal=True
+        )
+    with c_room:
+        room_code = st.text_input("Room Code:", value="DJJ40352").strip().upper() or "DJJ40352"
+    with c_pin:
+        lecturer_unlocked = st.session_state.get("lecturer_authenticated", False)
+        if live_mode == "🎓 Lecturer (Broadcast Live)" and not lecturer_unlocked:
+            pin_try = st.text_input("Lecturer PIN:", type="password", placeholder="Enter PIN")
+            if pin_try == "Pmm2022@hafiz":
+                lecturer_unlocked = True
+                st.session_state.lecturer_authenticated = True
+        else:
+            st.caption("Room sync works across both Streamlit & GitHub Pages.")
+
+    auto_cfg_js = "window.AUTO_LIVE_CONFIG = {};"
+    if live_mode == "🎓 Lecturer (Broadcast Live)":
+        if lecturer_unlocked:
+            join_url = f"https://muhdhafizzullah.github.io/djj40352/interactive_slides.html?room={room_code}"
+            st.success(f"📡 **Live Broadcast Ready (Room `{room_code}`)** — Share this 1-click link with students: {join_url}")
+            auto_cfg_js = f'window.AUTO_LIVE_CONFIG = {{ role: "lecturer", room: "{room_code}" }};'
+        else:
+            st.warning("🔒 Enter the Lecturer PIN above (or unlock Lecturer Portal) to start broadcasting.")
+    elif live_mode == "👀 Student (Follow Live)":
+        join_url = f"https://muhdhafizzullah.github.io/djj40352/interactive_slides.html?room={room_code}"
+        st.info(f"👀 **Student Follow Mode (Room `{room_code}`):** Auto-connecting to lecturer. Using a small phone or 48\" TV? [⛶ Open Full-Screen Viewer]({join_url})")
+        auto_cfg_js = f'window.AUTO_LIVE_CONFIG = {{ role: "student", room: "{room_code}" }};'
+    else:
+        st.caption("📱 Using a 4\" phone or 48\" TV? [⛶ Open Standalone Full-Screen Slide Viewer](https://muhdhafizzullah.github.io/djj40352/interactive_slides.html)")
+
     viewer_path = os.path.join(os.path.dirname(__file__), "interactive_slides.html")
     if os.path.exists(viewer_path):
         with open(viewer_path, "r", encoding="utf-8") as vf:
             viewer_html = vf.read()
-            st.components.v1.html(viewer_html, height=720, scrolling=False)
+        inject_script = (
+            '<script>'
+            'window.SLIDES_BASE_URL = "https://muhdhafizzullah.github.io/djj40352/";'
+            f'{auto_cfg_js}'
+            '</script>'
+        )
+        viewer_html = viewer_html.replace("</head>", inject_script + "\n</head>", 1)
+        st.components.v1.html(viewer_html, height=760, scrolling=False)
     else:
         st.error("interactive_slides.html viewer not found.")
 
