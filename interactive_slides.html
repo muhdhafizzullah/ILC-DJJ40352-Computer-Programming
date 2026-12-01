@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Live Classroom Slide Viewer • DJJ40352 – Computer Programming</title>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg-dark: #0F172A;
@@ -211,7 +212,8 @@
       align-items: center;
       flex-shrink: 0;
     }
-    #slide-img {
+    #slide-img,
+    #slide-canvas {
       display: block;
       width: 100%;
       height: 100%;
@@ -221,6 +223,9 @@
       -webkit-user-drag: none;
       pointer-events: none;
     }
+    #slide-canvas { display: none; }
+    .canvas-wrapper.vector-mode #slide-canvas { display: block; }
+    .canvas-wrapper.vector-mode #slide-img { display: none; }
     #drawing-canvas {
       position: absolute;
       inset: 0;
@@ -382,11 +387,12 @@
     <!-- Secondary Tools: Inline on tablet/PC/48" TV, collapsible drawer on 4"–6" phones -->
     <div class="toolbar-group tools-collapsible" id="toolsDrawer">
       <select id="topicSelect" class="select-topic" aria-label="Select topic">
-        <option value="topic1" data-total="80">Topic 1: Introduction (80)</option>
-        <option value="topic2" data-total="78">Topic 2: C Fundamentals (78)</option>
-        <option value="topic3" data-total="91">Topic 3: Control Statements (91)</option>
-        <option value="topic4" data-total="69">Topic 4: Functions (69)</option>
-        <option value="topic5" data-total="55">Topic 5: Microcontrollers (55)</option>
+        <option value="topic1" data-total="80" data-pdf="DJJ40352_Topic1_UPDATED_V2027-E1.pdf">Topic 1: Introduction (80)</option>
+        <option value="topic2" data-total="78" data-pdf="DJJ40352_Topic2_UPDATED_V2027-E1.pdf">Topic 2: C Fundamentals (78)</option>
+        <option value="topic3" data-total="91" data-pdf="DJJ40352_Topic3_UPDATED_V2027-E1.pdf">Topic 3: Control Statements (91)</option>
+        <option value="topic4" data-total="69" data-pdf="DJJ40352_Topic4_UPDATED_V2027-E1.pdf">Topic 4: Functions (69)</option>
+        <option value="topic5" data-total="55" data-pdf="DJJ40352_Topic5_UPDATED_V2027-E1.pdf">Topic 5: Microcontrollers (55)</option>
+        <option value="topic6" data-total="52" data-pdf="DJJ40352_Topic6_UPDATED_V2027-E1.pdf">Topic 6: Practical Work (52)</option>
       </select>
       <input type="number" id="jumpInput" class="jump-input" min="1" max="80" value="1" title="Jump to slide number" aria-label="Jump to slide number">
       <button id="laserBtn" class="tool-btn" type="button" title="Laser Pointer (Shortcut: L)">🔴 Laser</button>
@@ -416,6 +422,7 @@
   <!-- Presentation Stage -->
   <main class="presentation-container" id="presentationContainer">
     <div class="canvas-wrapper" id="canvasWrapper">
+      <canvas id="slide-canvas" aria-label="High-resolution vector slide display"></canvas>
       <img id="slide-img" src="slides_img/topic1/Slide1.JPG" alt="Slide Display" />
       <canvas id="drawing-canvas"></canvas>
       <div id="laser-pointer"></div>
@@ -502,6 +509,8 @@
     // DOM Elements
     const stage = document.getElementById('presentationContainer');
     const wrapper = document.getElementById('canvasWrapper');
+    const slideCanvas = document.getElementById('slide-canvas');
+    const slideCtx = slideCanvas.getContext('2d');
     const slideImg = document.getElementById('slide-img');
     const drawCanvas = document.getElementById('drawing-canvas');
     const drawCtx = drawCanvas.getContext('2d');
@@ -607,15 +616,94 @@
       return `pmm/djj40352/live/${roomCode.toUpperCase()}`;
     }
 
+    // Vector PDF.js Engine (renders razor-sharp up to 8K on 48" TVs & 500% zoom)
+    const pdfDocCache = {};
+    let activePdfRenderTask = null;
+    let vectorRenderTimer = null;
+    let pdfAspect = 16 / 9;
+    let usingVectorPdf = false;
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    function getCurrentPdfUrl() {
+      const opt = Array.from(topicSelect.options).find(o => o.value === currentTopic);
+      const pdfFile = opt ? opt.getAttribute('data-pdf') : null;
+      return pdfFile ? `${ASSET_BASE}${pdfFile}` : null;
+    }
+
+    async function renderVectorSlide() {
+      if (typeof pdfjsLib === 'undefined') return false;
+      const pdfUrl = getCurrentPdfUrl();
+      if (!pdfUrl) return false;
+
+      try {
+        if (!pdfDocCache[currentTopic]) {
+          pdfDocCache[currentTopic] = pdfjsLib.getDocument({ url: pdfUrl }).promise;
+        }
+        const pdf = await pdfDocCache[currentTopic];
+        if (currentSlide > pdf.numPages) return false;
+
+        const page = await pdf.getPage(currentSlide);
+        const vp1 = page.getViewport({ scale: 1 });
+        pdfAspect = vp1.width / vp1.height;
+
+        // Compute target pixel width up to 8K (7680px) on desktop/48" TV, 4K (3840px) on phones/tablets
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const maxPx = window.innerWidth >= 1024 ? 7680 : 3840;
+        const desiredW = Math.min(maxPx, Math.max(1920, Math.round(baseW * dpr * Math.min(zoomScale, 4))));
+        const renderScale = desiredW / vp1.width;
+        const viewport = page.getViewport({ scale: renderScale });
+
+        if (activePdfRenderTask) {
+          try { activePdfRenderTask.cancel(); } catch (e) {}
+          activePdfRenderTask = null;
+        }
+
+        // Render to an offscreen canvas first to avoid any flicker during zoom/slide flip
+        const off = document.createElement('canvas');
+        off.width = Math.floor(viewport.width);
+        off.height = Math.floor(viewport.height);
+        const offCtx = off.getContext('2d', { alpha: false });
+
+        activePdfRenderTask = page.render({ canvasContext: offCtx, viewport });
+        await activePdfRenderTask.promise;
+        activePdfRenderTask = null;
+
+        slideCanvas.width = off.width;
+        slideCanvas.height = off.height;
+        slideCtx.drawImage(off, 0, 0);
+        usingVectorPdf = true;
+        wrapper.classList.add('vector-mode');
+        return true;
+      } catch (err) {
+        if (err && err.name === 'RenderingCancelledException') return true;
+        usingVectorPdf = false;
+        wrapper.classList.remove('vector-mode');
+        return false;
+      }
+    }
+
+    function scheduleVectorRender(delayMs = 140) {
+      if (typeof pdfjsLib === 'undefined') return;
+      if (vectorRenderTimer) clearTimeout(vectorRenderTimer);
+      vectorRenderTimer = setTimeout(() => {
+        renderVectorSlide();
+      }, delayMs);
+    }
+
     // ==================== 4" TO 48" DYNAMIC ASPECT-FIT SIZING ====================
     function fitSlideToStage() {
       const stageRect = stage.getBoundingClientRect();
       const pad = document.body.classList.contains('immersive-fs') ? 0 : 8;
       const availW = Math.max(100, stageRect.width - pad * 2);
       const availH = Math.max(100, stageRect.height - pad * 2);
-      const aspect = (slideImg.naturalWidth && slideImg.naturalHeight)
-        ? slideImg.naturalWidth / slideImg.naturalHeight
-        : 16 / 9;
+      const aspect = usingVectorPdf
+        ? pdfAspect
+        : ((slideImg.naturalWidth && slideImg.naturalHeight)
+            ? slideImg.naturalWidth / slideImg.naturalHeight
+            : 16 / 9);
 
       if (availW / availH > aspect) {
         baseH = Math.floor(availH);
@@ -639,6 +727,7 @@
 
       clampPan();
       applyTransform();
+      scheduleVectorRender(160);
     }
 
     function clampPan() {
@@ -700,6 +789,7 @@
       clampPan();
       applyTransform();
       showZoomToast();
+      scheduleVectorRender(140);
     }
 
     function zoomCenter(factor) {
@@ -735,12 +825,16 @@
       if (num < 1) num = 1;
       if (num > totalSlides) num = totalSlides;
       currentSlide = num;
-      slideImg.src = `${ASSET_BASE}slides_img/${currentTopic}/Slide${currentSlide}.JPG`;
+      // Instant fallback JPG (for Topics 1–5), upgraded immediately to 8K-sharp Vector PDF when available
+      if (currentTopic !== 'topic6') {
+        slideImg.src = `${ASSET_BASE}slides_img/${currentTopic}/Slide${currentSlide}.JPG`;
+      }
       pageIndicator.textContent = `${currentSlide} / ${totalSlides}`;
       fsPageIndicator.textContent = `${currentSlide}/${totalSlides}`;
       jumpInput.value = currentSlide;
       clearDrawings(true);
       resetZoom();
+      renderVectorSlide();
 
       if (!fromRemote && liveRole === 'lecturer') {
         publishState();
