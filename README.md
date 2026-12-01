@@ -1,4 +1,4 @@
-# DJJ40352 – Computer Programming Interactive Learning Notes
+# DJJ40352 – Computer Programming Interactive Learning Course
 
 **Politeknik Merlimau Melaka (PMM) • Jabatan Kejuruteraan Mekanikal**  
 *Document Code: `PMM/DJJ40352/JMHZ/V2027-E1`*
@@ -31,7 +31,7 @@ This repository delivers interactive, mobile-first learning notes for **DJJ40352
 1. Commit and push your changes to `https://github.com/muhdhafizzullah/djj40352.git`:
    ```bash
    git add index.html topic1.html topic2.html topic3.html topic4.html topic5.html topic6.html glossary.html README.md assets/ fallback-content/
-   git commit -m "Update DJJ40352 interactive learning notes (V2027-E1)"
+   git commit -m "Update DJJ40352 interactive learning course (V2027-E1)"
    git push origin main
    ```
 2. In GitHub **Settings > Pages**, confirm **Deploy from a branch** (`main` / `/ (root)`).
