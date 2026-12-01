@@ -206,7 +206,6 @@
       overflow: hidden;
       background: #000000;
       transform-origin: 0 0;
-      will-change: transform;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -217,6 +216,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      image-rendering: -webkit-optimize-contrast;
       user-select: none;
       -webkit-user-drag: none;
       pointer-events: none;
@@ -657,7 +657,11 @@
     }
 
     function applyTransform() {
-      wrapper.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
+      if (zoomScale <= 1.001) {
+        wrapper.style.transform = 'none';
+      } else {
+        wrapper.style.transform = `translate(${Math.round(panX)}px, ${Math.round(panY)}px) scale(${zoomScale})`;
+      }
       const pct = `${Math.round(zoomScale * 100)}%`;
       zoomResetBtn.textContent = pct;
       fsZoomResetBtn.textContent = pct;
