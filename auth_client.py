@@ -10,7 +10,7 @@ import streamlit as st
 
 # Paste your deployed Google Apps Script Web App URL (ending with /exec) here,
 # OR set AUTH_API_URL in Streamlit Cloud -> Settings -> Secrets.
-DEFAULT_AUTH_API_URL = ""
+DEFAULT_AUTH_API_URL = "https://script.google.com/macros/s/AKfycbx6p--7C3YQPqq-xWuReqtsXH2wakBqeDMakslCBOZwTh5GeHtluDKp8qEki_m0qNaD/exec"
 ADMIN_EMAIL = "muhdhafizzullah@pmm.edu.my"
 ADMIN_DEFAULT_PASS = "Pmm2022@hafiz"
 
