@@ -1,91 +1,734 @@
-================================================================================
-DJJ40352 C PROGRAMMING — TOPIC 3.0: CONTROL STATEMENTS & ARRAYS
-Politeknik Merlimau Melaka (PMM)
-Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
-================================================================================
+====================================================================
+DJJ40352 – COMPUTER PROGRAMMING (Politeknik Merlimau Melaka)
+TOPIC 3: CONTROL STATEMENTS
+Document Code: PMM/DJJ40352/JMHZ/V2027-E1
+====================================================================
 
---------------------------------------------------------------------------------
-PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
---------------------------------------------------------------------------------
-Form Title: DJJ40352 Topic 3 Knowledge Check Quiz
-Form Description: Formative quiz for Topic 3: Control Statements & Arrays.
+PART 1: QUIZ QUESTIONS (READY TO PASTE INTO GOOGLE FORMS)
+--------------------------------------------------------------------
 
-[QUESTION 1]
-Type: Multiple Choice
-Question: Which C condition correctly checks whether variable 'x' is between 5 and 12 inclusive (Slide 84 Exit Ticket)?
-Option A: 5 <= x <= 12
-Option B: x >= 5 && x <= 12
-Option C: x == 5 || x == 12
-Option D: x >= 5 || x <= 12
-Correct Answer: Option B
-Answer Feedback / Explanation: In C, relational operators must be joined using logical AND (&&). Writing '5 <= x <= 12' evaluates incorrectly due to operator chaining.
+Q1. Which condition accepts a value x from 5 to 12 inclusive (Exit Ticket, Slide 88)?
+  A) x > 5 && x < 12
+  B) x >= 5 && x <= 12
+  C) x >= 5 || x <= 12
+  D) 5 <= x <= 12
+  Correct Answer: B
+  Explanation: Use logical AND with inclusive comparisons: x >= 5 && x <= 12.
 
-[QUESTION 2]
-Type: Multiple Choice
-Question: What is the key functional difference between a while loop and a do-while loop (Slide 84)?
-Option A: while loops only run once, while do-while loops run infinitely.
-Option B: while is a pre-test loop that may execute 0 times, whereas do-while is a post-test loop that is guaranteed to execute at least once.
-Option C: do-while loops can only count downwards.
-Option D: while loops do not require curly braces.
-Correct Answer: Option B
-Answer Feedback / Explanation: do-while tests its condition at the end of the iteration, guaranteeing that the body executes at least once before testing.
+Q2. What is the key difference between a while loop and a do-while loop?
+  A) while always runs at least once; do-while may run zero times
+  B) while tests its condition before the body (0 or more passes); do-while tests after the body (1 or more passes)
+  C) do-while cannot use break or continue
+  D) while can only count upwards
+  Correct Answer: B
+  Explanation: Slide 38: while runs 0 or more passes; do-while executes its body once before testing, giving 1 or more passes.
 
-[QUESTION 3]
-Type: Multiple Choice
-Question: What is the difference in behavior between break and continue inside a loop (Slide 84)?
-Option A: break terminates the entire loop immediately; continue skips the remainder of the current iteration and jumps to the next cycle.
-Option B: break pauses execution for 1 second; continue resumes normal CPU speed.
-Option C: continue exits the loop; break skips one iteration.
-Option D: Both statements perform identical operations in modern C.
-Correct Answer: Option A
-Answer Feedback / Explanation: break jumps completely out of the loop block; continue skips remaining code in that iteration and proceeds directly to the next loop test.
+Q3. What is the difference between break and continue inside a loop?
+  A) break exits the loop immediately; continue skips the rest of the current iteration and moves to the next
+  B) continue exits the program; break skips one line
+  C) break and continue behave identically
+  D) continue is only valid inside switch statements
+  Correct Answer: A
+  Explanation: Slides 45–48: break exits the nearest enclosing loop or switch; continue skips the remaining statements in the current iteration.
 
-[QUESTION 4]
-Type: Multiple Choice
-Question: What is the valid index range for an array declared as: int readings[7]; (Slide 84)?
-Option A: 1 to 7
-Option B: 0 to 6
-Option C: 0 to 7
-Option D: 1 to 6
-Correct Answer: Option B
-Answer Feedback / Explanation: C uses zero-based indexing. An array with 7 elements has indices starting at 0 up to 6 (size - 1).
+Q4. What is the valid index range for the array double readings[7]; (Exit Ticket, Slide 88)?
+  A) 1 to 7
+  B) 0 to 7
+  C) 0 to 6
+  D) 1 to 6
+  Correct Answer: C
+  Explanation: C arrays are zero-indexed: an array of 7 elements has valid indices 0 through 6.
 
-[QUESTION 5]
-Type: Multiple Choice
-Question: Why do safety-critical coding standards like MISRA C:2025 discourage the use of goto (Slide 88)?
-Option A: Because goto statements consume excessive microcontroller RAM.
-Option B: Because unconditional jumps make control flow difficult to trace, verify, and mathematically validate.
-Option C: Because goto was deleted from the C23 standard.
-Option D: Because goto only works with floating-point variables.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 88 highlights that jumps make program flow harder to trace and test; structured loops and functions provide clear, provable flow.
+Q5. When accessing a 2D array matrix[row][col] with nested loops, which pattern is shown in Topic 3?
+  A) Columns loop outside; rows loop inside
+  B) Rows loop outside; columns loop inside
+  C) A single loop without indices
+  D) Only goto labels can access 2D arrays
+  Correct Answer: B
+  Explanation: Slide 72: Nested-loop pattern — rows loop outside; columns loop inside.
 
 
---------------------------------------------------------------------------------
-PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
---------------------------------------------------------------------------------
-HEADING: TOPIC 3.0 CONTROL STATEMENTS & ARRAYS
+PART 2: STRUCTURED NOTES (READY TO PASTE INTO GOOGLE SITES)
+--------------------------------------------------------------------
 
-SECTION 3.1: SELECTION STATEMENTS
-• if and if-else: Branching based on conditional expressions.
-• Multiple conditions: Use logical AND (&&) and OR (||).
-• switch-case-default: Multi-way branching evaluating integer/enum values. Each branch ends with break;.
-• Application Spotlight: switch as a machine state controller (IDLE, RUNNING, FAULT).
+## 3.1 Selection Statement (3.1.1 – 3.1.2)
+3.1.1 Control Statements & Conditions
 
-SECTION 3.2: LOOPING STATEMENTS
-• for loop: Counter-controlled iteration.
-• while loop: Pre-test loop (checks condition before loop body).
-• do-while loop: Post-test loop (executes body at least once).
-• break vs continue: break exits loop; continue skips to next iteration.
+        
+          - Control statements change the normal sequential execution order based on conditions or repetition rules.
 
-SECTION 3.3: JUMP STATEMENTS & MISRA C
-• goto: Taught for syllabus and error clean-up; discouraged in safety-critical firmware because it disrupts structured flow. MISRA C:2025 encourages structured single-entry single-exit flow.
+          - In C, 0 represents false and any non-zero value represents true.
 
-SECTION 3.4: ARRAY DATA STRUCTURES
-• Single-dimensional array: Contiguous memory buffer of identical type.
-• Indexing: Zero-based (0 to N-1).
-• Array bounds: C does not check bounds! Accessing outside bounds corrupts memory. Use sizeof array / sizeof array[0].
-• Two-dimensional array: Matrices and tables accessed via nested loops (rows and columns).
+          - Use relational operators (<, <=, >, >=, ==, !=) and logical operators (&&, ||, !), with parentheses for clarity.
 
-APPLICATION SPOTLIGHT:
-• Vibration Monitoring: Accelerometer buffer stored in array, RMS acceleration calculated to detect machine condition.
+        
+        3.1.2 if, if-else, else-if and switch
+
+        
+
+  
+    if: Temperature Warning (Slide 13)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Standard output
+int main(void)
+{
+    double temp_C = 85.0; // Example sensor value
+    if (temp_C >= 80.0) // Check warning threshold
+    {
+        puts("Temperature warning"); // Display alert
+    }
+    return 0; // End successfully
+}
+
+  Expected behaviour: Input 85.0 °C -> warning; input 65.0 °C -> no warning.
+
+        
+
+  
+    if-else: Engineering Tolerance (Slide 16)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Standard I/O
+int main(void)
+{
+    double nominal = 25.0; // Nominal dimension
+    double measured = 25.08; // Measured dimension
+    double tol = 0.10; // Allowed absolute deviation
+    double dev = measured - nominal; // Signed deviation
+    if (dev >= -tol && dev <= tol) // Check both limits
+        puts("ACCEPT"); // Within tolerance
+    else
+        puts("CHECK"); // Outside tolerance
+    return 0; // Success
+}
+
+  Boundary cases to test: +0.10 mm, -0.10 mm and +0.11 mm for tolerance 0.10 mm. Always brace multi-branch and nested logic to avoid dangling-else confusion.
+
+        
+
+  
+    else-if: Performance Bands (Slide 20)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int score = 82; // Example score
+    if (score >= 80) // Highest band first
+        puts("Excellent");
+    else if (score >= 50) // Middle band
+        puts("Satisfactory");
+    else // Below 50
+        puts("Needs improvement");
+    return 0; // Success
+}
+
+  
+
+        
+
+  
+    switch: Operating Mode Menu (Slide 22)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int mode = 2; // Selected mode code
+    switch (mode) // Select matching case
+    {
+        case 1: puts("Manual"); break; // Mode 1
+        case 2: puts("Automatic"); break; // Mode 2
+        case 3: puts("Maintenance"); break; // Mode 3
+        default: puts("Invalid mode"); // Other value
+    }
+    return 0; // Success
+}
+
+  Use if-else for ranges/tolerances and switch for discrete constant choices. End each case with break unless fall-through is intentional and commented.
+
+        
+
+  Application Spotlight
+
+  switch as a Machine State Controller (Slide 25)
+
+  
+            
+
+  
+    Machine State Controller (Slide 25)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+enum State { IDLE, RUNNING, FAULT };
+int main(void)
+{
+    const char *name[] = { "IDLE", "RUNNING", "FAULT" };
+    enum State state = IDLE;
+    int temp_c = 95;                 // simulated sensor
+    for (int tick = 1; tick <= 3; tick++) {
+        switch (state) {
+        case IDLE:    state = RUNNING;                break;
+        case RUNNING: if (temp_c > 90) state = FAULT; break;
+        case FAULT:   break;
+        }
+        printf("Tick %d: %s\n", tick, name[state]);
+    }
+    return 0;
+}
+
+  Temperature here is simulated. This is a teaching model, not a machine controller.
+
+            
+
+  Predict the Output: Machine State Controller (Slide 25)
+
+  Trace tick = 1, 2, 3 with temp_c = 95 starting from IDLE.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Tick 1: RUNNING   |   Tick 2: FAULT   |   Tick 3: FAULT
+
+    
+  
+
+            
+
+  Your Task (Slide 25)
+
+  Change temp_c to 80. Predict the three lines, then run and check.
+
+  Show Hint
+  Check the condition if (temp_c > 90) state = FAULT; when temp_c is 80.
+
+## 3.2 Looping Statement (3.2.1 – 3.2.2)
+3.2.1 for, while, do-while and Nested Loops
+
+        
+          - Loop anatomy: Initialise -> test -> body -> update -> test again.
+
+          - for suits known counter patterns; while tests before the body (0 or more passes); do-while tests after the body (1 or more passes).
+
+        
+        
+
+  
+    for Loop: Print a Sequence (Slide 32)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int i; // Loop counter
+    for (i = 1; i <= 5; i++) // Start, test, update
+    {
+        printf("%d ", i); // Display current count
+    }
+    return 0; // Success
+}
+
+  Output: 1 2 3 4 5
+
+        
+
+  
+    for Loop: Engineering Summation (Slide 34)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int i; // Counter
+    double value, total = 0.0; // Input and running sum
+    for (i = 1; i <= 5; i++) // Five readings
+    {
+        value = i * 2.0; // Illustrative reading
+        total += value; // Add reading to total
+    }
+    printf("Total = %.1f\n", total); // Display sum
+    return 0; // Success
+}
+
+  
+
+        
+
+  
+    while Loop: Process Until Target (Slide 36)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int count = 0; // Initial count
+    while (count < 3) // Test before body
+    {
+        printf("%d\n", count); // Display count
+        count++; // Move toward stopping condition
+    }
+    return 0; // Success
+}
+
+  while can skip its body completely when the first condition is false.
+
+        
+
+  
+    do-while Loop: One Guaranteed Pass (Slide 38)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int attempt = 1; // First attempt
+    do
+    {
+        printf("Attempt %d\n", attempt); // Show attempt
+        attempt++; // Update counter
+    } while (attempt <= 1); // Test after body
+    return 0; // Success
+}
+
+  
+
+        
+
+  
+    Nested Loops: Grid Output (Slide 44)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int row, col; // Row and column counters
+    for (row = 1; row <= 3; row++) // Three rows
+    {
+        for (col = 1; col <= 4; col++) // Four columns
+            printf("* "); // Print one cell
+        printf("\n"); // End current row
+    }
+    return 0; // Success
+}
+
+  3 rows x 4 columns = 12 printed positions.
+
+        3.2.2 break, continue and goto
+
+        
+          - break immediately exits the nearest enclosing loop or switch.
+
+          - continue skips the remaining statements in the current iteration and starts the next iteration (careful in while loops if the update is skipped).
+
+          - goto transfers control to a labelled statement within the same function. Recognise it as part of the syllabus; avoid routine use.
+
+        
+        
+
+  
+    break: Stop at a Threshold (Slide 46)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int i; // Counter
+    for (i = 1; i <= 10; i++) // Maximum ten passes
+    {
+        if (i == 4) // Stop at four
+            break; // Exit the loop
+        printf("%d ", i); // Print before stop
+    }
+    return 0; // Success
+}
+
+  
+
+        
+
+  
+    continue: Skip Invalid Sample (Slide 48)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int i; // Sample number
+    for (i = 1; i <= 5; i++) // Check five samples
+    {
+        if (i == 3) // Sample 3 is excluded
+            continue; // Skip this iteration
+        printf("Use sample %d\n", i); // Process other samples
+    }
+    return 0; // Success
+}
+
+  
+
+        
+
+  
+    goto Example: Simple Trace (Slide 52)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int count = 0; // Initialise counter
+again: // Destination label
+    printf("%d\n", count); // Display value
+    count++; // Update counter
+    if (count < 3) // Check whether to repeat
+        goto again; // Jump to label
+    return 0; // Success
+}
+
+  
+
+        
+
+  Current Note 2026
+
+  goto and Safety-Critical Coding Guidelines (Slide 53)
+
+  
+            
+              - goto is part of the syllabus, so you must know its syntax (some C code uses it to jump to one cleanup section after an error).
+
+              - Jumps make control flow harder to trace and test. Safety-related embedded teams follow guidelines such as MISRA C:2025 (published March 2025), which favour simple, structured control flow.
+
+              - Check the source: The exact rules on goto, break and continue are in the licensed MISRA C guideline text; check it before quoting a rule number.
+
+## 3.3 Array Data Structure (3.3.1 – 3.3.3)
+3.3.1 Concept & 3.3.2 Single-Dimensional Arrays
+
+        
+          - An array stores a fixed number of elements of the same type in contiguous memory, indexed starting from 0 up to size - 1.
+
+          - Declaration form: type name[size];
+
+        
+        
+
+  Current Note 2026
+
+  Array Bounds Are Your Job (Slide 64)
+
+  
+            
+
+  
+    Bounds Check Before Reading an Array (Slide 64)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+int main(void)
+{
+    int temp_c[5] = { 61, 64, 70, 68, 66 };
+    int count = sizeof temp_c / sizeof temp_c[0];
+    int index = 5;                    // try 2, then 5
+    if (index >= 0 && index < count)
+        printf("temp_c[%d] = %d\n", index, temp_c[index]);
+    else
+        printf("Index %d is out of range 0..%d\n",
+               index, count - 1);
+    return 0;
+}
+
+  Compile with -fsanitize=address,undefined while testing. Without the check, the deck authors saw it report index 5 out of bounds.
+
+            
+
+  Predict the Output: Array Bounds Check (Slide 64)
+
+  With count = 5 and index = 5, predict the output.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Index 5 is out of range 0..4
+
+    
+  
+
+            
+
+  Your Task (Slide 64)
+
+  Set index to 2 and then -1. Predict both outputs before running.
+
+  Show Hint
+  Check whether each value satisfies index >= 0 && index < count.
+
+          
+
+        
+
+  
+    Single-Dimensional Array: Code Example (Slide 66)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int i; // Array index
+    double reading[5] = {2.1, 2.4, 2.0, 2.8, 2.5}; // Five values
+    for (i = 0; i < 5; i++) // Visit valid indices
+    {
+        printf("Reading %d = %.1f\n", i, reading[i]); // Display
+    }
+    return 0; // Success
+}
+
+  Five elements are printed; the final index is 4.
+
+        
+
+  
+    Array Calculation: Total and Average (Slide 67)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int i; // Index
+    double values[4] = {10.0, 12.0, 11.0, 15.0}; // Data
+    double sum = 0.0; // Running total
+    double average; // Mean value
+    for (i = 0; i < 4; i++) // Visit all elements
+        sum += values[i]; // Accumulate value
+    average = sum / 4.0; // Calculate mean
+    printf("Average = %.2f\n", average); // Display
+    return 0; // Success
+}
+
+  
+
+        
+
+  
+    Array Search: Locate a Value (Slide 69)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int i; // Index
+    int target = 8; // Value to locate
+    int position = -1; // Not found sentinel
+    int data[5] = {3, 8, 4, 8, 1}; // Search data
+    for (i = 0; i < 5; i++) // Scan array
+    {
+        if (data[i] == target) // Check current element
+        {
+            position = i; // Save first match
+            break; // Stop searching
+        }
+    }
+    printf("Position = %d\n", position); // Display index
+    return 0; // Success
+}
+
+  
+
+        3.3.3 Multidimensional Arrays
+
+        A two-dimensional array represents a table of rows and columns. C also permits 3D+ arrays such as temperature[layer][row][column].
+
+        
+
+  
+    Reading and Displaying a 2D Array (Slide 72)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Output
+int main(void)
+{
+    int row, col; // Matrix indices
+    int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}}; // 2 rows x 3 columns
+    for (row = 0; row < 2; row++) // Visit each row
+    {
+        for (col = 0; col < 3; col++) // Visit columns
+            printf("%d ", matrix[row][col]); // Display element
+        printf("\n"); // New line after row
+    }
+    return 0; // Success
+}
+
+  Nested-loop pattern: rows loop outside; columns loop inside.
+
+        
+
+  Application Spotlight
+
+  Arrays for Vibration Monitoring (Slide 79)
+
+  
+            
+
+  
+    RMS Vibration Calculation (Slide 79)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+#include <math.h>
+#define N 8
+int main(void)
+{
+    double a_g[N] = { 0.02, -0.03, 0.04, -0.02,
+                      0.05, -0.04, 0.03, -0.01 };
+    double sum_sq = 0.0;
+    for (int i = 0; i < N; i++)
+        sum_sq += a_g[i] * a_g[i];
+    double rms = sqrt(sum_sq / N);
+    printf("RMS = %.4f g\n", rms);
+    puts(rms > 0.05 ? "ALERT" : "Status: normal");
+    return 0;
+}
+
+  Compile with -lm. Data and the 0.05 g limit here are made up; real limits come from machine specifications.
+
+            
+
+  Predict the Output: Vibration Monitoring RMS (Slide 79)
+
+  Predict the RMS and status output for the array shown.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    RMS = 0.0324 g   |   Status: normal
+
+    
+  
+
+            
+
+  Your Task (Slide 79)
+
+  In the array, change the 0.05 on the second row to 0.30. Predict ALERT or normal. Compile with -lm.
+
+  Show Hint
+  Compute how much 0.30 * 0.30 / 8 adds inside sqrt(...) relative to 0.05.

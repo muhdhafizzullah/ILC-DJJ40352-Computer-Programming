@@ -1,114 +1,437 @@
-================================================================================
-DJJ40352 C PROGRAMMING — TOPIC 1.0: INTRODUCTION TO PROGRAMMING CONCEPTS
-Politeknik Merlimau Melaka (PMM)
-Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
-================================================================================
+====================================================================
+DJJ40352 – COMPUTER PROGRAMMING (Politeknik Merlimau Melaka)
+TOPIC 1: INTRODUCTION TO PROGRAMMING CONCEPTS
+Document Code: PMM/DJJ40352/JMHZ/V2027-E1
+====================================================================
 
---------------------------------------------------------------------------------
-PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
---------------------------------------------------------------------------------
-Form Title: DJJ40352 Topic 1 Knowledge Check Quiz
-Form Description: Formative quiz for Topic 1: Introduction to Programming Concepts.
+PART 1: QUIZ QUESTIONS (READY TO PASTE INTO GOOGLE FORMS)
+--------------------------------------------------------------------
 
-[QUESTION 1]
-Type: Multiple Choice
-Question: Based on Slide 2 and Slide 50, what is the definition and primary role of an algorithm in programming?
-Option A: A collection of C syntax rules memorised by the programmer.
-Option B: A step-by-step sequence of instructions designed to solve a problem before coding.
-Option C: The compiled machine code binary stored on a microcontroller.
-Option D: A hardware diagnostic tool used to test electrical wiring.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 2 & 50 state that an algorithm is an organized solution design (via IPO, pseudocode, or flowchart) that plans how to solve the problem before writing code.
+Q1. Which programming paradigm organises logic using Sequence, Selection and Iteration?
+  A) Object-oriented programming
+  B) Structured programming
+  C) Assembly programming
+  D) Machine coding
+  Correct Answer: B
+  Explanation: Slide 21: Structured programming organises logic using Sequence, Selection and Iteration.
 
-[QUESTION 2]
-Type: Multiple Choice
-Question: What is the exact output of: printf("%d", 9 / 4); (Slide 50 Exit Ticket)?
-Option A: 2.25
-Option B: 2
-Option C: 2.0
-Option D: 1
-Correct Answer: Option B
-Answer Feedback / Explanation: In C, dividing two integers performs integer division, which truncates the fractional part, resulting in 2.
+Q2. A program compiles and runs, but calculates area = length + width instead of length * width. What type of error is this?
+  A) Syntax error
+  B) Linker error
+  C) Logic error
+  D) Preprocessor error
+  Correct Answer: C
+  Explanation: Slides 39–42 & 65: A logic error is a defect in reasoning or algorithm that still compiles but produces an incorrect result.
 
-[QUESTION 3]
-Type: Multiple Choice
-Question: Which of the following identifier names is INVALID in C according to Slide 39?
-Option A: student_mark
-Option B: _sensor
-Option C: 2ndValue
-Option D: roomTemp
-Correct Answer: Option C
-Answer Feedback / Explanation: C identifiers cannot begin with a digit. '2ndValue' is invalid because it begins with '2'.
+Q3. Which of the following is a valid C identifier according to C naming rules?
+  A) 2ndValue
+  B) total-value
+  C) float
+  D) student_mark
+  Correct Answer: D
+  Explanation: Slide 46: Identifiers cannot start with a digit, contain hyphens, or use a reserved keyword like float.
 
-[QUESTION 4]
-Type: Multiple Choice
-Question: According to Slide 55, what is the evaluated result of the expression: int x = 2 + 3 * 4;?
-Option A: 20
-Option B: 14
-Option C: 24
-Option D: 18
-Correct Answer: Option B
-Answer Feedback / Explanation: Due to operator precedence, multiplication (3 * 4 = 12) is evaluated before addition (2 + 12 = 14).
+Q4. What is the output of printf("%d", 9 / 4); in C?
+  A) 2.25
+  B) 2
+  C) 3
+  D) 1
+  Correct Answer: B
+  Explanation: Slide 78 (Exit Ticket): Integer division of 9 by 4 discards the fractional part and evaluates to 2.
 
-[QUESTION 5]
-Type: Multiple Choice
-Question: What does the TIOBE index measure according to Current Note Slide 77?
-Option A: The code quality and correctness of software repositories.
-Option B: Search-engine results indicating language visibility, not the volume or quality of code in use.
-Option C: The number of microcontrollers running embedded firmware worldwide.
-Option D: The strict compliance rating with MISRA C safety standards.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 77 highlights: 'TIOBE counts search-engine results. It shows visibility, not code quality or the amount of code in use.'
+Q5. According to the C Standards Timeline (Slide 19), in which C standard was gets() removed?
+  A) C89 / C90
+  B) C99
+  C) C11
+  D) C23
+  Correct Answer: C
+  Explanation: Slide 19: gets() was removed from the C standard in C11.
 
 
---------------------------------------------------------------------------------
-PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
---------------------------------------------------------------------------------
-HEADING: TOPIC 1.0 INTRODUCTION TO PROGRAMMING CONCEPTS
+PART 2: STRUCTURED NOTES (READY TO PASTE INTO GOOGLE SITES)
+--------------------------------------------------------------------
 
-SECTION 1.1: PROGRAMMING CONCEPTS & TERMINOLOGY
-• The Programming Workflow:
-  1. Analyse the problem: Identify what is known (input), what must be calculated (process), and what result is required (output).
-  2. Design the algorithm: Organise the solution using IPO, pseudocode, or a flowchart before writing code.
-  3. Code and verify: Translate design into C, compile, test representative inputs, and debug errors.
-• Complete C Program Example:
+## Orientation & AI-Supported Learning Agreement
+Programming combines problem analysis, algorithm design, coding and testing to move from a real-world engineering problem to a working C program.
+
+        Course Learning Outcomes & Learning Objectives
+
+        
+          - Explain fundamental programming concepts and terminology.
+
+          - Compare language levels (machine, assembly and high-level C) and programming paradigms.
+
+          - Apply problem-solving stages, IPO charts, flowcharts and pseudocode before coding.
+
+          - Use constants, variables, identifiers, basic data types, operators and expressions in C.
+
+        
+        
+
+  Predict the Output: Activity 0 • Predict Before You Run (Slide 7)
+
+  Without running a program, predict what printf("C is fun!\n"); displays.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    C is fun!
+
+    Computers execute instructions literally; they do not infer what the programmer intended.
+
+  
+
+        Using AI in C Programming (5-Step Workflow)
+
+        
+          - AI may help you: explain a concept in simpler words, suggest a small hint, identify a compiler message, propose test cases, or review code you wrote.
+
+          - You must still: define the problem and expected result, write or adapt the solution, compile and test the code, explain every important line, and disclose meaningful AI assistance.
+
+          - 5-Step Workflow: 1. Attempt -> 2. Ask -> 3. Inspect -> 4. Verify -> 5. Own it.
+
+        
+        
+
+  Current Note 2026
+
+  AI Coding Tools: Widely Used, Not Fully Trusted (Slide 11)
+
+  
+            Stack Overflow Developer Survey 2025 (about 49,000 developers):
+
+            
+              - 84% use or plan to use AI tools in their workflow.
+
+              - 46% do not trust the accuracy of AI tool output.
+
+              - 75% would still ask another person when they do not trust AI answers.
+
+            
+            Key Idea: AI-generated code is a proposal, not proof of correctness. Plan with IPO, compile it, test it with your own cases, and be able to explain every line.
+
+## 1.1 Programming Concepts and Terminology
+1.1.1 Types of Programming Language
+
+        
+          - Machine Language: Processor-specific binary instructions understood directly by the CPU.
+
+          - Assembly Language: Uses mnemonic instructions and symbolic operands for a specific processor architecture.
+
+          - High-Level Language (C): Human-readable statements that express calculations with fewer architecture-specific details, while still giving control over memory and data types.
+
+        
+        
+
+  
+    1.1.1 Complete C Program — Add 2 and 3 (Slide 18)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
   #include <stdio.h>
-  int main(void)
-  {
-      int a = 2, b = 3;
-      int result = a + b;
-      printf("%d\n", result);
-      return 0;
-  }
-  Expected output: 5
+int main(void)
+{
+    int a = 2, b = 3;
+    int result = a + b;
+    printf("%d\n", result);
+    return 0;
+}
 
-SECTION 1.2: PROBLEM SOLVING & DESIGN TOOLS
-• IPO Chart: Divides problem into Input, Process, Output.
-• Flowchart Symbols: Oval (Terminal), Parallelogram (Input/Output), Rectangle (Process), Diamond (Decision).
-• Pseudocode: Step-by-step plain text algorithm design.
-• Conversion formula example: F = (C * 9/5) + 32
+  From C source (.c) -> Compiler -> Machine code -> CPU.
 
-SECTION 1.3: CONSTANTS, VARIABLES & IDENTIFIERS
-• C Identifier Rules: Must begin with letter or underscore; no spaces or hyphens; cannot be reserved keyword; case-sensitive.
-• Variable: Named memory location whose value can change.
-• Constant: Fixed value declared using 'const' that cannot be altered.
+        
 
-SECTION 1.4: DATA TYPES
-• int (%d): Integers, whole numbers (2 or 4 bytes).
-• float (%f): Single-precision decimal numbers (4 bytes).
-• double (%lf): Double-precision numbers (8 bytes).
-• char (%c): Single character (1 byte).
+  Predict the Output: Add 2 and 3 (Slide 18)
 
-SECTION 1.5: OPERATORS & EXPRESSIONS
-• Arithmetic: +, -, *, /, % (remainder).
-• Operator Precedence: 2 + 3 * 4 = 14; (2 + 3) * 4 = 20.
-• Electrical Energy Example:
-  Energy = power * time -> 1000.0 * 2.0 = 2000.00 Wh.
+  Trace a = 2, b = 3; result = a + b; and predict the output.
 
-CURRENT NOTE 2026:
-• C Standards Timeline: C89, C99, C11, C17, C23 (ISO/IEC 9899:2024). GCC 15 defaults to -std=gnu23.
-• Memory Safety: TIOBE ranks C #2 in 2026. CISA/NSA guidance urges memory safety; embedded follows MISRA C:2025.
-• AI Coding Survey: Stack Overflow 2025 shows 84% use AI, 46% do not trust accuracy. Always verify with tests.
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    5
 
-APPLICATION SPOTLIGHT:
-• Embedded C in Malaysian Industry: NIMP 2030 targets 3,000 smart factories. National Semiconductor Strategy (28 May 2024) drives demand for C firmware engineers.
+    
+  
+
+        Compiler vs. Interpreter
+
+        
+          - Compiler: Translates source code into target code or an executable before execution (C is commonly compiled with GCC or Clang).
+
+          - Interpreter: Processes program instructions at runtime. Many modern language systems combine both techniques.
+
+        
+        
+
+  Current Note 2026
+
+  C Standards Timeline: Where C23 Fits (Slide 19)
+
+  
+            
+              - C89 / C90: First ANSI / ISO standard of C.
+
+              - C99: // comments, declarations inside for, long long, stdint.h.
+
+              - C11: _Static_assert, optional threads and atomics; gets() removed.
+
+              - C17: Bug-fix release of C11, no new language features.
+
+              - C23 (ISO/IEC 9899:2024): bool, true, false, nullptr, constexpr, 0b binary literals, #embed.
+
+            
+            Compiler Note: GCC 15 (April 2025) changed its default C dialect to -std=gnu23. Older code may need -std=gnu17 or small fixes. Confirm the compiler version and -std setting in your lab before assuming C23 features.
+
+          
+
+        1.1.2 Programming Paradigms
+
+        
+          - Structured Programming: Organises logic using three control structures: Sequence, Selection and Iteration.
+
+          - Modular Programming: Breaks a large program into smaller functions or modules with defined responsibilities (benefits: reuse, testing, maintenance, collaboration).
+
+          - Object-Oriented Programming: Organises software around objects combining data and behaviour (common in C++ and Java). C supports structured and modular programming; it is not a native class-based object-oriented language.
+
+        
+        
+
+  Current Note 2026
+
+  C Is Still Widely Used, and Safe Coding Matters (Slide 25)
+
+  
+            
+              - Popularity signal: TIOBE index ranked C #2 behind Python in January 2026 (10.99%) and May 2026 (11.55%). TIOBE counts search-engine results; it shows visibility, not code quality.
+
+              - Safety signal: CISA and NSA joint guidance (June 2025) urges memory-safe languages where practical. C and C++ are not memory-safe by default: array bounds and pointers are the programmer's responsibility.
+
+              - What this means for you: Build safe habits now — check array indexes, validate input, turn on compiler warnings, and test. Safety-critical teams also follow guidelines such as MISRA C:2025 (published March 2025).
+
+            
+          
+
+        
+
+  Application Spotlight
+
+  Embedded C in Malaysian Industry (Slide 26)
+
+  
+            
+              - NIMP 2030: New Industrial Master Plan 2030 guides manufacturing growth, with a related initiative targeting 3,000 smart factories by 2030 through Industry 4.0 and digital technologies.
+
+              - National Semiconductor Strategy: Launched 28 May 2024 as part of NIMP 2030 (three phases over ten years, aiming to develop 110 high-value local companies).
+
+              - Where C fits: Smart machines need sensors, controllers and firmware. C is a common language for reading inputs, timing, control logic and communication.
+
+            
+            Course link: The two policy facts come from MIDA reports. The link to C firmware is our teaching interpretation, not a statement in those reports.
+
+## 1.2 Demonstrate Problem Solving
+1.2.1 Stages & 1.2.2 Problem Analysis
+
+        
+          - Stages: Define -> Analyse -> Design -> Implement -> Test -> Refine / Document.
+
+          - Problem Analysis Elements: Goal (required result), known data, rules/formulas, constraints, assumptions, and validation method.
+
+        
+        1.2.3 IPO, 1.2.4 Flowchart & 1.2.5 Design Tools
+
+        
+          - IPO Chart: Separates Input, Processing rules and Output before writing code.
+
+          - Flowchart: Graphical representation of algorithm flow using standard symbols (terminal, input/output, process, decision, flowlines).
+
+          - Pseudocode: Structured plain-language algorithm independent of exact C syntax (for example INPUT, SET, OUTPUT).
+
+        
+        1.2.6 Source Code, Testing & Debugging • 1.2.7 Error Types
+
+        
+          - Syntax error: Violates C language grammar (caught by the compiler, e.g. missing semicolon).
+
+          - Runtime error: Occurs during program execution.
+
+          - Logic error: Defect in reasoning or formula that still compiles and runs but produces the wrong result (e.g. adding instead of multiplying for area).
+
+        
+        
+
+  
+    1.2.6 Example Defect — Typo in Identifier (Slide 38)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  // Example defect
+int total = 5;
+printf("%d", totl);
+
+  Correct identifier: total (not totl).
+
+        
+
+  Activity 1 • Design It Before Coding (Slide 36)
+
+  A laboratory sensor reports temperature in Celsius. Create an IPO chart, write 4–6 pseudocode steps using F = (C x 9 / 5) + 32, and manually check one test value before writing C code.
+
+  Show Hint
+  Identify Celsius as input, the conversion formula as process, and Fahrenheit as output. Test with a known value such as 0 °C or 100 °C.
+
+## 1.3 Constants, Variables and Identifiers
+- Identifier: A programmer-defined name for a variable, function or other object (e.g. sensorValue). Must follow C naming rules: starts with a letter or underscore, no spaces, no reserved keyword, case-sensitive.
+
+          - Variable: A named object whose stored value can change during execution (e.g. int count = 0;).
+
+          - Constant: A value or object intended not to be modified (e.g. const int limit = 10;).
+
+          - 1.3.2 Keywords in C: Reserved words with predefined meaning in C (e.g. int, return, if, float) that cannot be used as ordinary identifiers.
+
+        
+        
+
+  Activity 3 • Variable, Constant and Identifier Clinic (Slide 46)
+
+  Check which of these are valid C identifiers: student_mark, 2ndValue, total-value, _sensor, float, roomTemp. Then write a short snippet using at least one variable and one const.
+
+  Show Hint
+  Peer-review checklist from Slide 46: starts correctly (letter or underscore), no spaces or hyphens, no reserved keyword, case-sensitive.
+
+## 1.4 Basic Data Types in C
+Choosing the right data type ensures values are stored accurately and formatted properly in C:
+
+        
+          
+            
+              Data TypeTypical UseExample
+
+            
+            
+              intWhole numbers (counters, quantities)int count = 5;
+
+              floatSingle-precision floating-point valuesfloat celsius = 25.0f;
+
+              doubleDouble-precision floating-point engineering calculationsdouble power = 1000.0;
+
+              charSingle character valuechar grade = 'A';
+
+## 1.5 Operators and Expressions
+1.5.1 Operator Categories & 1.5.2 Operator Precedence
+
+        
+          - Arithmetic operators: +, -, *, /, % (remainder).
+
+          - Precedence: Determines which operation is evaluated first. Use parentheses to make intended grouping clear and less error-prone.
+
+          - Integer vs. floating-point division: Dividing two integers truncates the fractional part (e.g. 7 / 2 gives 3, whereas 7.0 / 2 gives 3.5).
+
+        
+        
+
+  
+    1.5.2 Operator Precedence (Slide 55)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  int x = 2 + 3 * 4;
+int y = (2 + 3) * 4;
+
+  Multiplication is evaluated before addition: x = 14, while parentheses change grouping so y = 20.
+
+        1.5.3 Translating Formula into C • Integrated Example: Electrical Energy
+
+        
+
+  
+    Integrated Example — Electrical Energy (Slide 57)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+int main(void)
+{
+    double power = 1000.0;
+    double time = 2.0;
+    double energy = power * time;
+    printf("Energy = %.2f Wh\\n", energy);
+    return 0;
+}
+
+  Concepts used: variables, double data type, assignment, multiplication, output formatting.
+
+        
+
+  Predict the Output: Electrical Energy (Slide 57)
+
+  Given power = 1000.0 and time = 2.0, predict the printed line.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Energy = 2000.00 Wh
+
+    
+  
+
+        Activity 2 • First C Program: Make It Work (Slide 59)
+
+        
+
+  
+    Starter Code — Temperature Conversion (Slide 59)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  /* Temperature conversion */
+#include <stdio.h>
+int main(void)
+{
+    float celsius, fahrenheit;
+    /* TODO: read input */
+    /* TODO: calculate */
+    /* TODO: display */
+    return 0;
+}
+
+  Complete the three TODO sections using scanf() and printf().
+
+        
+
+  Activity 2 & Mini Lab (Slides 59–60)
+
+  1) Complete the three TODO sections in the temperature conversion starter code and test with 0, 25 and 100 °C. 2) Mini Lab: Calculate electrical energy in Wh (E = P x t) for 60 W for 2 h (120 Wh) and 100 W for 0.5 h (50 Wh), then extend to convert Wh to kWh.
+
+  Show Hint
+  Lecturer demonstration note (Slide 59): scanf("%f", &celsius) requires the address operator &. Use a suitable format specifier for float and display to one decimal place for the challenge.

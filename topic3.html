@@ -3,574 +3,812 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topic 3.0: Control Statements | DJJ40352</title>
+  <title>Topic 3: Control Statements | DJJ40352 – Computer Programming</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
 </head>
 <body>
 
-  
-  <header class="site-header">
-    <div class="header-container">
-      <a href="index.html" class="header-brand">
-        <div class="header-title-box">
-          <h1>DJJ40352 – C Programming</h1>
-          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
-        </div>
-      </a>
-      <div class="header-right">
-        <div class="header-search">
-          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
-          <span class="search-icon">🔍</span>
-        </div>
-        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="header-container">
+    <a href="index.html" class="header-brand">
+      <span class="header-title">DJJ40352 – Computer Programming</span>
+      <span class="header-subtitle">Politeknik Merlimau Melaka • Interactive Learning Notes</span>
+    </a>
+    <div class="header-right">
+      <div class="header-search">
+        <label for="global-search-input" style="position:absolute;left:-9999px;">Search all topics</label>
+        <input type="search" id="global-search-input" class="search-input" placeholder="Search topics... (/)" aria-label="Search all topics">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
       </div>
+      <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
     </div>
-  </header>
-  <nav class="nav-bar">
+  </div>
+  <nav class="nav-bar" aria-label="Course navigation">
     <div class="nav-container">
       <ul class="nav-links">
-        <li><a href="index.html" class="">Overview</a></li>
-        <li><a href="topic1.html" class="">Topic 1: Intro</a></li>
-        <li><a href="topic2.html" class="">Topic 2: Fundamentals</a></li>
-        <li><a href="topic3.html" class="active">Topic 3: Control</a></li>
-        <li><a href="topic4.html" class="">Topic 4: Functions</a></li>
-        <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
-        <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
-        <li><a href="interactive_slides.html" target="_blank" style="color:#F59E0B; font-weight:700;">🖥️ Classroom Slides (Laser &amp; Pen)</a></li>
-        <li><a href="glossary.html" class="">Glossary</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topic1.html">Topic 1</a></li>
+        <li><a href="topic2.html">Topic 2</a></li>
+        <li><a href="topic3.html" class="active" aria-current="page">Topic 3</a></li>
+        <li><a href="topic4.html">Topic 4</a></li>
+        <li><a href="topic5.html">Topic 5</a></li>
+        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
     </div>
   </nav>
-
-  <!-- Student Status Bar (Registration / Resume / Switch) -->
-  <div class="student-bar-wrapper">
-    <div class="student-bar-container" id="student-status-bar">
-      <div class="student-info">
-        <span>👤 Menyemak profil pelajar...</span>
-      </div>
-    </div>
-  </div>
-  
-
-  <div class="page-wrapper">
-    
-    <!-- Sidebar ToC -->
-    <aside class="sidebar">
-      <div class="sidebar-title">
+</header>
+<main id="main-content" class="page-shell">
+  <div class="topic-layout">
+    <aside class="toc-sidebar" aria-label="Topic table of contents">
+      <button type="button" id="toc-mobile-toggle" class="toc-mobile-toggle" aria-expanded="false" aria-controls="toc-body">
         <span>Table of Contents</span>
-      </div>
-
-      <div class="sidebar-progress">
-        <div class="progress-header">
-          <span>Topic 3 Progress</span>
-          <span id="progress-text-3">0%</span>
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+      <div id="toc-body" class="toc-body">
+        <div class="progress-card">
+          <div class="progress-row">
+            <span>Topic 3 Progress</span>
+            <span id="topic-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="topic-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="topic-progress-note" class="progress-note">Tick "Mark as done" on each section.</div>
         </div>
-        <div class="progress-bar-bg">
-          <div id="progress-bar-3" class="progress-bar-fill"></div>
+        <div class="toc-header-row">
+          <span class="toc-title">On This Page</span>
         </div>
+        <ul class="toc-list">
+          <li><a href="#t3-1"><span class="toc-status-dot" aria-hidden="true"></span><span>3.1 Selection Statement (3.1.1 – 3.1.2)</span></a></li>
+          <li><a href="#t3-2"><span class="toc-status-dot" aria-hidden="true"></span><span>3.2 Looping Statement (3.2.1 – 3.2.2)</span></a></li>
+          <li><a href="#t3-3"><span class="toc-status-dot" aria-hidden="true"></span><span>3.3 Array Data Structure (3.3.1 – 3.3.3)</span></a></li>
+          <li><a href="#topic3-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 3 Quiz (5 MCQs)</span></a></li>
+          <li><a href="#topic3-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
+        </ul>
       </div>
-
-      <ul class="toc-list">
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-3-1" class="section-chk" data-topic="3" data-section="sec-3-1">
-            <a href="#sec-3-1" class="toc-link">3.1 Selection Statements</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-3-2" class="section-chk" data-topic="3" data-section="sec-3-2">
-            <a href="#sec-3-2" class="toc-link">3.2 Looping Statements</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-3-3" class="section-chk" data-topic="3" data-section="sec-3-3">
-            <a href="#sec-3-3" class="toc-link">3.3 Jump Statements &amp; MISRA C</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-3-4" class="section-chk" data-topic="3" data-section="sec-3-4">
-            <a href="#sec-3-4" class="toc-link">3.4 Array Data Structures</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-3-notes" class="section-chk" data-topic="3" data-section="sec-3-notes">
-            <a href="#sec-3-notes" class="toc-link">📌 Spotlights &amp; Safety Notes</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-3-quiz" class="section-chk" data-topic="3" data-section="sec-3-quiz">
-            <a href="#sec-3-quiz" class="toc-link">📝 Knowledge Check Quiz</a>
-          </div>
-        </li>
-      </ul>
     </aside>
 
-    <!-- Main Content Area -->
-    <main class="content-area">
-      
-      <div class="topic-header">
-        <span class="topic-badge">Topic 3.0</span>
-        <h1 class="topic-title">Control Statements &amp; Arrays</h1>
-        <p class="topic-meta">Branching logic • Repetitive loops • Array memory layouts • Safety-critical control practices</p>
+    <div class="topic-main">
+      <div class="topic-hero">
+        <span class="topic-kicker">Topic 3.0 • Selection, Loops &amp; Array Data Structures</span>
+        <h2>Control Statements</h2>
+        <p>Make programs decide, repeat and store: if/if-else/switch selection, for/while/do-while loops, break/continue/goto, and 1D/2D arrays with bounds safety.</p>
       </div>
 
-      <!-- VISUAL LEARNING INFOGRAPHIC -->
-      <div class="visual-infographic-card">
-        <div class="infographic-badge">📊 Visual Concept Infographic: Finite State Machines & Array Bounds Safety</div>
-        <img src="assets/img/diagrams/topic3_control_and_arrays.svg" alt="Visual Concept Infographic: Finite State Machines & Array Bounds Safety" class="concept-diagram-img" loading="lazy">
-        <p class="infographic-caption">💡 Visual Learning Aid: Review this engineering architecture diagram to visualize the underlying hardware &amp; memory flow before studying the code below.</p>
-      </div>
-  
-      <!-- SECTION 3.1 -->
-      <section id="sec-3-1" class="topic-section open">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">3.1 Selection Statements</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-1">
-            <span>Mark as done</span>
-          </label>
+      <div class="topic-toolbar">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-expand-all" class="btn-outline">Expand All Sections</button>
+          <button type="button" id="btn-collapse-all" class="btn-outline">Collapse All Sections</button>
         </div>
-        <div class="section-body">
-          <p>
-            Selection statements direct program execution down different paths based on whether a conditional expression evaluates to true (non-zero) or false (zero):
-          </p>
-          <ul>
-            <li><strong>Simple <code>if</code>:</strong> Executes a block only when the condition is met.</li>
-            <li><strong><code>if-else</code>:</strong> Provides an alternative branch when the condition is false.</li>
-            <li><strong>Compound conditions:</strong> Combined with logical operators. For example, testing if value is between 5 and 12 inclusive: <code>if (val &gt;= 5 &amp;&amp; val &lt;= 12)</code>.</li>
-            <li><strong><code>switch-case-default</code>:</strong> Multi-way branch evaluating an integral expression against constant cases. Every branch typically terminates with a <code>break;</code> statement.</li>
-          </ul>
-
-          <div class="card-spotlight">
-            <div class="card-spotlight-title">💡 Application Spotlight • switch as a Machine State Controller (Slide 87)</div>
-            <p>
-              A state machine pattern represents systems that operate in distinct discrete states:
-            </p>
-            
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Finite State Controller Model</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
+        <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
       </div>
+
+      
+<section class="topic-section open" id="t3-1">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t3-1-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>3.1 Selection Statement (3.1.1 – 3.1.2)</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t3-1">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t3-1-body">
+    
+        <h3>3.1.1 Control Statements &amp; Conditions</h3>
+        <ul>
+          <li>Control statements change the normal sequential execution order based on conditions or repetition rules.</li>
+          <li>In C, <code>0</code> represents false and any non-zero value represents true.</li>
+          <li>Use relational operators (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>), with parentheses for clarity.</li>
+        </ul>
+        <h3>3.1.2 <code>if</code>, <code>if-else</code>, <code>else-if</code> and <code>switch</code></h3>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">if: Temperature Warning (Slide 13)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-
-enum State { IDLE, RUNNING, FAULT };
-
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Standard output</span>
 int main(void)
 {
-    const char *name[] = { "IDLE", "RUNNING", "FAULT" };
+    double temp_C = 85.0; <span class="code-comment">// Example sensor value</span>
+    if (temp_C &gt;= 80.0) <span class="code-comment">// Check warning threshold</span>
+    {
+        puts(&quot;Temperature warning&quot;); <span class="code-comment">// Display alert</span>
+    }
+    return 0; <span class="code-comment">// End successfully</span>
+}</code></pre>
+  <div class="code-caption">Expected behaviour: Input 85.0 °C &rarr; warning; input 65.0 °C &rarr; no warning.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">if-else: Engineering Tolerance (Slide 16)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Standard I/O</span>
+int main(void)
+{
+    double nominal = 25.0; <span class="code-comment">// Nominal dimension</span>
+    double measured = 25.08; <span class="code-comment">// Measured dimension</span>
+    double tol = 0.10; <span class="code-comment">// Allowed absolute deviation</span>
+    double dev = measured - nominal; <span class="code-comment">// Signed deviation</span>
+    if (dev &gt;= -tol &amp;&amp; dev &lt;= tol) <span class="code-comment">// Check both limits</span>
+        puts(&quot;ACCEPT&quot;); <span class="code-comment">// Within tolerance</span>
+    else
+        puts(&quot;CHECK&quot;); <span class="code-comment">// Outside tolerance</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Boundary cases to test: +0.10 mm, &minus;0.10 mm and +0.11 mm for tolerance 0.10 mm. Always brace multi-branch and nested logic to avoid dangling-else confusion.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">else-if: Performance Bands (Slide 20)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int score = 82; <span class="code-comment">// Example score</span>
+    if (score &gt;= 80) <span class="code-comment">// Highest band first</span>
+        puts(&quot;Excellent&quot;);
+    else if (score &gt;= 50) <span class="code-comment">// Middle band</span>
+        puts(&quot;Satisfactory&quot;);
+    else <span class="code-comment">// Below 50</span>
+        puts(&quot;Needs improvement&quot;);
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">switch: Operating Mode Menu (Slide 22)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int mode = 2; <span class="code-comment">// Selected mode code</span>
+    switch (mode) <span class="code-comment">// Select matching case</span>
+    {
+        case 1: puts(&quot;Manual&quot;); break; <span class="code-comment">// Mode 1</span>
+        case 2: puts(&quot;Automatic&quot;); break; <span class="code-comment">// Mode 2</span>
+        case 3: puts(&quot;Maintenance&quot;); break; <span class="code-comment">// Mode 3</span>
+        default: puts(&quot;Invalid mode&quot;); <span class="code-comment">// Other value</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Use <code>if-else</code> for ranges/tolerances and <code>switch</code> for discrete constant choices. End each case with <code>break</code> unless fall-through is intentional and commented.</div>
+</div>
+        
+<aside class="card card-spotlight">
+  <div class="card-label">Application Spotlight</div>
+  <h4>switch as a Machine State Controller (Slide 25)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Machine State Controller (Slide 25)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+enum State { IDLE, RUNNING, FAULT };
+int main(void)
+{
+    const char *name[] = { &quot;IDLE&quot;, &quot;RUNNING&quot;, &quot;FAULT&quot; };
     enum State state = IDLE;
-    int temp_c = 95;                 // simulated sensor
-
+    int temp_c = 95;                 <span class="code-comment">// simulated sensor</span>
     for (int tick = 1; tick &lt;= 3; tick++) {
         switch (state) {
-            case IDLE:    state = RUNNING;                break;
-            case RUNNING: if (temp_c &gt; 90) state = FAULT; break;
-            case FAULT:   break;
+        case IDLE:    state = RUNNING;                break;
+        case RUNNING: if (temp_c &gt; 90) state = FAULT; break;
+        case FAULT:   break;
         }
-        printf("Tick %d: %s\n", tick, name[state]);
+        printf(&quot;Tick %d: %s\n&quot;, tick, name[state]);
     }
     return 0;
 }</code></pre>
+  <div class="code-caption">Temperature here is simulated. This is a teaching model, not a machine controller.</div>
+</div>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Machine State Controller (Slide 25)</div>
+  <p>Trace <code>tick = 1, 2, 3</code> with <code>temp_c = 95</code> starting from <code>IDLE</code>.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>Tick 1: RUNNING   |   Tick 2: FAULT   |   Tick 3: FAULT</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Tick 1: RUNNING
-Tick 2: FAULT
-Tick 3: FAULT</pre>
+  </div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 25)</div>
+  <p>Change <code>temp_c</code> to <code>80</code>. Predict the three lines, then run and check.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Check the condition <code>if (temp_c &gt; 90) state = FAULT;</code> when <code>temp_c</code> is 80.</div>
+</div>
+          
+</aside>
+      
+  </div>
+</section>
+
+<section class="topic-section" id="t3-2">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t3-2-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>3.2 Looping Statement (3.2.1 – 3.2.2)</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t3-2">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t3-2-body">
+    
+        <h3>3.2.1 <code>for</code>, <code>while</code>, <code>do-while</code> and Nested Loops</h3>
+        <ul>
+          <li><strong>Loop anatomy:</strong> Initialise &rarr; test &rarr; body &rarr; update &rarr; test again.</li>
+          <li><code>for</code> suits known counter patterns; <code>while</code> tests before the body (0 or more passes); <code>do-while</code> tests after the body (1 or more passes).</li>
+        </ul>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">for Loop: Print a Sequence (Slide 32)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
-  
-            <div class="card-task" style="margin-top:1rem;">
-              <div class="card-task-header">
-                <span>Your Task (Slide 87)</span>
-                <span class="card-task-badge">Task</span>
-              </div>
-              <div class="card-task-body">
-                <p>Change <code>temp_c</code> to 80. Predict the three lines, then run and check.</p>
-                <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-                <div class="task-hint-content">
-                  When <code>temp_c = 80</code>, <code>temp_c &gt; 90</code> is false. In Tick 1, state moves from IDLE to RUNNING. In Tick 2 and 3, it stays RUNNING. Expected output: Tick 1: RUNNING | Tick 2: RUNNING | Tick 3: RUNNING.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3.2 -->
-      <section id="sec-3-2" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">3.2 Looping Statements</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-2">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            Loops repeatedly execute a block of statements while a condition remains true:
-          </p>
-          <ul>
-            <li><strong><code>for</code> loop:</strong> Counter-controlled loop combining initialization, condition test, and step increment in one line: <code>for (int i = 0; i &lt; n; i++)</code>.</li>
-            <li><strong><code>while</code> loop:</strong> Pre-test loop that evaluates the condition before entering the body. If the condition is initially false, the loop body never runs.</li>
-            <li><strong><code>do-while</code> loop:</strong> Post-test loop that executes the body first, then evaluates the test condition. <strong>Guarantees that the loop body executes at least once.</strong></li>
-          </ul>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1.25rem 0 0.5rem 0;">Loop Control: break vs continue</h3>
-          <ul>
-            <li><strong><code>break</code>:</strong> Immediately terminates the innermost loop or switch statement and resumes execution at the statement following the loop.</li>
-            <li><strong><code>continue</code>:</strong> Skips the remaining statements in the current iteration and jumps directly to the loop condition/update step for the next iteration.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SECTION 3.3 -->
-      <section id="sec-3-3" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">3.3 Jump Statements &amp; MISRA C (Slide 88)</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-3">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • goto and Safety-Critical Coding Guidelines (Slide 88)</div>
-            <ul>
-              <li><strong>Why <code>goto</code> is taught:</strong> It is part of the ISO C syllabus. In legacy code, it is sometimes used to jump to a common cleanup section upon detecting an error.</li>
-              <li><strong>Why it is discouraged:</strong> Unconditional jumps create "spaghetti code", making program flow difficult to trace, verify, and mathematically prove.</li>
-              <li><strong>Safety Standards:</strong> Safety-related embedded engineering teams follow guidelines like <strong>MISRA C:2025</strong> (published March 2025), which strictly discourage or restrict unstructured jumps in favor of single-entry, single-exit constructs with clear exit conditions.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3.4 -->
-      <section id="sec-3-4" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">3.4 Array Data Structures</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-4">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            An <strong>array</strong> is a contiguous block of memory holding elements of identical data type.
-          </p>
-          <ul>
-            <li><strong>Zero-based Indexing:</strong> For an array declared as <code>int readings[7];</code>, valid indices range from <strong><code>0</code> to <code>6</code></strong>.</li>
-            <li><strong>Array Bounds:</strong> In standard C, the runtime does <em>not</em> check array boundaries. Accessing <code>readings[7]</code> reads memory outside the allocated buffer!</li>
-          </ul>
-
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • Array Bounds Are Your Job (Slide 89)</div>
-            
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Safe Array Bounds Checking</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Loop counter</span>
+    for (i = 1; i &lt;= 5; i++) <span class="code-comment">// Start, test, update</span>
+    {
+        printf(&quot;%d &quot;, i); <span class="code-comment">// Display current count</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Output: <code>1 2 3 4 5</code></div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">for Loop: Engineering Summation (Slide 34)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Counter</span>
+    double value, total = 0.0; <span class="code-comment">// Input and running sum</span>
+    for (i = 1; i &lt;= 5; i++) <span class="code-comment">// Five readings</span>
+    {
+        value = i * 2.0; <span class="code-comment">// Illustrative reading</span>
+        total += value; <span class="code-comment">// Add reading to total</span>
+    }
+    printf(&quot;Total = %.1f\n&quot;, total); <span class="code-comment">// Display sum</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">while Loop: Process Until Target (Slide 36)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int count = 0; <span class="code-comment">// Initial count</span>
+    while (count &lt; 3) <span class="code-comment">// Test before body</span>
+    {
+        printf(&quot;%d\n&quot;, count); <span class="code-comment">// Display count</span>
+        count++; <span class="code-comment">// Move toward stopping condition</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption"><code>while</code> can skip its body completely when the first condition is false.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">do-while Loop: One Guaranteed Pass (Slide 38)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int attempt = 1; <span class="code-comment">// First attempt</span>
+    do
+    {
+        printf(&quot;Attempt %d\n&quot;, attempt); <span class="code-comment">// Show attempt</span>
+        attempt++; <span class="code-comment">// Update counter</span>
+    } while (attempt &lt;= 1); <span class="code-comment">// Test after body</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Nested Loops: Grid Output (Slide 44)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int row, col; <span class="code-comment">// Row and column counters</span>
+    for (row = 1; row &lt;= 3; row++) <span class="code-comment">// Three rows</span>
+    {
+        for (col = 1; col &lt;= 4; col++) <span class="code-comment">// Four columns</span>
+            printf(&quot;* &quot;); <span class="code-comment">// Print one cell</span>
+        printf(&quot;\n&quot;); <span class="code-comment">// End current row</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">3 rows &times; 4 columns = 12 printed positions.</div>
+</div>
+        <h3>3.2.2 <code>break</code>, <code>continue</code> and <code>goto</code></h3>
+        <ul>
+          <li><code>break</code> immediately exits the nearest enclosing loop or <code>switch</code>.</li>
+          <li><code>continue</code> skips the remaining statements in the current iteration and starts the next iteration (careful in <code>while</code> loops if the update is skipped).</li>
+          <li><code>goto</code> transfers control to a labelled statement within the same function. Recognise it as part of the syllabus; avoid routine use.</li>
+        </ul>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">break: Stop at a Threshold (Slide 46)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Counter</span>
+    for (i = 1; i &lt;= 10; i++) <span class="code-comment">// Maximum ten passes</span>
+    {
+        if (i == 4) <span class="code-comment">// Stop at four</span>
+            break; <span class="code-comment">// Exit the loop</span>
+        printf(&quot;%d &quot;, i); <span class="code-comment">// Print before stop</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">continue: Skip Invalid Sample (Slide 48)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Sample number</span>
+    for (i = 1; i &lt;= 5; i++) <span class="code-comment">// Check five samples</span>
+    {
+        if (i == 3) <span class="code-comment">// Sample 3 is excluded</span>
+            continue; <span class="code-comment">// Skip this iteration</span>
+        printf(&quot;Use sample %d\n&quot;, i); <span class="code-comment">// Process other samples</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">goto Example: Simple Trace (Slide 52)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int count = 0; <span class="code-comment">// Initialise counter</span>
+again: <span class="code-comment">// Destination label</span>
+    printf(&quot;%d\n&quot;, count); <span class="code-comment">// Display value</span>
+    count++; <span class="code-comment">// Update counter</span>
+    if (count &lt; 3) <span class="code-comment">// Check whether to repeat</span>
+        goto again; <span class="code-comment">// Jump to label</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>goto and Safety-Critical Coding Guidelines (Slide 53)</h4>
+  
+            <ul>
+              <li><code>goto</code> is part of the syllabus, so you must know its syntax (some C code uses it to jump to one cleanup section after an error).</li>
+              <li>Jumps make control flow harder to trace and test. Safety-related embedded teams follow guidelines such as <strong>MISRA C:2025</strong> (published March 2025), which favour simple, structured control flow.</li>
+              <li><strong>Check the source:</strong> The exact rules on <code>goto</code>, <code>break</code> and <code>continue</code> are in the licensed MISRA C guideline text; check it before quoting a rule number.</li>
+            </ul>
+          
+</aside>
+      
+  </div>
+</section>
 
+<section class="topic-section" id="t3-3">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t3-3-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>3.3 Array Data Structure (3.3.1 – 3.3.3)</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t3-3">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t3-3-body">
+    
+        <h3>3.3.1 Concept &amp; 3.3.2 Single-Dimensional Arrays</h3>
+        <ul>
+          <li>An array stores a fixed number of elements of the same type in contiguous memory, indexed starting from <code>0</code> up to <code>size - 1</code>.</li>
+          <li>Declaration form: <code>type name[size];</code></li>
+        </ul>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>Array Bounds Are Your Job (Slide 64)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Bounds Check Before Reading an Array (Slide 64)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
 int main(void)
 {
     int temp_c[5] = { 61, 64, 70, 68, 66 };
     int count = sizeof temp_c / sizeof temp_c[0];
-    int index = 5;                    // try 2, then 5
-
+    int index = 5;                    <span class="code-comment">// try 2, then 5</span>
     if (index &gt;= 0 &amp;&amp; index &lt; count)
-        printf("temp_c[%d] = %d\n", index, temp_c[index]);
+        printf(&quot;temp_c[%d] = %d\n&quot;, index, temp_c[index]);
     else
-        printf("Index %d is out of range 0..%d\n",
+        printf(&quot;Index %d is out of range 0..%d\n&quot;,
                index, count - 1);
-
     return 0;
 }</code></pre>
+  <div class="code-caption">Compile with <code>-fsanitize=address,undefined</code> while testing. Without the check, the deck authors saw it report index 5 out of bounds.</div>
+</div>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Array Bounds Check (Slide 64)</div>
+  <p>With <code>count = 5</code> and <code>index = 5</code>, predict the output.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>Index 5 is out of range 0..4</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Index 5 is out of range 0..4</pre>
+  </div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 64)</div>
+  <p>Set <code>index</code> to <code>2</code> and then <code>-1</code>. Predict both outputs before running.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Check whether each value satisfies <code>index &gt;= 0 &amp;&amp; index &lt; count</code>.</div>
+</div>
+          
+</aside>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Single-Dimensional Array: Code Example (Slide 66)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
-  
-            <p>
-              <code>sizeof temp_c / sizeof temp_c[0]</code> computes the total element count at compile-time. Out-of-bounds access is a primary source of memory-safety vulnerabilities.
-            </p>
-            <div class="card-task" style="margin-top:1rem;">
-              <div class="card-task-header">
-                <span>Your Task (Slide 89)</span>
-                <span class="card-task-badge">Task</span>
-              </div>
-              <div class="card-task-body">
-                <p>Set index to 2 and then -1. Predict both outputs before running.</p>
-                <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-                <div class="task-hint-content">
-                  Index 2 is valid &rarr; <code>temp_c[2] = 70</code>.<br>
-                  Index -1 fails <code>index &gt;= 0</code> &rarr; <code>Index -1 is out of range 0..4</code>.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1.5rem 0 0.5rem 0;">Two-Dimensional Arrays (2D)</h3>
-          <p>
-            A 2D array represents a table with rows and columns (e.g. <code>float matrix[3][4];</code>). Nested loops are used to process elements: the outer loop iterates over rows, while the inner loop iterates over columns.
-          </p>
-        </div>
-      </section>
-
-      <!-- SECTION: SPECIAL CARDS & SOURCES -->
-      <section id="sec-3-notes" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📌 Application Spotlight: Vibration Monitoring (Slide 90)</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-notes">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-
-          <div class="card-spotlight">
-            <div class="card-spotlight-title">💡 Application Spotlight • Arrays for Vibration Monitoring (Slide 90)</div>
-            
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">RMS Acceleration Calculation</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Array index</span>
+    double reading[5] = {2.1, 2.4, 2.0, 2.8, 2.5}; <span class="code-comment">// Five values</span>
+    for (i = 0; i &lt; 5; i++) <span class="code-comment">// Visit valid indices</span>
+    {
+        printf(&quot;Reading %d = %.1f\n&quot;, i, reading[i]); <span class="code-comment">// Display</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Five elements are printed; the final index is 4.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Array Calculation: Total and Average (Slide 67)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Index</span>
+    double values[4] = {10.0, 12.0, 11.0, 15.0}; <span class="code-comment">// Data</span>
+    double sum = 0.0; <span class="code-comment">// Running total</span>
+    double average; <span class="code-comment">// Mean value</span>
+    for (i = 0; i &lt; 4; i++) <span class="code-comment">// Visit all elements</span>
+        sum += values[i]; <span class="code-comment">// Accumulate value</span>
+    average = sum / 4.0; <span class="code-comment">// Calculate mean</span>
+    printf(&quot;Average = %.2f\n&quot;, average); <span class="code-comment">// Display</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Array Search: Locate a Value (Slide 69)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Index</span>
+    int target = 8; <span class="code-comment">// Value to locate</span>
+    int position = -1; <span class="code-comment">// Not found sentinel</span>
+    int data[5] = {3, 8, 4, 8, 1}; <span class="code-comment">// Search data</span>
+    for (i = 0; i &lt; 5; i++) <span class="code-comment">// Scan array</span>
+    {
+        if (data[i] == target) <span class="code-comment">// Check current element</span>
+        {
+            position = i; <span class="code-comment">// Save first match</span>
+            break; <span class="code-comment">// Stop searching</span>
+        }
+    }
+    printf(&quot;Position = %d\n&quot;, position); <span class="code-comment">// Display index</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        <h3>3.3.3 Multidimensional Arrays</h3>
+        <p>A two-dimensional array represents a table of rows and columns. C also permits 3D+ arrays such as <code>temperature[layer][row][column]</code>.</p>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Reading and Displaying a 2D Array (Slide 72)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int row, col; <span class="code-comment">// Matrix indices</span>
+    int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}}; <span class="code-comment">// 2 rows x 3 columns</span>
+    for (row = 0; row &lt; 2; row++) <span class="code-comment">// Visit each row</span>
+    {
+        for (col = 0; col &lt; 3; col++) <span class="code-comment">// Visit columns</span>
+            printf(&quot;%d &quot;, matrix[row][col]); <span class="code-comment">// Display element</span>
+        printf(&quot;\n&quot;); <span class="code-comment">// New line after row</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Nested-loop pattern: rows loop outside; columns loop inside.</div>
+</div>
+        
+<aside class="card card-spotlight">
+  <div class="card-label">Application Spotlight</div>
+  <h4>Arrays for Vibration Monitoring (Slide 79)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">RMS Vibration Calculation (Slide 79)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
 #include &lt;math.h&gt;
-
 #define N 8
-
 int main(void)
 {
     double a_g[N] = { 0.02, -0.03, 0.04, -0.02,
                       0.05, -0.04, 0.03, -0.01 };
     double sum_sq = 0.0;
-
     for (int i = 0; i &lt; N; i++)
         sum_sq += a_g[i] * a_g[i];
-
     double rms = sqrt(sum_sq / N);
-    printf("RMS = %.4f g\n", rms);
-    puts(rms &gt; 0.05 ? "ALERT" : "Status: normal");
-
+    printf(&quot;RMS = %.4f g\n&quot;, rms);
+    puts(rms &gt; 0.05 ? &quot;ALERT&quot; : &quot;Status: normal&quot;);
     return 0;
 }</code></pre>
+  <div class="code-caption">Compile with <code>-lm</code>. Data and the 0.05 g limit here are made up; real limits come from machine specifications.</div>
+</div>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Vibration Monitoring RMS (Slide 79)</div>
+  <p>Predict the RMS and status output for the array shown.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>RMS = 0.0324 g   |   Status: normal</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">RMS = 0.0324 g
-Status: normal</pre>
-    </div>
   </div>
-  
-            <p>
-              In condition monitoring, an accelerometer streams vibration data into an array buffer. The RMS (Root Mean Square) level indicates machine vibration severity.
-            </p>
-            <div class="card-task" style="margin-top:1rem;">
-              <div class="card-task-header">
-                <span>Your Task (Slide 90)</span>
-                <span class="card-task-badge">Task</span>
-              </div>
-              <div class="card-task-body">
-                <p>In the array, change the 0.05 on the second row to 0.30. Predict ALERT or normal. Compile with <code>-lm</code>.</p>
-                <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-                <div class="task-hint-content">
-                  Squaring 0.30 gives 0.09. The higher sum causes the RMS value to exceed 0.05 g, printing <code>ALERT</code>.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Sources -->
-          <div class="card-sources">
-            <div class="card-sources-title">📚 Sources for Topic 3 Updated Notes (Slide 91)</div>
-            <ul>
-              <li>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</li>
-              <li>MISRA C:2025: misra.org.uk • MISRA C:2025 release information (March 2025)</li>
-              <li>Memory safety guidance: cisa.gov • Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li>
-              <li>Sanitizer flags: GCC manual Instrumentation Options (gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)</li>
-              <li>Vibration monitoring example: MDPI Sensors (2025): low-cost ESP32 and MEMS accelerometer vibration monitoring with RMS and FFT</li>
-            </ul>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- SECTION: QUIZ -->
-      <section id="sec-3-quiz" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📝 Topic 3 Knowledge Check Quiz</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="3" data-section="sec-3-quiz">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>Answer the 5 multiple-choice questions below taken directly from Topic 3 Exit Ticket (Slide 84):</p>
-          <div id="quiz-container-3" class="quiz-container"></div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 79)</div>
+  <p>In the array, change the <code>0.05</code> on the second row to <code>0.30</code>. Predict <code>ALERT</code> or <code>normal</code>. Compile with <code>-lm</code>.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Compute how much <code>0.30 * 0.30 / 8</code> adds inside <code>sqrt(...)</code> relative to <code>0.05</code>.</div>
+</div>
           
-  <div class="card-sync-progress">
-    <div class="sync-info">
-      <strong>📤 Hantar Rekod Kemajuan &amp; Markah ke Pensyarah</strong>
-      <span>Klik untuk menghantar status penyiapan Topik 3 dan markah kuiz anda ke Google Sheet pensyarah.</span>
-      <div id="sync-status-3" class="sync-status-msg"></div>
-    </div>
-    <button type="button" class="btn-send-progress" id="btn-sync-3">
-      <span>📤 Hantar Kemajuan ke Pensyarah</span>
-    </button>
+</aside>
+      
   </div>
-  
-        </div>
+</section>
+
+      <section id="topic3-quiz" aria-label="Topic 3 Quiz">
+        <div id="quiz-container-3"></div>
       </section>
 
-    </main>
-  </div>
+      <section id="topic3-sources" aria-label="Topic 3 Sources">
+        
+<aside class="card card-sources">
+  <div class="card-label">Sources • Topic 3</div>
+  <h4>Sources for Topic 3 Updated Notes</h4>
+  <p>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>MISRA C:2025:</strong> misra.org.uk  •  MISRA C:2025 release information (March 2025)</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>Sanitizer flags:</strong> GCC manual: Instrumentation Options (gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)</li><li><strong>Vibration monitoring example:</strong> MDPI Sensors (2025): low-cost ESP32 and MEMS accelerometer vibration monitoring with RMS and FFT (mdpi.com/journal/sensors)</li></ul>
+</aside>
+      </section>
 
-  
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
-      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
-      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
-    </div>
-  </footer>
-
-  <!-- Search Modal -->
-  <div id="search-modal" class="search-modal">
-    <div class="search-modal-box">
-      <div class="search-modal-header">
-        <span>🔍</span>
-        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
-        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
-      </div>
-      <ul id="modal-search-results" class="search-results-list"></ul>
+      <nav class="topic-pager" aria-label="Topic pagination">
+        <div><a href="topic2.html">&larr; Topic 2: C Fundamentals</a></div>
+        <div><a href="topic4.html">Topic 4: Functions &rarr;</a></div>
+      </nav>
     </div>
   </div>
-  
+</main>
 
-  <script src="assets/js/tracker.js"></script>
-  <script src="assets/js/quiz.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/search-data.js"></script>
-  <script>
-    const topic3Quiz = [
-      {
-        question: "Which C condition correctly checks whether variable 'x' is between 5 and 12 inclusive (Slide 84 Exit Ticket)?",
-        options: [
-          "5 &lt;= x &lt;= 12",
-          "x &gt;= 5 &amp;&amp; x &lt;= 12",
-          "x == 5 || x == 12",
-          "x &gt;= 5 || x &lt;= 12"
-        ],
-        correct: 1,
-        explanation: "In C, relational operators must be joined using logical AND (&amp;&amp;). Writing '5 &lt;= x &lt;= 12' evaluates incorrectly due to operator chaining."
-      },
-      {
-        question: "What is the key functional difference between a while loop and a do-while loop (Slide 84)?",
-        options: [
-          "while loops only run once, while do-while loops run infinitely.",
-          "while is a pre-test loop that may execute 0 times, whereas do-while is a post-test loop that is guaranteed to execute at least once.",
-          "do-while loops can only count downwards.",
-          "while loops do not require curly braces."
-        ],
-        correct: 1,
-        explanation: "do-while tests its condition at the end of the iteration, guaranteeing that the body executes at least once before testing."
-      },
-      {
-        question: "What is the difference in behavior between break and continue inside a loop (Slide 84)?",
-        options: [
-          "break terminates the entire loop immediately; continue skips the remainder of the current iteration and jumps to the next cycle.",
-          "break pauses execution for 1 second; continue resumes normal CPU speed.",
-          "continue exits the loop; break skips one iteration.",
-          "Both statements perform identical operations in modern C."
-        ],
-        correct: 0,
-        explanation: "break jumps completely out of the loop block; continue skips remaining code in that iteration and proceeds directly to the next loop test."
-      },
-      {
-        question: "What is the valid index range for an array declared as: int readings[7]; (Slide 84)?",
-        options: [
-          "1 to 7",
-          "0 to 6",
-          "0 to 7",
-          "1 to 6"
-        ],
-        correct: 1,
-        explanation: "C uses zero-based indexing. An array with 7 elements has indices starting at 0 up to 6 (size - 1)."
-      },
-      {
-        question: "Why do safety-critical coding standards like MISRA C:2025 discourage the use of goto (Slide 88)?",
-        options: [
-          "Because goto statements consume excessive microcontroller RAM.",
-          "Because unconditional jumps make control flow difficult to trace, verify, and mathematically validate.",
-          "Because goto was deleted from the C23 standard.",
-          "Because goto only works with floating-point variables."
-        ],
-        correct: 1,
-        explanation: "Slide 88 highlights that jumps make program flow harder to trace and test; structured loops and functions provide clear, provable flow."
-      }
-    ];
-
-    document.addEventListener('DOMContentLoaded', () => {
-      DJMTracker.init(3);
-      DJMQuiz.init(3, topic3Quiz);
-    });
-  </script>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div>Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal</div>
+    <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+  </div>
+</footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+  <div class="search-modal-box">
+    <div class="search-modal-top">
+      <label id="search-modal-label" for="modal-search-input" style="position:absolute;left:-9999px;">Search DJJ40352 notes</label>
+      <input type="search" id="modal-search-input" class="search-modal-input" placeholder="Search across all 6 topics and glossary...">
+      <button type="button" id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul id="modal-search-results" class="search-results-list"></ul>
+  </div>
+</div>
+<script src="assets/js/search-data.js"></script>
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const topic3Quiz = [
+  {
+    "question": "Which condition accepts a value x from 5 to 12 inclusive (Exit Ticket, Slide 88)?",
+    "options": [
+      "x > 5 && x < 12",
+      "x >= 5 && x <= 12",
+      "x >= 5 || x <= 12",
+      "5 <= x <= 12"
+    ],
+    "correct": 1,
+    "explanation": "Use logical AND with inclusive comparisons: x >= 5 && x <= 12."
+  },
+  {
+    "question": "What is the key difference between a while loop and a do-while loop?",
+    "options": [
+      "while always runs at least once; do-while may run zero times",
+      "while tests its condition before the body (0 or more passes); do-while tests after the body (1 or more passes)",
+      "do-while cannot use break or continue",
+      "while can only count upwards"
+    ],
+    "correct": 1,
+    "explanation": "Slide 38: while runs 0 or more passes; do-while executes its body once before testing, giving 1 or more passes."
+  },
+  {
+    "question": "What is the difference between break and continue inside a loop?",
+    "options": [
+      "break exits the loop immediately; continue skips the rest of the current iteration and moves to the next",
+      "continue exits the program; break skips one line",
+      "break and continue behave identically",
+      "continue is only valid inside switch statements"
+    ],
+    "correct": 0,
+    "explanation": "Slides 45–48: break exits the nearest enclosing loop or switch; continue skips the remaining statements in the current iteration."
+  },
+  {
+    "question": "What is the valid index range for the array double readings[7]; (Exit Ticket, Slide 88)?",
+    "options": [
+      "1 to 7",
+      "0 to 7",
+      "0 to 6",
+      "1 to 6"
+    ],
+    "correct": 2,
+    "explanation": "C arrays are zero-indexed: an array of 7 elements has valid indices 0 through 6."
+  },
+  {
+    "question": "When accessing a 2D array matrix[row][col] with nested loops, which pattern is shown in Topic 3?",
+    "options": [
+      "Columns loop outside; rows loop inside",
+      "Rows loop outside; columns loop inside",
+      "A single loop without indices",
+      "Only goto labels can access 2D arrays"
+    ],
+    "correct": 1,
+    "explanation": "Slide 72: Nested-loop pattern — rows loop outside; columns loop inside."
+  }
+];
+  document.addEventListener('DOMContentLoaded', () => {
+    DJMTracker.initTopicPage(3);
+    DJMQuiz.init(3, topic3Quiz);
+  });
+</script>
 </body>
 </html>

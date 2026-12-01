@@ -3,564 +3,699 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topic 4.0: Functions | DJJ40352</title>
+  <title>Topic 4: Functions | DJJ40352 – Computer Programming</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
 </head>
 <body>
 
-  
-  <header class="site-header">
-    <div class="header-container">
-      <a href="index.html" class="header-brand">
-        <div class="header-title-box">
-          <h1>DJJ40352 – C Programming</h1>
-          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
-        </div>
-      </a>
-      <div class="header-right">
-        <div class="header-search">
-          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
-          <span class="search-icon">🔍</span>
-        </div>
-        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="header-container">
+    <a href="index.html" class="header-brand">
+      <span class="header-title">DJJ40352 – Computer Programming</span>
+      <span class="header-subtitle">Politeknik Merlimau Melaka • Interactive Learning Notes</span>
+    </a>
+    <div class="header-right">
+      <div class="header-search">
+        <label for="global-search-input" style="position:absolute;left:-9999px;">Search all topics</label>
+        <input type="search" id="global-search-input" class="search-input" placeholder="Search topics... (/)" aria-label="Search all topics">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
       </div>
+      <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
     </div>
-  </header>
-  <nav class="nav-bar">
+  </div>
+  <nav class="nav-bar" aria-label="Course navigation">
     <div class="nav-container">
       <ul class="nav-links">
-        <li><a href="index.html" class="">Overview</a></li>
-        <li><a href="topic1.html" class="">Topic 1: Intro</a></li>
-        <li><a href="topic2.html" class="">Topic 2: Fundamentals</a></li>
-        <li><a href="topic3.html" class="">Topic 3: Control</a></li>
-        <li><a href="topic4.html" class="active">Topic 4: Functions</a></li>
-        <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
-        <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
-        <li><a href="interactive_slides.html" target="_blank" style="color:#F59E0B; font-weight:700;">🖥️ Classroom Slides (Laser &amp; Pen)</a></li>
-        <li><a href="glossary.html" class="">Glossary</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topic1.html">Topic 1</a></li>
+        <li><a href="topic2.html">Topic 2</a></li>
+        <li><a href="topic3.html">Topic 3</a></li>
+        <li><a href="topic4.html" class="active" aria-current="page">Topic 4</a></li>
+        <li><a href="topic5.html">Topic 5</a></li>
+        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
     </div>
   </nav>
-
-  <!-- Student Status Bar (Registration / Resume / Switch) -->
-  <div class="student-bar-wrapper">
-    <div class="student-bar-container" id="student-status-bar">
-      <div class="student-info">
-        <span>👤 Menyemak profil pelajar...</span>
-      </div>
-    </div>
-  </div>
-  
-
-  <div class="page-wrapper">
-    
-    <!-- Sidebar ToC -->
-    <aside class="sidebar">
-      <div class="sidebar-title">
+</header>
+<main id="main-content" class="page-shell">
+  <div class="topic-layout">
+    <aside class="toc-sidebar" aria-label="Topic table of contents">
+      <button type="button" id="toc-mobile-toggle" class="toc-mobile-toggle" aria-expanded="false" aria-controls="toc-body">
         <span>Table of Contents</span>
-      </div>
-
-      <div class="sidebar-progress">
-        <div class="progress-header">
-          <span>Topic 4 Progress</span>
-          <span id="progress-text-4">0%</span>
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+      <div id="toc-body" class="toc-body">
+        <div class="progress-card">
+          <div class="progress-row">
+            <span>Topic 4 Progress</span>
+            <span id="topic-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="topic-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="topic-progress-note" class="progress-note">Tick "Mark as done" on each section.</div>
         </div>
-        <div class="progress-bar-bg">
-          <div id="progress-bar-4" class="progress-bar-fill"></div>
+        <div class="toc-header-row">
+          <span class="toc-title">On This Page</span>
         </div>
+        <ul class="toc-list">
+          <li><a href="#t4-1-1"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined</span></a></li>
+          <li><a href="#t4-1-4"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1.4 Function Prototype, Definition, Parameters &amp; Arguments</span></a></li>
+          <li><a href="#t4-1-5"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1.5 Call by Value vs. Call by Reference (Pass by Pointer)</span></a></li>
+          <li><a href="#topic4-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 4 Quiz (5 MCQs)</span></a></li>
+          <li><a href="#topic4-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
+        </ul>
       </div>
-
-      <ul class="toc-list">
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-4-1" class="section-chk" data-topic="4" data-section="sec-4-1">
-            <a href="#sec-4-1" class="toc-link">4.1 Modular Programming</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-4-2" class="section-chk" data-topic="4" data-section="sec-4-2">
-            <a href="#sec-4-2" class="toc-link">4.2 Prototype, Call &amp; Definition</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-4-3" class="section-chk" data-topic="4" data-section="sec-4-3">
-            <a href="#sec-4-3" class="toc-link">4.3 Parameters vs Arguments</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-4-4" class="section-chk" data-topic="4" data-section="sec-4-4">
-            <a href="#sec-4-4" class="toc-link">4.4 Call by Value vs Reference</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-4-notes" class="section-chk" data-topic="4" data-section="sec-4-notes">
-            <a href="#sec-4-notes" class="toc-link">📌 Callbacks &amp; Testing Notes</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-4-quiz" class="section-chk" data-topic="4" data-section="sec-4-quiz">
-            <a href="#sec-4-quiz" class="toc-link">📝 Knowledge Check Quiz</a>
-          </div>
-        </li>
-      </ul>
     </aside>
 
-    <!-- Main Content Area -->
-    <main class="content-area">
+    <div class="topic-main">
+      <div class="topic-hero">
+        <span class="topic-kicker">Topic 4.0 • Modularity, Prototypes, Parameters &amp; Pass by Pointer</span>
+        <h2>Functions</h2>
+        <p>Build small functions to solve bigger problems: predefined vs user-defined functions, prototypes, call by value, pointer parameters, callbacks and unit testing.</p>
+      </div>
+
+      <div class="topic-toolbar">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-expand-all" class="btn-outline">Expand All Sections</button>
+          <button type="button" id="btn-collapse-all" class="btn-outline">Collapse All Sections</button>
+        </div>
+        <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
+      </div>
+
       
-      <div class="topic-header">
-        <span class="topic-badge">Topic 4.0</span>
-        <h1 class="topic-title">Functions &amp; Modular Design</h1>
-        <p class="topic-meta">Function declarations • Parameter mechanics • Pointers &amp; memory modification • Automated verification</p>
-      </div>
+<section class="topic-section open" id="t4-1-1">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t4-1-1-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t4-1-1">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t4-1-1-body">
+    
+        <h3>4.1.1 What Is a Function?</h3>
+        <p>A function is a named block of C statements designed to perform one clear task. Like workshop stations on a production line (input &rarr; operation &rarr; output), functions reduce duplicated code and make testing, debugging and maintenance easier.</p>
+        <h3>4.1.2 Predefined &amp; User-Defined Functions • 4.1.3 Comparison</h3>
+        <ul>
+          <li><strong>Predefined functions:</strong> Supplied by C standard library headers or other libraries (e.g. <code>printf()</code> and <code>scanf()</code> in <code>&lt;stdio.h&gt;</code>; <code>sqrt()</code> in <code>&lt;math.h&gt;</code>). Include the matching header so the compiler can check calls.</li>
+          <li><strong>User-defined functions:</strong> Written by the programmer with a meaningful name, parameters, return type and one clear responsibility (e.g. <code>calculateRPM()</code>, <code>isWithinTolerance()</code>, <code>convertCtoF()</code>). Keep <code>main()</code> responsible for coordinating the overall sequence.</li>
+        </ul>
+      
+  </div>
+</section>
 
-      <!-- VISUAL LEARNING INFOGRAPHIC -->
-      <div class="visual-infographic-card">
-        <div class="infographic-badge">📊 Visual Concept Infographic: Call by Value vs Call by Reference (Pointers)</div>
-        <img src="assets/img/diagrams/topic4_pointers_call_by_reference.svg" alt="Visual Concept Infographic: Call by Value vs Call by Reference (Pointers)" class="concept-diagram-img" loading="lazy">
-        <p class="infographic-caption">💡 Visual Learning Aid: Review this engineering architecture diagram to visualize the underlying hardware &amp; memory flow before studying the code below.</p>
-      </div>
-  
-      <!-- SECTION 4.1 -->
-      <section id="sec-4-1" class="topic-section open">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">4.1 Modular Programming with Functions</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-1">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            A <strong>function</strong> is a self-contained block of C statements designed to perform a specific engineering sub-task. Key advantages include:
-          </p>
-          <ul>
-            <li><strong>Reusability:</strong> Write calculation algorithms once and call them repeatedly from various points in the program.</li>
-            <li><strong>Modularity &amp; Maintenance:</strong> Breaking complex systems into small, well-defined functions isolates errors and simplifies debugging.</li>
-            <li><strong>Testability:</strong> Individual functions can be tested independently (unit testing) with known test vectors before system integration.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SECTION 4.2 -->
-      <section id="sec-4-2" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">4.2 Function Prototype, Call &amp; Definition</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-2">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            Implementing user-defined functions in C requires understanding three critical components:
-          </p>
-          <ul>
-            <li><strong>Function Prototype:</strong> Declared before <code>main()</code>. Informs the compiler of the function's name, return type, and parameter list so it can validate calls before seeing the body: <code>double calc_power(double v, double i);</code>.</li>
-            <li><strong>Function Call:</strong> The invocation statement where control transfers to the function: <code>p = calc_power(12.0, 2.5);</code>.</li>
-            <li><strong>Function Definition:</strong> The actual body implementing the logic:
-              <pre class="code-pre" style="margin-top:0.5rem; border-radius:4px;"><code>double calc_power(double v, double i)
-{
-    return v * i;
-}</code></pre>
-            </li>
-          </ul>
-
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • C23 Attributes: [[nodiscard]] (Slide 66)</div>
-            
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Enforcing Return Value Checking in C23</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
+<section class="topic-section" id="t4-1-4">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t4-1-4-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>4.1.4 Function Prototype, Definition, Parameters &amp; Arguments</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t4-1-4">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t4-1-4-body">
+    
+        <ul>
+          <li><strong>Function prototype:</strong> Declares the function name, return type and parameter types before <code>main()</code> so the compiler checks calls (declaration first; implementation later).</li>
+          <li><strong>Function definition:</strong> Contains the function header and body with the statements that execute.</li>
+          <li><strong>Parameters vs. arguments:</strong> Parameters are local variables declared in the function header (e.g. <code>double length, double width</code>); arguments are the actual values supplied by the caller (e.g. <code>4.0, 2.5</code>).</li>
+          <li><strong>Compile cleanly:</strong> Use <code>-Wall -Wextra -pedantic</code> in GCC practice to detect incompatible types, return-type errors or pointer mismatches.</li>
+        </ul>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Function Prototype &amp; Definition — Rectangle Area (Slide 22)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Standard output</span>
+double rectangleArea(double length, double width); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    double area = rectangleArea(4.0, 2.5); <span class="code-comment">// Call function</span>
+    printf(&quot;Area = %.2f\n&quot;, area); <span class="code-comment">// Display result</span>
+    return 0; <span class="code-comment">// End program</span>
+}
+double rectangleArea(double length, double width) <span class="code-comment">// Definition</span>
+{
+    return length * width; <span class="code-comment">// Return calculated area</span>
+}</code></pre>
+  
+</div>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>C23 Attributes: [[nodiscard]] (Slide 23)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">[[nodiscard]] Attribute in C23 (Slide 23)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
 [[nodiscard]] int read_temp_c(void)
 {
-    return 72;                    // simulated sensor
+    return 72;                    <span class="code-comment">// simulated sensor</span>
 }
-
 int main(void)
 {
-    read_temp_c();                // warning here: ignoring nodiscard return value
-    int t = read_temp_c();        // value is captured and used
-    printf("Temp = %d C\n", t);
+    read_temp_c();                <span class="code-comment">// warning here</span>
+    int t = read_temp_c();        <span class="code-comment">// value is used</span>
+    printf(&quot;Temp = %d C\n&quot;, t);
     return 0;
 }</code></pre>
-    
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Temp = 72 C   (plus compiler warning for the first call)</pre>
-    </div>
-  </div>
-  
-            <ul>
-              <li><code>[[nodiscard]]</code> tells the compiler to issue a warning if a caller ignores the returned sensor reading or error status code.</li>
-              <li>In C23, <code>f()</code> declares no parameters, identical to <code>f(void)</code>. Writing <code>f(void)</code> remains recommended practice.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 4.3 -->
-      <section id="sec-4-3" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">4.3 Parameters versus Arguments</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-3">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            It is essential to distinguish between parameters and arguments:
-          </p>
-          <ul>
-            <li><strong>Parameter (Formal Parameter):</strong> The variable declared in the function's parameter list definition (e.g. <code>period_ms</code> in <code>double rpm(double period_ms)</code>).</li>
-            <li><strong>Argument (Actual Argument):</strong> The real value or variable passed into the function call (e.g. <code>20.0</code> in <code>rpm(20.0)</code>).</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SECTION 4.4 -->
-      <section id="sec-4-4" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">4.4 Call by Value vs Call by Reference (Pass by Pointer)</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-4">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            C passes arguments by value by default. Pointers enable call by reference:
-          </p>
-          <ul>
-            <li><strong>Call by Value:</strong> A copy of the argument value is passed into the function parameter. Changes made inside the function affect only the local copy and do NOT change the caller's original variable.</li>
-            <li><strong>Call by Reference (Pass by Pointer):</strong> The caller passes the memory address of the variable using the address-of operator (<code>&amp;</code>). The receiving function defines a pointer parameter (<code>*</code>). By dereferencing the pointer, the function directly reads and modifies the caller's variable in place!</li>
-          </ul>
-
-          
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Call by Reference Pointer Modification</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
-    </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-
-void reset_sensor(int *val_ptr)
-{
-    *val_ptr = 0; // Dereference pointer to modify caller's original variable
-}
-
-int main(void)
-{
-    int sensor_val = 150;
-    printf("Before reset: %d\n", sensor_val);
-
-    reset_sensor(&amp;sensor_val); // Pass address of variable
-    printf("After reset: %d\n", sensor_val);
-
-    return 0;
-}</code></pre>
-    
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Before reset: 150
-After reset: 0</pre>
-    </div>
-  </div>
-  
-        </div>
-      </section>
-
-      <!-- SECTION: SPECIAL CARDS -->
-      <section id="sec-4-notes" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📌 Callbacks &amp; Automated Testing (Slide 67 &amp; 68)</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-notes">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-
-          <!-- Application Spotlight: Callbacks -->
-          <div class="card-spotlight">
-            <span class="badge-board-specific">Board-specific, not ISO C</span>
-            <div class="card-spotlight-title">💡 Application Spotlight • Callbacks: Functions Driving Hardware (Slide 67)</div>
+  <div class="code-caption">C23 is ISO/IEC 9899:2024. Compile with <code>-std=c2x</code> (GCC 13) or <code>-std=c23</code> (GCC 14 or newer). In C23, <code>f()</code> declares no parameters (same as <code>f(void)</code>); keep writing <code>f(void)</code> for clarity.</div>
+</div>
             
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Hardware Callback Pattern</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: [[nodiscard]] Example (Slide 23)</div>
+  <p>Predict the output (and compiler diagnostic) for this program.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>Temp = 72 C   (plus a compiler warning for the first call)</pre>
+    
+  </div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 23)</div>
+  <p>Delete the first call, then the <code>[[nodiscard]]</code>. Predict the warnings, then compile with <code>-Wall -Wextra</code>.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content"><code>[[nodiscard]]</code> asks the compiler to warn only when a caller ignores the return value.</div>
+</div>
+          
+</aside>
+        <h3>Worked Engineering Function Examples (Slides 34–38 &amp; 53)</h3>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Temperature Conversion (Slide 34)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Standard output</span>
+double celsiusToFahrenheit(double celsius); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    double f1 = celsiusToFahrenheit(25.0); <span class="code-comment">// Convert 25 C</span>
+    double f2 = celsiusToFahrenheit(100.0); <span class="code-comment">// Convert 100 C</span>
+    printf(&quot;25 C = %.1f F\n&quot;, f1); <span class="code-comment">// Show result</span>
+    printf(&quot;100 C = %.1f F\n&quot;, f2); <span class="code-comment">// Show result</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+double celsiusToFahrenheit(double celsius) <span class="code-comment">// Definition</span>
+{
+    return (9.0 / 5.0) * celsius + 32.0; <span class="code-comment">// Formula</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Machining Spindle Speed (Slide 35)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+double spindleRPM(double cuttingSpeed, double diameter); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    double rpm = spindleRPM(120.0, 40.0); <span class="code-comment">// V=120 m/min, D=40 mm</span>
+    printf(&quot;Spindle speed = %.0f rpm\n&quot;, rpm); <span class="code-comment">// Display</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+double spindleRPM(double cuttingSpeed, double diameter) <span class="code-comment">// Definition</span>
+{
+    return (1000.0 * cuttingSpeed) / (3.1415926535 * diameter); <span class="code-comment">// RPM</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Tolerance Decision (Slide 36)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+int withinTolerance(double measured, double nominal, double tol); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    int accepted = withinTolerance(25.08, 25.0, 0.10); <span class="code-comment">// Check part</span>
+    printf(&quot;Accepted = %d\n&quot;, accepted); <span class="code-comment">// 1 means pass</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+int withinTolerance(double measured, double nominal, double tol)
+{
+    double deviation = measured - nominal; <span class="code-comment">// Signed error</span>
+    return deviation &gt;= -tol &amp;&amp; deviation &lt;= tol; <span class="code-comment">// Result</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Electrical Power (Slide 37)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+double dcPower(double voltage, double current); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    double power = dcPower(24.0, 1.8); <span class="code-comment">// Example operating point</span>
+    printf(&quot;Power = %.2f W\n&quot;, power); <span class="code-comment">// Display watts</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+double dcPower(double voltage, double current)
+{
+    return voltage * current; <span class="code-comment">// P = V x I</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Void Report Function (Slide 38)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+void printReading(double value); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    printReading(23.75); <span class="code-comment">// Call action function</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+void printReading(double value) <span class="code-comment">// Definition</span>
+{
+    printf(&quot;Reading = %.2f units\n&quot;, value); <span class="code-comment">// Display</span>
+}</code></pre>
+  <div class="code-caption">Concept check: <code>printf</code> displays; <code>return</code> sends a value to the caller.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Array Processing Function: Average (Slide 53)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+double average(const double data[], int size); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    double readings[4] = {10.0, 12.0, 11.0, 15.0}; <span class="code-comment">// Data</span>
+    double mean = average(readings, 4); <span class="code-comment">// Call processor</span>
+    printf(&quot;Mean = %.2f\n&quot;, mean); <span class="code-comment">// Display</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+double average(const double data[], int size)
+{
+    int i; <span class="code-comment">// Index</span>
+    double sum = 0.0; <span class="code-comment">// Running total</span>
+    for (i = 0; i &lt; size; i++) <span class="code-comment">// Visit elements</span>
+        sum += data[i]; <span class="code-comment">// Add value</span>
+    return sum / size; <span class="code-comment">// Return mean</span>
+}</code></pre>
+  
+</div>
+      
+  </div>
+</section>
 
+<section class="topic-section" id="t4-1-5">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t4-1-5-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>4.1.5 Call by Value vs. Call by Reference (Pass by Pointer)</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t4-1-5">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t4-1-5-body">
+    
+        <p><strong>In C, function arguments are passed by value.</strong> Argument values initialise local parameter copies when the function starts, so changing a parameter does not change the caller's variable.</p>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Call by Value: Demonstration (Slide 41)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+void changeValue(int value); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    int x = 10; <span class="code-comment">// Caller variable</span>
+    changeValue(x); <span class="code-comment">// Pass value copy</span>
+    printf(&quot;x = %d\n&quot;, x); <span class="code-comment">// Still 10</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+void changeValue(int value)
+{
+    value = 99; (void)value; <span class="code-comment">// Change local copy only</span>
+}</code></pre>
+  
+</div>
+        
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Call by Value (Slide 41)</div>
+  <p>After <code>changeValue(x)</code> sets <code>value = 99</code>, what does <code>printf("x = %d\n", x);</code> print?</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>x = 10</pre>
+    <p style="margin-top:0.45rem;font-size:0.9rem;color:#C4D6EA;">Caller variable is not changed by parameter assignment.</p>
+  </div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Why a Swap Function May Fail (Slide 43)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+void swapValues(int a, int b); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    int x = 3, y = 8; <span class="code-comment">// Caller values</span>
+    swapValues(x, y); <span class="code-comment">// Pass copies</span>
+    printf(&quot;%d %d\n&quot;, x, y); <span class="code-comment">// Still 3 8</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+void swapValues(int a, int b)
+{
+    int temp = a; <span class="code-comment">// Local temporary</span>
+    a = b; <span class="code-comment">// Swap local copies</span>
+    b = temp; <span class="code-comment">// Caller is unchanged</span>
+}</code></pre>
+  <div class="code-caption">Swapping local copies does not swap the caller variables: output is still <code>3 8</code>.</div>
+</div>
+        <h3>Achieving Reference-Like Behaviour via Pointer Parameters (Slides 46–47)</h3>
+        <p>To modify a caller variable, the caller passes its address with <code>&amp;</code>, the function receives a pointer parameter (e.g. <code>int *p</code>), and the function dereferences it (<code>*p</code>) to update the object at that address.</p>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Pointer Parameter: Modify Caller Variable (Slide 46)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+void setValue(int *p); <span class="code-comment">// Pointer prototype</span>
+int main(void)
+{
+    int x = 10; <span class="code-comment">// Caller variable</span>
+    setValue(&amp;x); <span class="code-comment">// Pass its address</span>
+    printf(&quot;x = %d\n&quot;, x); <span class="code-comment">// Now 99</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+void setValue(int *p)
+{
+    *p = 99; <span class="code-comment">// Update object at address</span>
+}</code></pre>
+  <div class="code-caption">Caller address &rarr; pointer parameter &rarr; dereference &rarr; update (<code>x = 99</code>).</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Pointer Parameter: Swap Two Variables (Slide 47)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
+void swap(int *a, int *b); <span class="code-comment">// Prototype</span>
+int main(void)
+{
+    int x = 3, y = 8; <span class="code-comment">// Caller values</span>
+    swap(&amp;x, &amp;y); <span class="code-comment">// Pass addresses</span>
+    printf(&quot;%d %d\n&quot;, x, y); <span class="code-comment">// 8 3</span>
+    return 0; <span class="code-comment">// Success</span>
+}
+void swap(int *a, int *b)
+{
+    int temp = *a; <span class="code-comment">// Save value of x</span>
+    *a = *b; <span class="code-comment">// Copy y into x</span>
+    *b = temp; <span class="code-comment">// Copy saved x into y</span>
+}</code></pre>
+  <div class="code-caption">Swap through addresses, not copies: prints <code>8 3</code>.</div>
+</div>
+        
+<aside class="card card-spotlight">
+  <div class="card-label">Application Spotlight</div> <span class="badge-board">Board-specific, not ISO C</span>
+  <h4>Callbacks: Functions Driving Hardware (Slide 50)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Function Pointers as Callbacks — Extension Content (Slide 50)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
 typedef void (*event_cb)(void);
 static int part_count = 0;
-
 void on_part_detected(void) { part_count++; }
 void sensor_event(event_cb cb) { cb(); }
-
 int main(void)
 {
     sensor_event(on_part_detected);
     sensor_event(on_part_detected);
-    printf("Parts: %d\n", part_count);
+    printf(&quot;Parts: %d\n&quot;, part_count);
     return 0;
 }</code></pre>
+  <div class="code-caption">The callback pattern shown above is plain C (extension content beyond the syllabus).</div>
+</div>
+            <ul>
+              <li>A callback is a function whose name is passed to another function, to be called when an event happens.</li>
+              <li><span class="badge-board">Board-specific, not ISO C</span> Arduino <code>attachInterrupt()</code>, STM32 <code>HAL_GPIO_EXTI_Callback()</code>, and ESP-IDF event handlers are board-specific APIs, <strong>not ISO C</strong>.</li>
+              <li>Keep interrupt handlers short and set a <code>volatile</code> flag.</li>
+            </ul>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Callback Counter (Slide 50)</div>
+  <p><code>sensor_event(on_part_detected)</code> is called twice. Predict the output.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>Parts: 2</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Parts: 2</pre>
+  </div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 50)</div>
+  <p>Add a function <code>on_part_rejected</code> with its own counter. Call it once and print both counts.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Follow the exact signature <code>void on_part_rejected(void)</code> so it matches <code>typedef void (*event_cb)(void);</code>.</div>
+</div>
+          
+</aside>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>Testing Functions Automatically (Slide 56)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Unit Testing a Function with assert() (Slide 56)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
-  
-            <p>
-              A callback is a function passed as an argument to be invoked when an external hardware event occurs. Common microcontroller implementations include:
-            </p>
-            <ul>
-              <li><strong>Arduino:</strong> <code>attachInterrupt()</code></li>
-              <li><strong>STM32 HAL:</strong> <code>HAL_GPIO_EXTI_Callback()</code></li>
-              <li><strong>ESP-IDF:</strong> Event loop handlers</li>
-            </ul>
-            <p><em>Note: These hardware callback registration functions are board-specific APIs, not ISO standard C.</em></p>
-            <div class="card-task" style="margin-top:1rem;">
-              <div class="card-task-header">
-                <span>Your Task (Slide 67)</span>
-                <span class="card-task-badge">Task</span>
-              </div>
-              <div class="card-task-body">
-                <p>Add a function <code>on_part_rejected</code> with its own counter. Call it once and print both counts.</p>
-                <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-                <div class="task-hint-content">
-                  Define <code>static int reject_count = 0; void on_part_rejected(void) { reject_count++; }</code>. In <code>main</code>, invoke <code>sensor_event(on_part_rejected);</code> and print both.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Current Note: Automated Testing -->
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • Testing Functions Automatically (Slide 68)</div>
-            
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Unit Testing with assert()</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
-    </div>
-    <pre class="code-pre"><code>#include &lt;assert.h&gt;
+  <pre class="code-pre"><code>#include &lt;assert.h&gt;
 #include &lt;stdio.h&gt;
-
 double rpm_from_period_ms(double period_ms)
 {
     return 60000.0 / period_ms;
 }
-
 int main(void)
 {
     assert(rpm_from_period_ms(20.0) == 3000.0);
     assert(rpm_from_period_ms(60.0) == 1000.0);
-    puts("All tests passed");
+    puts(&quot;All tests passed&quot;);
     return 0;
 }</code></pre>
+  <div class="code-caption"><code>assert</code> is switched off when <code>NDEBUG</code> is defined, so do not rely on it in release builds. Compare floating-point results with a tolerance when values are not exact. C test frameworks such as Unity and Ceedling, and static analysers such as cppcheck and clang-tidy, also help.</div>
+</div>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: assert() Unit Test (Slide 56)</div>
+  <p>With <code>60000.0 / 20.0 == 3000.0</code> and <code>60000.0 / 60.0 == 1000.0</code>, predict the output.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>All tests passed</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">All tests passed</pre>
-    </div>
   </div>
-  
-            <ul>
-              <li><code>assert()</code> aborts execution with a detailed message if an assertion expression evaluates to false.</li>
-              <li>Assertions are disabled when <code>NDEBUG</code> is defined in production releases.</li>
-            </ul>
-          </div>
-
-          <!-- Sources -->
-          <div class="card-sources">
-            <div class="card-sources-title">📚 Sources for Topic 4 Updated Notes (Slide 69)</div>
-            <ul>
-              <li>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</li>
-              <li>C23 standard: ISO/IEC 9899:2024 (C23) and GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li>
-              <li>Attributes: cppreference.com • C attribute specifiers: nodiscard (C23)</li>
-              <li>assert and NDEBUG: cppreference.com • assert (C standard library, &lt;assert.h&gt;)</li>
-              <li>Board-specific callbacks: Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li>
-            </ul>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- SECTION: QUIZ -->
-      <section id="sec-4-quiz" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📝 Topic 4 Knowledge Check Quiz</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="4" data-section="sec-4-quiz">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>Answer the 5 multiple-choice questions below taken directly from Topic 4 Exit Ticket (Slide 63):</p>
-          <div id="quiz-container-4" class="quiz-container"></div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 56)</div>
+  <p>Add a test for period <code>0.0</code>. Decide what the function should do, then change it.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Dividing by <code>0.0</code> is invalid for a physical period; decide on a clear guard condition or error return before dividing.</div>
+</div>
           
-  <div class="card-sync-progress">
-    <div class="sync-info">
-      <strong>📤 Hantar Rekod Kemajuan &amp; Markah ke Pensyarah</strong>
-      <span>Klik untuk menghantar status penyiapan Topik 4 dan markah kuiz anda ke Google Sheet pensyarah.</span>
-      <div id="sync-status-4" class="sync-status-msg"></div>
-    </div>
-    <button type="button" class="btn-send-progress" id="btn-sync-4">
-      <span>📤 Hantar Kemajuan ke Pensyarah</span>
-    </button>
+</aside>
+      
   </div>
-  
-        </div>
+</section>
+
+      <section id="topic4-quiz" aria-label="Topic 4 Quiz">
+        <div id="quiz-container-4"></div>
       </section>
 
-    </main>
-  </div>
+      <section id="topic4-sources" aria-label="Topic 4 Sources">
+        
+<aside class="card card-sources">
+  <div class="card-label">Sources • Topic 4</div>
+  <h4>Sources for Topic 4 Updated Notes</h4>
+  <p>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <assert.h>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li></ul>
+</aside>
+      </section>
 
-  
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
-      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
-      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
-    </div>
-  </footer>
-
-  <!-- Search Modal -->
-  <div id="search-modal" class="search-modal">
-    <div class="search-modal-box">
-      <div class="search-modal-header">
-        <span>🔍</span>
-        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
-        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
-      </div>
-      <ul id="modal-search-results" class="search-results-list"></ul>
+      <nav class="topic-pager" aria-label="Topic pagination">
+        <div><a href="topic3.html">&larr; Topic 3: Control Statements</a></div>
+        <div><a href="topic5.html">Topic 5: Microcontroller Fundamentals &rarr;</a></div>
+      </nav>
     </div>
   </div>
-  
+</main>
 
-  <script src="assets/js/tracker.js"></script>
-  <script src="assets/js/quiz.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/search-data.js"></script>
-  <script>
-    const topic4Quiz = [
-      {
-        question: "What is a primary engineering benefit of using functions in C (Slide 63 Exit Ticket)?",
-        options: [
-          "It forces the compiler to run twice as fast.",
-          "It allows reusing tested logic, avoids repetitive code, and isolates debugging.",
-          "It eliminates the need to declare data types.",
-          "It allows variables to bypass memory limits."
-        ],
-        correct: 1,
-        explanation: "Functions provide modularity, code reuse, and easier maintenance by isolating specific tasks into distinct testable blocks."
-      },
-      {
-        question: "What is the key distinction between a parameter and an argument (Slide 63)?",
-        options: [
-          "Parameters are declared in the function header; arguments are the actual values passed in during the function call.",
-          "Parameters are always integers; arguments are always floats.",
-          "Arguments are placed before main(); parameters are inside main().",
-          "There is no difference; they are exact synonyms in C."
-        ],
-        correct: 0,
-        explanation: "Formal parameters receive data in the function definition, while actual arguments are the expressions passed at call time."
-      },
-      {
-        question: "In call by value, what happens to the caller's variable if the function modifies its parameter (Slide 63)?",
-        options: [
-          "The caller's variable is modified automatically.",
-          "The program terminates with a segmentation fault.",
-          "The caller's variable remains unchanged because the function operates on a local copy.",
-          "The variable becomes a global pointer."
-        ],
-        correct: 2,
-        explanation: "Call by value copies the argument's data. Changes made inside the function affect only the local parameter variable."
-      },
-      {
-        question: "How can a C function modify a variable in the caller's scope (Slide 63 &amp; Slide 67)?",
-        options: [
-          "By using call by reference: passing the memory address (&amp;) and using a pointer parameter (*) to dereference and modify.",
-          "By calling puts() before returning.",
-          "By marking the function with the C23 [[nodiscard]] attribute.",
-          "By declaring all variables as double."
-        ],
-        correct: 0,
-        explanation: "Passing a pointer (memory address) gives the function direct access to write to the caller's memory location."
-      },
-      {
-        question: "Which of the following functions is a standard ISO C library feature, and NOT a board-specific API (Slide 67 &amp; 68)?",
-        options: [
-          "attachInterrupt()",
-          "HAL_GPIO_EXTI_Callback()",
-          "assert() from &lt;assert.h&gt;",
-          "esp_event_loop_create()"
-        ],
-        correct: 2,
-        explanation: "assert() is an ISO standard C library macro declared in &lt;assert.h&gt;. attachInterrupt() and HAL callbacks are board-specific APIs."
-      }
-    ];
-
-    document.addEventListener('DOMContentLoaded', () => {
-      DJMTracker.init(4);
-      DJMQuiz.init(4, topic4Quiz);
-    });
-  </script>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div>Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal</div>
+    <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+  </div>
+</footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+  <div class="search-modal-box">
+    <div class="search-modal-top">
+      <label id="search-modal-label" for="modal-search-input" style="position:absolute;left:-9999px;">Search DJJ40352 notes</label>
+      <input type="search" id="modal-search-input" class="search-modal-input" placeholder="Search across all 6 topics and glossary...">
+      <button type="button" id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul id="modal-search-results" class="search-results-list"></ul>
+  </div>
+</div>
+<script src="assets/js/search-data.js"></script>
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const topic4Quiz = [
+  {
+    "question": "What is the role of a function prototype placed before main()?",
+    "options": [
+      "It executes the function before main() begins",
+      "It declares the function name, return type and parameter types so the compiler can check calls",
+      "It automatically prints the function output",
+      "It replaces the need to write a function definition"
+    ],
+    "correct": 1,
+    "explanation": "Slides 21–22: A prototype declares the function name, return type and parameter types so the compiler checks calls."
+  },
+  {
+    "question": "In rectangleArea(4.0, 2.5), what are 4.0 and 2.5 called?",
+    "options": [
+      "Parameters",
+      "Arguments",
+      "Prototypes",
+      "Headers"
+    ],
+    "correct": 1,
+    "explanation": "Slide 26: Parameters are local variables in the function header; arguments are the actual values supplied by the caller."
+  },
+  {
+    "question": "In C, what happens to the caller variable x after calling changeValue(x) where value is passed by value?",
+    "options": [
+      "x is updated to the new value assigned inside changeValue()",
+      "x stays unchanged because only a copy of its value was passed",
+      "x is reset to 0 automatically",
+      "The program fails to compile"
+    ],
+    "correct": 1,
+    "explanation": "Slides 40–41: C passes arguments by value; modifying a parameter only modifies the local copy."
+  },
+  {
+    "question": "How does C allow a function such as swap(int *a, int *b) to modify caller variables?",
+    "options": [
+      "By passing variable addresses (&x, &y) to pointer parameters and dereferencing (*a, *b)",
+      "By declaring the function return type as int",
+      "By adding a goto label inside main()",
+      "By using #include <math.h>"
+    ],
+    "correct": 0,
+    "explanation": "Slides 46–47: Caller address -> pointer parameter -> dereference -> update."
+  },
+  {
+    "question": "Which statement about Arduino attachInterrupt(), STM32 HAL_GPIO_EXTI_Callback(), and ESP-IDF event handlers is true (Slide 50)?",
+    "options": [
+      "They are part of ISO C23 <stdio.h>",
+      "They are board-specific APIs, not ISO C",
+      "They are replaced by assert() in release builds",
+      "They only work with gets()"
+    ],
+    "correct": 1,
+    "explanation": "Slides 50 & 69: Arduino, STM32 HAL and ESP-IDF callback names are board-specific, not ISO C."
+  }
+];
+  document.addEventListener('DOMContentLoaded', () => {
+    DJMTracker.initTopicPage(4);
+    DJMQuiz.init(4, topic4Quiz);
+  });
+</script>
 </body>
 </html>

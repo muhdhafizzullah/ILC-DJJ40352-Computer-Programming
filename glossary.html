@@ -3,450 +3,343 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Course Glossary | DJJ40352 C Programming</title>
+  <title>Course Glossary | DJJ40352 – Computer Programming</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
+  <style>
+    .glossary-controls { margin: 1.25rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+    .glossary-filter { flex: 1; min-width: 240px; padding: 0.65rem 0.9rem; font-size: 1rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); }
+    .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .glossary-card { background: #FFFFFF; border: 1px solid var(--color-border); border-left: 4px solid var(--color-blue); border-radius: var(--radius-md); padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); }
+    .glossary-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .glossary-top h3 { font-size: 1.05rem; color: var(--color-navy); margin: 0; }
+    .glossary-badge { background: var(--color-light); color: var(--color-navy); border: 1px solid var(--color-border); font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+    .glossary-badge:hover { background: var(--color-blue); color: #FFFFFF; }
+  </style>
 </head>
 <body>
 
-  
-  <header class="site-header">
-    <div class="header-container">
-      <a href="index.html" class="header-brand">
-        <div class="header-title-box">
-          <h1>DJJ40352 – C Programming</h1>
-          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
-        </div>
-      </a>
-      <div class="header-right">
-        <div class="header-search">
-          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
-          <span class="search-icon">🔍</span>
-        </div>
-        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="header-container">
+    <a href="index.html" class="header-brand">
+      <span class="header-title">DJJ40352 – Computer Programming</span>
+      <span class="header-subtitle">Politeknik Merlimau Melaka • Interactive Learning Notes</span>
+    </a>
+    <div class="header-right">
+      <div class="header-search">
+        <label for="global-search-input" style="position:absolute;left:-9999px;">Search all topics</label>
+        <input type="search" id="global-search-input" class="search-input" placeholder="Search topics... (/)" aria-label="Search all topics">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
       </div>
+      <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
     </div>
-  </header>
-  <nav class="nav-bar">
+  </div>
+  <nav class="nav-bar" aria-label="Course navigation">
     <div class="nav-container">
       <ul class="nav-links">
-        <li><a href="index.html" class="">Overview</a></li>
-        <li><a href="topic1.html" class="">Topic 1: Intro</a></li>
-        <li><a href="topic2.html" class="">Topic 2: Fundamentals</a></li>
-        <li><a href="topic3.html" class="">Topic 3: Control</a></li>
-        <li><a href="topic4.html" class="">Topic 4: Functions</a></li>
-        <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
-        <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
-        <li><a href="interactive_slides.html" target="_blank" style="color:#F59E0B; font-weight:700;">🖥️ Classroom Slides (Laser &amp; Pen)</a></li>
-        <li><a href="glossary.html" class="active">Glossary</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topic1.html">Topic 1</a></li>
+        <li><a href="topic2.html">Topic 2</a></li>
+        <li><a href="topic3.html">Topic 3</a></li>
+        <li><a href="topic4.html">Topic 4</a></li>
+        <li><a href="topic5.html">Topic 5</a></li>
+        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="glossary.html" class="active" aria-current="page">Glossary</a></li>
+        <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
     </div>
   </nav>
-
-  <!-- Student Status Bar (Registration / Resume / Switch) -->
-  <div class="student-bar-wrapper">
-    <div class="student-bar-container" id="student-status-bar">
-      <div class="student-info">
-        <span>👤 Menyemak profil pelajar...</span>
-      </div>
-    </div>
+</header>
+<main id="main-content" class="page-shell">
+  <div class="topic-hero">
+    <span class="topic-kicker">Reference • Topics 1 to 6</span>
+    <h2>Course Glossary</h2>
+    <p>Key programming and microcontroller terms used across the DJJ40352 teaching decks.</p>
   </div>
-  
-
-  <main class="page-wrapper full-width">
+  <div class="glossary-controls">
+    <label for="glossary-filter-input" style="font-weight:700;color:var(--color-navy);">Filter terms:</label>
+    <input type="search" id="glossary-filter-input" class="glossary-filter" placeholder="Type a term (e.g. prototype, pointer, volatile, ADC, PWM)...">
+    <span id="glossary-count" style="font-weight:600;color:var(--color-text-muted);">30 terms</span>
+  </div>
+  <div class="glossary-grid" id="glossary-grid">
     
-    <div class="topic-header">
-      <span class="topic-badge">Reference Guide</span>
-      <h1 class="topic-title">DJJ40352 Course Glossary</h1>
-      <p class="topic-meta">Authoritative definitions of key terminology, hardware components, and C language concepts from teaching decks Topics 1–6.</p>
-    </div>
+    <article class="glossary-card" data-search="adc (analogue-to-digital converter) peripheral that samples an analogue sensor voltage and converts it into a digital number (e.g. 12-bit 0..4095). topic 5">
+      <div class="glossary-top">
+        <h3>ADC (Analogue-to-Digital Converter)</h3>
+        <a href="topic5.html#t5-1-1" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>Peripheral that samples an analogue sensor voltage and converts it into a digital number (e.g. 12-bit 0..4095).</p>
+    </article>
 
-    <div style="margin-bottom:1.5rem;">
-      <input type="text" id="glossary-filter" class="search-input" placeholder="Filter terms (e.g. pointer, ADC, volatile)..." style="width:100%; max-width:400px; color:var(--color-navy); background:#FFFFFF; border:1px solid var(--color-border); padding:0.6rem 1rem;">
-    </div>
+    <article class="glossary-card" data-search="algorithm a finite, ordered set of steps for solving a problem, independent of a specific programming language. topic 1">
+      <div class="glossary-top">
+        <h3>Algorithm</h3>
+        <a href="topic1.html#t1-2" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A finite, ordered set of steps for solving a problem, independent of a specific programming language.</p>
+    </article>
 
-    <div id="glossary-list">
-      
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">ADC (Analog-to-Digital Converter)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
+    <article class="glossary-card" data-search="argument the actual value or expression supplied by the caller when invoking a function (e.g. 4.0, 2.5). topic 4">
+      <div class="glossary-top">
+        <h3>Argument</h3>
+        <a href="topic4.html#t4-1-4" class="glossary-badge">Topic 4</a>
       </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">An on-chip peripheral that converts continuous analog voltage signals into digital discrete integer numbers (e.g., 10-bit resolution gives 0–1023; 12-bit gives 0–4095).</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Algorithm</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Concept</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A step-by-step sequence of instructions designed to solve an engineering problem before translating it into code.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Argument</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">The actual value or variable passed into a function when it is invoked (contrasted with formal parameters).</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Array</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Data Structure</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A contiguous block of memory storing multiple elements of the identical data type, indexed from 0 to N-1.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Array Bounds</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Safety</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">The valid index boundaries (0 to size-1) of an array. Standard C does not check bounds; reading outside array bounds causes critical memory corruption bugs.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Assert</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Testing</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A macro defined in <assert.h> that tests an expression and terminates program execution with an error message if the condition evaluates to false.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Board-Specific API</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">Hardware control functions provided by vendor libraries (e.g. Arduino attachInterrupt, STM32 HAL_GPIO, ESP-IDF) that are not part of standard ISO C.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Call by Value</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A function argument passing mechanism where the function receives a local copy of the caller's value; changes inside the function do not affect the caller's variable.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Call by Reference (Pass by Pointer)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">Passing the memory address of a variable using & to a pointer parameter (*), allowing the function to directly modify the caller's variable.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Compiler</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Build Pipeline</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A software tool (e.g. GCC) that translates high-level C source code (.c) into machine code instructions executable by the CPU.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Constant</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Fundamentals</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A named identifier declared with the 'const' keyword (or C23 'constexpr') whose assigned value cannot be altered during program execution.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Flash Memory</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">Non-volatile memory integrated inside a microcontroller that permanently stores the compiled program firmware across power resets.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Flowchart</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Design Tool</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A graphical diagram representing algorithm flow using standardized ANSI geometric symbols (Terminal, Process, Decision, Input/Output).</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Function Prototype</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Functions</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A function declaration placed before main() that declares the function name, return type, and parameter list so the compiler can validate calls.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">gets()</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">I/O</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A legacy standard I/O function that read a line without buffer bounds; removed in C11 due to severe buffer overflow risks. Replaced by fgets().</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">GPIO (General Purpose I/O)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">Configurable digital microcontroller pins used to read digital sensor signals (inputs) or control external actuators (outputs).</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Hysteresis</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Control</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A threshold control technique utilizing two distinct setpoints (e.g. ON at 80°C, OFF at 75°C) to prevent rapid output chatter caused by noisy sensor readings.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Identifier</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Fundamentals</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A programmer-defined name for variables, constants, and functions adhering to C syntax rules (cannot start with a digit, no spaces/hyphens, case-sensitive).</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">IPO Chart</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Design Tool</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A structured problem analysis table dividing a problem into Input data, Processing calculations/formulas, and Output results.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">ISR (Interrupt Service Routine)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A dedicated function automatically executed when an asynchronous hardware timer or external GPIO pin interrupt occurs.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Makefile (make)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Build Tool</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A build automation script specifying compilation rules, dependencies, and compiler flags to ensure consistent, repeatable compilation.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Microcontroller (MCU)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A single integrated circuit combining a CPU core, memory (Flash and RAM), and configurable I/O peripherals for dedicated embedded control.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">MISRA C</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Safety</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A set of software development guidelines for the C language in safety-critical, high-reliability embedded systems (e.g. MISRA C:2025).</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">Pointer</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Fundamentals</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A variable that holds the memory address of another variable, manipulated using the address-of operator (&) and dereference operator (*).</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">PWM (Pulse-Width Modulation)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A technique that varies the duty cycle of a digital square wave to simulate variable output voltages for motor speed and LED dimming.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">RAM (SRAM)</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Hardware</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">Volatile read/write memory in a computer or MCU used to store active runtime variables, execution stacks, and data buffers.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">scanf()</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">I/O</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">Standard formatted input function that reads keyboard data and requires the address operator (&) for primitive numeric variables.</p>
-      </div>
-    </div>
-  
-    <div class="topic-section open" style="margin-bottom:1rem;">
-      <div class="section-header" style="cursor:default; background:var(--color-light);">
-        <div class="section-title-wrap">
-          <strong style="color:var(--color-navy); font-size:1.1rem;">volatile</strong>
-        </div>
-        <span style="font-size:0.75rem; background:var(--color-blue); color:#FFF; padding:2px 8px; border-radius:10px;">Keywords</span>
-      </div>
-      <div class="section-body" style="display:block; padding:1rem 1.25rem;">
-        <p style="margin:0; line-height:1.55;">A C type qualifier informing the compiler that a variable's value can change asynchronously outside normal flow, preventing register caching optimizations.</p>
-      </div>
-    </div>
-  
-    </div>
+      <p>The actual value or expression supplied by the caller when invoking a function (e.g. 4.0, 2.5).</p>
+    </article>
 
-  </main>
-
-  
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
-      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
-      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
-    </div>
-  </footer>
-
-  <!-- Search Modal -->
-  <div id="search-modal" class="search-modal">
-    <div class="search-modal-box">
-      <div class="search-modal-header">
-        <span>🔍</span>
-        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
-        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+    <article class="glossary-card" data-search="array a fixed-size collection of elements of the same data type accessed by zero-based index (0 to size - 1). topic 3">
+      <div class="glossary-top">
+        <h3>Array</h3>
+        <a href="topic3.html#t3-3" class="glossary-badge">Topic 3</a>
       </div>
-      <ul id="modal-search-results" class="search-results-list"></ul>
-    </div>
+      <p>A fixed-size collection of elements of the same data type accessed by zero-based index (0 to size - 1).</p>
+    </article>
+
+    <article class="glossary-card" data-search="callback a function passed by name (function pointer) to another function so it can be called when an event occurs. topic 4">
+      <div class="glossary-top">
+        <h3>Callback</h3>
+        <a href="topic4.html#t4-1-5" class="glossary-badge">Topic 4</a>
+      </div>
+      <p>A function passed by name (function pointer) to another function so it can be called when an event occurs.</p>
+    </article>
+
+    <article class="glossary-card" data-search="compiler a tool (such as gcc or clang) that translates human-readable c source code into target machine/object code. topic 1">
+      <div class="glossary-top">
+        <h3>Compiler</h3>
+        <a href="topic1.html#t1-1" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A tool (such as GCC or Clang) that translates human-readable C source code into target machine/object code.</p>
+    </article>
+
+    <article class="glossary-card" data-search="constant a value or object intended not to be modified during execution (e.g. const int limit = 10; or c23 constexpr). topic 1">
+      <div class="glossary-top">
+        <h3>Constant</h3>
+        <a href="topic1.html#t1-3" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A value or object intended not to be modified during execution (e.g. const int limit = 10; or C23 constexpr).</p>
+    </article>
+
+    <article class="glossary-card" data-search="debugging the systematic, evidence-based process of locating, understanding and correcting defects in software. topic 2">
+      <div class="glossary-top">
+        <h3>Debugging</h3>
+        <a href="topic2.html#t2-1-debugging" class="glossary-badge">Topic 2</a>
+      </div>
+      <p>The systematic, evidence-based process of locating, understanding and correcting defects in software.</p>
+    </article>
+
+    <article class="glossary-card" data-search="fgets() standard c function for bounded line input (fgets(buffer, sizeof buffer, stdin)); safer replacement for removed gets(). topic 2">
+      <div class="glossary-top">
+        <h3>fgets()</h3>
+        <a href="topic2.html#t2-2-io" class="glossary-badge">Topic 2</a>
+      </div>
+      <p>Standard C function for bounded line input (fgets(buffer, sizeof buffer, stdin)); safer replacement for removed gets().</p>
+    </article>
+
+    <article class="glossary-card" data-search="firmware software stored in non-volatile memory (such as flash) to operate a microcontroller or embedded device. topic 5">
+      <div class="glossary-top">
+        <h3>Firmware</h3>
+        <a href="topic5.html#t5-1-2" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>Software stored in non-volatile memory (such as Flash) to operate a microcontroller or embedded device.</p>
+    </article>
+
+    <article class="glossary-card" data-search="flowchart a graphical representation of algorithm flow using standard symbols for sequence, decisions and repetition. topic 1">
+      <div class="glossary-top">
+        <h3>Flowchart</h3>
+        <a href="topic1.html#t1-2" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A graphical representation of algorithm flow using standard symbols for sequence, decisions and repetition.</p>
+    </article>
+
+    <article class="glossary-card" data-search="function prototype a declaration before main() specifying a function name, return type and parameter types so the compiler can check calls. topic 4">
+      <div class="glossary-top">
+        <h3>Function Prototype</h3>
+        <a href="topic4.html#t4-1-4" class="glossary-badge">Topic 4</a>
+      </div>
+      <p>A declaration before main() specifying a function name, return type and parameter types so the compiler can check calls.</p>
+    </article>
+
+    <article class="glossary-card" data-search="gets() historical line-input function that could not limit characters read and could overflow buffers; removed from iso c in c11. topic 2">
+      <div class="glossary-top">
+        <h3>gets()</h3>
+        <a href="topic2.html#t2-2-io" class="glossary-badge">Topic 2</a>
+      </div>
+      <p>Historical line-input function that could not limit characters read and could overflow buffers; removed from ISO C in C11.</p>
+    </article>
+
+    <article class="glossary-card" data-search="gpio (general-purpose input/output) microcontroller pins configurable as digital logic-level inputs or outputs (never connect high-current loads directly). topic 5">
+      <div class="glossary-top">
+        <h3>GPIO (General-Purpose Input/Output)</h3>
+        <a href="topic5.html#t5-1-1" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>Microcontroller pins configurable as digital logic-level inputs or outputs (never connect high-current loads directly).</p>
+    </article>
+
+    <article class="glossary-card" data-search="hal (hardware abstraction layer) vendor- or framework-specific api providing consistent functions for hardware operations; not part of iso c. topic 5">
+      <div class="glossary-top">
+        <h3>HAL (Hardware Abstraction Layer)</h3>
+        <a href="topic5.html#t5-1-2" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>Vendor- or framework-specific API providing consistent functions for hardware operations; not part of ISO C.</p>
+    </article>
+
+    <article class="glossary-card" data-search="hysteresis using two thresholds (an on limit and a lower off limit) to create a dead band that prevents rapid output chatter. topic 6">
+      <div class="glossary-top">
+        <h3>Hysteresis</h3>
+        <a href="topic6.html#t6-2" class="glossary-badge">Topic 6</a>
+      </div>
+      <p>Using two thresholds (an ON limit and a lower OFF limit) to create a dead band that prevents rapid output chatter.</p>
+    </article>
+
+    <article class="glossary-card" data-search="identifier a programmer-defined name for a variable, function or other entity following c naming rules (case-sensitive, no spaces/keywords). topic 1">
+      <div class="glossary-top">
+        <h3>Identifier</h3>
+        <a href="topic1.html#t1-3" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A programmer-defined name for a variable, function or other entity following C naming rules (case-sensitive, no spaces/keywords).</p>
+    </article>
+
+    <article class="glossary-card" data-search="interrupt / isr hardware or timer event that triggers a short interrupt service routine (isr), typically setting a volatile flag for the main loop. topic 5">
+      <div class="glossary-top">
+        <h3>Interrupt / ISR</h3>
+        <a href="topic5.html#t5-1-1" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>Hardware or timer event that triggers a short Interrupt Service Routine (ISR), typically setting a volatile flag for the main loop.</p>
+    </article>
+
+    <article class="glossary-card" data-search="ipo (input–process–output) a problem-analysis model separating required inputs, processing rules/formulas and outputs before coding. topic 1">
+      <div class="glossary-top">
+        <h3>IPO (Input–Process–Output)</h3>
+        <a href="topic1.html#t1-2" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A problem-analysis model separating required inputs, processing rules/formulas and outputs before coding.</p>
+    </article>
+
+    <article class="glossary-card" data-search="keyword a reserved word with predefined meaning in c (such as int, return, if, while) that cannot be used as an ordinary identifier. topic 1">
+      <div class="glossary-top">
+        <h3>Keyword</h3>
+        <a href="topic1.html#t1-3" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A reserved word with predefined meaning in C (such as int, return, if, while) that cannot be used as an ordinary identifier.</p>
+    </article>
+
+    <article class="glossary-card" data-search="logic error a defect in algorithm or reasoning that still compiles and runs but produces an incorrect result. topic 1">
+      <div class="glossary-top">
+        <h3>Logic Error</h3>
+        <a href="topic1.html#t1-2" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A defect in algorithm or reasoning that still compiles and runs but produces an incorrect result.</p>
+    </article>
+
+    <article class="glossary-card" data-search="microcontroller (mcu) an integrated circuit combining a processor core (cpu), memory (flash/ram) and peripherals on one chip for embedded control. topic 5">
+      <div class="glossary-top">
+        <h3>Microcontroller (MCU)</h3>
+        <a href="topic5.html#t5-1-1" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>An integrated circuit combining a processor core (CPU), memory (Flash/RAM) and peripherals on one chip for embedded control.</p>
+    </article>
+
+    <article class="glossary-card" data-search="parameter a local variable declared in a function header that receives a copy of the caller argument value. topic 4">
+      <div class="glossary-top">
+        <h3>Parameter</h3>
+        <a href="topic4.html#t4-1-4" class="glossary-badge">Topic 4</a>
+      </div>
+      <p>A local variable declared in a function header that receives a copy of the caller argument value.</p>
+    </article>
+
+    <article class="glossary-card" data-search="pointer a variable holding a memory address (e.g. int *p); dereferencing (*p) allows a function to update a caller variable. topic 4">
+      <div class="glossary-top">
+        <h3>Pointer</h3>
+        <a href="topic4.html#t4-1-5" class="glossary-badge">Topic 4</a>
+      </div>
+      <p>A variable holding a memory address (e.g. int *p); dereferencing (*p) allows a function to update a caller variable.</p>
+    </article>
+
+    <article class="glossary-card" data-search="polling repeatedly checking a condition or input state inside program flow. topic 5">
+      <div class="glossary-top">
+        <h3>Polling</h3>
+        <a href="topic5.html#t5-1-1" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>Repeatedly checking a condition or input state inside program flow.</p>
+    </article>
+
+    <article class="glossary-card" data-search="preprocessor directive a line beginning with # (such as #include &lt;stdio.h&gt; or #define) processed before compilation proper; no trailing semicolon. topic 2">
+      <div class="glossary-top">
+        <h3>Preprocessor Directive</h3>
+        <a href="topic2.html#t2-1-structure" class="glossary-badge">Topic 2</a>
+      </div>
+      <p>A line beginning with # (such as #include &lt;stdio.h&gt; or #define) processed before compilation proper; no trailing semicolon.</p>
+    </article>
+
+    <article class="glossary-card" data-search="pseudocode structured plain-language description of an algorithm independent of exact c syntax. topic 1">
+      <div class="glossary-top">
+        <h3>Pseudocode</h3>
+        <a href="topic1.html#t1-2" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>Structured plain-language description of an algorithm independent of exact C syntax.</p>
+    </article>
+
+    <article class="glossary-card" data-search="pwm (pulse-width modulation) a periodic digital output waveform with a controllable duty cycle used for control applications. topic 5">
+      <div class="glossary-top">
+        <h3>PWM (Pulse-Width Modulation)</h3>
+        <a href="topic5.html#t5-1-1" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>A periodic digital output waveform with a controllable duty cycle used for control applications.</p>
+    </article>
+
+    <article class="glossary-card" data-search="syntax error a violation of c language grammar (such as a missing semicolon) detected by the compiler. topic 1">
+      <div class="glossary-top">
+        <h3>Syntax Error</h3>
+        <a href="topic1.html#t1-2" class="glossary-badge">Topic 1</a>
+      </div>
+      <p>A violation of C language grammar (such as a missing semicolon) detected by the compiler.</p>
+    </article>
+
+    <article class="glossary-card" data-search="volatile c type qualifier telling the compiler an object may change outside normal flow (e.g. hardware register or isr flag); not an atomicity guarantee. topic 5">
+      <div class="glossary-top">
+        <h3>volatile</h3>
+        <a href="topic5.html#t5-1-2" class="glossary-badge">Topic 5</a>
+      </div>
+      <p>C type qualifier telling the compiler an object may change outside normal flow (e.g. hardware register or ISR flag); not an atomicity guarantee.</p>
+    </article>
   </div>
-  
+</main>
 
-  <script src="assets/js/tracker.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/search-data.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const filterInput = document.getElementById('glossary-filter');
-      const items = document.querySelectorAll('#glossary-list .topic-section');
-
-      if (filterInput) {
-        filterInput.addEventListener('input', (e) => {
-          const q = e.target.value.toLowerCase().trim();
-          items.forEach(item => {
-            const text = item.innerText.toLowerCase();
-            item.style.display = text.includes(q) ? 'block' : 'none';
-          });
-        });
-      }
+<footer class="site-footer">
+  <div class="footer-container">
+    <div>Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal</div>
+    <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+  </div>
+</footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+  <div class="search-modal-box">
+    <div class="search-modal-top">
+      <label id="search-modal-label" for="modal-search-input" style="position:absolute;left:-9999px;">Search DJJ40352 notes</label>
+      <input type="search" id="modal-search-input" class="search-modal-input" placeholder="Search across all 6 topics and glossary...">
+      <button type="button" id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul id="modal-search-results" class="search-results-list"></ul>
+  </div>
+</div>
+<script src="assets/js/search-data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('glossary-filter-input');
+    const cards = Array.from(document.querySelectorAll('.glossary-card'));
+    const countEl = document.getElementById('glossary-count');
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(c => {
+        const match = !q || c.getAttribute('data-search').includes(q);
+        c.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      countEl.textContent = shown + (shown === 1 ? ' term' : ' terms');
     });
-  </script>
+  });
+</script>
 </body>
 </html>

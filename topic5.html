@@ -3,530 +3,484 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topic 5.0: Microcontroller Fundamentals | DJJ40352</title>
+  <title>Topic 5: Microcontroller Fundamentals | DJJ40352 – Computer Programming</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
 </head>
 <body>
 
-  
-  <header class="site-header">
-    <div class="header-container">
-      <a href="index.html" class="header-brand">
-        <div class="header-title-box">
-          <h1>DJJ40352 – C Programming</h1>
-          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
-        </div>
-      </a>
-      <div class="header-right">
-        <div class="header-search">
-          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
-          <span class="search-icon">🔍</span>
-        </div>
-        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="header-container">
+    <a href="index.html" class="header-brand">
+      <span class="header-title">DJJ40352 – Computer Programming</span>
+      <span class="header-subtitle">Politeknik Merlimau Melaka • Interactive Learning Notes</span>
+    </a>
+    <div class="header-right">
+      <div class="header-search">
+        <label for="global-search-input" style="position:absolute;left:-9999px;">Search all topics</label>
+        <input type="search" id="global-search-input" class="search-input" placeholder="Search topics... (/)" aria-label="Search all topics">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
       </div>
+      <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
     </div>
-  </header>
-  <nav class="nav-bar">
+  </div>
+  <nav class="nav-bar" aria-label="Course navigation">
     <div class="nav-container">
       <ul class="nav-links">
-        <li><a href="index.html" class="">Overview</a></li>
-        <li><a href="topic1.html" class="">Topic 1: Intro</a></li>
-        <li><a href="topic2.html" class="">Topic 2: Fundamentals</a></li>
-        <li><a href="topic3.html" class="">Topic 3: Control</a></li>
-        <li><a href="topic4.html" class="">Topic 4: Functions</a></li>
-        <li><a href="topic5.html" class="active">Topic 5: Microcontrollers</a></li>
-        <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
-        <li><a href="interactive_slides.html" target="_blank" style="color:#F59E0B; font-weight:700;">🖥️ Classroom Slides (Laser &amp; Pen)</a></li>
-        <li><a href="glossary.html" class="">Glossary</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topic1.html">Topic 1</a></li>
+        <li><a href="topic2.html">Topic 2</a></li>
+        <li><a href="topic3.html">Topic 3</a></li>
+        <li><a href="topic4.html">Topic 4</a></li>
+        <li><a href="topic5.html" class="active" aria-current="page">Topic 5</a></li>
+        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
     </div>
   </nav>
-
-  <!-- Student Status Bar (Registration / Resume / Switch) -->
-  <div class="student-bar-wrapper">
-    <div class="student-bar-container" id="student-status-bar">
-      <div class="student-info">
-        <span>👤 Menyemak profil pelajar...</span>
-      </div>
-    </div>
-  </div>
-  
-
-  <div class="page-wrapper">
-    
-    <!-- Sidebar ToC -->
-    <aside class="sidebar">
-      <div class="sidebar-title">
+</header>
+<main id="main-content" class="page-shell">
+  <div class="topic-layout">
+    <aside class="toc-sidebar" aria-label="Topic table of contents">
+      <button type="button" id="toc-mobile-toggle" class="toc-mobile-toggle" aria-expanded="false" aria-controls="toc-body">
         <span>Table of Contents</span>
-      </div>
-
-      <div class="sidebar-progress">
-        <div class="progress-header">
-          <span>Topic 5 Progress</span>
-          <span id="progress-text-5">0%</span>
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+      <div id="toc-body" class="toc-body">
+        <div class="progress-card">
+          <div class="progress-row">
+            <span>Topic 5 Progress</span>
+            <span id="topic-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="topic-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="topic-progress-note" class="progress-note">Tick "Mark as done" on each section.</div>
         </div>
-        <div class="progress-bar-bg">
-          <div id="progress-bar-5" class="progress-bar-fill"></div>
+        <div class="toc-header-row">
+          <span class="toc-title">On This Page</span>
         </div>
+        <ul class="toc-list">
+          <li><a href="#t5-1-1"><span class="toc-status-dot" aria-hidden="true"></span><span>5.1.1 Microcontroller Concept Overview</span></a></li>
+          <li><a href="#t5-1-2"><span class="toc-status-dot" aria-hidden="true"></span><span>5.1.2 Microcontroller Coding Structure</span></a></li>
+          <li><a href="#topic5-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 5 Quiz (5 MCQs)</span></a></li>
+          <li><a href="#topic5-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
+        </ul>
       </div>
-
-      <ul class="toc-list">
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-5-1" class="section-chk" data-topic="5" data-section="sec-5-1">
-            <a href="#sec-5-1" class="toc-link">5.1 MCU Architecture &amp; Resources</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-5-2" class="section-chk" data-topic="5" data-section="sec-5-2">
-            <a href="#sec-5-2" class="toc-link">5.2 Peripherals &amp; Hardware Interfacing</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-5-3" class="section-chk" data-topic="5" data-section="sec-5-3">
-            <a href="#sec-5-3" class="toc-link">5.3 Embedded C Firmware Structure</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-5-4" class="section-chk" data-topic="5" data-section="sec-5-4">
-            <a href="#sec-5-4" class="toc-link">5.4 Fixed-Width Types &amp; ADC Scaling</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-5-notes" class="section-chk" data-topic="5" data-section="sec-5-notes">
-            <a href="#sec-5-notes" class="toc-link">📌 Boards, ISRs &amp; Toolchains (2026)</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-5-quiz" class="section-chk" data-topic="5" data-section="sec-5-quiz">
-            <a href="#sec-5-quiz" class="toc-link">📝 Knowledge Check Quiz</a>
-          </div>
-        </li>
-      </ul>
     </aside>
 
-    <!-- Main Content Area -->
-    <main class="content-area">
+    <div class="topic-main">
+      <div class="topic-hero">
+        <span class="topic-kicker">Topic 5.0 • MCU Architecture, Peripherals &amp; Embedded C Structure</span>
+        <h2>Microcontroller Fundamentals</h2>
+        <p>Where C code meets the physical world: MCU architecture, memory, GPIO/ADC/PWM, interrupts and polling, firmware structure, volatile, fixed-width types and lab safety.</p>
+      </div>
+
+      <div class="topic-toolbar">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-expand-all" class="btn-outline">Expand All Sections</button>
+          <button type="button" id="btn-collapse-all" class="btn-outline">Collapse All Sections</button>
+        </div>
+        <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
+      </div>
+
       
-      <div class="topic-header">
-        <span class="topic-badge">Topic 5.0</span>
-        <h1 class="topic-title">Microcontroller Fundamentals</h1>
-        <p class="topic-meta">Embedded architecture • Hardware peripherals (GPIO, ADC, PWM) • Firmware patterns • Interfacing electronics</p>
-      </div>
-
-      <!-- VISUAL LEARNING INFOGRAPHIC -->
-      <div class="visual-infographic-card">
-        <div class="infographic-badge">📊 Visual Concept Infographic: Microcontroller Architecture & Safe Driver Interfacing</div>
-        <img src="assets/img/diagrams/topic5_mcu_architecture_interfacing.svg" alt="Visual Concept Infographic: Microcontroller Architecture & Safe Driver Interfacing" class="concept-diagram-img" loading="lazy">
-        <p class="infographic-caption">💡 Visual Learning Aid: Review this engineering architecture diagram to visualize the underlying hardware &amp; memory flow before studying the code below.</p>
-      </div>
+<section class="topic-section open" id="t5-1-1">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t5-1-1-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>5.1.1 Microcontroller Concept Overview</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t5-1-1">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t5-1-1-body">
+    
+        <h3>What Is a Microcontroller (MCU)?</h3>
+        <ul>
+          <li>A <strong>microcontroller (MCU)</strong> is an integrated circuit containing a processor core (CPU), memory and peripheral interfaces on one chip, designed for dedicated tasks inside an embedded system.</li>
+          <li><strong>MCU vs. Microprocessor (MPU):</strong> An MCU typically integrates CPU, memory and common peripherals on one chip for embedded control, whereas an MPU focuses on higher computing power with external memory/OS.</li>
+          <li><strong>Memory:</strong> <strong>Flash</strong> (non-volatile) commonly stores firmware across power cycles; <strong>RAM</strong> stores runtime variables, buffers and stack (lost when power is removed); <strong>EEPROM</strong>/non-volatile data storage may store calibration settings.</li>
+          <li><strong>Core Peripherals &amp; Interfaces:</strong> <strong>GPIO</strong> (digital I/O), <strong>Clock</strong> (timing reference in Hz/MHz), <strong>Reset</strong> (defined startup via reset vector), <strong>ADC</strong> (analogue voltage to digital number), <strong>PWM</strong> (periodic digital waveform with controllable duty cycle), <strong>Timers / Interrupts / Polling</strong>, and digital communication (<strong>UART</strong>, SPI, I2C).</li>
+          <li><strong>I/O Signal vs. Power Signal (Slide 25 &amp; 47):</strong> MCU GPIO pins are designed for logic-level signals within datasheet limits. <strong>Never connect a motor, solenoid or heater directly to a GPIO pin</strong>; use a properly rated driver/interface circuit and check the datasheet and pinout first.</li>
+        </ul>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>Microcontroller Boards You May Meet Today (Slide 12)</h4>
   
-      <!-- SECTION 5.1 -->
-      <section id="sec-5-1" class="topic-section open">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">5.1 Microcontroller Architecture &amp; Resources</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="5" data-section="sec-5-1">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            A <strong>microcontroller (MCU)</strong> is a compact integrated circuit designed to govern a dedicated operation in an embedded system. It integrates the CPU, memory, and input/output peripherals onto a single silicon chip.
-          </p>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1rem 0 0.5rem 0;">MCU vs MPU (Microprocessor Unit)</h3>
-          <ul>
-            <li><strong>MCU (Microcontroller):</strong> Integrates CPU + Flash memory + RAM + Peripherals on one chip. Low power, low cost, deterministic real-time control (e.g. ATmega328p, STM32, ESP32).</li>
-            <li><strong>MPU (Microprocessor):</strong> Standalone high-performance CPU (e.g. Intel Core, Qualcomm Snapdragon, Arm Cortex-A). Requires external RAM and storage chips; runs multitasking operating systems like Linux or Windows.</li>
-          </ul>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1rem 0 0.5rem 0;">Primary Internal Resources</h3>
-          <ul>
-            <li><strong>Flash Memory (ROM):</strong> Non-volatile storage holding the compiled program instructions (persists when power is lost).</li>
-            <li><strong>RAM (SRAM):</strong> Volatile memory holding runtime variables, buffers, and execution stack (cleared upon reset).</li>
-            <li><strong>GPIO (General Purpose I/O):</strong> Digital pins for reading sensors and controlling external actuators.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SECTION 5.2 -->
-      <section id="sec-5-2" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">5.2 Peripherals &amp; Hardware Interfacing</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="5" data-section="sec-5-2">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            Microcontrollers interface with the physical engineering environment through on-chip peripherals:
-          </p>
-          <ul>
-            <li><strong>GPIO (Digital I/O):</strong> Configured as Input (reading HIGH/LOW switches) or Output (driving LEDs). 
-              <br><em>Electrical Safety Rule:</em> GPIO pins have maximum current ratings (typically 20 mA). <strong>Never drive high-current DC motors or relays directly from an MCU pin!</strong> Use an interface transistor, MOSFET, or driver IC with protection diodes.
-            </li>
-            <li><strong>ADC (Analog-to-Digital Converter):</strong> Measures variable analog voltages (e.g. temperature sensor) and converts them into digital numbers (e.g. 10-bit gives 0–1023; 12-bit gives 0–4095).</li>
-            <li><strong>PWM (Pulse-Width Modulation):</strong> Generates digital pulses with adjustable duty cycles to simulate variable power output for DC motor speed control or heater regulation.</li>
-            <li><strong>Timers &amp; Interrupts:</strong> Hardware timers generate periodic interrupts to service time-critical tasks without wasting CPU cycles on continuous polling.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- SECTION 5.3 -->
-      <section id="sec-5-3" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">5.3 Embedded C Firmware Structure &amp; volatile</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="5" data-section="sec-5-3">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            Embedded systems run in an endless execution cycle:
-          </p>
-          <div style="background:var(--color-light); padding:1rem; border-radius:var(--radius-sm); border-left:4px solid var(--color-blue); font-family:var(--font-code); font-size:0.9rem; margin-bottom:1rem;">
-            Initialise Hardware (clocks, pins, peripherals) &rarr; Enter Infinite Loop (while(1)) &rarr; Read Inputs &rarr; Process Control Logic &rarr; Write Outputs
-          </div>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1rem 0 0.5rem 0;">The volatile Keyword</h3>
-          <p>
-            The <code>volatile</code> qualifier tells the compiler that a variable can change outside the normal sequential program flow (for example, updated by hardware in an Interrupt Service Routine or a memory-mapped register). It prevents aggressive compiler optimization from caching the value in a CPU register.
-          </p>
-
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • The Interrupt Flag Pattern (Slide 52)</div>
+            <ul>
+              <li><strong>Arduino UNO R4:</strong> Pure microcontroller board — Renesas RA4M1 MCU (Arm Cortex-M4 at 48 MHz). Good for learning GPIO, ADC and PWM with simple firmware.</li>
+              <li><strong>Arduino UNO Q (Oct 2025):</strong> Two processors on one board — Qualcomm Dragonwing QRB2210 MPU runs Debian Linux, while STM32U585 MCU (Cortex-M33, up to 160 MHz) handles real-time control.</li>
+              <li><strong>ESP8266 and ESP32:</strong> Espressif marks ESP8266 as NRND (not recommended for new designs; still in production with longevity commitment to 2029). New Wi-Fi projects normally start on an ESP32-series chip.</li>
+            </ul>
+            <p>Always confirm specifications in the official datasheet.</p>
+          
+</aside>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div> <span class="badge-board">Board-specific, not ISO C</span>
+  <h4>The Interrupt Flag Pattern (Simulated) (Slide 23)</h4>
+  
             
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Simulated Interrupt Flag Handling</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Simulated Interrupt Flag Pattern — Runs on a PC (Slide 23)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
 #include &lt;stdbool.h&gt;
-
 static volatile bool tick_flag = false;
-
 void timer_isr_sim(void) { tick_flag = true; }
-
 int main(void)
 {
     int handled = 0;
     for (int ms = 1; ms &lt;= 30; ms++) {
-        if (ms % 10 == 0) timer_isr_sim();   // simulated timer trigger
+        if (ms % 10 == 0) timer_isr_sim();   <span class="code-comment">// fake timer</span>
         if (tick_flag) {
-            tick_flag = false;
-            handled++;
-            printf("Tick at %d ms\n", ms);
+            tick_flag = false; handled++;
+            printf(&quot;Tick at %d ms\n&quot;, ms);
         }
     }
-    printf("Handled: %d\n", handled);
+    printf(&quot;Handled: %d\n&quot;, handled);
     return 0;
 }</code></pre>
+  <div class="code-caption">Here <code>timer_isr_sim()</code> is called directly to simulate a timer on a PC. <span class="badge-board">Board-specific, not ISO C</span> On a real board, registering an ISR is board-specific and not ISO C.</div>
+</div>
+            <ul>
+              <li>The ISR only sets a flag. The main loop does the real work.</li>
+              <li><code>volatile</code> tells the compiler the flag can change outside normal program flow.</li>
+            </ul>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Simulated Interrupt Flag Pattern (Slide 23)</div>
+  <p>With <code>ms = 1..30</code> and trigger at <code>ms % 10 == 0</code>, predict the output.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>Tick at 10 ms | Tick at 20 ms | Tick at 30 ms | Handled: 3</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Tick at 10 ms
-Tick at 20 ms
-Tick at 30 ms
-Handled: 3</pre>
+  </div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 23)</div>
+  <p>Change <code>10</code> to <code>15</code>. Predict the output, then run it.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Check which values of <code>ms</code> from 1 to 30 satisfy <code>ms % 15 == 0</code>.</div>
+</div>
+          
+</aside>
+      
+  </div>
+</section>
+
+<section class="topic-section" id="t5-1-2">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t5-1-2-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>5.1.2 Microcontroller Coding Structure</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t5-1-2">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t5-1-2-body">
+    
+        <h3>Firmware, Build Pipeline &amp; Embedded C Skeleton</h3>
+        <ul>
+          <li><strong>Firmware</strong> is software stored in non-volatile memory to operate an embedded device.</li>
+          <li><strong>Build pipeline:</strong> Source (<code>*.c</code> / <code>*.h</code>) &rarr; preprocess &rarr; compile &rarr; assemble &rarr; link &rarr; firmware image &rarr; flash/program target &rarr; run &amp; debug.</li>
+          <li><strong>Typical execution flow:</strong> Reset &rarr; startup &rarr; initialise hardware once &rarr; infinite main loop (read inputs, process logic, update outputs).</li>
+        </ul>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Embedded C Template: Application Skeleton (Slide 32) <span class="badge-board">Board-specific, not ISO C</span></div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
-  
-            <ul>
-              <li>The ISR only sets the flag; the main loop executes the actual computational work.</li>
-              <li><em>Note: Here timer_isr_sim() is simulated on a PC. On real microcontrollers, registering an ISR is board-specific and not ISO C.</em></li>
-            </ul>
-            <div class="card-task" style="margin-top:1rem;">
-              <div class="card-task-header">
-                <span>Your Task (Slide 52)</span>
-                <span class="card-task-badge">Task</span>
-              </div>
-              <div class="card-task-body">
-                <p>Change 10 to 15. Predict the output, then run it.</p>
-                <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-                <div class="task-hint-content">
-                  With <code>ms % 15 == 0</code>, ticks occur at 15 ms and 30 ms. Expected output: Tick at 15 ms | Tick at 30 ms | Handled: 2.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5.4 -->
-      <section id="sec-5-4" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">5.4 Fixed-Width Types &amp; ADC Scaling (Slide 53)</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="5" data-section="sec-5-4">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            In embedded firmware, standard <code>int</code> sizes vary between 16-bit and 32-bit platforms. Standard fixed-width types from <code>&lt;stdint.h&gt;</code> guarantee exact bit widths across architectures:
-          </p>
-          
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Exact Sizes &amp; 12-bit ADC Voltage Scaling</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
-    </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-#include &lt;stdint.h&gt;
-
+  <pre class="code-pre"><code>#include &quot;board.h&quot;          <span class="code-comment">// Board/HAL declarations</span>
+static void initialise(void); <span class="code-comment">// Private setup function</span>
+static void task_once(void);  <span class="code-comment">// One application cycle</span>
 int main(void)
 {
-    uint16_t raw = 2048;          // 12-bit ADC reading: 0..4095
-    uint32_t mv  = (uint32_t)raw * 3300u / 4095u; // 3.3V reference
-
-    printf("sizeof: %zu %zu %zu\n",
+    board_init();             <span class="code-comment">// Configure low-level platform</span>
+    initialise();             <span class="code-comment">// Configure application resources</span>
+    while (1)                 <span class="code-comment">// Embedded main loop</span>
+    {
+        task_once();          <span class="code-comment">// Perform one cycle</span>
+    }
+}</code></pre>
+  <div class="code-caption"><code>board.h</code>, <code>board_init()</code> and hardware functions are supplied by the selected board support package (BSP) or HAL. This is a structural template, not a standalone universal program.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Constants, Pin Definitions and Naming (Slide 34) <span class="badge-board">Board-specific, not ISO C</span></div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &quot;board.h&quot;
+#define STATUS_LED_PIN  5U
+#define SAMPLE_PERIOD_MS 100U
+static void initialise(void)
+{
+    gpio_config_output(STATUS_LED_PIN);
+    timer_config_periodic(SAMPLE_PERIOD_MS);
+}</code></pre>
+  <div class="code-caption">Symbolic names communicate intent. Numeric pin and timer values are examples only; use definitions for your actual board.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">GPIO Example: Read Input, Set Output (Slide 36) <span class="badge-board">Board-specific, not ISO C</span></div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &quot;board.h&quot;
+#define BUTTON_PIN  2U
+#define LED_PIN     5U
+int main(void)
+{
+    board_init();
+    gpio_config_input_pullup(BUTTON_PIN);
+    gpio_config_output(LED_PIN);
+    while (1)
+    {
+        int pressed = (gpio_read(BUTTON_PIN) == 0);
+        gpio_write(LED_PIN, pressed);
+    }
+}</code></pre>
+  <div class="code-caption">Assumes an active-low button and compatible board/HAL GPIO functions.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Sensor-to-Output Logic: C Structure (Slide 38) <span class="badge-board">Board-specific, not ISO C</span></div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &quot;board.h&quot;
+#define LIMIT_VALUE 700U
+static void initialise(void) {
+    adc_config_channel(SENSOR_CHANNEL);
+    gpio_config_output(ALARM_PIN);
+}
+static void monitor_once(void) {
+    unsigned int reading = adc_read(SENSOR_CHANNEL);
+    if (reading &gt;= LIMIT_VALUE)
+        gpio_write(ALARM_PIN, 1);
+    else
+        gpio_write(ALARM_PIN, 0);
+}
+int main(void) {
+    board_init();
+    initialise();
+    while (1) monitor_once();
+}</code></pre>
+  <div class="code-caption">Board/HAL template: ADC channel, threshold, pin and API must be selected and calibrated for the actual sensor and MCU.</div>
+</div>
+        <h3>Variables, Fixed-Width Types &amp; <code>volatile</code> (Slides 40–41)</h3>
+        <ul>
+          <li><code>volatile</code> tells the compiler an object may change outside ordinary program flow (such as memory-mapped hardware registers or ISR-updated flags). It does <strong>not</strong> make an operation atomic or replace proper synchronisation.</li>
+        </ul>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>Fixed-Width Types and ADC Scaling (Slide 41)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Fixed-Width Integer Types &amp; 12-Bit ADC Scaling (Slide 41)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+int main(void)
+{
+    uint16_t raw = 2048;          <span class="code-comment">// 12-bit ADC: 0..4095</span>
+    uint32_t mv  = (uint32_t)raw * 3300u / 4095u;
+    printf(&quot;sizeof: %zu %zu %zu\n&quot;,
            sizeof(uint8_t), sizeof(uint16_t),
            sizeof(uint32_t));
-    printf("raw = %u -&gt; %u mV\n",
+    printf(&quot;raw = %u -&gt; %u mV\n&quot;,
            (unsigned)raw, (unsigned)mv);
-
     return 0;
 }</code></pre>
+  <div class="code-caption"><code>uint8_t</code>, <code>uint16_t</code> and <code>uint32_t</code> have exact sizes (unlike <code>int</code>, which may be 16 bits on small MCUs). Casting to <code>uint32_t</code> prevents <code>raw * 3300</code> from overflowing a 16-bit <code>int</code>.</div>
+</div>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Fixed-Width Types &amp; ADC Scaling (Slide 41)</div>
+  <p>Predict the sizes of <code>uint8_t</code>, <code>uint16_t</code>, <code>uint32_t</code> and the millivolt output for <code>raw = 2048</code>.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>sizeof: 1 2 4   |   raw = 2048 -&gt; 1650 mV</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">sizeof: 1 2 4
-raw = 2048 -> 1650 mV</pre>
-    </div>
   </div>
-  
-          <ul>
-            <li><code>uint8_t</code> (1 byte), <code>uint16_t</code> (2 bytes), <code>uint32_t</code> (4 bytes).</li>
-            <li>The cast to <code>uint32_t</code> stops <code>raw * 3300u</code> from overflowing a 16-bit integer before the division.</li>
-          </ul>
-          <div class="card-task" style="margin-top:1rem;">
-            <div class="card-task-header">
-              <span>Your Task (Slide 53)</span>
-              <span class="card-task-badge">Task</span>
-            </div>
-            <div class="card-task-body">
-              <p>Set <code>raw</code> to 4095, then 1000. Predict both mV values, then run.</p>
-              <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-              <div class="task-hint-content">
-                At raw = 4095: <code>4095 * 3300 / 4095 = 3300 mV</code> (Full scale).<br>
-                At raw = 1000: <code>1000 * 3300 / 4095 = 805 mV</code> (Integer division truncates fraction).
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION: SPECIAL CARDS -->
-      <section id="sec-5-notes" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📌 Boards &amp; Embedded Toolchains 2026 (Slide 51 &amp; 54)</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="5" data-section="sec-5-notes">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-
-          <!-- Current Note: Boards -->
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • Microcontroller Boards You May Meet Today (Slide 51)</div>
-            <ul>
-              <li><strong>Arduino UNO R4:</strong> Pure MCU board with Renesas RA4M1 (Arm Cortex-M4 at 48 MHz). Ideal for learning GPIO, ADC, and PWM with basic firmware.</li>
-              <li><strong>Arduino UNO Q (Oct 2025):</strong> Dual-processor board: Qualcomm Dragonwing QRB2210 MPU (Debian Linux) paired with an STM32U585 MCU (Cortex-M33 up to 160 MHz) for deterministic real-time control.</li>
-              <li><strong>ESP8266 vs ESP32:</strong> Espressif marked ESP8266 as NRND (Not Recommended for New Designs, production commitment to 2029). Modern wireless projects start on the ESP32 series.</li>
-            </ul>
-          </div>
-
-          <!-- Current Note: Toolchains -->
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • Embedded Toolchains in 2026 (Slide 54)</div>
-            <ul>
-              <li><strong>Arduino:</strong> Arduino IDE and Arduino CLI work smoothly in modern VS Code development flows.</li>
-              <li><strong>STM32:</strong> ST provides STM32CubeIDE for VS Code and STM32CubeMX2 for pinout configuration and HAL code generation.</li>
-              <li><strong>ESP32:</strong> Espressif uses ESP-IDF (C framework with FreeRTOS). Current release is ESP-IDF v6.0.</li>
-            </ul>
-          </div>
-
-          <!-- Sources -->
-          <div class="card-sources">
-            <div class="card-sources-title">📚 Sources for Topic 5 Updated Notes (Slide 55)</div>
-            <ul>
-              <li>Checked on 29 November 2026. Code compiled and run on a PC (GCC 13.3, -std=c2x), not on a board.</li>
-              <li>Arduino UNO Q: docs.arduino.cc/hardware/uno-q and arduino.cc/product-uno-q (QRB2210 MPU + STM32U585 MCU)</li>
-              <li>UNO R4 vs UNO Q: heise.de report on UNO Q (STM32U585 Cortex-M33 160 MHz vs RA4M1 Cortex-M4 48 MHz)</li>
-              <li>ESP8266 status: Espressif ESP8266EX datasheet v7.1 (Nov 2025, NRND) and longevity commitment</li>
-              <li>Toolchains: ST (STM32CubeIDE, STM32CubeMX2), Espressif (ESP-IDF) and Arduino documentation</li>
-            </ul>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- SECTION: QUIZ -->
-      <section id="sec-5-quiz" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📝 Topic 5 Knowledge Check Quiz</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="5" data-section="sec-5-quiz">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>Answer the 5 multiple-choice questions below taken directly from Topic 5 Knowledge Check (Slide 49) and Exit Ticket (Slide 50):</p>
-          <div id="quiz-container-5" class="quiz-container"></div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 41)</div>
+  <p>Set <code>raw</code> to <code>4095</code>, then <code>1000</code>. Predict both mV values, then run.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Integer division drops the fractional part: compute <code>(raw * 3300) / 4095</code>.</div>
+</div>
           
-  <div class="card-sync-progress">
-    <div class="sync-info">
-      <strong>📤 Hantar Rekod Kemajuan &amp; Markah ke Pensyarah</strong>
-      <span>Klik untuk menghantar status penyiapan Topik 5 dan markah kuiz anda ke Google Sheet pensyarah.</span>
-      <div id="sync-status-5" class="sync-status-msg"></div>
-    </div>
-    <button type="button" class="btn-send-progress" id="btn-sync-5">
-      <span>📤 Hantar Kemajuan ke Pensyarah</span>
-    </button>
-  </div>
+</aside>
+        <h3>HAL vs. C vs. Arduino Sketch (Slides 42–43)</h3>
+        <ul>
+          <li><strong>Hardware Abstraction Layer (HAL):</strong> Vendor/framework-specific functions representing hardware operations (GPIO, ADC, PWM, serial). Function names and behaviour are not universal ISO C standards.</li>
+          <li><strong>C vs. Arduino Sketch:</strong> <span class="badge-board">Board-specific, not ISO C</span> Standard C uses <code>main()</code>; Arduino sketches use <code>setup()</code> and <code>loop()</code>, are generally compiled as C++, and functions like <code>pinMode()</code>, <code>digitalRead()</code> and <code>digitalWrite()</code> belong to the Arduino framework, <strong>not</strong> the ISO C standard library.</li>
+        </ul>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div> <span class="badge-board">Board-specific, not ISO C</span>
+  <h4>Embedded Toolchains in 2026 (Slide 45)</h4>
   
-        </div>
+            <ul>
+              <li><strong>Arduino:</strong> Arduino IDE and Arduino CLI work with VS Code workflows; UNO Q adds Arduino App Lab (Python + Arduino C).</li>
+              <li><strong>STM32:</strong> ST offers STM32CubeIDE for VS Code and STM32CubeMX2 (generated code often uses a HAL).</li>
+              <li><strong>ESP32:</strong> Espressif uses ESP-IDF (C framework with FreeRTOS; ESP-IDF v6.0 released — check the version your board needs).</li>
+            </ul>
+            <p>Tools change faster than the C language; the workflow stays the same: write, compile, flash, test and fix.</p>
+          
+</aside>
+        <h3>Faults, Safety &amp; Lecturer-Selected Practicals (Slides 46–50)</h3>
+        <p>Distinguish compile-time errors, link errors, runtime faults and hardware faults (wiring, voltage, missing common ground). Only the practicals approved and set by your lecturer are required (never more than three compulsory practicals across the course).</p>
+      
+  </div>
+</section>
+
+      <section id="topic5-quiz" aria-label="Topic 5 Quiz">
+        <div id="quiz-container-5"></div>
       </section>
 
-    </main>
-  </div>
+      <section id="topic5-sources" aria-label="Topic 5 Sources">
+        
+<aside class="card card-sources">
+  <div class="card-label">Sources • Topic 5</div>
+  <h4>Sources for Topic 5 Updated Notes</h4>
+  <p>Checked on 29 November 2026. Code compiled and run on a PC (GCC 13.3, -std=c2x), not on a board.</p><ul><li><strong>Arduino UNO Q:</strong> docs.arduino.cc/hardware/uno-q and arduino.cc/product-uno-q (QRB2210 MPU + STM32U585 MCU)</li><li><strong>UNO R4 vs UNO Q:</strong> heise.de report on UNO Q: STM32U585 Cortex-M33 160 MHz, UNO R4 RA4M1 Cortex-M4 48 MHz</li><li><strong>ESP8266 status:</strong> Espressif ESP8266EX datasheet v7.1 (Nov 2025, NRND) and espressif.com/products/longevity-commitment</li><li><strong>Toolchains:</strong> ST (STM32CubeIDE for VS Code, STM32CubeMX2), Espressif (ESP-IDF) and Arduino official documentation</li></ul>
+</aside>
+      </section>
 
-  
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
-      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
-      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
-    </div>
-  </footer>
-
-  <!-- Search Modal -->
-  <div id="search-modal" class="search-modal">
-    <div class="search-modal-box">
-      <div class="search-modal-header">
-        <span>🔍</span>
-        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
-        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
-      </div>
-      <ul id="modal-search-results" class="search-results-list"></ul>
+      <nav class="topic-pager" aria-label="Topic pagination">
+        <div><a href="topic4.html">&larr; Topic 4: Functions</a></div>
+        <div><a href="topic6.html">Topic 6: Practical Work &rarr;</a></div>
+      </nav>
     </div>
   </div>
-  
+</main>
 
-  <script src="assets/js/tracker.js"></script>
-  <script src="assets/js/quiz.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/search-data.js"></script>
-  <script>
-    const topic5Quiz = [
-      {
-        question: "What are the three core resources integrated onto a single microcontroller chip (Slide 49)?",
-        options: [
-          "Monitor, keyboard, and mouse.",
-          "CPU, memory (Flash and RAM), and input/output peripherals (GPIO, ADC, Timers).",
-          "Hard disk drive, cooling fan, and power supply.",
-          "Operating system, web browser, and compiler."
-        ],
-        correct: 1,
-        explanation: "Slide 49 defines a microcontroller as integrating the CPU, on-chip memories (Flash for program, RAM for data), and hardware peripherals on one silicon die."
-      },
-      {
-        question: "Why should an MCU GPIO pin NOT drive a high-current DC motor directly (Slide 49)?",
-        options: [
-          "Because GPIO pins only output AC voltages.",
-          "Because MCU pins have low current ratings (~20 mA) and inductive spikes can damage the chip; a driver/transistor is required.",
-          "Because DC motors only accept analog PWM signals.",
-          "Because C code cannot control pins configured as outputs."
-        ],
-        correct: 1,
-        explanation: "Exceeding the current limit of an MCU pin burns out the internal silicon driver. Interface drivers like transistors or H-bridges are mandatory."
-      },
-      {
-        question: "What is the primary role of the infinite main loop (while(1)) in embedded firmware (Slide 49 &amp; 50)?",
-        options: [
-          "To cause a intentional watchdog reset.",
-          "To continuously repeat the read &rarr; process &rarr; output cycle so the controller never terminates.",
-          "To format the SD card.",
-          "To prevent the compiler from generating warning messages."
-        ],
-        correct: 1,
-        explanation: "Embedded microcontrollers run continuously without an operating system to terminate into; the main loop maintains real-time monitoring and control."
-      },
-      {
-        question: "What does the 'volatile' keyword signify when declaring a shared flag in embedded C (Slide 52)?",
-        options: [
-          "It marks the variable as read-only.",
-          "It informs the compiler that the variable can be modified asynchronously (e.g. by an ISR or hardware), preventing register caching.",
-          "It permanently stores the variable in Flash memory.",
-          "It converts the variable into a fixed-width 64-bit integer."
-        ],
-        correct: 1,
-        explanation: "volatile tells the compiler not to optimize away reads of the variable because its value can change outside the normal sequential program thread."
-      },
-      {
-        question: "According to Slide 51, how does the Arduino UNO Q (Oct 2025) differ from traditional single-chip MCU boards?",
-        options: [
-          "It eliminates the CPU entirely in favor of cloud computing.",
-          "It combines two processors: an MPU (Qualcomm QRB2210 running Linux) and an MCU (STM32U585) for deterministic real-time control.",
-          "It only supports Python programming and cannot run C.",
-          "It operates without any power supply."
-        ],
-        correct: 1,
-        explanation: "Slide 51 highlights that UNO Q features dual processors: a Qualcomm MPU running Debian Linux alongside an STM32 MCU for real-time hardware I/O."
-      }
-    ];
-
-    document.addEventListener('DOMContentLoaded', () => {
-      DJMTracker.init(5);
-      DJMQuiz.init(5, topic5Quiz);
-    });
-  </script>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div>Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal</div>
+    <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+  </div>
+</footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+  <div class="search-modal-box">
+    <div class="search-modal-top">
+      <label id="search-modal-label" for="modal-search-input" style="position:absolute;left:-9999px;">Search DJJ40352 notes</label>
+      <input type="search" id="modal-search-input" class="search-modal-input" placeholder="Search across all 6 topics and glossary...">
+      <button type="button" id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul id="modal-search-results" class="search-results-list"></ul>
+  </div>
+</div>
+<script src="assets/js/search-data.js"></script>
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const topic5Quiz = [
+  {
+    "question": "Which three integrated resources are typically combined inside a microcontroller (MCU) (Knowledge Check, Slide 53)?",
+    "options": [
+      "Keyboard, monitor and hard disk",
+      "Processor core (CPU), memory and peripheral interfaces",
+      "Operating system, browser and compiler",
+      "Only RAM and a graphics card"
+    ],
+    "correct": 1,
+    "explanation": "Slide 8 & 53: An MCU integrates a processor core, memory and peripheral interfaces on one chip."
+  },
+  {
+    "question": "Where is microcontroller firmware normally stored so it remains available after power is removed?",
+    "options": [
+      "RAM",
+      "CPU temporary registers",
+      "Flash or other non-volatile memory",
+      "GPIO pins"
+    ],
+    "correct": 2,
+    "explanation": "Slide 15: Flash or other non-volatile memory stores firmware; RAM contents are generally lost when power is removed."
+  },
+  {
+    "question": "Why should a microcontroller GPIO pin NOT drive a high-current motor directly (Knowledge Check, Slide 53)?",
+    "options": [
+      "GPIO pins are designed for logic-level signals within strict current/voltage limits; a rated driver circuit is required",
+      "GPIO pins can only be used for ADC inputs",
+      "Motors require Flash memory to spin",
+      "C does not support digital output"
+    ],
+    "correct": 0,
+    "explanation": "Slides 25, 47 & 53: GPIO pins handle logic-level signals; high-current loads require a properly rated driver/interface."
+  },
+  {
+    "question": "What does the volatile qualifier tell the C compiler (Slide 40)?",
+    "options": [
+      "It makes multi-threaded code completely atomic and thread-safe",
+      "An object may change outside ordinary program flow (e.g. hardware register or ISR flag)",
+      "The variable is stored permanently in Flash memory",
+      "The variable can only store floating-point numbers"
+    ],
+    "correct": 1,
+    "explanation": "Slide 40: volatile tells the compiler the object may change outside normal flow; it does not make operations atomic."
+  },
+  {
+    "question": "Which of the following belong to the Arduino framework (board-specific, not ISO C) (Slide 43)?",
+    "options": [
+      "printf() and main()",
+      "uint16_t and sizeof",
+      "setup(), loop() and digitalWrite()",
+      "return and while"
+    ],
+    "correct": 2,
+    "explanation": "Slide 43: setup(), loop(), pinMode(), digitalRead() and digitalWrite() belong to the Arduino framework, not ISO C."
+  }
+];
+  document.addEventListener('DOMContentLoaded', () => {
+    DJMTracker.initTopicPage(5);
+    DJMQuiz.init(5, topic5Quiz);
+  });
+</script>
 </body>
 </html>

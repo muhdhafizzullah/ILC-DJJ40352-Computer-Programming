@@ -1,102 +1,446 @@
-================================================================================
-DJJ40352 C PROGRAMMING — TOPIC 2.0: C FUNDAMENTALS
-Politeknik Merlimau Melaka (PMM)
-Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
-================================================================================
+====================================================================
+DJJ40352 – COMPUTER PROGRAMMING (Politeknik Merlimau Melaka)
+TOPIC 2: C FUNDAMENTALS
+Document Code: PMM/DJJ40352/JMHZ/V2027-E1
+====================================================================
 
---------------------------------------------------------------------------------
-PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
---------------------------------------------------------------------------------
-Form Title: DJJ40352 Topic 2 Knowledge Check Quiz
-Form Description: Formative quiz for Topic 2: C Fundamentals.
+PART 1: QUIZ QUESTIONS (READY TO PASTE INTO GOOGLE FORMS)
+--------------------------------------------------------------------
 
-[QUESTION 1]
-Type: Multiple Choice
-Question: Why does the preprocessor directive #include <stdio.h> NOT end with a semicolon (Slide 11)?
-Option A: Because it is processed before compilation proper and is not an ordinary C executable statement.
-Option B: Because semicolons are only allowed inside functions.
-Option C: Because it is an optional comment ignored by the compiler.
-Option D: Because header files require commas instead of semicolons.
-Correct Answer: Option A
-Answer Feedback / Explanation: Slide 11 notes that preprocessor directives begin with '#' and are handled before compilation; they are directives, not ordinary C statements.
+Q1. What does return 0; inside main() do?
+  A) Prints the number 0 on the screen
+  B) Reports successful completion status to the host environment
+  C) Clears all variables to zero
+  D) Restarts the program from the beginning
+  Correct Answer: B
+  Explanation: Slides 22–23: return 0; reports successful termination status and does not display 0 on screen.
 
-[QUESTION 2]
-Type: Multiple Choice
-Question: What is the difference between a syntax error and a logical error (Slide 72 Exit Ticket)?
-Option A: Syntax errors occur when hardware breaks; logical errors occur when software crashes.
-Option B: Syntax errors violate language grammar rules and prevent compilation; logical errors compile successfully but produce incorrect calculations or results.
-Option C: Syntax errors only occur in C23; logical errors occur in older C standards.
-Option D: Syntax errors produce runtime exceptions; logical errors are caught by the linker.
-Correct Answer: Option B
-Answer Feedback / Explanation: A syntax error stops the compiler due to invalid code structure (e.g. missing semicolon), while a logical error compiles but produces wrong engineering output.
+Q2. Why must the address operator & be used with ordinary numeric variables in scanf()?
+  A) To multiply the input by 2
+  B) To provide the memory address where scanf() should store the converted input
+  C) To format the output to two decimal places
+  D) To prevent compilation warnings in printf()
+  Correct Answer: B
+  Explanation: Slide 50: scanf() needs the address (&variable) where it should store the converted input.
 
-[QUESTION 3]
-Type: Multiple Choice
-Question: When should printf() be used instead of puts() (Slide 72)?
-Option A: Only when running code on an Arduino microcontroller.
-Option B: When you need to format variables (e.g. %d, %.2f) or control exact line breaks without an automatic trailing newline.
-Option C: puts() is faster, so printf() is completely obsolete in modern C.
-Option D: printf() is only used for strings longer than 80 characters.
-Correct Answer: Option B
-Answer Feedback / Explanation: puts() only prints plain strings followed by an automatic newline, whereas printf() provides format conversion specifiers for numbers and variables.
+Q3. When should printf() be chosen instead of puts()?
+  A) When displaying values that need format conversion specifiers such as %.1f
+  B) When you always want an automatic trailing newline with no formatting
+  C) When reading a line of text from the keyboard
+  D) When compiling without <stdio.h>
+  Correct Answer: A
+  Explanation: Slides 43–44: puts() displays a plain string plus a newline; printf() supports format strings and conversion specifiers.
 
-[QUESTION 4]
-Type: Multiple Choice
-Question: Why is the address-of operator & used with scanf() for numeric variables (Slide 72)?
-Option A: To convert integers into floating-point numbers.
-Option B: To provide scanf() with the memory address where the entered value must be stored.
-Option C: To prevent the compiler from displaying unused variable warnings.
-Option D: To encrypt the data read from the keyboard.
-Correct Answer: Option B
-Answer Feedback / Explanation: scanf() needs the exact memory address of the variable so it can directly write the user's input into that storage location.
+Q4. Which statement about gets() is accurate according to Topic 2?
+  A) gets() is the recommended C23 function for reading lines
+  B) gets() automatically checks buffer size to stop overflow
+  C) gets() was removed in C11 because it cannot limit characters read; use fgets() instead
+  D) gets() is only used for reading floating-point numbers
+  Correct Answer: C
+  Explanation: Slides 54–55: gets() cannot limit characters read, was removed in C11, and must not be used in new code; prefer fgets().
 
-[QUESTION 5]
-Type: Multiple Choice
-Question: What is the standard status of gets() in modern C programming (Slide 74 & 77)?
-Option A: It is the recommended input method for embedded firmware.
-Option B: It was removed in C11 due to lack of buffer limits; safer bounded input like fgets() should be used instead.
-Option C: It is restricted only to Arduino microcontrollers.
-Option D: It was renamed to scanf_s() in C99.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 74 & 77 state: gets() has no buffer limit and was removed from standard C in C11. Prefer bounded input such as fgets().
+Q5. Which GCC flag turns on address and undefined-behaviour runtime checks during testing (Slide 58)?
+  A) -std=c17
+  B) -fsanitize=address,undefined
+  C) -o program
+  D) -lm
+  Correct Answer: B
+  Explanation: Slide 58: Add -fsanitize=address,undefined while testing to catch memory errors (slows the program).
 
 
---------------------------------------------------------------------------------
-PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
---------------------------------------------------------------------------------
-HEADING: TOPIC 2.0 C FUNDAMENTALS
+PART 2: STRUCTURED NOTES (READY TO PASTE INTO GOOGLE SITES)
+--------------------------------------------------------------------
 
-SECTION 2.1: STRUCTURE OF C PROGRAM
-• Minimal Program Anatomy:
-  #include <stdio.h>  // Header declaration for I/O
-  int main(void)        // Execution entry point
-  {
-      printf("Ready\n"); // Prints text + newline
-      return 0;          // Exit status 0
-  }
-• Preprocessor Directives: Begin with #, handled before compilation, do NOT end with semicolon.
-• Functions: main() is entry point. Function body enclosed in {}. Statements end with semicolon.
+## Orientation: C Fundamentals in Engineering
+A program transforms instructions and data into operations that machines and engineers can rely on. C is used close to hardware, where timing, memory and predictable behaviour matter.
 
-SECTION 2.2: COMPILATION PIPELINE
-• Pipeline stages: Source (.c) -> Preprocessing -> Compilation & Assembly -> Linking (.o/obj + libs) -> Executable -> Run.
+        
+          - Read the program structure before writing code.
 
-SECTION 2.3: INPUT AND OUTPUT (I/O)
-• printf(): Formatted output.
-  - %d: integer, %.1f: 1 decimal place, %.3f: 3 decimal places.
-  - Machining data example: Diameter: 50.0 mm, Speed: 1200 rpm.
-• scanf(): Formatted input.
-  - Requires address operator & for primitive numbers (e.g. scanf("%lf", &nominal_mm)).
-  - Dimensional deviation calculation: deviation = measured_mm - nominal_mm.
+          - Use comments and blocks to organise statements.
 
-SECTION 2.4: STRING I/O — gets() vs fgets()
-• puts(): Prints plain string with automatic trailing newline.
-• gets(): Removed in ISO C11 because it does not limit input characters, causing buffer overflows.
-• fgets(): Modern safe replacement that limits input to buffer size.
+          - Compile and debug systematically.
 
-SECTION 2.5: ENGINEERING UTILITY
-• Cutting Speed Formula: cutting_speed = pi * diameter_mm * rpm / 1000.0 (m/min).
+          - Accept input and display output with correct formats.
 
-CURRENT NOTE 2026:
-• C23 Standard Features: constexpr constants, bool/true/false keywords.
-• Printing Binary with %b: 0b binary literals (e.g. 0b00000101) printed using %b or %08b.
-• Safer Input & Sanitizers: fgets with strtol for robust conversion. Compile with -Wall -Wextra -fsanitize=address,undefined.
+## 2.1 Structure of C (2.1.1, 2.1.3, 2.1.4, 2.1.5)
+2.1.1 General Form of a C Program
+
+        
+          - Preprocessor directive: Begins with # (for example #include <stdio.h>), processed before compilation proper, and does not end with a semicolon.
+
+          - 2.1.3 Block in main(): A pair of braces { ... } encloses a compound statement (block).
+
+          - 2.1.4 Return statement: return 0; ends main() and conventionally reports successful completion to the host environment; it does not print 0 on screen.
+
+          - 2.1.5 Comments: Explain intent, assumptions or non-obvious decisions.
+
+          - Compilation pipeline: Source (.c) -> preprocess/compile -> object -> link -> executable -> run. Terminal command example: gcc program.c -o program.
+
+        
+        
+
+  
+    Minimal Complete C Program (Slide 9)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Provides printf()
+int main(void)        // Program entry point
+{
+    printf("Hello, C!\n"); // Display a message
+    return 0;          // Successful completion
+}
+
+  Compile and run this program before modifying it.
+
+        
+
+  
+    Annotated Program: Line-by-Line (Slide 10)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Standard input/output declarations
+int main(void)        // Starts the main function
+{                     // Begins the function block
+    printf("Ready\n"); // Prints text and a newline
+    return 0;          // Returns success status
+}                     // Ends the function block
+
+  Connect each symbol to its role rather than memorising symbols in isolation.
+
+        
+
+  Current Note 2026
+
+  Compiling with Modern C (C23) (Slide 27)
+
+  
+            
+
+  
+    Modern C (C23) Example — Overheat Check (Slide 27)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+int main(void)
+{
+    constexpr int LIMIT_C = 90;  // C23 constant
+    bool overheat = false;       // C23 keyword
+    int temp_c = 95;
+    if (temp_c > LIMIT_C)
+        overheat = true;
+    printf("Overheat: %s\n",
+           overheat ? "YES" : "NO");
+    return 0;
+}
+
+  Tested by deck authors: GCC 13.3, -std=c2x, printed Overheat: YES. With -std=c17 this program does not compile.
+
+            
+              - constexpr names a compile-time constant.
+
+              - bool, true and false are keywords in C23, so stdbool.h is not needed.
+
+              - Compile with gcc -std=c23 (GCC 14 or newer) or -std=c2x (GCC 13).
+
+            
+            
+
+  Predict the Output: Modern C (C23) Overheat Check (Slide 27)
+
+  With LIMIT_C = 90 and temp_c = 95, predict the printed output.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Overheat: YES
+
+    
+  
+
+            
+
+  Your Task (Slide 27)
+
+  Change temp_c to 85. Predict the output, then compile and check.
+
+  Show Hint
+  Compare 85 > 90 to see whether overheat stays false or becomes true.
+
+## 2.1.2 Debugging: Definition, Purpose and Workflow
+Debugging is the systematic, evidence-based process of locating, understanding and correcting defects in software.
+
+        
+          - Debugging cycle: Observe -> reproduce -> locate -> explain -> correct -> retest.
+
+          - Workflow: Save source -> compile and read diagnostics -> fix the earliest relevant error -> inspect surrounding code and types -> change one cause at a time -> rebuild and retest.
+
+          - Do not change many unrelated lines at once; it makes cause and effect unclear.
+
+## 2.2 Input and Output (2.2.1 – 2.2.3)
+2.2.1 Standard Output: printf() and puts()
+
+        
+          - printf("format", value1, value2, ...); writes formatted output using conversion specifiers: %d (int), %c (character), %f (floating-point in printf), %lf (accepted for double in printf), %s (null-terminated string).
+
+          - Precision example: %.2f displays two digits after the decimal point. Field width sets minimum character positions without truncating larger values.
+
+          - puts() writes a plain string and appends a newline automatically (no format conversion).
+
+        
+        
+
+  
+    Complete Output Example: Machining Data (Slide 45)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Enables printf()
+int main(void)
+{
+    double diameter = 50.0; // Workpiece diameter in mm
+    int rpm = 1200;         // Spindle speed in rpm
+    printf("Machining data\n"); // Print heading
+    printf("Diameter: %.1f mm\n", diameter); // Show diameter
+    printf("Speed: %d rpm\n", rpm); // Show spindle speed
+    return 0; // Successful completion
+}
+
+  Readable formatting (label + value + unit + suitable precision) communicates calculations clearly.
+
+        
+
+  Current Note 2026
+
+  Printing Binary with %b (C23) (Slide 47)
+
+  
+            
+
+  
+    Binary Output with %b and 0b Literal (Slide 47)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+int main(void)
+{
+    unsigned int status = 0b00000101;
+    printf("status = %b\n", status);
+    printf("status = %08b\n", status);
+    return 0;
+}
+
+  Library support varies; test on your own compiler and board library. Older fallback: loop with a mask and shift.
+
+            
+
+  Predict the Output: Binary Status Bits (Slide 47)
+
+  Predict both lines printed for status = 0b00000101.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    status = 101
+status = 00000101
+
+    
+  
+
+            
+
+  Your Task (Slide 47)
+
+  Bit 0 = motor on, bit 2 = door closed. Set status so only the door bit is 1 and predict the output.
+
+  Show Hint
+  Bit 2 corresponds to binary position 2 (counting from bit 0 on the right).
+
+          
+
+        2.2.1 Standard Input: scanf(), gets() and fgets()
+
+        
+          - scanf() reads formatted input; for most scalar variables pass the address using & (e.g. scanf("%d", &count);) and check the return value (number of successfully assigned items or EOF).
+
+          - gets() — syllabus note and safety (Slide 54): gets() was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. gets() was removed from the C standard in C11 and must not be used in new code.
+
+          - fgets() — safer line input (Slide 55): Use fgets(buffer, sizeof buffer, stdin) for bounded line input (including spaces). It may retain a newline if read; mixing scanf() and fgets() requires attention to leftover newlines.
+
+        
+        
+
+  Current Note 2026
+
+  Safer Input and Free Bug-Finding Tools (Slide 58)
+
+  
+            
+
+  
+    Bounded Line Input with fgets() and strtol() (Slide 58)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+#include <stdlib.h>
+int main(void)
+{
+    char line[32], *end;
+    printf("Enter part count: ");
+    if (fgets(line, sizeof line, stdin) == NULL)
+        return 1;
+    long count = strtol(line, &end, 10);
+    if (end == line) {
+        puts("Not a number.");
+        return 1;
+    }
+    printf("Count = %ld\n", count);
+    return 0;
+}
+
+  Compile with -Wall -Wextra to see warnings. Add -fsanitize=address,undefined while testing to catch memory errors (slows the program).
+
+            
+
+  Predict the Output: fgets() + strtol() Validation (Slide 58)
+
+  Predict the output when the user enters 42, and when the user enters abc.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Input 42  ->  Count = 42      Input abc  ->  Not a number.
+
+    
+  
+
+            
+
+  Your Task (Slide 58)
+
+  Input 42abc is still accepted by this check. Extend the check so 42abc is rejected.
+
+  Show Hint
+  Hint from Slide 58: look at what *end points to.
+
+          
+
+        2.2.2 Formatting Conventions & 2.2.3 Input–Output Sequence
+
+        
+
+  
+    Complete Program: Dimensional Deviation (Slide 62)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Standard I/O functions
+int main(void)
+{
+    double nominal_mm;   // Required nominal dimension
+    double measured_mm; // Actual measured dimension
+    double deviation;   // Difference in millimetres
+    printf("Nominal (mm): "); // Prompt user
+    scanf("%lf", &nominal_mm); // Read nominal dimension
+    printf("Measured (mm): "); // Prompt user
+    scanf("%lf", &measured_mm); // Read measured dimension
+    deviation = measured_mm - nominal_mm; // Calculate deviation
+    printf("Deviation: %.3f mm\n", deviation); // Display result
+    return 0; // Successful completion
+}
+
+  Plan with IPO first: nominal (mm) and measured (mm) -> deviation = measured - nominal.
+
+        
+
+  Predict the Output: Dimensional Deviation (Slide 62)
+
+  Predict the session output for nominal 25.0 and measured 25.12.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Nominal (mm): 25.0
+Measured (mm): 25.12
+Deviation: 0.120 mm
+
+    
+  
+
+        
+
+  
+    Challenge 3: Engineering Utility — Cutting Speed (Slide 72)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>  // Standard I/O
+int main(void)
+{
+    double diameter_mm; // Workpiece diameter in mm
+    double rpm; // Spindle speed in rpm
+    double pi = 3.141592653589793; // Approximation of pi
+    double cutting_speed; // Result in m/min
+    printf("Diameter (mm): "); // Request diameter
+    scanf("%lf", &diameter_mm); // Read diameter
+    printf("Spindle speed (rpm): "); // Request speed
+    scanf("%lf", &rpm); // Read spindle speed
+    cutting_speed = pi * diameter_mm * rpm / 1000.0;
+    printf("Cutting speed: %.2f m/min\n", cutting_speed);
+    return 0; // Successful completion
+}
+
+  Independent challenge: one calculation and one result (no selection or looping required).

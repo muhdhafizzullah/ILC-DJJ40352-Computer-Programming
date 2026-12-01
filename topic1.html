@@ -3,687 +3,576 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topic 1.0: Introduction to Programming Concepts | DJJ40352</title>
+  <title>Topic 1: Introduction to Programming Concepts | DJJ40352 – Computer Programming</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
 </head>
 <body>
 
-  
-  <header class="site-header">
-    <div class="header-container">
-      <a href="index.html" class="header-brand">
-        <div class="header-title-box">
-          <h1>DJJ40352 – C Programming</h1>
-          <div class="header-subtitle">Interactive Learning Notes • Politeknik Merlimau Melaka</div>
-        </div>
-      </a>
-      <div class="header-right">
-        <div class="header-search">
-          <input type="text" id="global-search-input" class="search-input" placeholder="Search notes (Press /)..." aria-label="Search notes">
-          <span class="search-icon">🔍</span>
-        </div>
-        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="header-container">
+    <a href="index.html" class="header-brand">
+      <span class="header-title">DJJ40352 – Computer Programming</span>
+      <span class="header-subtitle">Politeknik Merlimau Melaka • Interactive Learning Notes</span>
+    </a>
+    <div class="header-right">
+      <div class="header-search">
+        <label for="global-search-input" style="position:absolute;left:-9999px;">Search all topics</label>
+        <input type="search" id="global-search-input" class="search-input" placeholder="Search topics... (/)" aria-label="Search all topics">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
       </div>
+      <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
     </div>
-  </header>
-  <nav class="nav-bar">
+  </div>
+  <nav class="nav-bar" aria-label="Course navigation">
     <div class="nav-container">
       <ul class="nav-links">
-        <li><a href="index.html" class="">Overview</a></li>
-        <li><a href="topic1.html" class="active">Topic 1: Intro</a></li>
-        <li><a href="topic2.html" class="">Topic 2: Fundamentals</a></li>
-        <li><a href="topic3.html" class="">Topic 3: Control</a></li>
-        <li><a href="topic4.html" class="">Topic 4: Functions</a></li>
-        <li><a href="topic5.html" class="">Topic 5: Microcontrollers</a></li>
-        <li><a href="topic6.html" class="">Topic 6: Practical</a></li>
-        <li><a href="interactive_slides.html" target="_blank" style="color:#F59E0B; font-weight:700;">🖥️ Classroom Slides (Laser &amp; Pen)</a></li>
-        <li><a href="glossary.html" class="">Glossary</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="topic1.html" class="active" aria-current="page">Topic 1</a></li>
+        <li><a href="topic2.html">Topic 2</a></li>
+        <li><a href="topic3.html">Topic 3</a></li>
+        <li><a href="topic4.html">Topic 4</a></li>
+        <li><a href="topic5.html">Topic 5</a></li>
+        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="glossary.html">Glossary</a></li>
+        <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
     </div>
   </nav>
-
-  <!-- Student Status Bar (Registration / Resume / Switch) -->
-  <div class="student-bar-wrapper">
-    <div class="student-bar-container" id="student-status-bar">
-      <div class="student-info">
-        <span>👤 Menyemak profil pelajar...</span>
-      </div>
-    </div>
-  </div>
-  
-
-  <div class="page-wrapper">
-    
-    <!-- Sticky Table of Contents Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-title">
+</header>
+<main id="main-content" class="page-shell">
+  <div class="topic-layout">
+    <aside class="toc-sidebar" aria-label="Topic table of contents">
+      <button type="button" id="toc-mobile-toggle" class="toc-mobile-toggle" aria-expanded="false" aria-controls="toc-body">
         <span>Table of Contents</span>
-      </div>
-
-      <div class="sidebar-progress">
-        <div class="progress-header">
-          <span>Topic 1 Progress</span>
-          <span id="progress-text-1">0%</span>
+        <span aria-hidden="true">&#9776;</span>
+      </button>
+      <div id="toc-body" class="toc-body">
+        <div class="progress-card">
+          <div class="progress-row">
+            <span>Topic 1 Progress</span>
+            <span id="topic-progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="topic-progress-fill" class="progress-fill"></div>
+          </div>
+          <div id="topic-progress-note" class="progress-note">Tick "Mark as done" on each section.</div>
         </div>
-        <div class="progress-bar-bg">
-          <div id="progress-bar-1" class="progress-bar-fill"></div>
+        <div class="toc-header-row">
+          <span class="toc-title">On This Page</span>
         </div>
+        <ul class="toc-list">
+          <li><a href="#t1-orientation"><span class="toc-status-dot" aria-hidden="true"></span><span>Orientation &amp; AI-Supported Learning Agreement</span></a></li>
+          <li><a href="#t1-1"><span class="toc-status-dot" aria-hidden="true"></span><span>1.1 Programming Concepts and Terminology</span></a></li>
+          <li><a href="#t1-2"><span class="toc-status-dot" aria-hidden="true"></span><span>1.2 Demonstrate Problem Solving</span></a></li>
+          <li><a href="#t1-3"><span class="toc-status-dot" aria-hidden="true"></span><span>1.3 Constants, Variables and Identifiers</span></a></li>
+          <li><a href="#t1-4"><span class="toc-status-dot" aria-hidden="true"></span><span>1.4 Basic Data Types in C</span></a></li>
+          <li><a href="#t1-5"><span class="toc-status-dot" aria-hidden="true"></span><span>1.5 Operators and Expressions</span></a></li>
+          <li><a href="#topic1-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 1 Quiz (5 MCQs)</span></a></li>
+          <li><a href="#topic1-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
+        </ul>
       </div>
-
-      <ul class="toc-list">
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-1-1" class="section-chk" data-topic="1" data-section="sec-1-1">
-            <a href="#sec-1-1" class="toc-link">1.1 Programming Concepts &amp; Terminology</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-1-2" class="section-chk" data-topic="1" data-section="sec-1-2">
-            <a href="#sec-1-2" class="toc-link">1.2 Problem Solving &amp; Design Tools</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-1-3" class="section-chk" data-topic="1" data-section="sec-1-3">
-            <a href="#sec-1-3" class="toc-link">1.3 Constants, Variables &amp; Identifiers</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-1-4" class="section-chk" data-topic="1" data-section="sec-1-4">
-            <a href="#sec-1-4" class="toc-link">1.4 Data Types in C</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-1-5" class="section-chk" data-topic="1" data-section="sec-1-5">
-            <a href="#sec-1-5" class="toc-link">1.5 Operators &amp; Expressions</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-1-notes" class="section-chk" data-topic="1" data-section="sec-1-notes">
-            <a href="#sec-1-notes" class="toc-link">📌 Current Notes &amp; Industry Spotlight</a>
-          </div>
-        </li>
-        <li class="toc-item">
-          <div class="toc-link-wrapper">
-            <input type="checkbox" id="toc-chk-sec-1-quiz" class="section-chk" data-topic="1" data-section="sec-1-quiz">
-            <a href="#sec-1-quiz" class="toc-link">📝 Knowledge Check Quiz</a>
-          </div>
-        </li>
-      </ul>
     </aside>
 
-    <!-- Main Content Area -->
-    <main class="content-area">
-      
-      <div class="topic-header">
-        <span class="topic-badge">Topic 1.0</span>
-        <h1 class="topic-title">Introduction to Programming Concepts</h1>
-        <p class="topic-meta">From a real-world engineering problem to a working C program • Course Roadmap: Understand &rarr; Analyse &rarr; Design &rarr; Express &rarr; Verify</p>
+    <div class="topic-main">
+      <div class="topic-hero">
+        <span class="topic-kicker">Topic 1.0 • Problem Solving, Data Types &amp; Expressions</span>
+        <h2>Introduction to Programming Concepts</h2>
+        <p>From a real-world engineering problem to a working C program: language levels, paradigms, IPO/flowcharts, identifiers, data types, operators and responsible AI-assisted learning.</p>
       </div>
 
-      <!-- VISUAL LEARNING INFOGRAPHIC -->
-      <div class="visual-infographic-card">
-        <div class="infographic-badge">📊 Visual Concept Infographic: Programming Workflow & Algorithm Design</div>
-        <img src="assets/img/diagrams/topic1_workflow.svg" alt="Visual Concept Infographic: Programming Workflow & Algorithm Design" class="concept-diagram-img" loading="lazy">
-        <p class="infographic-caption">💡 Visual Learning Aid: Review this engineering architecture diagram to visualize the underlying hardware &amp; memory flow before studying the code below.</p>
-      </div>
-  
-      <!-- SECTION 1.1 -->
-      <section id="sec-1-1" class="topic-section open">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">1.1 Programming Concepts &amp; Terminology</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-1">
-            <span>Mark as done</span>
-          </label>
+      <div class="topic-toolbar">
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" id="btn-expand-all" class="btn-outline">Expand All Sections</button>
+          <button type="button" id="btn-collapse-all" class="btn-outline">Collapse All Sections</button>
         </div>
-        <div class="section-body">
-          <p>
-            Programming is not merely writing syntax; it is a designed problem-solving workflow that translates an engineering requirement into instructions executed by a computer or microcontroller.
-          </p>
-          <ul>
-            <li><strong>Analyse the problem:</strong> Identify what is known (input), what must be calculated (process), and what result is required (output).</li>
-            <li><strong>Design the algorithm:</strong> Organise the solution using IPO (Input-Process-Output), pseudocode, or a flowchart before writing code.</li>
-            <li><strong>Code and verify:</strong> Translate the design into C, compile it, test representative inputs, and debug errors.</li>
-          </ul>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1.25rem 0 0.5rem 0;">From C Source to Execution</h3>
-          <p>
-            C is a <strong>high-level language</strong>. It provides human readability while maintaining direct access and control over hardware resources, memory, and low-level data structures.
-          </p>
-
-          
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Complete C Program (Slide 16)</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
+        <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
       </div>
-    </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-// Provides the printf() function declaration
 
-int main(void)
-// Program execution begins in main
-{
-    // Start the function body
-    int a = 2, b = 3;
-    // Declare and initialise two integer variables
-
-    int result = a + b;
-    // Add the values and store the result
-
-    printf("%d\n", result);
-    // Display the result followed by a new line
-
-    return 0;
-    // Report successful completion to the environment
-}
-// End the function body</code></pre>
+      
+<section class="topic-section open" id="t1-orientation">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t1-orientation-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>Orientation &amp; AI-Supported Learning Agreement</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t1-orientation">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t1-orientation-body">
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">5</pre>
+        <p>Programming combines problem analysis, algorithm design, coding and testing to move from a real-world engineering problem to a working C program.</p>
+        <h3>Course Learning Outcomes &amp; Learning Objectives</h3>
+        <ul>
+          <li>Explain fundamental programming concepts and terminology.</li>
+          <li>Compare language levels (machine, assembly and high-level C) and programming paradigms.</li>
+          <li>Apply problem-solving stages, IPO charts, flowcharts and pseudocode before coding.</li>
+          <li>Use constants, variables, identifiers, basic data types, operators and expressions in C.</li>
+        </ul>
+        
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Activity 0 • Predict Before You Run (Slide 7)</div>
+  <p>Without running a program, predict what <code>printf("C is fun!\n");</code> displays.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>C is fun!</pre>
+    <p style="margin-top:0.45rem;font-size:0.9rem;color:#C4D6EA;">Computers execute instructions literally; they do not infer what the programmer intended.</p>
+  </div>
+</div>
+        <h3>Using AI in C Programming (5-Step Workflow)</h3>
+        <ul>
+          <li><strong>AI may help you:</strong> explain a concept in simpler words, suggest a small hint, identify a compiler message, propose test cases, or review code you wrote.</li>
+          <li><strong>You must still:</strong> define the problem and expected result, write or adapt the solution, compile and test the code, explain every important line, and disclose meaningful AI assistance.</li>
+          <li><strong>5-Step Workflow:</strong> 1. Attempt &rarr; 2. Ask &rarr; 3. Inspect &rarr; 4. Verify &rarr; 5. Own it.</li>
+        </ul>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>AI Coding Tools: Widely Used, Not Fully Trusted (Slide 11)</h4>
+  
+            <p>Stack Overflow Developer Survey 2025 (about 49,000 developers):</p>
+            <ul>
+              <li><strong>84%</strong> use or plan to use AI tools in their workflow.</li>
+              <li><strong>46%</strong> do not trust the accuracy of AI tool output.</li>
+              <li><strong>75%</strong> would still ask another person when they do not trust AI answers.</li>
+            </ul>
+            <p><strong>Key Idea:</strong> AI-generated code is a proposal, not proof of correctness. Plan with IPO, compile it, test it with your own cases, and be able to explain every line.</p>
+          
+</aside>
+      
+  </div>
+</section>
+
+<section class="topic-section" id="t1-1">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t1-1-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>1.1 Programming Concepts and Terminology</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t1-1">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t1-1-body">
+    
+        <h3>1.1.1 Types of Programming Language</h3>
+        <ul>
+          <li><strong>Machine Language:</strong> Processor-specific binary instructions understood directly by the CPU.</li>
+          <li><strong>Assembly Language:</strong> Uses mnemonic instructions and symbolic operands for a specific processor architecture.</li>
+          <li><strong>High-Level Language (C):</strong> Human-readable statements that express calculations with fewer architecture-specific details, while still giving control over memory and data types.</li>
+        </ul>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">1.1.1 Complete C Program — Add 2 and 3 (Slide 18)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+int main(void)
+{
+    int a = 2, b = 3;
+    int result = a + b;
+    printf(&quot;%d\n&quot;, result);
+    return 0;
+}</code></pre>
+  <div class="code-caption">From C source (.c) &rarr; Compiler &rarr; Machine code &rarr; CPU.</div>
+</div>
+        
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Add 2 and 3 (Slide 18)</div>
+  <p>Trace <code>a = 2, b = 3; result = a + b;</code> and predict the output.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>5</pre>
+    
+  </div>
+</div>
+        <h3>Compiler vs. Interpreter</h3>
+        <ul>
+          <li><strong>Compiler:</strong> Translates source code into target code or an executable before execution (C is commonly compiled with GCC or Clang).</li>
+          <li><strong>Interpreter:</strong> Processes program instructions at runtime. Many modern language systems combine both techniques.</li>
+        </ul>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>C Standards Timeline: Where C23 Fits (Slide 19)</h4>
   
+            <ul>
+              <li><strong>C89 / C90:</strong> First ANSI / ISO standard of C.</li>
+              <li><strong>C99:</strong> <code>//</code> comments, declarations inside <code>for</code>, <code>long long</code>, <code>stdint.h</code>.</li>
+              <li><strong>C11:</strong> <code>_Static_assert</code>, optional threads and atomics; <code>gets()</code> removed.</li>
+              <li><strong>C17:</strong> Bug-fix release of C11, no new language features.</li>
+              <li><strong>C23 (ISO/IEC 9899:2024):</strong> <code>bool</code>, <code>true</code>, <code>false</code>, <code>nullptr</code>, <code>constexpr</code>, <code>0b</code> binary literals, <code>#embed</code>.</li>
+            </ul>
+            <p><strong>Compiler Note:</strong> GCC 15 (April 2025) changed its default C dialect to <code>-std=gnu23</code>. Older code may need <code>-std=gnu17</code> or small fixes. Confirm the compiler version and <code>-std</code> setting in your lab before assuming C23 features.</p>
+          
+</aside>
+        <h3>1.1.2 Programming Paradigms</h3>
+        <ul>
+          <li><strong>Structured Programming:</strong> Organises logic using three control structures: Sequence, Selection and Iteration.</li>
+          <li><strong>Modular Programming:</strong> Breaks a large program into smaller functions or modules with defined responsibilities (benefits: reuse, testing, maintenance, collaboration).</li>
+          <li><strong>Object-Oriented Programming:</strong> Organises software around objects combining data and behaviour (common in C++ and Java). C supports structured and modular programming; it is not a native class-based object-oriented language.</li>
+        </ul>
+        
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>C Is Still Widely Used, and Safe Coding Matters (Slide 25)</h4>
+  
+            <ul>
+              <li><strong>Popularity signal:</strong> TIOBE index ranked C #2 behind Python in January 2026 (10.99%) and May 2026 (11.55%). TIOBE counts search-engine results; it shows visibility, not code quality.</li>
+              <li><strong>Safety signal:</strong> CISA and NSA joint guidance (June 2025) urges memory-safe languages where practical. C and C++ are not memory-safe by default: array bounds and pointers are the programmer's responsibility.</li>
+              <li><strong>What this means for you:</strong> Build safe habits now — check array indexes, validate input, turn on compiler warnings, and test. Safety-critical teams also follow guidelines such as MISRA C:2025 (published March 2025).</li>
+            </ul>
+          
+</aside>
+        
+<aside class="card card-spotlight">
+  <div class="card-label">Application Spotlight</div>
+  <h4>Embedded C in Malaysian Industry (Slide 26)</h4>
+  
+            <ul>
+              <li><strong>NIMP 2030:</strong> New Industrial Master Plan 2030 guides manufacturing growth, with a related initiative targeting 3,000 smart factories by 2030 through Industry 4.0 and digital technologies.</li>
+              <li><strong>National Semiconductor Strategy:</strong> Launched 28 May 2024 as part of NIMP 2030 (three phases over ten years, aiming to develop 110 high-value local companies).</li>
+              <li><strong>Where C fits:</strong> Smart machines need sensors, controllers and firmware. C is a common language for reading inputs, timing, control logic and communication.</li>
+            </ul>
+            <p><em>Course link: The two policy facts come from MIDA reports. The link to C firmware is our teaching interpretation, not a statement in those reports.</em></p>
+          
+</aside>
+      
+  </div>
+</section>
 
-          <!-- Predict Output Widget -->
-          <div class="predict-widget">
-            <div class="predict-header">
-              <span>🔮 Predict the Output</span>
-            </div>
-            <div class="predict-body">
-              <div class="predict-prompt">Activity 0: Without running a program, predict what the following code displays:</div>
-              <pre class="code-pre" style="margin-bottom:0.75rem; border-radius:4px;"><code>printf("C is fun!\n");</code></pre>
-              <button type="button" class="predict-btn-reveal">Reveal Expected Output</button>
-              <div class="predict-reveal-box">
-                <strong>Expected Output (Slide 8):</strong><br>
-                <code>C is fun!</code><br>
-                <em>Lecturer cue: The computer executes instructions verbatim; it does not infer what the programmer intended.</em>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<section class="topic-section" id="t1-2">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t1-2-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>1.2 Demonstrate Problem Solving</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t1-2">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t1-2-body">
+    
+        <h3>1.2.1 Stages &amp; 1.2.2 Problem Analysis</h3>
+        <ul>
+          <li><strong>Stages:</strong> Define &rarr; Analyse &rarr; Design &rarr; Implement &rarr; Test &rarr; Refine / Document.</li>
+          <li><strong>Problem Analysis Elements:</strong> Goal (required result), known data, rules/formulas, constraints, assumptions, and validation method.</li>
+        </ul>
+        <h3>1.2.3 IPO, 1.2.4 Flowchart &amp; 1.2.5 Design Tools</h3>
+        <ul>
+          <li><strong>IPO Chart:</strong> Separates Input, Processing rules and Output before writing code.</li>
+          <li><strong>Flowchart:</strong> Graphical representation of algorithm flow using standard symbols (terminal, input/output, process, decision, flowlines).</li>
+          <li><strong>Pseudocode:</strong> Structured plain-language algorithm independent of exact C syntax (for example <code>INPUT</code>, <code>SET</code>, <code>OUTPUT</code>).</li>
+        </ul>
+        <h3>1.2.6 Source Code, Testing &amp; Debugging • 1.2.7 Error Types</h3>
+        <ul>
+          <li><strong>Syntax error:</strong> Violates C language grammar (caught by the compiler, e.g. missing semicolon).</li>
+          <li><strong>Runtime error:</strong> Occurs during program execution.</li>
+          <li><strong>Logic error:</strong> Defect in reasoning or formula that still compiles and runs but produces the wrong result (e.g. adding instead of multiplying for area).</li>
+        </ul>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">1.2.6 Example Defect — Typo in Identifier (Slide 38)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code><span class="code-comment">// Example defect</span>
+int total = 5;
+printf(&quot;%d&quot;, totl);</code></pre>
+  <div class="code-caption">Correct identifier: <code>total</code> (not <code>totl</code>).</div>
+</div>
+        
+<div class="card-task">
+  <div class="card-task-title">Activity 1 • Design It Before Coding (Slide 36)</div>
+  <p>A laboratory sensor reports temperature in Celsius. Create an IPO chart, write 4–6 pseudocode steps using <code>F = (C &times; 9 / 5) + 32</code>, and manually check one test value before writing C code.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Identify Celsius as input, the conversion formula as process, and Fahrenheit as output. Test with a known value such as 0 °C or 100 °C.</div>
+</div>
+      
+  </div>
+</section>
 
-      <!-- SECTION 1.2 -->
-      <section id="sec-1-2" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">1.2 Problem Solving &amp; Design Tools</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-2">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            Before writing a single line of C code, engineers express algorithms through structured tools:
-          </p>
-          <ul>
-            <li><strong>IPO Chart (Input-Process-Output):</strong> Clearly separates incoming data, computation formulas, and required results.</li>
-            <li><strong>Pseudocode:</strong> Step-by-step plain English instructions reflecting program control logic without strict syntax rules.</li>
-            <li><strong>Flowchart:</strong> Graphical representation using standard ANSI symbols:
-              <ul>
-                <li><em>Oval (Terminal):</em> Start / Stop</li>
-                <li><em>Parallelogram (I/O):</em> Input / Output operations (e.g., Read Celsius, Display Fahrenheit)</li>
-                <li><em>Rectangle (Process):</em> Calculations and assignments (e.g., F = (C * 9/5) + 32)</li>
-                <li><em>Diamond (Decision):</em> Conditional branching (True/False checks)</li>
-              </ul>
-            </li>
-          </ul>
+<section class="topic-section" id="t1-3">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t1-3-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>1.3 Constants, Variables and Identifiers</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t1-3">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t1-3-body">
+    
+        <ul>
+          <li><strong>Identifier:</strong> A programmer-defined name for a variable, function or other object (e.g. <code>sensorValue</code>). Must follow C naming rules: starts with a letter or underscore, no spaces, no reserved keyword, case-sensitive.</li>
+          <li><strong>Variable:</strong> A named object whose stored value can change during execution (e.g. <code>int count = 0;</code>).</li>
+          <li><strong>Constant:</strong> A value or object intended not to be modified (e.g. <code>const int limit = 10;</code>).</li>
+          <li><strong>1.3.2 Keywords in C:</strong> Reserved words with predefined meaning in C (e.g. <code>int</code>, <code>return</code>, <code>if</code>, <code>float</code>) that cannot be used as ordinary identifiers.</li>
+        </ul>
+        
+<div class="card-task">
+  <div class="card-task-title">Activity 3 • Variable, Constant and Identifier Clinic (Slide 46)</div>
+  <p>Check which of these are valid C identifiers: <code>student_mark</code>, <code>2ndValue</code>, <code>total-value</code>, <code>_sensor</code>, <code>float</code>, <code>roomTemp</code>. Then write a short snippet using at least one variable and one <code>const</code>.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Peer-review checklist from Slide 46: starts correctly (letter or underscore), no spaces or hyphens, no reserved keyword, case-sensitive.</div>
+</div>
+      
+  </div>
+</section>
 
-          <div class="card-task">
-            <div class="card-task-header">
-              <span>Activity 1 • Design It Before Coding (Slide 31)</span>
-              <span class="card-task-badge">Lab Activity</span>
-            </div>
-            <div class="card-task-body">
-              <p><strong>Problem:</strong> A laboratory sensor reports temperature in Celsius. The program must convert it to Fahrenheit and display the result.</p>
-              <ul>
-                <li><strong>Task A (IPO):</strong> Identify input, processing formula, and output. State the data type for input and output.</li>
-                <li><strong>Task B (Algorithm):</strong> Write 4–6 pseudocode steps. Include formula <code>F = (C × 9 / 5) + 32</code>.</li>
-                <li><strong>Task C (Check):</strong> Choose a test value, calculate expected result manually, then compare with a partner.</li>
-              </ul>
-              <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-              <div class="task-hint-content">
-                <strong>Hint from Teaching Deck:</strong><br>
-                Input: temperature in Celsius (float/double).<br>
-                Process: <code>F = (C * 9.0 / 5.0) + 32.0;</code> (Use floating-point numbers 9.0/5.0 to prevent integer truncation!).<br>
-                Output: temperature in Fahrenheit. Test value: 0 °C &rarr; 32 °F; 100 °C &rarr; 212 °F.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 1.3 -->
-      <section id="sec-1-3" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">1.3 Constants, Variables &amp; Identifiers</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-3">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            An <strong>identifier</strong> is the name given to program elements such as variables, constants, and functions.
-          </p>
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1rem 0 0.5rem 0;">C Identifier Naming Rules</h3>
-          <ul>
-            <li>Must begin with a letter (a–z, A–Z) or an underscore (<code>_</code>).</li>
-            <li>Cannot begin with a digit (e.g. <code>2ndValue</code> is invalid).</li>
-            <li>Can contain letters, digits, and underscores (no spaces or hyphens; e.g. <code>total-value</code> is invalid).</li>
-            <li>Cannot be a reserved C keyword (e.g. <code>float</code>, <code>int</code>, <code>return</code>).</li>
-            <li>C is <strong>case-sensitive</strong>: <code>roomTemp</code> and <code>roomtemp</code> are distinct variables.</li>
-          </ul>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1rem 0 0.5rem 0;">Variables vs Constants</h3>
-          <ul>
-            <li><strong>Variable:</strong> A named memory location whose value can change during execution (e.g. <code>int student_mark = 85;</code>).</li>
-            <li><strong>Constant:</strong> A fixed value that cannot be modified after declaration, declared using <code>const</code> (e.g. <code>const double PI = 3.14159;</code>).</li>
-          </ul>
-
-          <div class="card-task">
-            <div class="card-task-header">
-              <span>Activity 3 • Identifier Clinic (Slide 39)</span>
-              <span class="card-task-badge">Task</span>
-            </div>
-            <div class="card-task-body">
-              <p>Which of the following are valid C identifiers?</p>
-              <code>student_mark, 2ndValue, total-value, _sensor, float, roomTemp</code>
-              <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-              <div class="task-hint-content">
-                <strong>Deck Diagnosis:</strong><br>
-                • <code>student_mark</code>: VALID (letters and underscore)<br>
-                • <code>2ndValue</code>: INVALID (starts with a number)<br>
-                • <code>total-value</code>: INVALID (hyphen is an arithmetic minus operator)<br>
-                • <code>_sensor</code>: VALID (starts with underscore)<br>
-                • <code>float</code>: INVALID (reserved C keyword)<br>
-                • <code>roomTemp</code>: VALID (camelCase, letters only)
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 1.4 -->
-      <section id="sec-1-4" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">1.4 Data Types in C</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-4">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            C requires explicit data types so the compiler allocates the correct number of bytes in memory:
-          </p>
-          <table style="width:100%; border-collapse:collapse; margin:1rem 0; font-size:0.9rem;">
+<section class="topic-section" id="t1-4">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t1-4-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>1.4 Basic Data Types in C</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t1-4">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t1-4-body">
+    
+        <p>Choosing the right data type ensures values are stored accurately and formatted properly in C:</p>
+        <div class="table-wrap">
+          <table class="notes-table">
             <thead>
-              <tr style="background:var(--color-light); border-bottom:2px solid var(--color-border); text-align:left;">
-                <th style="padding:0.6rem;">Type</th>
-                <th style="padding:0.6rem;">Typical Size</th>
-                <th style="padding:0.6rem;">Format Specifier</th>
-                <th style="padding:0.6rem;">Example Use</th>
-              </tr>
+              <tr><th>Data Type</th><th>Typical Use</th><th>Example</th></tr>
             </thead>
             <tbody>
-              <tr style="border-bottom:1px solid var(--color-border);">
-                <td style="padding:0.6rem; font-family:var(--font-code);">int</td>
-                <td style="padding:0.6rem;">2 or 4 bytes</td>
-                <td style="padding:0.6rem; font-family:var(--font-code);">%d</td>
-                <td style="padding:0.6rem;">Whole numbers, counters, RPM</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--color-border);">
-                <td style="padding:0.6rem; font-family:var(--font-code);">float</td>
-                <td style="padding:0.6rem;">4 bytes</td>
-                <td style="padding:0.6rem; font-family:var(--font-code);">%f</td>
-                <td style="padding:0.6rem;">Single-precision decimal sensor values</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--color-border);">
-                <td style="padding:0.6rem; font-family:var(--font-code);">double</td>
-                <td style="padding:0.6rem;">8 bytes</td>
-                <td style="padding:0.6rem; font-family:var(--font-code);">%lf</td>
-                <td style="padding:0.6rem;">Double-precision engineering calculations</td>
-              </tr>
-              <tr>
-                <td style="padding:0.6rem; font-family:var(--font-code);">char</td>
-                <td style="padding:0.6rem;">1 byte</td>
-                <td style="padding:0.6rem; font-family:var(--font-code);">%c</td>
-                <td style="padding:0.6rem;">Single ASCII character, status flags</td>
-              </tr>
+              <tr><td><code>int</code></td><td>Whole numbers (counters, quantities)</td><td><code>int count = 5;</code></td></tr>
+              <tr><td><code>float</code></td><td>Single-precision floating-point values</td><td><code>float celsius = 25.0f;</code></td></tr>
+              <tr><td><code>double</code></td><td>Double-precision floating-point engineering calculations</td><td><code>double power = 1000.0;</code></td></tr>
+              <tr><td><code>char</code></td><td>Single character value</td><td><code>char grade = 'A';</code></td></tr>
             </tbody>
           </table>
         </div>
-      </section>
+      
+  </div>
+</section>
 
-      <!-- SECTION 1.5 -->
-      <section id="sec-1-5" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">1.5 Operators &amp; Expressions</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-5">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>
-            Operators allow manipulation of variables and values. Key categories include:
-          </p>
-          <ul>
-            <li><strong>Arithmetic:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (modulus / integer remainder).</li>
-            <li><strong>Relational:</strong> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</li>
-            <li><strong>Logical:</strong> <code>&amp;&amp;</code> (AND), <code>||</code> (OR), <code>!</code> (NOT).</li>
-          </ul>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1.25rem 0 0.5rem 0;">Operator Precedence (Slide 55)</h3>
-          <p>
-            Multiplication and division have higher precedence than addition and subtraction. Use parentheses <code>()</code> to guarantee evaluation order:
-          </p>
-          <ul>
-            <li><code>int x = 2 + 3 * 4;</code> &rarr; <code>x = 14</code> (multiplication evaluated first).</li>
-            <li><code>int y = (2 + 3) * 4;</code> &rarr; <code>y = 20</code> (parentheses force addition first).</li>
-          </ul>
-
-          <h3 style="font-size:1.05rem; color:var(--color-navy); margin:1.25rem 0 0.5rem 0;">Integrated Example: Electrical Energy (Slide 53)</h3>
-          
-  <div class="code-block-wrapper">
-    <div class="code-header">
-      <span class="code-title">Electrical Energy Calculation</span>
-      <div class="code-actions">
-        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">
-          🌐 Open in an online C compiler
-        </a>
-        <button type="button" class="btn-copy-code">Copy</button>
-      </div>
+<section class="topic-section" id="t1-5">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t1-5-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>1.5 Operators and Expressions</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t1-5">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t1-5-body">
+    
+        <h3>1.5.1 Operator Categories &amp; 1.5.2 Operator Precedence</h3>
+        <ul>
+          <li><strong>Arithmetic operators:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (remainder).</li>
+          <li><strong>Precedence:</strong> Determines which operation is evaluated first. Use parentheses to make intended grouping clear and less error-prone.</li>
+          <li><strong>Integer vs. floating-point division:</strong> Dividing two integers truncates the fractional part (e.g. <code>7 / 2</code> gives <code>3</code>, whereas <code>7.0 / 2</code> gives <code>3.5</code>).</li>
+        </ul>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">1.5.2 Operator Precedence (Slide 55)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
-    <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-
+  </div>
+  <pre class="code-pre"><code>int x = 2 + 3 * 4;
+int y = (2 + 3) * 4;</code></pre>
+  <div class="code-caption">Multiplication is evaluated before addition: <code>x = 14</code>, while parentheses change grouping so <code>y = 20</code>.</div>
+</div>
+        <h3>1.5.3 Translating Formula into C • Integrated Example: Electrical Energy</h3>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Integrated Example — Electrical Energy (Slide 57)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
 int main(void)
 {
     double power = 1000.0;
     double time = 2.0;
     double energy = power * time;
-
-    printf("Energy = %.2f Wh\n", energy);
+    printf(&quot;Energy = %.2f Wh\\n&quot;, energy);
     return 0;
 }</code></pre>
+  <div class="code-caption">Concepts used: variables, <code>double</code> data type, assignment, multiplication, output formatting.</div>
+</div>
+        
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Electrical Energy (Slide 57)</div>
+  <p>Given <code>power = 1000.0</code> and <code>time = 2.0</code>, predict the printed line.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>Energy = 2000.00 Wh</pre>
     
-    <div class="code-output">
-      <div class="code-output-title">Expected Output (from deck)</div>
-      <pre style="margin:0;font-family:inherit;white-space:pre-wrap;">Energy = 2000.00 Wh</pre>
+  </div>
+</div>
+        <h3>Activity 2 • First C Program: Make It Work (Slide 59)</h3>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Starter Code — Temperature Conversion (Slide 59)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
-  
-
-          <div class="card-task">
-            <div class="card-task-header">
-              <span>Activity 2 • First C Program: Make It Work (Slide 64)</span>
-              <span class="card-task-badge">Task</span>
-            </div>
-            <div class="card-task-body">
-              <p><strong>Starter Code:</strong></p>
-              <pre class="code-pre" style="border-radius:4px; margin-bottom:0.75rem;"><code>/* Temperature conversion */
+  <pre class="code-pre"><code><span class="code-comment">/* Temperature conversion */</span>
 #include &lt;stdio.h&gt;
 int main(void)
 {
     float celsius, fahrenheit;
-    /* TODO: read input */
-    /* TODO: calculate */
-    /* TODO: display */
+    <span class="code-comment">/* TODO: read input */</span>
+    <span class="code-comment">/* TODO: calculate */</span>
+    <span class="code-comment">/* TODO: display */</span>
     return 0;
 }</code></pre>
-              <p><strong>Task:</strong> Complete the three TODO sections using <code>scanf()</code> and <code>printf()</code>. Try 0, 25, and 100 °C.</p>
-              <div class="task-action-btns">
-                <button type="button" class="btn-toggle-hint">💡 Show Hint</button>
-                <button type="button" class="btn-toggle-compiler">⚡ Live Code &amp; Run Here</button>
-                <a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener noreferrer" class="btn-open-compiler">↗️ Open Fullscreen Editor</a>
-              </div>
-              <div class="task-hint-content">
-                <strong>Lecturer Cue from Slide 64:</strong><br>
-                Remember that <code>scanf("%f", &amp;celsius)</code> requires the address operator <code>&amp;</code>.<br>
-                Calculation: <code>fahrenheit = (celsius * 9.0f / 5.0f) + 32.0f;</code><br>
-                Display: <code>printf("Fahrenheit: %.1f\n", fahrenheit);</code>
-              </div>
-            </div>
-          </div>
-        </div>
+  <div class="code-caption">Complete the three TODO sections using <code>scanf()</code> and <code>printf()</code>.</div>
+</div>
+        
+<div class="card-task">
+  <div class="card-task-title">Activity 2 &amp; Mini Lab (Slides 59–60)</div>
+  <p>1) Complete the three <code>TODO</code> sections in the temperature conversion starter code and test with 0, 25 and 100 °C. 2) Mini Lab: Calculate electrical energy in Wh (<code>E = P &times; t</code>) for 60 W for 2 h (120 Wh) and 100 W for 0.5 h (50 Wh), then extend to convert Wh to kWh.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Lecturer demonstration note (Slide 59): <code>scanf("%f", &amp;celsius)</code> requires the address operator <code>&amp;</code>. Use a suitable format specifier for <code>float</code> and display to one decimal place for the challenge.</div>
+</div>
+      
+  </div>
+</section>
+
+      <section id="topic1-quiz" aria-label="Topic 1 Quiz">
+        <div id="quiz-container-1"></div>
       </section>
 
-      <!-- SECTION: SPECIAL CARDS & NOTES -->
-      <section id="sec-1-notes" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📌 Current Notes &amp; Industry Spotlight (2026)</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-notes">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-
-          <!-- Current Note: C Standards -->
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • C Standards Timeline: Where C23 Fits (Slide 76)</div>
-            <p>C keeps evolving. The course examples remain valid, but newer compilers may assume newer rules:</p>
-            <ul>
-              <li><strong>C89 / C90:</strong> First ANSI / ISO standard of C.</li>
-              <li><strong>C99:</strong> <code>//</code> comments, declarations inside <code>for</code> loops, <code>long long</code>, <code>stdint.h</code>.</li>
-              <li><strong>C11:</strong> <code>_Static_assert</code>, optional threads and atomics; <code>gets()</code> removed.</li>
-              <li><strong>C17:</strong> Bug-fix release of C11, no new language features.</li>
-              <li><strong>C23:</strong> ISO/IEC 9899:2024: <code>bool</code>, <code>true</code>, <code>false</code>, <code>nullptr</code>, <code>constexpr</code>, <code>0b</code> binary literals, <code>#embed</code>.</li>
-            </ul>
-            <p style="margin-top:0.5rem;">
-              <strong>Compiler Note:</strong> GCC 15 (April 2025) changed its default dialect to <code>-std=gnu23</code>. Lab examples in this series use widely supported standard C.
-            </p>
-          </div>
-
-          <!-- Current Note: Memory Safety -->
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • C Is Still Widely Used, and Safe Coding Matters (Slide 77)</div>
-            <ul>
-              <li><strong>Popularity:</strong> TIOBE index ranked C #2 behind Python in January 2026 (10.99%) and May 2026 (11.55%).</li>
-              <li><strong>Safety Signal:</strong> CISA and NSA joint guidance (June 2025) urges memory-safe practices. C is not memory-safe by default: array bounds and pointers are the programmer's responsibility. Safety-critical teams follow standards such as <strong>MISRA C:2025</strong> (March 2025).</li>
-            </ul>
-          </div>
-
-          <!-- Application Spotlight -->
-          <div class="card-spotlight">
-            <div class="card-spotlight-title">💡 Application Spotlight • Embedded C in Malaysian Industry (Slide 78)</div>
-            <p>National strategic master plans drive the demand for embedded programming skills:</p>
-            <ul>
-              <li><strong>NIMP 2030 (New Industrial Master Plan 2030):</strong> Targets 3,000 smart factories by 2030 through Industry 4.0 and digital integration.</li>
-              <li><strong>National Semiconductor Strategy (NSS):</strong> Launched 28 May 2024 to develop 110 high-value local semiconductor design &amp; manufacturing firms.</li>
-              <li><strong>Where C Fits:</strong> Smart machines need sensors, controllers, and firmware. C remains the core language for sensor interfacing, timing, control logic, and industrial bus communications.</li>
-            </ul>
-          </div>
-
-          <!-- Current Note: AI Tools -->
-          <div class="card-current-note">
-            <div class="card-note-title">📌 Current Note • AI Coding Tools: Widely Used, Not Fully Trusted (Slide 79)</div>
-            <p>Stack Overflow Developer Survey 2025 (~49,000 developers):</p>
-            <ul>
-              <li><strong>84%</strong> use or plan to use AI tools in their workflow.</li>
-              <li><strong>46%</strong> do not trust the accuracy of AI tool output.</li>
-              <li><strong>75%</strong> still consult human colleagues when AI answers appear doubtful.</li>
-            </ul>
-            <p><em>Key Idea: AI-generated code is a proposal, not proof of correctness. Plan with IPO, compile, test with edge cases, and ensure you can explain every single line.</em></p>
-          </div>
-
-          <!-- Sources -->
-          <div class="card-sources">
-            <div class="card-sources-title">📚 Sources for Topic 1 Updated Notes (Slide 80)</div>
-            <ul>
-              <li>C23 and GCC 15: gcc.gnu.org/gcc-15/porting_to.html • gcc.gnu.org/onlinedocs/gcc/Standards.html • en.cppreference.com/w/c/23</li>
-              <li>TIOBE index (via TechRepublic): techrepublic.com/article/news-tiobe-commentary-jan-2026 • TIOBE Index, May 2026 ranking</li>
-              <li>Memory safety guidance: cisa.gov • Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li>
-              <li>MISRA C:2025: misra.org.uk • Frequently asked questions (version history)</li>
-              <li>Malaysia NIMP 2030 and NSS: mida.gov.my • National Semiconductor Strategy (June 2024)</li>
-              <li>AI tools survey: stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li>
-            </ul>
-          </div>
-
-        </div>
+      <section id="topic1-sources" aria-label="Topic 1 Sources">
+        
+<aside class="card card-sources">
+  <div class="card-label">Sources • Topic 1</div>
+  <h4>Sources for Topic 1 Updated Notes</h4>
+  <p>Checked on 29 November 2026. Figures and tool versions change, so re-check before each semester.</p><ul><li><strong>C23 and GCC 15:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>TIOBE index (via TechRepublic):</strong> techrepublic.com/article/news-tiobe-commentary-jan-2026  •  TIOBE Index, May 2026 ranking</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  Frequently asked questions (version history)</li><li><strong>Malaysia: NIMP 2030 and NSS:</strong> mida.gov.my  •  National Semiconductor Strategy to guide industry up value chain (June 2024)</li><li><strong>AI tools survey:</strong> stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li></ul>
+</aside>
       </section>
 
-      <!-- SECTION: QUIZ -->
-      <section id="sec-1-quiz" class="topic-section">
-        <div class="section-header">
-          <div class="section-title-wrap">
-            <span class="section-toggle-icon">▶</span>
-            <h2 class="section-title">📝 Topic 1 Knowledge Check Quiz</h2>
-          </div>
-          <label class="section-done-control">
-            <input type="checkbox" class="section-chk" data-topic="1" data-section="sec-1-quiz">
-            <span>Mark as done</span>
-          </label>
-        </div>
-        <div class="section-body">
-          <p>Answer the 5 multiple-choice questions below taken directly from Topic 1 Exit Tickets and Knowledge Checks:</p>
-          <div id="quiz-container-1" class="quiz-container"></div>
-          
-  <div class="card-sync-progress">
-    <div class="sync-info">
-      <strong>📤 Hantar Rekod Kemajuan &amp; Markah ke Pensyarah</strong>
-      <span>Klik untuk menghantar status penyiapan Topik 1 dan markah kuiz anda ke Google Sheet pensyarah.</span>
-      <div id="sync-status-1" class="sync-status-msg"></div>
-    </div>
-    <button type="button" class="btn-send-progress" id="btn-sync-1">
-      <span>📤 Hantar Kemajuan ke Pensyarah</span>
-    </button>
-  </div>
-  
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
-      <div>Diploma in Mechanical Engineering • Jabatan Kejuruteraan Mekanikal (JKM), Politeknik Merlimau Melaka</div>
-      <div class="footer-sub">Interactive Study Notes with Live Student Progress Tracking &bull; Mobile-First</div>
-    </div>
-  </footer>
-
-  <!-- Search Modal -->
-  <div id="search-modal" class="search-modal">
-    <div class="search-modal-box">
-      <div class="search-modal-header">
-        <span>🔍</span>
-        <input type="text" id="modal-search-input" class="search-modal-input" placeholder="Type keyword to search notes, code, and glossary...">
-        <button id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
-      </div>
-      <ul id="modal-search-results" class="search-results-list"></ul>
+      <nav class="topic-pager" aria-label="Topic pagination">
+        <div><a href="index.html">&larr; Course Home</a></div>
+        <div><a href="topic2.html">Topic 2: C Fundamentals &rarr;</a></div>
+      </nav>
     </div>
   </div>
-  
+</main>
 
-  <script src="assets/js/tracker.js"></script>
-  <script src="assets/js/quiz.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/search-data.js"></script>
-  <script>
-    const topic1Quiz = [
-      {
-        question: "Based on Slide 2 and Slide 50, what is the definition and primary role of an algorithm in programming?",
-        options: [
-          "A collection of C syntax rules memorised by the programmer.",
-          "A step-by-step sequence of instructions designed to solve a problem before coding.",
-          "The compiled machine code binary stored on a microcontroller.",
-          "A hardware diagnostic tool used to test electrical wiring."
-        ],
-        correct: 1,
-        explanation: "Slide 2 & 50 state that an algorithm is an organized solution design (via IPO, pseudocode, or flowchart) that plans how to solve the problem before writing code."
-      },
-      {
-        question: "What is the exact output of: printf(\"%d\", 9 / 4); (Slide 50 Exit Ticket)?",
-        options: [
-          "2.25",
-          "2",
-          "2.0",
-          "1"
-        ],
-        correct: 1,
-        explanation: "In C, dividing two integers performs integer division, which truncates the fractional part, resulting in 2."
-      },
-      {
-        question: "Which of the following identifier names is INVALID in C according to Slide 39?",
-        options: [
-          "student_mark",
-          "_sensor",
-          "2ndValue",
-          "roomTemp"
-        ],
-        correct: 2,
-        explanation: "C identifiers cannot begin with a digit. '2ndValue' is invalid because it begins with '2'."
-      },
-      {
-        question: "According to Slide 55, what is the evaluated result of the expression: int x = 2 + 3 * 4;?",
-        options: [
-          "20",
-          "14",
-          "24",
-          "18"
-        ],
-        correct: 1,
-        explanation: "Due to operator precedence, multiplication (3 * 4 = 12) is evaluated before addition (2 + 12 = 14)."
-      },
-      {
-        question: "What does the TIOBE index measure according to Current Note Slide 77?",
-        options: [
-          "The code quality and correctness of software repositories.",
-          "Search-engine results indicating language visibility, not the volume or quality of code in use.",
-          "The number of microcontrollers running embedded firmware worldwide.",
-          "The strict compliance rating with MISRA C safety standards."
-        ],
-        correct: 1,
-        explanation: "Slide 77 highlights: 'TIOBE counts search-engine results. It shows visibility, not code quality or the amount of code in use.'"
-      }
-    ];
-
-    document.addEventListener('DOMContentLoaded', () => {
-      DJMTracker.init(1);
-      DJMQuiz.init(1, topic1Quiz);
-    });
-  </script>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div>Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal</div>
+    <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+  </div>
+</footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-label">
+  <div class="search-modal-box">
+    <div class="search-modal-top">
+      <label id="search-modal-label" for="modal-search-input" style="position:absolute;left:-9999px;">Search DJJ40352 notes</label>
+      <input type="search" id="modal-search-input" class="search-modal-input" placeholder="Search across all 6 topics and glossary...">
+      <button type="button" id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
+    </div>
+    <ul id="modal-search-results" class="search-results-list"></ul>
+  </div>
+</div>
+<script src="assets/js/search-data.js"></script>
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/quiz.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  const topic1Quiz = [
+  {
+    "question": "Which programming paradigm organises logic using Sequence, Selection and Iteration?",
+    "options": [
+      "Object-oriented programming",
+      "Structured programming",
+      "Assembly programming",
+      "Machine coding"
+    ],
+    "correct": 1,
+    "explanation": "Slide 21: Structured programming organises logic using Sequence, Selection and Iteration."
+  },
+  {
+    "question": "A program compiles and runs, but calculates area = length + width instead of length * width. What type of error is this?",
+    "options": [
+      "Syntax error",
+      "Linker error",
+      "Logic error",
+      "Preprocessor error"
+    ],
+    "correct": 2,
+    "explanation": "Slides 39–42 & 65: A logic error is a defect in reasoning or algorithm that still compiles but produces an incorrect result."
+  },
+  {
+    "question": "Which of the following is a valid C identifier according to C naming rules?",
+    "options": [
+      "2ndValue",
+      "total-value",
+      "float",
+      "student_mark"
+    ],
+    "correct": 3,
+    "explanation": "Slide 46: Identifiers cannot start with a digit, contain hyphens, or use a reserved keyword like float."
+  },
+  {
+    "question": "What is the output of printf(\"%d\", 9 / 4); in C?",
+    "options": [
+      "2.25",
+      "2",
+      "3",
+      "1"
+    ],
+    "correct": 1,
+    "explanation": "Slide 78 (Exit Ticket): Integer division of 9 by 4 discards the fractional part and evaluates to 2."
+  },
+  {
+    "question": "According to the C Standards Timeline (Slide 19), in which C standard was gets() removed?",
+    "options": [
+      "C89 / C90",
+      "C99",
+      "C11",
+      "C23"
+    ],
+    "correct": 2,
+    "explanation": "Slide 19: gets() was removed from the C standard in C11."
+  }
+];
+  document.addEventListener('DOMContentLoaded', () => {
+    DJMTracker.initTopicPage(1);
+    DJMQuiz.init(1, topic1Quiz);
+  });
+</script>
 </body>
 </html>

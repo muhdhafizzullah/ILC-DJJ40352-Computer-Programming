@@ -1,91 +1,406 @@
-================================================================================
-DJJ40352 C PROGRAMMING — TOPIC 6.0: PRACTICAL WORK & APPLIED ENGINEERING
-Politeknik Merlimau Melaka (PMM)
-Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
-================================================================================
+====================================================================
+DJJ40352 – COMPUTER PROGRAMMING (Politeknik Merlimau Melaka)
+TOPIC 6: PRACTICAL WORK
+Document Code: PMM/DJJ40352/JMHZ/V2027-E1
+====================================================================
 
---------------------------------------------------------------------------------
-PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
---------------------------------------------------------------------------------
-Form Title: DJJ40352 Topic 6 Knowledge Check Quiz
-Form Description: Formative quiz for Topic 6: Practical Work & Applied Engineering.
+PART 1: QUIZ QUESTIONS (READY TO PASTE INTO GOOGLE FORMS)
+--------------------------------------------------------------------
 
-[QUESTION 1]
-Type: Multiple Choice
-Question: What evidence is required to prove that a C program has been properly verified (Slide 47 Exit Ticket)?
-Option A: Only submitting the source code text file.
-Option B: Clean source code, a successful compilation report, documented test cases, and matching run outputs.
-Option C: Running the program once on any computer.
-Option D: Writing code without any comments.
-Correct Answer: Option B
-Answer Feedback / Explanation: Verification requires four components: clean source code, error-free compilation, representative test cases, and confirmed run outputs matching calculations.
+Q1. According to Topic 6 Slide 3, how many practical works are compulsory under the course syllabus?
+  A) All six activities in Topics 1–6 must be completed
+  B) Only three practical works, selected by the lecturer based on available polytechnic facilities
+  C) Five practical works plus two extra projects
+  D) No practical works are required
+  Correct Answer: B
+  Explanation: Slide 3: Only three practical works are carried out from Topics 1.0–6.0, selected by the lecturer for the local lab.
 
-[QUESTION 2]
-Type: Multiple Choice
-Question: Why should an applied microcontroller project begin with requirements and a block diagram (Slide 47)?
-Option A: To satisfy formatting requirements of the IDE.
-Option B: To clearly plan electrical interfaces, sensor inputs, and actuator requirements before wiring and writing code.
-Option C: Because microcontrollers cannot compile code without an image file.
-Option D: To avoid using C variables.
-Correct Answer: Option B
-Answer Feedback / Explanation: Planning interfaces and logic on a block diagram prevents electrical short circuits, pin misallocations, and logic errors before assembly.
+Q2. Why is a C program NOT considered verified merely because it compiled without errors (Slide 13)?
+  A) Compiling only checks syntax/build; verification requires running test cases and comparing expected vs. actual output
+  B) Compilers never check syntax
+  C) Verified programs must never use printf()
+  D) Only Makefiles can verify a program
+  Correct Answer: A
+  Explanation: Slide 13: Compile = accepted and built; Run = executes; Verify = behaviour matches requirements under test.
 
-[QUESTION 3]
-Type: Multiple Choice
-Question: What critical electrical interface precaution must be checked before connecting an external load to an MCU (Slide 47 & Slide 50)?
-Option A: Ensure the baud rate is set to 9600.
-Option B: Verify logic voltage levels, pin current ratings (~20 mA limit), and use driver transistors with common ground.
-Option C: Replace all resistors with capacitors.
-Option D: Always power the motor directly from the MCU 3.3V pin.
-Correct Answer: Option B
-Answer Feedback / Explanation: MCU pins cannot source high current and require compatible voltage levels and driver circuits to avoid destruction.
+Q3. In Hysteresis for Threshold Control (Slide 29), why are two thresholds (ON at 80 °C, OFF at 75 °C) used instead of one?
+  A) To make the C program longer
+  B) To create a dead band (75–80 °C) so noisy sensor readings near 80 °C do not switch the fan on and off rapidly
+  C) Because C if-else statements require two numbers
+  D) To disable the temperature sensor below 75 °C
+  Correct Answer: B
+  Explanation: Slide 29: Two thresholds create a dead band where the output keeps its last state, preventing chatter.
 
-[QUESTION 4]
-Type: Multiple Choice
-Question: How does hysteresis benefit threshold control in an automated cooling fan system (Slide 50)?
-Option A: It forces the fan to run at double speed.
-Option B: It prevents rapid ON/OFF chatter when temperature sensor noise hovers near the threshold by using separate turn-on and turn-off limits.
-Option C: It allows the fan to run without electrical power.
-Option D: It converts digital pulses into analog audio signals.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 50 explains that dual thresholds (e.g. ON at 80°C, OFF at 75°C) establish a dead-band that eliminates noisy relay or motor chatter.
+Q4. Which files should NOT be committed to Git (Slide 18)?
+  A) main.c source files
+  B) Compiled executable files such as app (list them in .gitignore)
+  C) README notes
+  D) Header files
+  Correct Answer: B
+  Explanation: Slide 18: Do not commit compiled files such as app; list them in a .gitignore file.
 
-[QUESTION 5]
-Type: Multiple Choice
-Question: Regarding DJJ40352 course requirements, how many practicals are compulsory (Slide 51)?
-Option A: All six practicals in the handbook.
-Option B: Only the practicals set by the lecturer are required (never more than three compulsory practicals).
-Option C: Exactly ten lab projects.
-Option D: None; practical work is completely optional.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 51 and course rules state: 'Only the practicals set by your lecturer are required. Never imply that more than three practicals are compulsory.'
+Q5. What makes test results clear in a technical presentation (Slide 40)?
+  A) Simply stating "it works" on a slide
+  B) Showing a compact test table with Test ID, Input, Expected, Observed, Pass/Fail and Note
+  C) Reading every line of source code aloud
+  D) Claiming the prototype is industrially production-ready
+  Correct Answer: B
+  Explanation: Slides 40 & 42: Avoid reporting only "it works"; present structured expected vs. observed test evidence and state limitations honestly.
 
 
---------------------------------------------------------------------------------
-PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
---------------------------------------------------------------------------------
-HEADING: TOPIC 6.0 PRACTICAL WORK & APPLIED ENGINEERING
+PART 2: STRUCTURED NOTES (READY TO PASTE INTO GOOGLE SITES)
+--------------------------------------------------------------------
 
-SECTION 6.1: TOOLCHAINS & VERIFICATION EVIDENCE
-• Four Verification Pillars:
-  1. Clean source code (.c).
-  2. Successful compilation free of fatal errors/unexpected warnings.
-  3. Documented test cases (nominal, edge, out-of-range).
-  4. Confirmed run outputs matching calculations.
+## Orientation: Practical Work Selection & Engineering Cycle
+Important • Course Syllabus Alignment (Slide 3)
 
-SECTION 6.2: BUILD AUTOMATION: make
-• Makefile: Automates compilation flags and dependencies.
-• Smart Rebuilding: Rebuilds only when source files change.
-• Warnings: Uses -Wall -Wextra to catch errors early.
+  How Practical Work Is Selected
 
-SECTION 6.3: VERSION CONTROL: git
-• Commands: git init, git add, git commit -m "...", git log --oneline.
-• Best Practice: Commit frequently in small working steps; exclude compiled binaries using .gitignore.
+  
+            
+              - Only the practicals set by your lecturer are required. The course syllabus states that only three practical works are to be carried out from Topics 1.0–6.0.
 
-SECTION 6.4: APPLIED ENGINEERING PROJECT WORKFLOW
-• Systematic Lifecycle: Requirements & block diagram -> Interface checks -> Grounding/isolation -> Sensor-decision-actuator logic.
-• Compulsory Practicals Rule: Only the practicals set by the lecturer are required (never more than three).
+              - Selection depends on the laboratory apparatus and facilities available at each polytechnic.
 
-APPLICATION SPOTLIGHT:
-• Hysteresis Threshold Control: Dual thresholds (e.g. ON at 80°C, OFF at 75°C) eliminate rapid chatter from sensor noise.
-• Where C Runs: GRBL CNC milling controller on Arduino ATmega328p, STM32N6 edge AI with Neural-ART NPU, ESP32 condition monitoring.
+              - Topic 6 provides a framework for conducting, documenting and presenting practical work; it does not require every suggested activity in the deck.
+
+              - Confirm with your lecturer which three practical tasks, platform, submission format and assessment schedule apply to your class.
+
+            
+          
+
+        Complete Engineering Cycle & Roadmap (Slides 4–6)
+
+        
+          - Workflow: Problem -> requirements -> design -> implementation -> verification -> documentation -> presentation.
+
+          - 5 Stages: 1. Prepare -> 2. Develop -> 3. Integrate -> 4. Verify -> 5. Communicate.
+
+          - What counts as good learning evidence: Correctness, traceability (requirement -> design -> test case), readable code quality, safe hardware practice, and ability to explain the code without relying on slides alone.
+
+## 6.1 Construct Programming Using Programming Software (6.1.1 – 6.1.8)
+- 6.1.1 Prepare Environment & 6.1.2 Organise Files: Confirm IDE/editor, C compiler version, dedicated project folder, clear filenames and backups.
+
+          - 6.1.3 First Test Program: Start with a small hosted C program with known input/output to verify the toolchain before adding complexity.
+
+          - 6.1.4 Build Process & 6.1.5 Compile, Run and Verify: C source -> preprocess -> compile -> assemble -> link -> executable / firmware image. Do not report a program as verified merely because it compiled — verify expected vs. actual output in a test table.
+
+          - 6.1.6 Debugging & 6.1.7 Common Problems: Reproduce with exact input, read the first diagnostic, isolate and change one factor at a time.
+
+          - 6.1.8 Code Readability & Source Control: Consistent indentation, meaningful names and small versioned commits.
+
+        
+        
+
+  
+    6.1.3 Example: A Small C Program with Clear Output (Slide 11)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>                 // Standard input/output
+int main(void)                     // Program entry point
+{
+    double length = 120.0;          // Example length in mm
+    double width = 45.0;            // Example width in mm
+    double area = length * width;   // Calculate area
+    printf("Area = %.2f mm^2\n", area); // Display result
+    return 0;                       // Successful completion
+}
+
+  Hosted C example for testing the compiler (does not require a microcontroller or board-specific library).
+
+        
+
+  Predict the Output: Rectangle Area Test Program (Slide 11)
+
+  Given length = 120.0 and width = 45.0, predict the printed output.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Area = 5400.00 mm^2
+
+    
+  
+
+        
+
+  Your Task (Slide 11)
+
+  Change length and width, predict the output, then compile and compare.
+
+  Show Hint
+  Calculate length * width manually first and check the %.2f formatting.
+
+        
+
+  Current Note 2026
+
+  Automate Your Build with make (Slide 14)
+
+  
+            
+
+  
+    Makefile and Terminal Commands (Slide 14)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  # Makefile  (the recipe line starts with a TAB)
+CC = gcc
+CFLAGS = -std=c2x -Wall -Wextra
+app: main.c
+    $(CC) $(CFLAGS) main.c -o app
+# In the terminal:
+$ make
+$ ./app
+
+  Use -std=c2x on GCC 13, or -std=c23 on GCC 14 or newer. On Windows, make may need to be installed first (for example with MSYS2).
+
+            
+
+  Predict the Output: Makefile First Build Output (Slide 14)
+
+  Predict what make and ./app display on the first build.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    gcc -std=c2x -Wall -Wextra main.c -o app   |   Hello, build!
+
+    
+  
+
+            
+
+  Your Task (Slide 14)
+
+  Run make twice without editing main.c. Predict the second message, then check.
+
+  Show Hint
+  Remember from Slide 14: make rebuilds only when the source file has changed.
+
+          
+
+        
+
+  Current Note 2026
+
+  Source Control with Git: First Steps (Slide 18)
+
+  
+            
+
+  
+    Git First Steps in the Terminal (Slide 18)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  $ git init
+$ git add main.c
+$ git commit -m "First test program"
+# edit main.c, then:
+$ git commit -am "Add comment"
+$ git log --oneline
+
+  Do not commit compiled files such as app; list them in a .gitignore file. Sharing on GitHub is optional — follow your lecturer's submission instructions.
+
+            
+
+  Predict the Output: git log --oneline (Slide 18)
+
+  Predict what git log --oneline prints after these two commits.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    2 lines, newest first: "Add comment" then "First test program" (hash differs)
+
+    
+  
+
+            
+
+  Your Task (Slide 18)
+
+  After editing main.c, run git status. What does it tell you?
+
+  Show Hint
+  Check whether Git lists main.c as modified and not yet staged for commit.
+
+## 6.2 Construct Programming for an Applied Problem Using a Microcontroller (6.2.1 – 6.2.9)
+- 6.2.1 Choose Problem & 6.2.2 Requirements: Define measurable functional, input, output, performance requirements and hardware/safety constraints.
+
+          - 6.2.3 Block Diagram & 6.2.4 Plan Algorithm: Show sensor -> MCU -> actuator/indicator signal paths and write IPO/pseudocode/flowchart before coding.
+
+          - 6.2.5 Hardware Interface & Electrical Safety: Check logic voltage, GPIO current limits, pin mapping and driver circuits.
+
+          - 6.2.6 Build Firmware in Small Steps: 1. Minimal board test -> 2. Input peripheral -> 3. Output peripheral -> 4. Decision logic -> 5. Integrate & test.
+
+          - 6.2.7 Calibration, 6.2.8 Testing & 6.2.9 Troubleshooting: Convert ADC codes to engineering units using calibration; test normal, boundary and fault cases; isolate software vs. configuration vs. wiring vs. power faults.
+
+        
+        
+
+  
+    6.2 Applied Example: Temperature Threshold Logic (Slide 28) Board-specific, not ISO C
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include "board.h"
+#define LIMIT_VALUE 700U
+static void initialise(void) {
+    adc_config_channel(SENSOR_CHANNEL);
+    gpio_config_output(ALARM_PIN);
+}
+static void monitor_once(void) {
+    unsigned int value = adc_read(SENSOR_CHANNEL);
+    if (value >= LIMIT_VALUE)
+        gpio_write(ALARM_PIN, 1);
+    else
+        gpio_write(ALARM_PIN, 0);
+}
+int main(void) {
+    board_init();
+    initialise();
+    while (1) monitor_once();
+}
+
+  Board/HAL template: SENSOR_CHANNEL, ALARM_PIN and API functions must be defined by the actual board project. The threshold requires sensor calibration.
+
+        
+
+  Predict the Output: Temperature Threshold Boundary Check (Slides 28 & 31)
+
+  For value >= 700, predict the alarm output for ADC values 699, 700 and 701.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Input 699 -> alarm OFF; input 700 -> alarm ON; input 701 -> alarm ON
+
+    
+  
+
+        
+
+  Application Spotlight
+
+  Hysteresis for Threshold Control (Slide 29)
+
+  
+            
+
+  
+    Two-Threshold Hysteresis Control — Simulated on PC (Slide 29)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+int main(void)
+{
+    int temp_c[] = { 70, 78, 82, 79, 76, 74, 78 };
+    int n = sizeof temp_c / sizeof temp_c[0];
+    int fan_on = 0;
+    for (int i = 0; i < n; i++) {
+        if (temp_c[i] >= 80) fan_on = 1;        // ON at 80
+        else if (temp_c[i] <= 75) fan_on = 0;   // OFF at 75
+        printf("%d C -> Fan %s\n", temp_c[i],
+               fan_on ? "ON" : "OFF");
+    }
+    return 0;
+}
+
+  Two thresholds (ON at 80 °C, OFF at 75 °C) create a dead band so noisy readings do not chatter the fan. Readings here are simulated; on a board they come from a sensor and board API.
+
+            
+
+  Predict the Output: Hysteresis Fan Control (Slide 29)
+
+  Trace temp_c[] = { 70, 78, 82, 79, 76, 74, 78 } starting with fan_on = 0.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    70 OFF | 78 OFF | 82 ON | 79 ON | 76 ON | 74 OFF | 78 OFF
+
+    
+  
+
+            
+
+  Your Task (Slide 29)
+
+  Change the OFF limit to 78. Predict the 79 C and 76 C lines, then run.
+
+  Show Hint
+  Check whether 79 <= 78 and 76 <= 78 trigger fan_on = 0.
+
+          
+
+        
+
+  Application Spotlight
+
+  Where C Firmware Runs (Slide 32)
+
+  
+            
+              - GRBL (CNC control): Open-source CNC milling controller written in optimised C; runs on a plain Arduino (ATmega328p) and outputs stepper pulses (AVR-specific, not portable to every board).
+
+              - STM32N6 (AI on an MCU): Arm Cortex-M55 at 800 MHz with Neural-ART NPU rated at 600 GOPS for edge AI / machine vision.
+
+              - ESP32 (monitoring): Low-cost vibration monitoring with an ESP32 and MEMS accelerometer using RMS and FFT features (see Topic 3).
+
+            
+            For your prototype: All three follow the same pattern: sensor, decision logic, output. Choose a scale you can finish and test safely. Only the practicals set by your lecturer are required.
+
+## 6.3 Perform a Technical Presentation (6.3.1 – 6.3.8)
+- 6.3.1 Presentation Objectives: Introduce the engineering problem, show system architecture and C logic, demonstrate behaviour and defend test evidence.
+
+          - 6.3.2 Recommended Structure: 1. Title & team -> 2. Problem, objectives & requirements -> 3. System block diagram & hardware -> 4. Algorithm & C firmware structure -> 5. Live demo & test results -> 6. Limitations & improvements.
+
+          - 6.3.3 Explain Code Without Reading It: Identify entry structure (main() or framework entry), explain modular functions and key decision logic rather than reading code line-by-line.
+
+          - 6.3.4 Demonstration Planning: Check hardware, cables, power, sensor and software beforehand; prepare normal and boundary tests; keep a backup video/simulation only as contingency (state clearly if live demo is unavailable).
+
+          - 6.3.5 Present Test Results Clearly: Avoid reporting only "it works". Use a table: Test ID | Input | Expected | Observed | Pass/Fail | Note.
+
+          - 6.3.6 Visual Design & 6.3.7 Handling Questions: One main idea per slide, high contrast, listen fully before answering, and acknowledge limitations honestly — never claim a student prototype is industrially safe or production-ready without validation.
+
+          - 6.3.8 Suggested Presentation Rubric & Submission Checklist (Slides 43–49): Assessed on problem/requirements, technical design, code explanation, test evidence, demonstration, and Q&A. Verify any AI-assisted code against exact board documentation and record AI disclosure if required by the lecturer.

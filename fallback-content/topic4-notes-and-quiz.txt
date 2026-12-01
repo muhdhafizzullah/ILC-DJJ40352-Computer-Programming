@@ -1,88 +1,600 @@
-================================================================================
-DJJ40352 C PROGRAMMING — TOPIC 4.0: FUNCTIONS & MODULAR DESIGN
-Politeknik Merlimau Melaka (PMM)
-Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
-================================================================================
+====================================================================
+DJJ40352 – COMPUTER PROGRAMMING (Politeknik Merlimau Melaka)
+TOPIC 4: FUNCTIONS
+Document Code: PMM/DJJ40352/JMHZ/V2027-E1
+====================================================================
 
---------------------------------------------------------------------------------
-PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
---------------------------------------------------------------------------------
-Form Title: DJJ40352 Topic 4 Knowledge Check Quiz
-Form Description: Formative quiz for Topic 4: Functions & Modular Design.
+PART 1: QUIZ QUESTIONS (READY TO PASTE INTO GOOGLE FORMS)
+--------------------------------------------------------------------
 
-[QUESTION 1]
-Type: Multiple Choice
-Question: What is a primary engineering benefit of using functions in C (Slide 63 Exit Ticket)?
-Option A: It forces the compiler to run twice as fast.
-Option B: It allows reusing tested logic, avoids repetitive code, and isolates debugging.
-Option C: It eliminates the need to declare data types.
-Option D: It allows variables to bypass memory limits.
-Correct Answer: Option B
-Answer Feedback / Explanation: Functions provide modularity, code reuse, and easier maintenance by isolating specific tasks into distinct testable blocks.
+Q1. What is the role of a function prototype placed before main()?
+  A) It executes the function before main() begins
+  B) It declares the function name, return type and parameter types so the compiler can check calls
+  C) It automatically prints the function output
+  D) It replaces the need to write a function definition
+  Correct Answer: B
+  Explanation: Slides 21–22: A prototype declares the function name, return type and parameter types so the compiler checks calls.
 
-[QUESTION 2]
-Type: Multiple Choice
-Question: What is the key distinction between a parameter and an argument (Slide 63)?
-Option A: Parameters are declared in the function header; arguments are the actual values passed in during the function call.
-Option B: Parameters are always integers; arguments are always floats.
-Option C: Arguments are placed before main(); parameters are inside main().
-Option D: There is no difference; they are exact synonyms in C.
-Correct Answer: Option A
-Answer Feedback / Explanation: Formal parameters receive data in the function definition, while actual arguments are the expressions passed at call time.
+Q2. In rectangleArea(4.0, 2.5), what are 4.0 and 2.5 called?
+  A) Parameters
+  B) Arguments
+  C) Prototypes
+  D) Headers
+  Correct Answer: B
+  Explanation: Slide 26: Parameters are local variables in the function header; arguments are the actual values supplied by the caller.
 
-[QUESTION 3]
-Type: Multiple Choice
-Question: In call by value, what happens to the caller's variable if the function modifies its parameter (Slide 63)?
-Option A: The caller's variable is modified automatically.
-Option B: The program terminates with a segmentation fault.
-Option C: The caller's variable remains unchanged because the function operates on a local copy.
-Option D: The variable becomes a global pointer.
-Correct Answer: Option C
-Answer Feedback / Explanation: Call by value copies the argument's data. Changes made inside the function affect only the local parameter variable.
+Q3. In C, what happens to the caller variable x after calling changeValue(x) where value is passed by value?
+  A) x is updated to the new value assigned inside changeValue()
+  B) x stays unchanged because only a copy of its value was passed
+  C) x is reset to 0 automatically
+  D) The program fails to compile
+  Correct Answer: B
+  Explanation: Slides 40–41: C passes arguments by value; modifying a parameter only modifies the local copy.
 
-[QUESTION 4]
-Type: Multiple Choice
-Question: How can a C function modify a variable in the caller's scope (Slide 63 & Slide 67)?
-Option A: By using call by reference: passing the memory address (&) and using a pointer parameter (*) to dereference and modify.
-Option B: By calling puts() before returning.
-Option C: By marking the function with the C23 [[nodiscard]] attribute.
-Option D: By declaring all variables as double.
-Correct Answer: Option A
-Answer Feedback / Explanation: Passing a pointer (memory address) gives the function direct access to write to the caller's memory location.
+Q4. How does C allow a function such as swap(int *a, int *b) to modify caller variables?
+  A) By passing variable addresses (&x, &y) to pointer parameters and dereferencing (*a, *b)
+  B) By declaring the function return type as int
+  C) By adding a goto label inside main()
+  D) By using #include <math.h>
+  Correct Answer: A
+  Explanation: Slides 46–47: Caller address -> pointer parameter -> dereference -> update.
 
-[QUESTION 5]
-Type: Multiple Choice
-Question: Which of the following functions is a standard ISO C library feature, and NOT a board-specific API (Slide 67 & 68)?
-Option A: attachInterrupt()
-Option B: HAL_GPIO_EXTI_Callback()
-Option C: assert() from <assert.h>
-Option D: esp_event_loop_create()
-Correct Answer: Option C
-Answer Feedback / Explanation: assert() is an ISO standard C library macro declared in <assert.h>. attachInterrupt() and HAL callbacks are board-specific APIs.
+Q5. Which statement about Arduino attachInterrupt(), STM32 HAL_GPIO_EXTI_Callback(), and ESP-IDF event handlers is true (Slide 50)?
+  A) They are part of ISO C23 <stdio.h>
+  B) They are board-specific APIs, not ISO C
+  C) They are replaced by assert() in release builds
+  D) They only work with gets()
+  Correct Answer: B
+  Explanation: Slides 50 & 69: Arduino, STM32 HAL and ESP-IDF callback names are board-specific, not ISO C.
 
 
---------------------------------------------------------------------------------
-PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
---------------------------------------------------------------------------------
-HEADING: TOPIC 4.0 FUNCTIONS & MODULAR DESIGN
+PART 2: STRUCTURED NOTES (READY TO PASTE INTO GOOGLE SITES)
+--------------------------------------------------------------------
 
-SECTION 4.1: MODULAR PROGRAMMING
-• Benefits: Code reuse, isolation of bugs, modular testing, and clear architecture.
+## 4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined
+4.1.1 What Is a Function?
 
-SECTION 4.2: PROTOTYPE, CALL & DEFINITION
-• Function Prototype: Informs compiler before main() of function name, return type, and parameters.
-• Function Call: Invocation statement passing arguments.
-• Function Definition: The actual code implementation block.
-• C23 [[nodiscard]]: Attribute warning callers if returned values/status are ignored.
+        A function is a named block of C statements designed to perform one clear task. Like workshop stations on a production line (input -> operation -> output), functions reduce duplicated code and make testing, debugging and maintenance easier.
 
-SECTION 4.3: PARAMETERS VS ARGUMENTS
-• Parameter: Formal variable defined in function header.
-• Argument: Actual data/variable passed in function call.
+        4.1.2 Predefined & User-Defined Functions • 4.1.3 Comparison
 
-SECTION 4.4: CALL BY VALUE VS CALL BY REFERENCE
-• Call by Value: Passes value copies; caller variable is protected from modification.
-• Call by Reference (Pass by Pointer): Passes memory address (&) to pointer (*); allows modifying caller variable directly.
+        
+          - Predefined functions: Supplied by C standard library headers or other libraries (e.g. printf() and scanf() in <stdio.h>; sqrt() in <math.h>). Include the matching header so the compiler can check calls.
 
-APPLICATION SPOTLIGHT & TESTING:
-• Callbacks (Board-specific, not ISO C): Hardware interrupts using function pointers (Arduino attachInterrupt, STM32 HAL_GPIO_EXTI_Callback).
-• Unit Testing with assert(): <assert.h> tests functions automatically with test vectors.
+          - User-defined functions: Written by the programmer with a meaningful name, parameters, return type and one clear responsibility (e.g. calculateRPM(), isWithinTolerance(), convertCtoF()). Keep main() responsible for coordinating the overall sequence.
+
+## 4.1.4 Function Prototype, Definition, Parameters & Arguments
+- Function prototype: Declares the function name, return type and parameter types before main() so the compiler checks calls (declaration first; implementation later).
+
+          - Function definition: Contains the function header and body with the statements that execute.
+
+          - Parameters vs. arguments: Parameters are local variables declared in the function header (e.g. double length, double width); arguments are the actual values supplied by the caller (e.g. 4.0, 2.5).
+
+          - Compile cleanly: Use -Wall -Wextra -pedantic in GCC practice to detect incompatible types, return-type errors or pointer mismatches.
+
+        
+        
+
+  
+    Function Prototype & Definition — Rectangle Area (Slide 22)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Standard output
+double rectangleArea(double length, double width); // Prototype
+int main(void)
+{
+    double area = rectangleArea(4.0, 2.5); // Call function
+    printf("Area = %.2f\n", area); // Display result
+    return 0; // End program
+}
+double rectangleArea(double length, double width) // Definition
+{
+    return length * width; // Return calculated area
+}
+
+  
+
+        
+
+  Current Note 2026
+
+  C23 Attributes: [[nodiscard]] (Slide 23)
+
+  
+            
+
+  
+    [[nodiscard]] Attribute in C23 (Slide 23)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+[[nodiscard]] int read_temp_c(void)
+{
+    return 72;                    // simulated sensor
+}
+int main(void)
+{
+    read_temp_c();                // warning here
+    int t = read_temp_c();        // value is used
+    printf("Temp = %d C\n", t);
+    return 0;
+}
+
+  C23 is ISO/IEC 9899:2024. Compile with -std=c2x (GCC 13) or -std=c23 (GCC 14 or newer). In C23, f() declares no parameters (same as f(void)); keep writing f(void) for clarity.
+
+            
+
+  Predict the Output: [[nodiscard]] Example (Slide 23)
+
+  Predict the output (and compiler diagnostic) for this program.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Temp = 72 C   (plus a compiler warning for the first call)
+
+    
+  
+
+            
+
+  Your Task (Slide 23)
+
+  Delete the first call, then the [[nodiscard]]. Predict the warnings, then compile with -Wall -Wextra.
+
+  Show Hint
+  [[nodiscard]] asks the compiler to warn only when a caller ignores the return value.
+
+          
+
+        Worked Engineering Function Examples (Slides 34–38 & 53)
+
+        
+
+  
+    Temperature Conversion (Slide 34)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Standard output
+double celsiusToFahrenheit(double celsius); // Prototype
+int main(void)
+{
+    double f1 = celsiusToFahrenheit(25.0); // Convert 25 C
+    double f2 = celsiusToFahrenheit(100.0); // Convert 100 C
+    printf("25 C = %.1f F\n", f1); // Show result
+    printf("100 C = %.1f F\n", f2); // Show result
+    return 0; // Success
+}
+double celsiusToFahrenheit(double celsius) // Definition
+{
+    return (9.0 / 5.0) * celsius + 32.0; // Formula
+}
+
+  
+
+        
+
+  
+    Machining Spindle Speed (Slide 35)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+double spindleRPM(double cuttingSpeed, double diameter); // Prototype
+int main(void)
+{
+    double rpm = spindleRPM(120.0, 40.0); // V=120 m/min, D=40 mm
+    printf("Spindle speed = %.0f rpm\n", rpm); // Display
+    return 0; // Success
+}
+double spindleRPM(double cuttingSpeed, double diameter) // Definition
+{
+    return (1000.0 * cuttingSpeed) / (3.1415926535 * diameter); // RPM
+}
+
+  
+
+        
+
+  
+    Tolerance Decision (Slide 36)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+int withinTolerance(double measured, double nominal, double tol); // Prototype
+int main(void)
+{
+    int accepted = withinTolerance(25.08, 25.0, 0.10); // Check part
+    printf("Accepted = %d\n", accepted); // 1 means pass
+    return 0; // Success
+}
+int withinTolerance(double measured, double nominal, double tol)
+{
+    double deviation = measured - nominal; // Signed error
+    return deviation >= -tol && deviation <= tol; // Result
+}
+
+  
+
+        
+
+  
+    Electrical Power (Slide 37)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+double dcPower(double voltage, double current); // Prototype
+int main(void)
+{
+    double power = dcPower(24.0, 1.8); // Example operating point
+    printf("Power = %.2f W\n", power); // Display watts
+    return 0; // Success
+}
+double dcPower(double voltage, double current)
+{
+    return voltage * current; // P = V x I
+}
+
+  
+
+        
+
+  
+    Void Report Function (Slide 38)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+void printReading(double value); // Prototype
+int main(void)
+{
+    printReading(23.75); // Call action function
+    return 0; // Success
+}
+void printReading(double value) // Definition
+{
+    printf("Reading = %.2f units\n", value); // Display
+}
+
+  Concept check: printf displays; return sends a value to the caller.
+
+        
+
+  
+    Array Processing Function: Average (Slide 53)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+double average(const double data[], int size); // Prototype
+int main(void)
+{
+    double readings[4] = {10.0, 12.0, 11.0, 15.0}; // Data
+    double mean = average(readings, 4); // Call processor
+    printf("Mean = %.2f\n", mean); // Display
+    return 0; // Success
+}
+double average(const double data[], int size)
+{
+    int i; // Index
+    double sum = 0.0; // Running total
+    for (i = 0; i < size; i++) // Visit elements
+        sum += data[i]; // Add value
+    return sum / size; // Return mean
+}
+
+## 4.1.5 Call by Value vs. Call by Reference (Pass by Pointer)
+In C, function arguments are passed by value. Argument values initialise local parameter copies when the function starts, so changing a parameter does not change the caller's variable.
+
+        
+
+  
+    Call by Value: Demonstration (Slide 41)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+void changeValue(int value); // Prototype
+int main(void)
+{
+    int x = 10; // Caller variable
+    changeValue(x); // Pass value copy
+    printf("x = %d\n", x); // Still 10
+    return 0; // Success
+}
+void changeValue(int value)
+{
+    value = 99; (void)value; // Change local copy only
+}
+
+  
+
+        
+
+  Predict the Output: Call by Value (Slide 41)
+
+  After changeValue(x) sets value = 99, what does printf("x = %d\n", x); print?
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    x = 10
+
+    Caller variable is not changed by parameter assignment.
+
+  
+
+        
+
+  
+    Why a Swap Function May Fail (Slide 43)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+void swapValues(int a, int b); // Prototype
+int main(void)
+{
+    int x = 3, y = 8; // Caller values
+    swapValues(x, y); // Pass copies
+    printf("%d %d\n", x, y); // Still 3 8
+    return 0; // Success
+}
+void swapValues(int a, int b)
+{
+    int temp = a; // Local temporary
+    a = b; // Swap local copies
+    b = temp; // Caller is unchanged
+}
+
+  Swapping local copies does not swap the caller variables: output is still 3 8.
+
+        Achieving Reference-Like Behaviour via Pointer Parameters (Slides 46–47)
+
+        To modify a caller variable, the caller passes its address with &, the function receives a pointer parameter (e.g. int *p), and the function dereferences it (*p) to update the object at that address.
+
+        
+
+  
+    Pointer Parameter: Modify Caller Variable (Slide 46)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+void setValue(int *p); // Pointer prototype
+int main(void)
+{
+    int x = 10; // Caller variable
+    setValue(&x); // Pass its address
+    printf("x = %d\n", x); // Now 99
+    return 0; // Success
+}
+void setValue(int *p)
+{
+    *p = 99; // Update object at address
+}
+
+  Caller address -> pointer parameter -> dereference -> update (x = 99).
+
+        
+
+  
+    Pointer Parameter: Swap Two Variables (Slide 47)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h> // Output
+void swap(int *a, int *b); // Prototype
+int main(void)
+{
+    int x = 3, y = 8; // Caller values
+    swap(&x, &y); // Pass addresses
+    printf("%d %d\n", x, y); // 8 3
+    return 0; // Success
+}
+void swap(int *a, int *b)
+{
+    int temp = *a; // Save value of x
+    *a = *b; // Copy y into x
+    *b = temp; // Copy saved x into y
+}
+
+  Swap through addresses, not copies: prints 8 3.
+
+        
+
+  Application Spotlight
+ Board-specific, not ISO C
+  Callbacks: Functions Driving Hardware (Slide 50)
+
+  
+            
+
+  
+    Function Pointers as Callbacks — Extension Content (Slide 50)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+typedef void (*event_cb)(void);
+static int part_count = 0;
+void on_part_detected(void) { part_count++; }
+void sensor_event(event_cb cb) { cb(); }
+int main(void)
+{
+    sensor_event(on_part_detected);
+    sensor_event(on_part_detected);
+    printf("Parts: %d\n", part_count);
+    return 0;
+}
+
+  The callback pattern shown above is plain C (extension content beyond the syllabus).
+
+            
+              - A callback is a function whose name is passed to another function, to be called when an event happens.
+
+              - Board-specific, not ISO C Arduino attachInterrupt(), STM32 HAL_GPIO_EXTI_Callback(), and ESP-IDF event handlers are board-specific APIs, not ISO C.
+
+              - Keep interrupt handlers short and set a volatile flag.
+
+            
+            
+
+  Predict the Output: Callback Counter (Slide 50)
+
+  sensor_event(on_part_detected) is called twice. Predict the output.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Parts: 2
+
+    
+  
+
+            
+
+  Your Task (Slide 50)
+
+  Add a function on_part_rejected with its own counter. Call it once and print both counts.
+
+  Show Hint
+  Follow the exact signature void on_part_rejected(void) so it matches typedef void (*event_cb)(void);.
+
+          
+
+        
+
+  Current Note 2026
+
+  Testing Functions Automatically (Slide 56)
+
+  
+            
+
+  
+    Unit Testing a Function with assert() (Slide 56)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <assert.h>
+#include <stdio.h>
+double rpm_from_period_ms(double period_ms)
+{
+    return 60000.0 / period_ms;
+}
+int main(void)
+{
+    assert(rpm_from_period_ms(20.0) == 3000.0);
+    assert(rpm_from_period_ms(60.0) == 1000.0);
+    puts("All tests passed");
+    return 0;
+}
+
+  assert is switched off when NDEBUG is defined, so do not rely on it in release builds. Compare floating-point results with a tolerance when values are not exact. C test frameworks such as Unity and Ceedling, and static analysers such as cppcheck and clang-tidy, also help.
+
+            
+
+  Predict the Output: assert() Unit Test (Slide 56)
+
+  With 60000.0 / 20.0 == 3000.0 and 60000.0 / 60.0 == 1000.0, predict the output.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    All tests passed
+
+    
+  
+
+            
+
+  Your Task (Slide 56)
+
+  Add a test for period 0.0. Decide what the function should do, then change it.
+
+  Show Hint
+  Dividing by 0.0 is invalid for a physical period; decide on a clear guard condition or error return before dividing.

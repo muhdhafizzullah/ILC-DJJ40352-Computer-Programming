@@ -1,92 +1,378 @@
-================================================================================
-DJJ40352 C PROGRAMMING — TOPIC 5.0: MICROCONTROLLER FUNDAMENTALS
-Politeknik Merlimau Melaka (PMM)
-Course Footer: PMM/DJJ40352/JMHZ/V2027-E1
-================================================================================
+====================================================================
+DJJ40352 – COMPUTER PROGRAMMING (Politeknik Merlimau Melaka)
+TOPIC 5: MICROCONTROLLER FUNDAMENTALS
+Document Code: PMM/DJJ40352/JMHZ/V2027-E1
+====================================================================
 
---------------------------------------------------------------------------------
-PART 1: GOOGLE FORMS READY QUIZ (Copy and paste into Google Forms)
---------------------------------------------------------------------------------
-Form Title: DJJ40352 Topic 5 Knowledge Check Quiz
-Form Description: Formative quiz for Topic 5: Microcontroller Fundamentals.
+PART 1: QUIZ QUESTIONS (READY TO PASTE INTO GOOGLE FORMS)
+--------------------------------------------------------------------
 
-[QUESTION 1]
-Type: Multiple Choice
-Question: What are the three core resources integrated onto a single microcontroller chip (Slide 49)?
-Option A: Monitor, keyboard, and mouse.
-Option B: CPU, memory (Flash and RAM), and input/output peripherals (GPIO, ADC, Timers).
-Option C: Hard disk drive, cooling fan, and power supply.
-Option D: Operating system, web browser, and compiler.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 49 defines a microcontroller as integrating the CPU, on-chip memories (Flash for program, RAM for data), and hardware peripherals on one silicon die.
+Q1. Which three integrated resources are typically combined inside a microcontroller (MCU) (Knowledge Check, Slide 53)?
+  A) Keyboard, monitor and hard disk
+  B) Processor core (CPU), memory and peripheral interfaces
+  C) Operating system, browser and compiler
+  D) Only RAM and a graphics card
+  Correct Answer: B
+  Explanation: Slide 8 & 53: An MCU integrates a processor core, memory and peripheral interfaces on one chip.
 
-[QUESTION 2]
-Type: Multiple Choice
-Question: Why should an MCU GPIO pin NOT drive a high-current DC motor directly (Slide 49)?
-Option A: Because GPIO pins only output AC voltages.
-Option B: Because MCU pins have low current ratings (~20 mA) and inductive spikes can damage the chip; a driver/transistor is required.
-Option C: Because DC motors only accept analog PWM signals.
-Option D: Because C code cannot control pins configured as outputs.
-Correct Answer: Option B
-Answer Feedback / Explanation: Exceeding the current limit of an MCU pin burns out the internal silicon driver. Interface drivers like transistors or H-bridges are mandatory.
+Q2. Where is microcontroller firmware normally stored so it remains available after power is removed?
+  A) RAM
+  B) CPU temporary registers
+  C) Flash or other non-volatile memory
+  D) GPIO pins
+  Correct Answer: C
+  Explanation: Slide 15: Flash or other non-volatile memory stores firmware; RAM contents are generally lost when power is removed.
 
-[QUESTION 3]
-Type: Multiple Choice
-Question: What is the primary role of the infinite main loop (while(1)) in embedded firmware (Slide 49 & 50)?
-Option A: To cause a intentional watchdog reset.
-Option B: To continuously repeat the read -> process -> output cycle so the controller never terminates.
-Option C: To format the SD card.
-Option D: To prevent the compiler from generating warning messages.
-Correct Answer: Option B
-Answer Feedback / Explanation: Embedded microcontrollers run continuously without an operating system to terminate into; the main loop maintains real-time monitoring and control.
+Q3. Why should a microcontroller GPIO pin NOT drive a high-current motor directly (Knowledge Check, Slide 53)?
+  A) GPIO pins are designed for logic-level signals within strict current/voltage limits; a rated driver circuit is required
+  B) GPIO pins can only be used for ADC inputs
+  C) Motors require Flash memory to spin
+  D) C does not support digital output
+  Correct Answer: A
+  Explanation: Slides 25, 47 & 53: GPIO pins handle logic-level signals; high-current loads require a properly rated driver/interface.
 
-[QUESTION 4]
-Type: Multiple Choice
-Question: What does the 'volatile' keyword signify when declaring a shared flag in embedded C (Slide 52)?
-Option A: It marks the variable as read-only.
-Option B: It informs the compiler that the variable can be modified asynchronously (e.g. by an ISR or hardware), preventing register caching.
-Option C: It permanently stores the variable in Flash memory.
-Option D: It converts the variable into a fixed-width 64-bit integer.
-Correct Answer: Option B
-Answer Feedback / Explanation: volatile tells the compiler not to optimize away reads of the variable because its value can change outside the normal sequential program thread.
+Q4. What does the volatile qualifier tell the C compiler (Slide 40)?
+  A) It makes multi-threaded code completely atomic and thread-safe
+  B) An object may change outside ordinary program flow (e.g. hardware register or ISR flag)
+  C) The variable is stored permanently in Flash memory
+  D) The variable can only store floating-point numbers
+  Correct Answer: B
+  Explanation: Slide 40: volatile tells the compiler the object may change outside normal flow; it does not make operations atomic.
 
-[QUESTION 5]
-Type: Multiple Choice
-Question: According to Slide 51, how does the Arduino UNO Q (Oct 2025) differ from traditional single-chip MCU boards?
-Option A: It eliminates the CPU entirely in favor of cloud computing.
-Option B: It combines two processors: an MPU (Qualcomm QRB2210 running Linux) and an MCU (STM32U585) for deterministic real-time control.
-Option C: It only supports Python programming and cannot run C.
-Option D: It operates without any power supply.
-Correct Answer: Option B
-Answer Feedback / Explanation: Slide 51 highlights that UNO Q features dual processors: a Qualcomm MPU running Debian Linux alongside an STM32 MCU for real-time hardware I/O.
+Q5. Which of the following belong to the Arduino framework (board-specific, not ISO C) (Slide 43)?
+  A) printf() and main()
+  B) uint16_t and sizeof
+  C) setup(), loop() and digitalWrite()
+  D) return and while
+  Correct Answer: C
+  Explanation: Slide 43: setup(), loop(), pinMode(), digitalRead() and digitalWrite() belong to the Arduino framework, not ISO C.
 
 
---------------------------------------------------------------------------------
-PART 2: GOOGLE SITES READY PAGE TEXT (Copy and paste into Google Sites page)
---------------------------------------------------------------------------------
-HEADING: TOPIC 5.0 MICROCONTROLLER FUNDAMENTALS
+PART 2: STRUCTURED NOTES (READY TO PASTE INTO GOOGLE SITES)
+--------------------------------------------------------------------
 
-SECTION 5.1: MCU ARCHITECTURE & RESOURCES
-• Microcontroller (MCU): Integrates CPU, memory (Flash & RAM), and I/O peripherals on one silicon chip.
-• MCU vs MPU: MCU is low-power, single-chip, deterministic; MPU is high-performance, requires external RAM, and runs OS.
-• Flash: Non-volatile program memory.
-• RAM: Volatile data storage for runtime variables.
+## 5.1.1 Microcontroller Concept Overview
+What Is a Microcontroller (MCU)?
 
-SECTION 5.2: HARDWARE PERIPHERALS & INTERFACING
-• GPIO: Digital Input (reads HIGH/LOW) and Output (drives HIGH/LOW).
-  Electrical Rule: MCU pins handle ~20 mA max. Never drive motors directly; use interface transistors/drivers.
-• ADC: Converts continuous analog voltages into digital counts (10-bit: 0–1023, 12-bit: 0–4095).
-• PWM: Generates digital pulse trains with variable duty cycle to simulate analog power.
-• Timers & Interrupts: Hardware timers trigger ISRs without CPU polling overhead.
+        
+          - A microcontroller (MCU) is an integrated circuit containing a processor core (CPU), memory and peripheral interfaces on one chip, designed for dedicated tasks inside an embedded system.
 
-SECTION 5.3: EMBEDDED C FIRMWARE STRUCTURE & volatile
-• Firmware Structure: Initialise hardware -> while(1) loop -> Read inputs -> Process control -> Write outputs.
-• volatile keyword: Tells compiler that a variable can be modified asynchronously (e.g. inside an ISR), preventing register caching.
+          - MCU vs. Microprocessor (MPU): An MCU typically integrates CPU, memory and common peripherals on one chip for embedded control, whereas an MPU focuses on higher computing power with external memory/OS.
 
-SECTION 5.4: FIXED-WIDTH TYPES & ADC SCALING
-• <stdint.h>: uint8_t (1 byte), uint16_t (2 bytes), uint32_t (4 bytes).
-• ADC Scaling: mv = (uint32_t)raw * 3300u / 4095u.
+          - Memory: Flash (non-volatile) commonly stores firmware across power cycles; RAM stores runtime variables, buffers and stack (lost when power is removed); EEPROM/non-volatile data storage may store calibration settings.
 
-CURRENT NOTE 2026:
-• Boards Today: Arduino UNO R4 (RA4M1 Cortex-M4), Arduino UNO Q (QRB2210 MPU + STM32U585 MCU), ESP32 replacing legacy ESP8266 (NRND).
-• Toolchains: Arduino CLI/IDE, STM32CubeIDE/MX2, ESP-IDF v6.0.
+          - Core Peripherals & Interfaces: GPIO (digital I/O), Clock (timing reference in Hz/MHz), Reset (defined startup via reset vector), ADC (analogue voltage to digital number), PWM (periodic digital waveform with controllable duty cycle), Timers / Interrupts / Polling, and digital communication (UART, SPI, I2C).
+
+          - I/O Signal vs. Power Signal (Slide 25 & 47): MCU GPIO pins are designed for logic-level signals within datasheet limits. Never connect a motor, solenoid or heater directly to a GPIO pin; use a properly rated driver/interface circuit and check the datasheet and pinout first.
+
+        
+        
+
+  Current Note 2026
+
+  Microcontroller Boards You May Meet Today (Slide 12)
+
+  
+            
+              - Arduino UNO R4: Pure microcontroller board — Renesas RA4M1 MCU (Arm Cortex-M4 at 48 MHz). Good for learning GPIO, ADC and PWM with simple firmware.
+
+              - Arduino UNO Q (Oct 2025): Two processors on one board — Qualcomm Dragonwing QRB2210 MPU runs Debian Linux, while STM32U585 MCU (Cortex-M33, up to 160 MHz) handles real-time control.
+
+              - ESP8266 and ESP32: Espressif marks ESP8266 as NRND (not recommended for new designs; still in production with longevity commitment to 2029). New Wi-Fi projects normally start on an ESP32-series chip.
+
+            
+            Always confirm specifications in the official datasheet.
+
+          
+
+        
+
+  Current Note 2026
+ Board-specific, not ISO C
+  The Interrupt Flag Pattern (Simulated) (Slide 23)
+
+  
+            
+
+  
+    Simulated Interrupt Flag Pattern — Runs on a PC (Slide 23)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+#include <stdbool.h>
+static volatile bool tick_flag = false;
+void timer_isr_sim(void) { tick_flag = true; }
+int main(void)
+{
+    int handled = 0;
+    for (int ms = 1; ms <= 30; ms++) {
+        if (ms % 10 == 0) timer_isr_sim();   // fake timer
+        if (tick_flag) {
+            tick_flag = false; handled++;
+            printf("Tick at %d ms\n", ms);
+        }
+    }
+    printf("Handled: %d\n", handled);
+    return 0;
+}
+
+  Here timer_isr_sim() is called directly to simulate a timer on a PC. Board-specific, not ISO C On a real board, registering an ISR is board-specific and not ISO C.
+
+            
+              - The ISR only sets a flag. The main loop does the real work.
+
+              - volatile tells the compiler the flag can change outside normal program flow.
+
+            
+            
+
+  Predict the Output: Simulated Interrupt Flag Pattern (Slide 23)
+
+  With ms = 1..30 and trigger at ms % 10 == 0, predict the output.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    Tick at 10 ms | Tick at 20 ms | Tick at 30 ms | Handled: 3
+
+    
+  
+
+            
+
+  Your Task (Slide 23)
+
+  Change 10 to 15. Predict the output, then run it.
+
+  Show Hint
+  Check which values of ms from 1 to 30 satisfy ms % 15 == 0.
+
+## 5.1.2 Microcontroller Coding Structure
+Firmware, Build Pipeline & Embedded C Skeleton
+
+        
+          - Firmware is software stored in non-volatile memory to operate an embedded device.
+
+          - Build pipeline: Source (*.c / *.h) -> preprocess -> compile -> assemble -> link -> firmware image -> flash/program target -> run & debug.
+
+          - Typical execution flow: Reset -> startup -> initialise hardware once -> infinite main loop (read inputs, process logic, update outputs).
+
+        
+        
+
+  
+    Embedded C Template: Application Skeleton (Slide 32) Board-specific, not ISO C
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include "board.h"          // Board/HAL declarations
+static void initialise(void); // Private setup function
+static void task_once(void);  // One application cycle
+int main(void)
+{
+    board_init();             // Configure low-level platform
+    initialise();             // Configure application resources
+    while (1)                 // Embedded main loop
+    {
+        task_once();          // Perform one cycle
+    }
+}
+
+  board.h, board_init() and hardware functions are supplied by the selected board support package (BSP) or HAL. This is a structural template, not a standalone universal program.
+
+        
+
+  
+    Constants, Pin Definitions and Naming (Slide 34) Board-specific, not ISO C
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include "board.h"
+#define STATUS_LED_PIN  5U
+#define SAMPLE_PERIOD_MS 100U
+static void initialise(void)
+{
+    gpio_config_output(STATUS_LED_PIN);
+    timer_config_periodic(SAMPLE_PERIOD_MS);
+}
+
+  Symbolic names communicate intent. Numeric pin and timer values are examples only; use definitions for your actual board.
+
+        
+
+  
+    GPIO Example: Read Input, Set Output (Slide 36) Board-specific, not ISO C
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include "board.h"
+#define BUTTON_PIN  2U
+#define LED_PIN     5U
+int main(void)
+{
+    board_init();
+    gpio_config_input_pullup(BUTTON_PIN);
+    gpio_config_output(LED_PIN);
+    while (1)
+    {
+        int pressed = (gpio_read(BUTTON_PIN) == 0);
+        gpio_write(LED_PIN, pressed);
+    }
+}
+
+  Assumes an active-low button and compatible board/HAL GPIO functions.
+
+        
+
+  
+    Sensor-to-Output Logic: C Structure (Slide 38) Board-specific, not ISO C
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include "board.h"
+#define LIMIT_VALUE 700U
+static void initialise(void) {
+    adc_config_channel(SENSOR_CHANNEL);
+    gpio_config_output(ALARM_PIN);
+}
+static void monitor_once(void) {
+    unsigned int reading = adc_read(SENSOR_CHANNEL);
+    if (reading >= LIMIT_VALUE)
+        gpio_write(ALARM_PIN, 1);
+    else
+        gpio_write(ALARM_PIN, 0);
+}
+int main(void) {
+    board_init();
+    initialise();
+    while (1) monitor_once();
+}
+
+  Board/HAL template: ADC channel, threshold, pin and API must be selected and calibrated for the actual sensor and MCU.
+
+        Variables, Fixed-Width Types & volatile (Slides 40–41)
+
+        
+          - volatile tells the compiler an object may change outside ordinary program flow (such as memory-mapped hardware registers or ISR-updated flags). It does not make an operation atomic or replace proper synchronisation.
+
+        
+        
+
+  Current Note 2026
+
+  Fixed-Width Types and ADC Scaling (Slide 41)
+
+  
+            
+
+  
+    Fixed-Width Integer Types & 12-Bit ADC Scaling (Slide 41)
+
+    
+      Copy Code
+      Open in an online C compiler
+    
+
+  
+
+  #include <stdio.h>
+#include <stdint.h>
+int main(void)
+{
+    uint16_t raw = 2048;          // 12-bit ADC: 0..4095
+    uint32_t mv  = (uint32_t)raw * 3300u / 4095u;
+    printf("sizeof: %zu %zu %zu\n",
+           sizeof(uint8_t), sizeof(uint16_t),
+           sizeof(uint32_t));
+    printf("raw = %u -> %u mV\n",
+           (unsigned)raw, (unsigned)mv);
+    return 0;
+}
+
+  uint8_t, uint16_t and uint32_t have exact sizes (unlike int, which may be 16 bits on small MCUs). Casting to uint32_t prevents raw * 3300 from overflowing a 16-bit int.
+
+            
+
+  Predict the Output: Fixed-Width Types & ADC Scaling (Slide 41)
+
+  Predict the sizes of uint8_t, uint16_t, uint32_t and the millivolt output for raw = 2048.
+
+  Your prediction
+  
+  Reveal Expected Output
+  
+    Expected output (from deck):
+    sizeof: 1 2 4   |   raw = 2048 -> 1650 mV
+
+    
+  
+
+            
+
+  Your Task (Slide 41)
+
+  Set raw to 4095, then 1000. Predict both mV values, then run.
+
+  Show Hint
+  Integer division drops the fractional part: compute (raw * 3300) / 4095.
+
+          
+
+        HAL vs. C vs. Arduino Sketch (Slides 42–43)
+
+        
+          - Hardware Abstraction Layer (HAL): Vendor/framework-specific functions representing hardware operations (GPIO, ADC, PWM, serial). Function names and behaviour are not universal ISO C standards.
+
+          - C vs. Arduino Sketch: Board-specific, not ISO C Standard C uses main(); Arduino sketches use setup() and loop(), are generally compiled as C++, and functions like pinMode(), digitalRead() and digitalWrite() belong to the Arduino framework, not the ISO C standard library.
+
+        
+        
+
+  Current Note 2026
+ Board-specific, not ISO C
+  Embedded Toolchains in 2026 (Slide 45)
+
+  
+            
+              - Arduino: Arduino IDE and Arduino CLI work with VS Code workflows; UNO Q adds Arduino App Lab (Python + Arduino C).
+
+              - STM32: ST offers STM32CubeIDE for VS Code and STM32CubeMX2 (generated code often uses a HAL).
+
+              - ESP32: Espressif uses ESP-IDF (C framework with FreeRTOS; ESP-IDF v6.0 released — check the version your board needs).
+
+            
+            Tools change faster than the C language; the workflow stays the same: write, compile, flash, test and fix.
+
+          
+
+        Faults, Safety & Lecturer-Selected Practicals (Slides 46–50)
+
+        Distinguish compile-time errors, link errors, runtime faults and hardware faults (wiring, voltage, missing common ground). Only the practicals approved and set by your lecturer are required (never more than three compulsory practicals across the course).
