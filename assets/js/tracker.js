@@ -1,11 +1,15 @@
 /**
- * Optional Progress Tracker for DJJ40352 – Computer Programming
- * Uses localStorage inside try/catch; degrades gracefully to in-memory storage
- * when localStorage is empty or blocked (e.g., inside a Google Sites iframe).
+ * Progress Tracker & Google Sheets Cloud Logger for DJJ40352 – C Programming ILC
+ * - Optional localStorage section tracker inside try/catch (memory fallback inside iframes)
+ * - Default Web App endpoint embedded for logging Quiz & Paper-Work Auto-Checker scores
  */
 
 const DJMTracker = (function () {
   const STORAGE_KEY = 'djj40352_progress_v2027_e1';
+  const DEFAULT_ENDPOINT =
+    (window.DJJ_AUTH_CONFIG && window.DJJ_AUTH_CONFIG.AUTH_API_URL) ||
+    'https://script.google.com/macros/s/AKfycbx6p--7C3YQPqq-xWuReqtsXH2wakBqeDMakslCBOZwTh5GeHtluDKp8qEki_m0qNaD/exec';
+
   let memoryStore = {};
   let storageAvailable = true;
 
@@ -43,9 +47,7 @@ const DJMTracker = (function () {
   function setSectionDone(topicId, sectionId, done) {
     const all = loadAll();
     const key = 't' + topicId;
-    if (!all[key] || typeof all[key] !== 'object') {
-      all[key] = {};
-    }
+    if (!all[key] || typeof all[key] !== 'object') all[key] = {};
     all[key][sectionId] = !!done;
     saveAll(all);
   }
@@ -61,6 +63,28 @@ const DJMTracker = (function () {
     return Math.min(100, Math.round((count / totalSections) * 100));
   }
 
+  async function logRecord(activity, topicId, scoreStr, detail) {
+    try {
+      const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
+      if (!sess || !sess.token || !DEFAULT_ENDPOINT) return { ok: false };
+      const res = await fetch(DEFAULT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'log_progress',
+          token: sess.token,
+          activity: String(activity || 'Quiz'),
+          topic: 'Topic ' + topicId,
+          score: String(scoreStr || ''),
+          detail: String(detail || '')
+        })
+      });
+      return await res.json();
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  }
+
   function initTopicPage(topicId) {
     const checkboxes = document.querySelectorAll('.section-done-checkbox');
     if (!checkboxes.length) return;
@@ -71,18 +95,14 @@ const DJMTracker = (function () {
         const secId = cb.getAttribute('data-section-id');
         const checked = cb.checked;
         if (checked) doneCount++;
-
         const tocLink = document.querySelector(`.toc-list a[href="#${secId}"]`);
-        if (tocLink) {
-          tocLink.classList.toggle('toc-done', checked);
-        }
+        if (tocLink) tocLink.classList.toggle('toc-done', checked);
       });
 
       const pct = Math.round((doneCount / checkboxes.length) * 100);
       const pctEl = document.getElementById('topic-progress-pct');
       const fillEl = document.getElementById('topic-progress-fill');
       const noteEl = document.getElementById('topic-progress-note');
-
       if (pctEl) pctEl.textContent = pct + '%';
       if (fillEl) fillEl.style.width = pct + '%';
       if (noteEl && !storageAvailable) {
@@ -106,7 +126,6 @@ const DJMTracker = (function () {
     if (!topicTotals || typeof topicTotals !== 'object') return;
     let totalDonePct = 0;
     const ids = Object.keys(topicTotals);
-
     ids.forEach((tid) => {
       const pct = getTopicPercent(tid, topicTotals[tid]);
       totalDonePct += pct;
@@ -115,7 +134,6 @@ const DJMTracker = (function () {
       if (pctEl) pctEl.textContent = pct + '%';
       if (fillEl) fillEl.style.width = pct + '%';
     });
-
     const overall = ids.length ? Math.round(totalDonePct / ids.length) : 0;
     const overallPctEl = document.getElementById('overall-progress-pct');
     const overallFillEl = document.getElementById('overall-progress-fill');
@@ -124,8 +142,10 @@ const DJMTracker = (function () {
   }
 
   return {
+    DEFAULT_ENDPOINT,
     initTopicPage,
     initHomePage,
-    getTopicPercent
+    getTopicPercent,
+    logRecord
   };
 })();

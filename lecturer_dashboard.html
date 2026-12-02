@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Staf &amp; Admin | DJJ40352 – Computer Programming ILC</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <style>
+    .dash-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.25rem 0; }
+    .dash-tab {
+      background: #FFFFFF; color: var(--color-navy); border: 1.5px solid var(--color-border);
+      padding: 0.6rem 1rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;
+    }
+    .dash-tab.active { background: var(--color-navy); color: #FFE4A3; border-color: var(--color-navy); }
+    .dash-panel { display: none; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+    .dash-panel.active { display: block; }
+    .dash-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 0.85rem; }
+    .dash-field label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--color-navy); margin-bottom: 0.3rem; }
+    .dash-field input { width: 100%; padding: 0.55rem 0.75rem; font-size: 0.95rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); }
+    .dash-toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
+    .dash-search { flex: 1; min-width: 220px; padding: 0.55rem 0.8rem; font-size: 0.95rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); }
+    .dash-btn { background: var(--color-blue); color: #FFFFFF; border: none; padding: 0.55rem 1rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .dash-btn:hover { background: var(--color-blue-dark); }
+    .dash-btn-gold { background: var(--color-gold); color: var(--color-navy); }
+    .dash-btn-danger { background: #B91C1C; color: #FFFFFF; }
+    .dash-btn-ok { background: #15803D; color: #FFFFFF; }
+    .dash-status { padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); margin: 0.75rem 0; font-size: 0.9rem; display: none; }
+    .dash-status.ok { display: block; background: #E8F6EC; color: #14532D; border: 1px solid #86EFAC; }
+    .dash-status.error { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
+    .dash-status.info { display: block; background: #FFF8E6; color: #7A5200; border: 1px solid #E1AB37; }
+    .pill-active { background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+    .pill-off { background: #FEE2E2; color: #991B1B; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="header-brand">
+        <span class="header-title">DJJ40352 – Computer Programming</span>
+        <span class="header-subtitle">Dashboard Staf &amp; Admin Kursus • Politeknik Merlimau Melaka</span>
+      </a>
+      <div class="header-right">
+        <img src="assets/img/pmm-logo.png" alt="Politeknik Merlimau Melaka Logo" class="header-logo">
+      </div>
+    </div>
+    <nav class="nav-bar" aria-label="Course navigation">
+      <div class="nav-container">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="topic1.html">Topic 1</a></li>
+          <li><a href="topic2.html">Topic 2</a></li>
+          <li><a href="topic3.html">Topic 3</a></li>
+          <li><a href="topic4.html">Topic 4</a></li>
+          <li><a href="topic5.html">Topic 5</a></li>
+          <li><a href="topic6.html">Topic 6</a></li>
+          <li><a href="glossary.html">Glossary</a></li>
+          <li><a href="interactive_slides.html">📡 Live Slides</a></li>
+          <li><a href="lecturer_dashboard.html" class="active" aria-current="page">📊 Dashboard Staf</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="topic-hero">
+      <span class="topic-kicker">Administrator &amp; Staff Console • JMHZ</span>
+      <h2>📊 Dashboard Pengurusan Kursus DJJ40352</h2>
+      <p>Urus Kod Akses Pensyarah (berserta tarikh &amp; masa luput), senarai pengguna berdaftar, reset kata laluan pelajar, rekod kuiz/latihan kertas, dan skrip backend <code>Code.gs</code>.</p>
+    </section>
+
+    <div class="dash-tabs" role="tablist">
+      <button type="button" class="dash-tab active" data-tab="codes" role="tab">🔑 Kod Akses &amp; Tempoh Luput</button>
+      <button type="button" class="dash-tab" data-tab="users" role="tab">👥 Pengguna Berdaftar &amp; Reset</button>
+      <button type="button" class="dash-tab" data-tab="records" role="tab">📈 Rekod Kuiz &amp; Latihan Kertas</button>
+      <button type="button" class="dash-tab" data-tab="setup" role="tab">⚙️ Salin Code.gs &amp; Panduan</button>
+    </div>
+
+    <!-- TAB 1: ACCESS CODES -->
+    <section id="panel-codes" class="dash-panel active">
+      <h3 style="color:var(--color-navy);margin-bottom:0.85rem;">🔑 Cipta / Kemas Kini Kod Akses Pelajar</h3>
+      <form id="formCreateCode" style="background:var(--color-light);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--color-border);margin-bottom:1rem;">
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label for="inpCode">Kod Akses (cth. DKM3A-W1)</label>
+            <input type="text" id="inpCode" placeholder="cth. DJJ40352-W1" style="text-transform:uppercase;font-weight:700;" required>
+          </div>
+          <div class="dash-field">
+            <label for="inpLabel">Label / Kelas</label>
+            <input type="text" id="inpLabel" placeholder="cth. Sesi 2026/2027 - DKM3A">
+          </div>
+          <div class="dash-field">
+            <label for="inpExpiry">Tarikh &amp; Masa Luput (Tempoh Luput)</label>
+            <input type="datetime-local" id="inpExpiry" required>
+          </div>
+        </div>
+        <button type="submit" class="dash-btn">💾 Simpan Kod Akses</button>
+        <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshCodes" style="margin-left:0.5rem;">🔄 Muat Semula</button>
+        <div id="codeStatus" class="dash-status" role="status"></div>
+      </form>
+      <div class="table-wrap">
+        <table class="notes-table">
+          <thead>
+            <tr><th>Kod Akses</th><th>Label / Kelas</th><th>Tarikh Luput</th><th>Status</th><th>Tindakan</th></tr>
+          </thead>
+          <tbody id="codesTbody"><tr><td colspan="5">Memuatkan senarai kod akses...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: REGISTERED USERS -->
+    <section id="panel-users" class="dash-panel">
+      <div class="dash-toolbar">
+        <input type="search" id="userSearch" class="dash-search" placeholder="Cari mengikut nama, no. pendaftaran, kelas atau emel...">
+        <button type="button" class="dash-btn" id="btnRefreshUsers">🔄 Muat Semula</button>
+        <button type="button" class="dash-btn dash-btn-gold" id="btnExportUsers">📥 Export CSV</button>
+      </div>
+      <div id="userStatus" class="dash-status" role="status"></div>
+      <div class="table-wrap">
+        <table class="notes-table">
+          <thead>
+            <tr><th>Nama</th><th>Emel</th><th>No. Pendaftaran</th><th>Kelas</th><th>Peranan</th><th>Status</th><th>Tindakan</th></tr>
+          </thead>
+          <tbody id="usersTbody"><tr><td colspan="7">Klik Muat Semula atau tunggu...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ & PAPER-WORK RECORDS -->
+    <section id="panel-records" class="dash-panel">
+      <div class="dash-toolbar">
+        <input type="search" id="recSearch" class="dash-search" placeholder="Cari mengikut nama, no. pendaftaran, topik atau aktiviti...">
+        <button type="button" class="dash-btn" id="btnRefreshRecords">🔄 Muat Semula</button>
+        <button type="button" class="dash-btn dash-btn-gold" id="btnExportRecords">📥 Export CSV</button>
+      </div>
+      <div id="recStatus" class="dash-status" role="status"></div>
+      <div class="table-wrap">
+        <table class="notes-table">
+          <thead>
+            <tr><th>Masa</th><th>Nama</th><th>No. Pendaftaran</th><th>Kelas</th><th>Aktiviti</th><th>Topik</th><th>Skor</th><th>Catatan</th></tr>
+          </thead>
+          <tbody id="recordsTbody"><tr><td colspan="8">Memuatkan rekod...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: CODE.GS SETUP & 1-CLICK COPY -->
+    <section id="panel-setup" class="dash-panel">
+      <h3 style="color:var(--color-navy);margin-bottom:0.5rem;">⚙️ Backend Google Apps Script (<code>auth_backend/Code.gs</code>)</h3>
+      <p style="margin-bottom:0.85rem;">Skrip ini 100% ASCII tulen (bermula terus dengan <code>var</code> pada baris 1) dan mencipta 4 tab automatik dalam Google Sheet anda: <code>Users</code>, <code>TAC_Codes</code>, <code>Access_Codes</code>, dan <code>Rekod_Kemajuan_Kuiz</code>.</p>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+        <button type="button" class="dash-btn dash-btn-gold" id="btnCopyCodeGs">📋 Salin Penuh Code.gs (1-Klik)</button>
+        <a href="auth_backend/Code.gs" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">📄 Buka Fail Code.gs</a>
+      </div>
+      <div id="copyGsStatus" class="dash-status" role="status"></div>
+      <ol style="margin-left:1.35rem;line-height:1.7;">
+        <li>Buka Google Sheet pangkalan data kursus anda &rarr; <strong>Extensions &rarr; Apps Script</strong>.</li>
+        <li>Tekan <code>Ctrl + A</code> &rarr; <code>Delete</code> &rarr; tampal kod dari butang <strong>Salin Penuh Code.gs</strong> &rarr; <strong>Save</strong>.</li>
+        <li>Klik <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</strong> (pastikan <strong>Execute as: Me</strong> dan <strong>Who has access: Anyone</strong>) &rarr; <strong>Deploy</strong>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div>Politeknik Merlimau Melaka • Jabatan Kejuruteraan Mekanikal</div>
+      <div class="footer-code">PMM/DJJ40352/JMHZ/V2027-E1</div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
+      if (!sess || !window.DJJAuth.hasStaffAccess(sess.user)) return;
+      const token = sess.token;
+
+      // Default expiry = 7 days from now at 23:59
+      const d = new Date(Date.now() + 7 * 86400000);
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('inpExpiry').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T23:59`;
+
+      function showSt(id, cls, msg) {
+        const el = document.getElementById(id);
+        el.className = 'dash-status ' + cls;
+        el.textContent = msg;
+      }
+
+      function exportCsv(filename, headers, rows) {
+        const escCsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const lines = [headers.map(escCsv).join(',')].concat(rows.map(r => r.map(escCsv).join(',')));
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }
+
+      // Tabs
+      document.querySelectorAll('.dash-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dash-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+          if (btn.dataset.tab === 'users') loadUsers();
+          if (btn.dataset.tab === 'records') loadRecords();
+          if (btn.dataset.tab === 'codes') loadCodes();
+        });
+      });
+
+      // 1. ACCESS CODES
+      async function loadCodes() {
+        const tbody = document.getElementById('codesTbody');
+        tbody.innerHTML = '<tr><td colspan="5">Memuatkan kod akses...</td></tr>';
+        const resp = await window.DJJAuth.apiCall({ action: 'admin_list_access_codes', token });
+        if (!resp.ok) {
+          tbody.innerHTML = `<tr><td colspan="5" style="color:#991B1B;">${resp.error || 'Gagal memuatkan kod akses.'}</td></tr>`;
+          return;
+        }
+        const codes = resp.codes || [];
+        if (!codes.length) {
+          tbody.innerHTML = '<tr><td colspan="5">Tiada kod akses lagi. Cipta kod pertama anda di atas.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = codes.map(c => {
+          const isOff = c.status !== 'active';
+          const badge = isOff ? '<span class="pill-off">DISABLED</span>' : (c.expired ? '<span class="pill-off">EXPIRED</span>' : '<span class="pill-active">ACTIVE</span>');
+          const nextSt = isOff ? 'active' : 'disabled';
+          const btnCls = isOff ? 'dash-btn dash-btn-ok' : 'dash-btn dash-btn-danger';
+          const btnTxt = isOff ? '✅ Enable' : '🚫 Disable';
+          const expStr = c.expires_at ? new Date(c.expires_at).toLocaleString() : '-';
+          return `<tr>
+            <td><strong><code>${c.code}</code></strong></td>
+            <td>${c.label || '-'}</td>
+            <td>${expStr}</td>
+            <td>${badge}</td>
+            <td><button type="button" class="${btnCls}" data-toggle="${c.code}" data-next="${nextSt}">${btnTxt}</button></td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('[data-toggle]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const code = btn.getAttribute('data-toggle');
+            const nextSt = btn.getAttribute('data-next');
+            showSt('codeStatus', 'info', `Mengemas kini ${code}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_toggle_access_code', token, code, status: nextSt });
+            if (!r.ok) { showSt('codeStatus', 'error', r.error || 'Gagal mengemas kini status kod.'); return; }
+            showSt('codeStatus', 'ok', r.message || 'Status kod dikemas kini.');
+            loadCodes();
+          });
+        });
+      }
+
+      document.getElementById('formCreateCode').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = document.getElementById('inpCode').value.trim().toUpperCase();
+        const label = document.getElementById('inpLabel').value.trim();
+        const expVal = document.getElementById('inpExpiry').value;
+        showSt('codeStatus', 'info', 'Menyimpan kod akses...');
+        const resp = await window.DJJAuth.apiCall({
+          action: 'admin_create_access_code',
+          token,
+          code,
+          label,
+          expires_at: new Date(expVal).toISOString()
+        });
+        if (!resp.ok) { showSt('codeStatus', 'error', resp.error || 'Gagal menyimpan kod akses.'); return; }
+        showSt('codeStatus', 'ok', resp.message || 'Kod akses disimpan!');
+        document.getElementById('inpCode').value = '';
+        loadCodes();
+      });
+      document.getElementById('btnRefreshCodes').addEventListener('click', loadCodes);
+
+      // 2. USERS
+      let cachedUsers = [];
+      function renderUsers() {
+        const q = (document.getElementById('userSearch').value || '').trim().toLowerCase();
+        const filtered = cachedUsers.filter(u =>
+          !q || `${u.name} ${u.email} ${u.matric} ${u.student_class} ${u.role}`.toLowerCase().includes(q)
+        );
+        const tbody = document.getElementById('usersTbody');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="7">Tiada pengguna sepadan.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map(u => `
+          <tr>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td><code>${u.matric}</code></td>
+            <td>${u.student_class}</td>
+            <td><strong>${u.role}</strong></td>
+            <td>${u.status}</td>
+            <td><button type="button" class="dash-btn" data-reset="${u.email}">🔑 Reset Pass</button></td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('[data-reset]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const target_email = btn.getAttribute('data-reset');
+            const autoTemp = 'PMM' + Math.floor(100000 + Math.random() * 900000);
+            const new_password = prompt(`Kata laluan sementara baharu untuk ${target_email} (min 6 aksara):`, autoTemp);
+            if (!new_password || new_password.length < 6) return;
+            const notify_email = confirm(`Hantar kata laluan sementara terus ke emel ${target_email}?`);
+            showSt('userStatus', 'info', `Menetapkan semula kata laluan ${target_email}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_reset_password', token, target_email, new_password, notify_email });
+            if (!r.ok) { showSt('userStatus', 'error', r.error || 'Gagal reset kata laluan.'); return; }
+            showSt('userStatus', 'ok', r.message || 'Kata laluan berjaya ditetapkan semula.');
+          });
+        });
+      }
+
+      async function loadUsers() {
+        document.getElementById('usersTbody').innerHTML = '<tr><td colspan="7">Memuatkan pengguna...</td></tr>';
+        const resp = await window.DJJAuth.apiCall({ action: 'admin_list_users', token });
+        if (!resp.ok) {
+          showSt('userStatus', 'error', resp.error || 'Gagal memuatkan senarai pengguna.');
+          return;
+        }
+        cachedUsers = resp.users || [];
+        renderUsers();
+      }
+      document.getElementById('userSearch').addEventListener('input', renderUsers);
+      document.getElementById('btnRefreshUsers').addEventListener('click', loadUsers);
+      document.getElementById('btnExportUsers').addEventListener('click', () => {
+        exportCsv('DJJ40352_Users.csv', ['Name','Email','Matric','Class','Role','Status'],
+          cachedUsers.map(u => [u.name, u.email, u.matric, u.student_class, u.role, u.status]));
+      });
+
+      // 3. RECORDS
+      let cachedRecords = [];
+      function renderRecords() {
+        const q = (document.getElementById('recSearch').value || '').trim().toLowerCase();
+        const filtered = cachedRecords.filter(r =>
+          !q || `${r.name} ${r.matric} ${r.student_class} ${r.topic} ${r.activity} ${r.score}`.toLowerCase().includes(q)
+        );
+        const tbody = document.getElementById('recordsTbody');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8">Tiada rekod kuiz atau latihan kertas lagi.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = filtered.map(r => `
+          <tr>
+            <td>${r.timestamp ? new Date(r.timestamp).toLocaleString() : '-'}</td>
+            <td>${r.name}</td>
+            <td><code>${r.matric}</code></td>
+            <td>${r.student_class}</td>
+            <td>${r.activity}</td>
+            <td>${r.topic}</td>
+            <td><strong>${r.score}</strong></td>
+            <td>${r.detail || ''}</td>
+          </tr>
+        `).join('');
+      }
+
+      async function loadRecords() {
+        document.getElementById('recordsTbody').innerHTML = '<tr><td colspan="8">Memuatkan rekod...</td></tr>';
+        const resp = await window.DJJAuth.apiCall({ action: 'admin_list_records', token });
+        if (!resp.ok) {
+          showSt('recStatus', 'error', resp.error || 'Gagal memuatkan rekod (pastikan anda sudah deploy Code.gs terkini).');
+          return;
+        }
+        cachedRecords = resp.records || [];
+        renderRecords();
+      }
+      document.getElementById('recSearch').addEventListener('input', renderRecords);
+      document.getElementById('btnRefreshRecords').addEventListener('click', loadRecords);
+      document.getElementById('btnExportRecords').addEventListener('click', () => {
+        exportCsv('DJJ40352_Quiz_Progress.csv', ['Timestamp','Name','Matric','Class','Activity','Topic','Score','Detail'],
+          cachedRecords.map(r => [r.timestamp, r.name, r.matric, r.student_class, r.activity, r.topic, r.score, r.detail]));
+      });
+
+      // 4. 1-CLICK COPY CODE.GS
+      document.getElementById('btnCopyCodeGs').addEventListener('click', async () => {
+        try {
+          const res = await fetch('auth_backend/Code.gs');
+          const txt = await res.text();
+          await navigator.clipboard.writeText(txt);
+          showSt('copyGsStatus', 'ok', '✅ Keseluruhan Code.gs telah disalin ke clipboard! Tampal terus dalam Apps Script Editor.');
+        } catch (err) {
+          showSt('copyGsStatus', 'error', 'Tidak dapat salin automatik: ' + err.message);
+        }
+      });
+
+      loadCodes();
+    });
+  </script>
+</body>
+</html>

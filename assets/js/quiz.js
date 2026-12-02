@@ -114,6 +114,10 @@ const DJMQuiz = (function () {
         submitBtn.style.display = 'none';
         retryBtn.style.display = 'inline-block';
         scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (typeof DJMTracker !== 'undefined' && DJMTracker.logRecord) {
+          DJMTracker.logRecord('Quiz', topicId, `${score}/${quizData.length}`, `Topic ${topicId} MCQ Quiz`);
+        }
       });
 
       retryBtn.addEventListener('click', () => {
