@@ -3,7 +3,7 @@
  * - Immediately hides page content before paint until authenticated
  * - Redirects unauthenticated visitors to login.html?next=<current_page_and_query>
  * - Enforces admin/staff role strictly on lecturer_dashboard.html
- * - Renders authenticated user status bar with role badge & Dashboard Staf link
+ * - Renders authenticated user status bar with role badge & Staff Dashboard link
  */
 (function () {
   const STORAGE_KEY = 'djj40352_auth_session_v1';
@@ -162,7 +162,7 @@
     const isAdmin = r.includes('admin');
     const isStaff = r.includes('staff');
     const badgeCls = isAdmin ? 'djj-role-admin' : (isStaff ? 'djj-role-staff' : 'djj-role-student');
-    const badgeTxt = isAdmin ? 'ADMIN' : (isStaff ? 'STAF' : 'PELAJAR');
+    const badgeTxt = isAdmin ? 'ADMIN' : (isStaff ? 'STAFF' : 'STUDENT');
     const displayName = (isAdmin || isStaff) && !String(u.name || '').includes('JMHZ')
       ? (cfg.ADMIN_NAME || u.name)
       : u.name;
@@ -176,7 +176,7 @@
         <span class="djj-role-pill ${badgeCls}">${badgeTxt}</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        ${(isAdmin || isStaff) ? '<a href="lecturer_dashboard.html" class="djj-bar-btn djj-bar-btn-gold">📊 Dashboard Staf</a>' : ''}
+        ${(isAdmin || isStaff) ? '<a href="lecturer_dashboard.html" class="djj-bar-btn djj-bar-btn-gold">📊 Staff Dashboard</a>' : ''}
         <button type="button" class="djj-bar-btn" id="djj-logout-btn">🚪 Logout</button>
       </div>
     `;

@@ -1,6 +1,6 @@
 /**
  * Interactive Visual HTML5 Canvas Labs for DJJ40352 – C Programming (Topics 1–6)
- * Includes real-time "Kenapa Tak Boleh?" engineering & safety fault diagnostics.
+ * Includes real-time "Why Doesn't This Work?" engineering & safety fault diagnostics.
  */
 (function () {
   function initLabT1(el) {
@@ -57,7 +57,7 @@
       if ((m === 'intdiv' || m === 'fltdiv' || m === 'mod') && b === 0) {
         out.innerHTML = `<code>${a} ${m === 'mod' ? '%' : '/'} 0</code> &rarr; <strong>UNDEFINED BEHAVIOUR</strong>`;
         fault.style.display = 'block';
-        fault.innerHTML = '<strong>💥 Kenapa Tak Boleh?</strong> Pembahagian atau modulo dengan <code>0</code> adalah <em>undefined behaviour</em> dalam C dan menyebabkan program <em>crash</em> semasa dijalankan (<em>runtime error</em>). Sentiasa semak <code>if (b != 0)</code> dahulu!';
+        fault.innerHTML = '<strong>💥 Why Doesn\'t This Work?</strong> Division or modulo by <code>0</code> is <em>undefined behaviour</em> in C and causes a runtime crash. Always check <code>if (b != 0)</code> before dividing!';
         return;
       }
 
@@ -69,7 +69,7 @@
           <div><strong>Result:</strong> <code>${res}</code> (Exact math value is ${exact})</div>`;
         if (a % b !== 0) {
           fault.style.display = 'block';
-          fault.innerHTML = `<strong>⚠️ Kenapa Tak Boleh dapat ${exact}?</strong> Kerana kedua-dua <code>${a}</code> dan <code>${b}</code> ialah integer (<code>int</code>). Untuk nilai perpuluhan, tukar sekurang-kurangnya satu operan kepada <code>double</code> (cth. <code>${a}.0 / ${b}</code>).`;
+          fault.innerHTML = `<strong>⚠️ Why Isn't the Result ${exact}?</strong> Both <code>${a}</code> and <code>${b}</code> are integers (<code>int</code>), so C truncates the decimal part. To keep decimals, make at least one operand a <code>double</code> (for example <code>${a}.0 / ${b}</code>).`;
         }
       } else if (m === 'fltdiv') {
         const res = (a / b).toFixed(4);
@@ -171,7 +171,7 @@
       if (spec === 'mismatch') {
         out.innerHTML = `<code>printf("%d", ${raw.toFixed(2)});</code> &rarr; <strong>GARBAGE / UNDEFINED OUTPUT</strong>`;
         fault.style.display = 'block';
-        fault.innerHTML = '<strong>💥 Kenapa Tak Boleh?</strong> Menggunakan <code>%d</code> untuk nilai <code>double</code> (8 bait) adalah <em>format mismatch</em> (undefined behaviour). Gunakan <code>%f</code> atau <code>%.2f</code> untuk <code>double</code>, dan hidupkan amaran <code>-Wall -Wextra</code>!';
+        fault.innerHTML = '<strong>💥 Why Doesn\'t This Work?</strong> Using <code>%d</code> for a <code>double</code> value (8 bytes) is a <em>format mismatch</em> (undefined behaviour). Use <code>%f</code> or <code>%.2f</code> for <code>double</code>, and enable compiler warnings with <code>-Wall -Wextra</code>!';
         return;
       }
 
@@ -245,7 +245,7 @@
       const faults = [];
       const trace = [];
       if (isNaN(step) || step <= 0) {
-        faults.push('<strong>⚠️ Infinite Loop Risk!</strong> Nilai <code>step &lt;= 0</code> menyebabkan syarat <code>i &lt;= end</code> tidak pernah menjadi palsu — gelung akan berpusing tanpa henti!');
+        faults.push('<strong>⚠️ Infinite Loop Risk!</strong> Setting <code>step &lt;= 0</code> prevents <code>i &lt;= end</code> from ever becoming false, causing an infinite loop!');
       } else {
         let i = start, guard = 0;
         if (kind === 'dowhile') {
@@ -283,7 +283,7 @@
 
       const oob = idx < 0 || idx >= arr.length;
       if (oob) {
-        faults.push(`<strong>💥 OUT-OF-BOUNDS MEMORY CORRUPTION — Kenapa Tak Boleh?</strong> Indeks <code>temp_c[${idx}]</code> berada di luar julat sah <code>0..4</code>! C tidak menyemak had tatasusunan secara automatik — sentiasa guna <code>if (index &gt;= 0 &amp;&amp; index &lt; count)</code> dan uji dengan <code>-fsanitize=address,undefined</code>.`);
+        faults.push(`<strong>💥 OUT-OF-BOUNDS MEMORY CORRUPTION — Why Doesn't This Work?</strong> Index <code>temp_c[${idx}]</code> is outside the valid range <code>0..4</code>! C does not check array bounds automatically — always guard with <code>if (index &gt;= 0 &amp;&amp; index &lt; count)</code> and test using <code>-fsanitize=address,undefined</code>.`);
       }
 
       out.innerHTML = `<div><strong>Loop Trace (${kind}):</strong> <code>${trace.length ? trace.join(' -> ') : '(0 iterations)'}</code> (${trace.length} passes)</div>
@@ -390,7 +390,7 @@
       if (m === 'null' && executed) {
         out.innerHTML = '<strong>Result:</strong> <code>*p = 99;</code> on <code>p == NULL</code> &rarr; <strong style="color:#DC2626;">CRASH (Segmentation Fault)</strong>';
         fault.style.display = 'block';
-        fault.innerHTML = '<strong>💥 Kenapa Tak Boleh?</strong> Anda cuba menyahrujuk (<em>dereference</em>) penuding <code>NULL</code> yang tidak menunjuk ke alamat memori sah. Sentiasa semak <code>if (p != NULL) *p = 99;</code>!';
+        fault.innerHTML = '<strong>💥 Why Doesn\'t This Work?</strong> You attempted to dereference a <code>NULL</code> pointer that does not point to valid memory. Always check <code>if (p != NULL) *p = 99;</code> before dereferencing!';
       } else if (m === 'value') {
         out.innerHTML = `<strong>After Call:</strong> Caller <code>x</code> is still <strong>${callerX}</strong> (only local copy <code>value</code> at <code>0x7FA0</code> changed to ${localVal}).`;
       } else {
@@ -504,7 +504,7 @@
 
       if (loadIn.value === 'motor') {
         fault.style.display = 'block';
-        fault.innerHTML = '<strong>⚠️ GPIO OVERCURRENT WARNING (&gt; 20 mA) — Kenapa Tak Boleh?</strong> Pin GPIO mikropengawal direka untuk isyarat logik sahaja (biasanya had maksimum ~12–20 mA). Menyambung motor DC (150 mA+) terus ke pin GPIO boleh <strong>merosakkan cip MCU secara kekal</strong>! Gunakan litar pemacu transistor/MOSFET + diod <em>flyback</em>.';
+        fault.innerHTML = '<strong>⚠️ GPIO OVERCURRENT WARNING (&gt; 20 mA) — Why Doesn\'t This Work?</strong> Microcontroller GPIO pins are designed for logic-level signals only (typically ~12–20 mA max). Connecting a DC motor (150 mA+) directly to a GPIO pin can <strong>permanently damage the MCU chip</strong>! Use a transistor/MOSFET driver circuit with a flyback diode.';
       } else {
         fault.style.display = 'none';
       }
@@ -551,7 +551,7 @@
 
       if (limOff >= limOn) {
         fault.style.display = 'block';
-        fault.innerHTML = '<strong>⚠️ Kenapa Tak Boleh?</strong> Had <code>OFF Limit</code> mesti lebih rendah daripada <code>ON Limit</code> (cth. ON 80°C, OFF 75°C) untuk mewujudkan zon mati (<em>deadband</em>). Jika <code>OFF &gt;= ON</code>, tiada histeresis dan geganti/kipas akan berkelip-kelip (<em>relay chatter</em>)!';
+        fault.innerHTML = '<strong>⚠️ Why Doesn\'t This Work?</strong> The <code>OFF Limit</code> must be lower than the <code>ON Limit</code> (for example ON 80°C, OFF 75°C) to create a deadband. If <code>OFF &gt;= ON</code>, hysteresis is lost and the fan/relay will rapidly chatter!';
       } else {
         fault.style.display = 'none';
         if (temp >= limOn) fanOn = 1;

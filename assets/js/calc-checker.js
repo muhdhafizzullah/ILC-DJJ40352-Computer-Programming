@@ -1,9 +1,9 @@
 /**
  * Paper-Work / Trace-Table Practice & Photo Upload Auto-Checker (Topics 1–6)
  * DJJ40352 – C Programming ILC
- * - Randomised question generator per topic (🎲 Jana Soalan Baharu)
- * - Handwritten paper photo capture/upload preview (📷 Langkah 1)
- * - Instant auto-grading + Side-by-Side Photo vs. Official Step-by-Step Working (✅ Langkah 2)
+ * - Randomised question generator per topic (🎲 Generate New Question)
+ * - Handwritten paper photo capture/upload preview (📷 Step 1)
+ * - Instant auto-grading + Side-by-Side Photo vs. Official Step-by-Step Working (✅ Step 2)
  * - Logs verified score to Google Sheets Rekod_Kemajuan_Kuiz via DJMTracker
  */
 (function () {
@@ -119,16 +119,16 @@
     el.innerHTML = `
       <div class="paper-card">
         <div class="paper-header">
-          <span class="paper-badge">✍️ Latihan Kertas &amp; Semakan Automatik • Topic ${topicNum}</span>
-          <h3>Trace Table / Pengiraan di Kertas &amp; Muat Naik Foto</h3>
+          <span class="paper-badge">✍️ Paper-Work Practice &amp; Auto-Checker • Topic ${topicNum}</span>
+          <h3>Trace Table / Calculation on Paper &amp; Photo Upload</h3>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="btn-outline" id="ck-new-${topicNum}">🎲 Jana Soalan Baharu</button>
+          <button type="button" class="btn-outline" id="ck-new-${topicNum}">🎲 Generate New Question</button>
         </div>
         <div class="paper-question-box" id="ck-q-${topicNum}"></div>
 
         <div class="paper-step">
-          <strong>📷 Langkah 1 (Kertas Kerja):</strong> Selesaikan pada kertas/buku latihan, kemudian tangkap atau muat naik gambar jalan kerja anda:
+          <strong>📷 Step 1 (Paper Working):</strong> Solve the problem on paper or in your exercise book, then capture or upload a photo of your working:
           <div style="margin-top:0.5rem;">
             <input type="file" id="ck-file-${topicNum}" accept="image/*" capture="environment">
           </div>
@@ -138,10 +138,10 @@
         </div>
 
         <div class="paper-step">
-          <strong>✅ Langkah 2 (Semakan Automatik):</strong> Masukkan jawapan akhir anda untuk semakan serta-merta &amp; perbandingan bersebelahan:
+          <strong>✅ Step 2 (Automated Check):</strong> Enter your final answer for instant grading and side-by-side comparison:
           <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.5rem;align-items:center;">
             <input type="text" id="ck-ans-${topicNum}" class="paper-input" style="min-width:180px;">
-            <button type="button" class="btn-predict-reveal" id="ck-check-${topicNum}">✅ Semak Jawapan</button>
+            <button type="button" class="btn-predict-reveal" id="ck-check-${topicNum}">✅ Check Answer</button>
           </div>
           <div id="ck-result-${topicNum}" style="margin-top:0.85rem;"></div>
         </div>
@@ -181,7 +181,7 @@
     el.querySelector(`#ck-check-${topicNum}`).addEventListener('click', () => {
       const raw = ansIn.value.trim();
       if (!raw) {
-        resBox.innerHTML = '<div class="quiz-feedback incorrect" style="display:block;">Sila masukkan jawapan akhir anda terlebih dahulu.</div>';
+        resBox.innerHTML = '<div class="quiz-feedback incorrect" style="display:block;">Please enter your final answer first.</div>';
         return;
       }
 
@@ -194,15 +194,15 @@
       }
 
       const photoHtml = uploadedDataUrl
-        ? `<div><strong>📷 Jalan Kerja Kertas Anda:</strong><br><img src="${uploadedDataUrl}" class="paper-photo-preview" alt="Student handwritten work" style="margin-top:0.4rem;"></div>`
-        : `<div style="padding:0.75rem;background:#FFF8E6;border:1px solid #E1AB37;border-radius:6px;font-size:0.88rem;">Tiada foto kertas kerja dimuat naik (pilihan: muat naik di Langkah 1 untuk perbandingan bersebelahan).</div>`;
+        ? `<div><strong>📷 Your Handwritten Working:</strong><br><img src="${uploadedDataUrl}" class="paper-photo-preview" alt="Student handwritten work" style="margin-top:0.4rem;"></div>`
+        : `<div style="padding:0.75rem;background:#FFF8E6;border:1px solid #E1AB37;border-radius:6px;font-size:0.88rem;">No handwritten photo uploaded (optional: upload in Step 1 for side-by-side comparison).</div>`;
 
-      const stepsHtml = `<div><strong>📘 Jalan Kerja Rasmi:</strong><ol style="margin:0.4rem 0 0 1.2rem;">${currentQ.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`;
+      const stepsHtml = `<div><strong>📘 Official Step-by-Step Working:</strong><ol style="margin:0.4rem 0 0 1.2rem;">${currentQ.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`;
 
       resBox.innerHTML = `
         <div class="quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}" style="display:block;">
-          <strong>${isCorrect ? '✅ Tepat! Jawapan anda betul.' : '❌ Belum tepat.'}</strong>
-          Jawapan rasmi: <code>${currentQ.expected}</code>
+          <strong>${isCorrect ? '✅ Correct! Well done.' : '❌ Not quite right.'}</strong>
+          Official answer: <code>${currentQ.expected}</code>
         </div>
         <div class="paper-side-by-side">
           ${photoHtml}

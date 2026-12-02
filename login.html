@@ -143,100 +143,100 @@
 
     <!-- Prominent Role Dropdown -->
     <div class="role-selector-box">
-      <label for="roleDropdown">Pilih Peranan Pengguna (Select User Role):</label>
+      <label for="roleDropdown">Select User Role:</label>
       <select id="roleDropdown" class="role-select">
-        <option value="student">👤 Pelajar (Student)</option>
-        <option value="staff">🛡️ Staf / Pensyarah (Staff)</option>
-        <option value="admin">👑 Admin Kursus (Admin)</option>
+        <option value="student">👤 Student</option>
+        <option value="staff">🛡️ Staff / Lecturer</option>
+        <option value="admin">👑 Course Administrator (Admin)</option>
       </select>
     </div>
 
     <!-- Student Sub-Tabs (Hidden for Staff / Admin) -->
     <div class="sub-tabs" id="studentSubTabs">
-      <button type="button" class="sub-tab active" id="tabLogin">🔓 Log Masuk</button>
-      <button type="button" class="sub-tab" id="tabRegister">📧 Daftar Baharu (TAC)</button>
+      <button type="button" class="sub-tab active" id="tabLogin">🔓 Login</button>
+      <button type="button" class="sub-tab" id="tabRegister">📧 Register (TAC)</button>
       <button type="button" class="sub-tab" id="tabReset">🔑 Reset Password</button>
     </div>
 
     <div class="login-body">
-      <!-- PANEL 1: LOGIN (Shared by Student, Staff, Admin) -->
+      <!-- PANEL 1: LOGIN -->
       <form id="panelLogin">
         <div class="field">
-          <label for="loginId" id="loginIdLabel">Emel Berdaftar atau No. Pendaftaran Pelajar</label>
-          <input type="text" id="loginId" placeholder="cth. student@gmail.com atau 14DKM24F1001" autocomplete="username" required>
+          <label for="loginId" id="loginIdLabel">Registered Email or Student Registration No.</label>
+          <input type="text" id="loginId" placeholder="e.g. student@gmail.com or 14DKM24F1001" autocomplete="username" required>
         </div>
         <div class="field">
-          <label for="loginPass">Kata Laluan (Password)</label>
-          <input type="password" id="loginPass" placeholder="Masukkan kata laluan" autocomplete="current-password" required>
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="Enter your password" autocomplete="current-password" required>
         </div>
-        <button type="submit" class="btn-full btn-primary" id="btnLoginSubmit">🔓 Log Masuk ke Kursus</button>
+        <button type="submit" class="btn-full btn-primary" id="btnLoginSubmit">🔓 Login to Course</button>
         <div id="loginMsg" class="status-msg" role="status"></div>
       </form>
 
       <!-- PANEL 2: STUDENT 3-LAYER TAC REGISTRATION -->
       <form id="panelRegister" style="display:none;">
         <div class="field">
-          <label for="regName">Nama Penuh (Full Name)</label>
-          <input type="text" id="regName" placeholder="cth. Ahmad bin Ali" required>
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Ahmad bin Ali" required>
         </div>
         <div class="row-2">
           <div class="field">
-            <label for="regMatric">No. Pendaftaran Pelajar</label>
-            <input type="text" id="regMatric" placeholder="cth. 14DKM24F1001" style="text-transform:uppercase;" required>
+            <label for="regMatric">Student Registration No. (Matric)</label>
+            <input type="text" id="regMatric" placeholder="e.g. 14DKM24F1001" style="text-transform:uppercase;" required>
           </div>
           <div class="field">
-            <label for="regClass">Kelas (Class)</label>
-            <input type="text" id="regClass" placeholder="cth. DKM3A" style="text-transform:uppercase;" required>
+            <label for="regClass">Class</label>
+            <input type="text" id="regClass" placeholder="e.g. DKM3A" style="text-transform:uppercase;" required>
           </div>
         </div>
         <div class="field">
-          <label for="regCode">🔑 Kod Akses Pensyarah (Lecturer Access Code)</label>
-          <input type="text" id="regCode" placeholder="Masukkan kod akses aktif dari pensyarah" style="text-transform:uppercase;font-weight:700;" required>
+          <label for="regCode">🔑 Lecturer Access Code</label>
+          <input type="text" id="regCode" placeholder="Enter active access code from your lecturer" style="text-transform:uppercase;font-weight:700;" required>
         </div>
         <div class="field">
-          <label for="regEmail">Alamat Emel Aktif (Kod TAC 6-digit akan dihantar ke sini)</label>
-          <input type="email" id="regEmail" placeholder="Masukkan alamat emel anda" required>
+          <label for="regEmail">Active Email Address (6-digit TAC will be sent here)</label>
+          <input type="email" id="regEmail" placeholder="Enter your email address" required>
         </div>
         <div class="field">
-          <label for="regPass">Cipta Kata Laluan (min 6 aksara)</label>
-          <input type="password" id="regPass" minlength="6" placeholder="Cipta kata laluan baharu" required>
+          <label for="regPass">Create Password (min 6 characters)</label>
+          <input type="password" id="regPass" minlength="6" placeholder="Create a new password" required>
         </div>
-        <button type="button" class="btn-full btn-gold" id="btnSendTac">📧 Langkah 1: Hantar Kod TAC 6-Digit ke Emel</button>
+        <button type="button" class="btn-full btn-gold" id="btnSendTac">📧 Step 1: Send 6-Digit TAC to Email</button>
 
         <div id="regStep2" style="display:none;margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed #C9DCEB;">
           <div class="field">
-            <label for="regTac">Masukkan Kod TAC 6-Digit dari Emel</label>
-            <input type="text" id="regTac" maxlength="6" inputmode="numeric" placeholder="cth. 482910" style="letter-spacing:4px;font-weight:700;text-align:center;">
+            <label for="regTac">Enter 6-Digit TAC from Email</label>
+            <input type="text" id="regTac" maxlength="6" inputmode="numeric" placeholder="e.g. 482910" style="letter-spacing:4px;font-weight:700;text-align:center;">
           </div>
-          <button type="submit" class="btn-full btn-primary">✅ Langkah 2: Sahkan TAC &amp; Daftar Akaun</button>
+          <button type="submit" class="btn-full btn-primary">✅ Step 2: Verify TAC &amp; Complete Registration</button>
         </div>
         <div id="regMsg" class="status-msg" role="status"></div>
       </form>
 
-      <!-- PANEL 3: SELF-SERVICE RESET PASSWORD (EMAIL TAC) -->
+      <!-- PANEL 3: SELF-SERVICE RESET PASSWORD -->
       <form id="panelReset" style="display:none;">
-        <p style="font-size:0.86rem;color:#46586C;margin-bottom:0.75rem;">Masukkan emel berdaftar anda untuk menerima kod TAC 6-digit bagi menetapkan semula kata laluan.</p>
+        <p style="font-size:0.86rem;color:#46586C;margin-bottom:0.75rem;">Enter your registered email to receive a 6-digit Reset TAC.</p>
         <div class="field">
-          <label for="resetEmail">Emel Berdaftar</label>
-          <input type="email" id="resetEmail" placeholder="Masukkan emel berdaftar anda" required>
+          <label for="resetEmail">Registered Email</label>
+          <input type="email" id="resetEmail" placeholder="Enter your registered email" required>
         </div>
-        <button type="button" class="btn-full btn-gold" id="btnSendResetTac">📧 Langkah 1: Hantar TAC Reset ke Emel</button>
+        <button type="button" class="btn-full btn-gold" id="btnSendResetTac">📧 Step 1: Send Reset TAC to Email</button>
         <div id="resetStep2" style="display:none;margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed #C9DCEB;">
           <div class="field">
-            <label for="resetTac">Kod TAC Reset 6-Digit</label>
-            <input type="text" id="resetTac" maxlength="6" inputmode="numeric" placeholder="cth. 482910" style="letter-spacing:4px;font-weight:700;text-align:center;">
+            <label for="resetTac">6-Digit Reset TAC</label>
+            <input type="text" id="resetTac" maxlength="6" inputmode="numeric" placeholder="e.g. 482910" style="letter-spacing:4px;font-weight:700;text-align:center;">
           </div>
           <div class="field">
-            <label for="resetNewPass">Kata Laluan Baharu (min 6 aksara)</label>
-            <input type="password" id="resetNewPass" minlength="6" placeholder="Masukkan kata laluan baharu">
+            <label for="resetNewPass">New Password (min 6 characters)</label>
+            <input type="password" id="resetNewPass" minlength="6" placeholder="Enter new password">
           </div>
-          <button type="submit" class="btn-full btn-primary">✅ Langkah 2: Simpan Kata Laluan Baharu</button>
+          <button type="submit" class="btn-full btn-primary">✅ Step 2: Save New Password</button>
         </div>
         <div id="resetMsg" class="status-msg" role="status"></div>
       </form>
 
       <div class="login-foot">
-        PMM/DJJ40352/JMHZ/V2027-E1 • Akses terhad kepada pelajar, staf &amp; pentadbir berdaftar sahaja.
+        PMM/DJJ40352/JMHZ/V2027-E1 • Restricted access for registered students, staff, and administrators only.
       </div>
     </div>
   </main>
@@ -245,12 +245,10 @@
     (function () {
       const params = new URLSearchParams(window.location.search);
       const rawNext = params.get('next') || 'index.html';
-      // Safe relative redirect target only
       const safeNext = (/^[a-zA-Z0-9_.-]+\.html([?#].*)?$/.test(rawNext) && !rawNext.startsWith('login.html'))
         ? rawNext
         : 'index.html';
 
-      // If already logged in, jump immediately to requested page
       if (window.DJJAuth && window.DJJAuth.loadSession()) {
         window.location.replace(safeNext);
         return;
@@ -296,13 +294,13 @@
         const r = roleDropdown.value;
         if (r === 'student') {
           studentSubTabs.style.display = 'flex';
-          loginIdLabel.textContent = 'Emel Berdaftar atau No. Pendaftaran Pelajar';
-          loginIdInput.placeholder = 'cth. student@gmail.com atau 14DKM24F1001';
+          loginIdLabel.textContent = 'Registered Email or Student Registration No.';
+          loginIdInput.placeholder = 'e.g. student@gmail.com or 14DKM24F1001';
         } else {
           studentSubTabs.style.display = 'none';
           showPanel('login');
-          loginIdLabel.textContent = 'Kod Pensyarah (JMHZ) atau Emel Rasmi PMM';
-          loginIdInput.placeholder = 'JMHZ atau muhdhafizzullah@pmm.edu.my';
+          loginIdLabel.textContent = 'Lecturer Code (JMHZ) or Official PMM Email';
+          loginIdInput.placeholder = 'JMHZ or muhdhafizzullah@pmm.edu.my';
         }
         loginMsg.className = 'status-msg';
       }
@@ -313,13 +311,12 @@
       tabReset.addEventListener('click', () => showPanel('reset'));
       syncRoleUI();
 
-      // Login Submit
       panelLogin.addEventListener('submit', async (e) => {
         e.preventDefault();
         const identifier = loginIdInput.value.trim();
         const password = document.getElementById('loginPass').value;
         const requested_role = roleDropdown.value;
-        showMsg(loginMsg, 'info', 'Mengesahkan kelayakan...');
+        showMsg(loginMsg, 'info', 'Verifying credentials...');
         const resp = await window.DJJAuth.apiCall({
           action: 'login',
           email: identifier,
@@ -328,33 +325,31 @@
           requested_role: requested_role
         });
         if (!resp.ok) {
-          showMsg(loginMsg, 'error', resp.error || 'Log masuk gagal.');
+          showMsg(loginMsg, 'error', resp.error || 'Login failed.');
           return;
         }
         window.DJJAuth.saveSession(resp.user, resp.token);
         window.location.replace(safeNext);
       });
 
-      // Register Step 1: Send 6-Digit TAC (requires Matric + active Access Code)
       document.getElementById('btnSendTac').addEventListener('click', async () => {
         const matric = document.getElementById('regMatric').value.trim().toUpperCase();
         const access_code = document.getElementById('regCode').value.trim().toUpperCase();
         const email = document.getElementById('regEmail').value.trim();
         if (!matric || !access_code || !email) {
-          showMsg(regMsg, 'error', 'Sila masukkan No. Pendaftaran Pelajar, Kod Akses Pensyarah, dan Emel dahulu.');
+          showMsg(regMsg, 'error', 'Please enter your Student Registration No., Lecturer Access Code, and Email first.');
           return;
         }
-        showMsg(regMsg, 'info', 'Menyemak Kod Akses & menghantar TAC 6-digit ke ' + email + '...');
+        showMsg(regMsg, 'info', 'Validating Access Code and sending 6-digit TAC to ' + email + '...');
         const resp = await window.DJJAuth.apiCall({ action: 'request_tac', email, matric, access_code });
         if (!resp.ok) {
-          showMsg(regMsg, 'error', resp.error || 'Gagal menghantar TAC.');
+          showMsg(regMsg, 'error', resp.error || 'Failed to send TAC.');
           return;
         }
         document.getElementById('regStep2').style.display = 'block';
-        showMsg(regMsg, 'ok', resp.message || 'Kod TAC 6-digit telah dihantar ke emel anda.');
+        showMsg(regMsg, 'ok', resp.message || '6-digit TAC sent to your email.');
       });
 
-      // Register Step 2: Verify TAC & Create Account
       panelRegister.addEventListener('submit', async (e) => {
         e.preventDefault();
         const payload = {
@@ -367,39 +362,37 @@
           password: document.getElementById('regPass').value,
           tac: document.getElementById('regTac').value.trim()
         };
-        showMsg(regMsg, 'info', 'Mengesahkan TAC & mendaftar akaun...');
+        showMsg(regMsg, 'info', 'Verifying TAC and creating account...');
         const resp = await window.DJJAuth.apiCall(payload);
         if (!resp.ok) {
-          showMsg(regMsg, 'error', resp.error || 'Pengesahan TAC gagal.');
+          showMsg(regMsg, 'error', resp.error || 'TAC verification failed.');
           return;
         }
         window.DJJAuth.saveSession(resp.user, resp.token);
         window.location.replace(safeNext);
       });
 
-      // Reset Step 1: Request Reset TAC
       document.getElementById('btnSendResetTac').addEventListener('click', async () => {
         const email = document.getElementById('resetEmail').value.trim();
-        if (!email) { showMsg(resetMsg, 'error', 'Sila masukkan emel berdaftar anda.'); return; }
-        showMsg(resetMsg, 'info', 'Menghantar TAC Reset ke ' + email + '...');
+        if (!email) { showMsg(resetMsg, 'error', 'Please enter your registered email.'); return; }
+        showMsg(resetMsg, 'info', 'Sending Reset TAC to ' + email + '...');
         const resp = await window.DJJAuth.apiCall({ action: 'request_reset_tac', email });
-        if (!resp.ok) { showMsg(resetMsg, 'error', resp.error || 'Gagal menghantar TAC Reset.'); return; }
+        if (!resp.ok) { showMsg(resetMsg, 'error', resp.error || 'Failed to send Reset TAC.'); return; }
         document.getElementById('resetStep2').style.display = 'block';
-        showMsg(resetMsg, 'ok', resp.message || 'TAC Reset dihantar! Semak Inbox/Spam.');
+        showMsg(resetMsg, 'ok', resp.message || 'Reset TAC sent! Please check your Inbox or Spam folder.');
       });
 
-      // Reset Step 2: Verify Reset TAC & Update Password
       panelReset.addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('resetEmail').value.trim();
         const tac = document.getElementById('resetTac').value.trim();
         const new_password = document.getElementById('resetNewPass').value;
-        showMsg(resetMsg, 'info', 'Mengemas kini kata laluan...');
+        showMsg(resetMsg, 'info', 'Updating password...');
         const resp = await window.DJJAuth.apiCall({ action: 'verify_reset_password', email, tac, new_password });
-        if (!resp.ok) { showMsg(resetMsg, 'error', resp.error || 'Reset kata laluan gagal.'); return; }
+        if (!resp.ok) { showMsg(resetMsg, 'error', resp.error || 'Password reset failed.'); return; }
         showPanel('login');
         loginIdInput.value = email;
-        showMsg(loginMsg, 'ok', resp.message || 'Kata laluan berjaya ditukar! Sila log masuk.');
+        showMsg(loginMsg, 'ok', resp.message || 'Password updated! Please log in with your new password.');
       });
     })();
   </script>
