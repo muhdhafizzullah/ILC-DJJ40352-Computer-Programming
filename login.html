@@ -267,10 +267,35 @@
       const loginMsg = document.getElementById('loginMsg');
       const regMsg = document.getElementById('regMsg');
       const resetMsg = document.getElementById('resetMsg');
+      const btnSendTac = document.getElementById('btnSendTac');
+      const btnSendResetTac = document.getElementById('btnSendResetTac');
 
       function showMsg(el, cls, txt) {
         el.className = 'status-msg ' + cls;
         el.textContent = txt;
+      }
+
+      function startCooldown(btn, defaultLabel, seconds) {
+        let left = seconds;
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        btn.textContent = `⏳ Wait ${left}s before resending TAC...`;
+        const iv = setInterval(() => {
+          left--;
+          if (left <= 0) {
+            clearInterval(iv);
+            btn.disabled = false;
+            btn.style.opacity = '1';
+            btn.textContent = defaultLabel;
+          } else {
+            btn.textContent = `⏳ Wait ${left}s before resending TAC...`;
+          }
+        }, 1000);
+      }
+
+      // Show confirmation when opened via lecturer invite link (?api=...)
+      if (params.get('api')) {
+        showMsg(loginMsg, 'ok', '✅ Course API link synced automatically. You may now log in or register.');
       }
 
       function showPanel(name) {
@@ -332,7 +357,7 @@
         window.location.replace(safeNext);
       });
 
-      document.getElementById('btnSendTac').addEventListener('click', async () => {
+      btnSendTac.addEventListener('click', async () => {
         const matric = document.getElementById('regMatric').value.trim().toUpperCase();
         const access_code = document.getElementById('regCode').value.trim().toUpperCase();
         const email = document.getElementById('regEmail').value.trim();
@@ -340,7 +365,15 @@
           showMsg(regMsg, 'error', 'Please enter your Student Registration No., Lecturer Access Code, and Email first.');
           return;
         }
-        showMsg(regMsg, 'info', 'Validating Access Code and sending 6-digit TAC to ' + email + '...');
+        // Layer 1: Live Access Code verification via GET ?action=verify_code BEFORE sending TAC
+        showMsg(regMsg, 'info', 'Layer 1: Verifying Lecturer Access Code...');
+        const codeCheck = await window.DJJAuth.apiGet({ action: 'verify_code', code: access_code });
+        if (codeCheck && codeCheck.ok === false && codeCheck.error) {
+          showMsg(regMsg, 'error', codeCheck.error);
+          return;
+        }
+        // Layer 2: Send 6-digit Email TAC
+        showMsg(regMsg, 'info', 'Layer 2: Sending 6-digit TAC to ' + email + '...');
         const resp = await window.DJJAuth.apiCall({ action: 'request_tac', email, matric, access_code });
         if (!resp.ok) {
           showMsg(regMsg, 'error', resp.error || 'Failed to send TAC.');
@@ -348,6 +381,7 @@
         }
         document.getElementById('regStep2').style.display = 'block';
         showMsg(regMsg, 'ok', resp.message || '6-digit TAC sent to your email.');
+        startCooldown(btnSendTac, '📧 Step 1: Send 6-Digit TAC to Email', 60);
       });
 
       panelRegister.addEventListener('submit', async (e) => {
@@ -362,7 +396,7 @@
           password: document.getElementById('regPass').value,
           tac: document.getElementById('regTac').value.trim()
         };
-        showMsg(regMsg, 'info', 'Verifying TAC and creating account...');
+        showMsg(regMsg, 'info', 'Layer 3: Verifying TAC and creating account...');
         const resp = await window.DJJAuth.apiCall(payload);
         if (!resp.ok) {
           showMsg(regMsg, 'error', resp.error || 'TAC verification failed.');
@@ -372,7 +406,7 @@
         window.location.replace(safeNext);
       });
 
-      document.getElementById('btnSendResetTac').addEventListener('click', async () => {
+      btnSendResetTac.addEventListener('click', async () => {
         const email = document.getElementById('resetEmail').value.trim();
         if (!email) { showMsg(resetMsg, 'error', 'Please enter your registered email.'); return; }
         showMsg(resetMsg, 'info', 'Sending Reset TAC to ' + email + '...');
@@ -380,6 +414,7 @@
         if (!resp.ok) { showMsg(resetMsg, 'error', resp.error || 'Failed to send Reset TAC.'); return; }
         document.getElementById('resetStep2').style.display = 'block';
         showMsg(resetMsg, 'ok', resp.message || 'Reset TAC sent! Please check your Inbox or Spam folder.');
+        startCooldown(btnSendResetTac, '📧 Step 1: Send Reset TAC to Email', 60);
       });
 
       panelReset.addEventListener('submit', async (e) => {

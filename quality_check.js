@@ -18,7 +18,9 @@ const htmlPages = [
   'glossary.html', 'interactive_slides.html'
 ];
 
-// 1. HTML pages & auth gate
+// 1. HTML pages, auth gate, PMM branding & zero raw LaTeX
+check(fs.existsSync(path.join(root, 'assets/img/pmm-logo.png')) || fs.existsSync(path.join(root, 'pmm-logo.png')), 'pmm-logo.png asset exists');
+
 for (const p of htmlPages) {
   const full = path.join(root, p);
   check(fs.existsSync(full), `${p} exists`);
@@ -26,9 +28,12 @@ for (const p of htmlPages) {
   const txt = fs.readFileSync(full, 'utf8');
   check(txt.includes('assets/js/auth-config.js') && txt.includes('assets/js/auth.js'), `${p} loads unified auth gate`);
   check(!/\\\(|\\\)|\$\$/.test(txt), `${p} has zero raw LaTeX delimiters`);
+  if (p !== 'interactive_slides.html') {
+    check(txt.includes('pmm-logo.png'), `${p} includes PMM logo`);
+  }
 }
 
-// 2. Topic 1-6 labs, paper-work checker, code blocks, fallback files
+// 2. Topic 1-6 labs, paper-work checker, fallback files
 for (let t = 1; t <= 6; t++) {
   const txt = fs.readFileSync(path.join(root, `topic${t}.html`), 'utf8');
   check(txt.includes(`data-djj-lab="t${t}"`), `topic${t}.html includes Interactive Visual Lab`);
@@ -55,32 +60,48 @@ for (const jf of jsFiles) {
   }
 }
 
-// 4. Pure-ASCII Code.gs starting with var on line 1
-const codeGsPath = path.join(root, 'auth_backend/Code.gs');
-check(fs.existsSync(codeGsPath), 'auth_backend/Code.gs exists');
-if (fs.existsSync(codeGsPath)) {
+// 4. Pure-ASCII Code.gs (both google-sheets/Code.gs and auth_backend/Code.gs)
+for (const gsRel of ['google-sheets/Code.gs', 'auth_backend/Code.gs']) {
+  const codeGsPath = path.join(root, gsRel);
+  check(fs.existsSync(codeGsPath), `${gsRel} exists`);
+  if (!fs.existsSync(codeGsPath)) continue;
   const gs = fs.readFileSync(codeGsPath, 'utf8');
-  check(/^var\s/.test(gs), 'Code.gs starts directly with var on line 1 (no leading /** comment)');
+  check(/^var\s/.test(gs), `${gsRel} starts directly with var on line 1 (no leading /** comment)`);
   const nonAscii = [...gs].filter(c => c.charCodeAt(0) > 127);
-  check(nonAscii.length === 0, 'Code.gs is 100% pure ASCII');
+  check(nonAscii.length === 0, `${gsRel} is 100% pure ASCII`);
   try {
-    new vm.Script(gs, { filename: 'Code.gs' });
-    check(true, 'Code.gs valid JS syntax');
+    new vm.Script(gs, { filename: gsRel });
+    check(true, `${gsRel} valid JS syntax`);
   } catch (e) {
-    check(false, 'Code.gs syntax error: ' + e.message);
+    check(false, `${gsRel} syntax error: ` + e.message);
   }
-  check(gs.includes('Rekod_Kemajuan_Kuiz'), 'Code.gs creates Rekod_Kemajuan_Kuiz tab');
+  for (const tab of ['Users', 'TAC_Codes', 'Access_Codes', 'Rekod_Kemajuan_Kuiz']) {
+    check(gs.includes(`'${tab}'`), `${gsRel} auto-creates ${tab} tab`);
+  }
+  check(gs.includes("act === 'verify_code'") && gs.includes("act === 'list'"), `${gsRel} supports GET verify_code and list`);
 }
 
-// 5. Security: ZERO plaintext default passwords in GitHub Pages & Code.gs files
-const scanFiles = [...htmlPages, ...jsFiles, 'auth_backend/Code.gs'];
-const forbidden = ['Pmm2022' + '@hafiz'];
+// 5. Lecturer Dashboard strict separation: Students table vs Admin/Staff table + 4 KPI cards
+const dashTxt = fs.readFileSync(path.join(root, 'lecturer_dashboard.html'), 'utf8');
+check(dashTxt.includes('id="studentsTbody"') && dashTxt.includes('id="staffTbody"'), 'lecturer_dashboard.html separates Student table and Admin/Staff table');
+check(dashTxt.includes('isStudentRole') && dashTxt.includes('isStaffOrAdminRole'), 'lecturer_dashboard.html strictly filters student vs admin/staff roles');
+check(dashTxt.includes('id="kpiStudents"') && dashTxt.includes('id="kpiRecords"') && dashTxt.includes('id="kpiClasses"') && dashTxt.includes('id="kpiCodes"'), 'lecturer_dashboard.html includes all 4 KPI cards');
+check(dashTxt.includes('btnCopyInvite') && dashTxt.includes('codeGsPre'), 'lecturer_dashboard.html includes Invite Link and Code.gs copy panel');
+
+// 6. Live Slides MQTT course isolation & zero-blur at 100%
+const slidesTxt = fs.readFileSync(path.join(root, 'interactive_slides.html'), 'utf8');
+check(slidesTxt.includes('pmm/djj40352/'), 'interactive_slides.html uses isolated pmm/djj40352/ MQTT topic');
+check(slidesTxt.includes("transform = 'none'"), 'interactive_slides.html enforces zero-blur transform: none at 100%');
+
+// 7. Security: ZERO plaintext default passwords & ZERO dummy data
+const scanFiles = [...htmlPages, ...jsFiles, 'google-sheets/Code.gs', 'auth_backend/Code.gs'];
+const forbidden = ['Pmm2022' + '@hafiz', 'dummy@student', 'test_student@'];
 for (const sf of scanFiles) {
   const full = path.join(root, sf);
   if (!fs.existsSync(full)) continue;
   const txt = fs.readFileSync(full, 'utf8');
   for (const secret of forbidden) {
-    check(!txt.includes(secret), `${sf} contains ZERO plaintext passwords`);
+    check(!txt.includes(secret), `${sf} clean of forbidden secret/dummy token`);
   }
 }
 

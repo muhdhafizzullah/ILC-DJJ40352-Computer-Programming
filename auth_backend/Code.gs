@@ -1,10 +1,11 @@
 var ADMIN_EMAIL = 'muhdhafizzullah@pmm.edu.my';
 var ADMIN_CODE = 'JMHZ';
 var ADMIN_NAME = 'Muhammad Hafizzullah bin Zakaria (JMHZ)';
+var ADMIN_DEPT = 'JKM PMM';
 var ADMIN_SALT = 'djj40352pmm1';
 var ADMIN_SALTED_HASH = 'a1a6f117fe4fe93d961dc44706d77a08841f027e5e3437d104a9abcf20aac0e4';
 var TAC_EXPIRY_MIN = 10;
-var COURSE_TITLE = 'DJJ40352 - C Programming ILC (PMM)';
+var COURSE_TITLE = 'DJJ40352 - Computer Programming ILC (PMM)';
 
 function getSheets_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -29,8 +30,8 @@ function getSheets_() {
   var r = ss.getSheetByName('Rekod_Kemajuan_Kuiz');
   if (!r) {
     r = ss.insertSheet('Rekod_Kemajuan_Kuiz');
-    r.appendRow(['timestamp','email','name','matric','student_class','activity','topic','score','detail']);
-    r.getRange(1, 1, 1, 9).setFontWeight('bold');
+    r.appendRow(['timestamp','matric','name','student_class','topic','progress','score']);
+    r.getRange(1, 1, 1, 7).setFontWeight('bold');
   }
   ensureAdmin_(u);
   return { u: u, t: t, c: c, r: r };
@@ -41,7 +42,7 @@ function ensureAdmin_(u) {
   for (var i = 1; i < rows.length; i++) {
     if (String(rows[i][0]).trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()) return;
   }
-  u.appendRow([ADMIN_EMAIL.toLowerCase(), ADMIN_SALTED_HASH, ADMIN_SALT, 'admin,staff', ADMIN_NAME, ADMIN_CODE, 'JKM', 'TRUE', 'active', new Date().toISOString(), '', 'ADMIN']);
+  u.appendRow([ADMIN_EMAIL.toLowerCase(), ADMIN_SALTED_HASH, ADMIN_SALT, 'admin,staff', ADMIN_NAME, ADMIN_CODE, ADMIN_DEPT, 'TRUE', 'active', new Date().toISOString(), '', 'ADMIN']);
 }
 
 function hashPw_(pw, salt) {
@@ -91,14 +92,14 @@ function findUser_(u, identifier) {
 
 function checkCode_(c, rawCode) {
   var target = String(rawCode || '').trim().toUpperCase();
-  if (!target) return { ok: false, error: 'Lecturer Access Code (Kod Akses) is required.' };
+  if (!target) return { ok: false, error: 'Lecturer Access Code is required.' };
   var rows = c.getDataRange().getValues();
   for (var i = 1; i < rows.length; i++) {
     if (String(rows[i][0]).trim().toUpperCase() === target) {
-      if (String(rows[i][3]).trim().toLowerCase() !== 'active') return { ok: false, error: 'Access Code disabled by lecturer.' };
+      if (String(rows[i][3]).trim().toLowerCase() !== 'active') return { ok: false, error: 'Access Code has been disabled by your lecturer.' };
       var exp = Date.parse(String(rows[i][2]).trim());
       if (isNaN(exp) || Date.now() > exp) return { ok: false, error: 'Access Code has expired. Request a new code from your lecturer.' };
-      return { ok: true, code: target };
+      return { ok: true, code: target, label: String(rows[i][1] || '') };
     }
   }
   return { ok: false, error: 'Invalid Lecturer Access Code.' };
@@ -115,32 +116,138 @@ function checkTac_(t, email, tac, purpose) {
   return { ok: false, error: 'Invalid TAC code.' };
 }
 
-function doGet() {
-  return out_({ ok: true, service: 'DJJ40352 Auth, Email TAC & Progress API' });
+function listAllUsers_(u) {
+  var rowsU = u.getDataRange().getValues();
+  var users = [];
+  for (var iU = 1; iU < rowsU.length; iU++) {
+    users.push({
+      email: String(rowsU[iU][0] || ''),
+      role: String(rowsU[iU][3] || 'student'),
+      name: String(rowsU[iU][4] || ''),
+      matric: String(rowsU[iU][5] || ''),
+      student_class: String(rowsU[iU][6] || ''),
+      verified: String(rowsU[iU][7] || ''),
+      status: String(rowsU[iU][8] || 'active'),
+      created_at: String(rowsU[iU][9] || ''),
+      last_login: String(rowsU[iU][10] || ''),
+      access_code_used: String(rowsU[iU][11] || '')
+    });
+  }
+  return users;
+}
+
+function listAllRecords_(r) {
+  var rowsR = r.getDataRange().getValues();
+  var headers = rowsR.length > 0 ? rowsR[0].map(function (h) { return String(h).trim().toLowerCase(); }) : [];
+  var isLegacy9 = headers.length >= 9 && headers[1] === 'email';
+  var records = [];
+  for (var iR = rowsR.length - 1; iR >= 1; iR--) {
+    if (isLegacy9) {
+      records.push({
+        timestamp: String(rowsR[iR][0] || ''),
+        email: String(rowsR[iR][1] || ''),
+        name: String(rowsR[iR][2] || ''),
+        matric: String(rowsR[iR][3] || ''),
+        student_class: String(rowsR[iR][4] || ''),
+        activity: String(rowsR[iR][5] || ''),
+        topic: String(rowsR[iR][6] || ''),
+        progress: String(rowsR[iR][5] || ''),
+        score: String(rowsR[iR][7] || ''),
+        detail: String(rowsR[iR][8] || '')
+      });
+    } else {
+      records.push({
+        timestamp: String(rowsR[iR][0] || ''),
+        matric: String(rowsR[iR][1] || ''),
+        name: String(rowsR[iR][2] || ''),
+        student_class: String(rowsR[iR][3] || ''),
+        topic: String(rowsR[iR][4] || ''),
+        progress: String(rowsR[iR][5] || ''),
+        score: String(rowsR[iR][6] || '')
+      });
+    }
+  }
+  return records;
+}
+
+function listAllCodes_(c) {
+  var rowsC = c.getDataRange().getValues();
+  var codes = [];
+  for (var iC = 1; iC < rowsC.length; iC++) {
+    var expC = String(rowsC[iC][2] || '');
+    codes.push({
+      code: String(rowsC[iC][0] || ''),
+      label: String(rowsC[iC][1] || ''),
+      expires_at: expC,
+      status: String(rowsC[iC][3] || 'active').toLowerCase(),
+      expired: isNaN(Date.parse(expC)) || Date.now() > Date.parse(expC)
+    });
+  }
+  return codes;
+}
+
+function doGet(e) {
+  try {
+    var p = (e && e.parameter) || {};
+    var act = String(p.action || '').trim().toLowerCase();
+    if (act === 'verify_code') {
+      var s1 = getSheets_();
+      return out_(checkCode_(s1.c, p.code || p.access_code));
+    }
+    if (act === 'list') {
+      var s2 = getSheets_();
+      var allUsers = listAllUsers_(s2.u);
+      return out_({
+        ok: true,
+        students: allUsers,
+        users: allUsers,
+        records: listAllRecords_(s2.r),
+        codes: listAllCodes_(s2.c)
+      });
+    }
+    return out_({ ok: true, service: 'DJJ40352 Auth, Email TAC & Progress API' });
+  } catch (err) {
+    return out_({ ok: false, error: 'Server error: ' + err.message });
+  }
 }
 
 function doPost(e) {
   try {
     var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var act = String(b.action || '').trim();
+    var act = String(b.action || '').trim().toLowerCase();
     var s = getSheets_();
 
+    if (act === 'verify_code') {
+      return out_(checkCode_(s.c, b.code || b.access_code));
+    }
+
     if (act === 'request_tac') {
+      var purpose = String(b.purpose || 'register').trim().toLowerCase();
       var email = String(b.email || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out_({ ok: false, error: 'Invalid email address.' });
+      if (purpose === 'reset') {
+        var fReset = findUser_(s.u, email);
+        if (!fReset) return out_({ ok: false, error: 'Email not found.' });
+        if (String(fReset.row[8]).toLowerCase() !== 'active') return out_({ ok: false, error: 'Account suspended.' });
+        var tacReset = String(Math.floor(100000 + Math.random() * 900000));
+        var nowReset = new Date();
+        s.t.appendRow([email, tacReset, 'reset', new Date(nowReset.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', nowReset.toISOString()]);
+        MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] Password Reset TAC: ' + tacReset, body: 'Your 6-digit password reset TAC is: ' + tacReset + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
+        return out_({ ok: true, message: '6-digit Reset TAC sent to ' + email + ' (valid ' + TAC_EXPIRY_MIN + ' min).' });
+      }
       var matric = String(b.matric || '').trim().toUpperCase();
-      if (matric.length < 5) return out_({ ok: false, error: 'Enter valid No. Pendaftaran Pelajar.' });
+      if (matric.length < 5) return out_({ ok: false, error: 'Enter a valid Student Registration No.' });
       var cc = checkCode_(s.c, b.access_code);
       if (!cc.ok) return out_(cc);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out_({ ok: false, error: 'Invalid email address.' });
-      if (findUser_(s.u, email)) return out_({ ok: false, error: 'Email already registered. Please login.' });
+      if (findUser_(s.u, email)) return out_({ ok: false, error: 'Email already registered. Please log in.' });
       var tac = String(Math.floor(100000 + Math.random() * 900000));
       var now = new Date();
       s.t.appendRow([email, tac, 'register', new Date(now.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', now.toISOString()]);
-      MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] Kod TAC Pendaftaran: ' + tac, body: 'Kod TAC 6-digit pendaftaran anda: ' + tac + ' (sah ' + TAC_EXPIRY_MIN + ' minit).' });
+      MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] Registration TAC: ' + tac, body: 'Your 6-digit registration TAC is: ' + tac + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
       return out_({ ok: true, message: '6-digit TAC sent to ' + email + ' (valid ' + TAC_EXPIRY_MIN + ' min).' });
     }
 
-    if (act === 'verify_register') {
+    if (act === 'register' || act === 'verify_register') {
       var email2 = String(b.email || '').trim().toLowerCase();
       var tac2 = String(b.tac || '').trim();
       var pw2 = String(b.password || '');
@@ -148,7 +255,7 @@ function doPost(e) {
       var matric2 = String(b.matric || '').trim().toUpperCase();
       var cls2 = String(b.student_class || '').trim().toUpperCase();
       var code2 = String(b.access_code || '').trim().toUpperCase();
-      if (!email2 || !tac2 || !name2 || !matric2 || !cls2 || !code2 || pw2.length < 6) return out_({ ok: false, error: 'All fields required (password min 6 chars).' });
+      if (!email2 || !tac2 || !name2 || !matric2 || !cls2 || !code2 || pw2.length < 6) return out_({ ok: false, error: 'All fields are required (password min 6 characters).' });
       var cc2 = checkCode_(s.c, code2);
       if (!cc2.ok) return out_(cc2);
       if (findUser_(s.u, email2)) return out_({ ok: false, error: 'Email already registered.' });
@@ -158,7 +265,7 @@ function doPost(e) {
       var salt2 = Utilities.getUuid().slice(0, 12);
       var now2 = new Date().toISOString();
       s.u.appendRow([email2, hashPw_(pw2, salt2), salt2, 'student', name2, matric2, cls2, 'TRUE', 'active', now2, now2, code2]);
-      return out_({ ok: true, user: { email: email2, role: 'student', name: name2, matric: matric2, student_class: cls2 }, token: makeToken_(email2, 'student') });
+      return out_({ ok: true, user: { email: email2, role: 'student', name: name2, matric: matric2, student_class: cls2, access_code_used: code2 }, token: makeToken_(email2, 'student') });
     }
 
     if (act === 'login') {
@@ -166,7 +273,7 @@ function doPost(e) {
       var pwIn = String(b.password || '');
       var f = findUser_(s.u, idIn);
       if (!f) return out_({ ok: false, error: 'Account not found. Please register first.' });
-      if (String(f.row[8]).toLowerCase() !== 'active') return out_({ ok: false, error: 'Account suspended. Contact lecturer.' });
+      if (String(f.row[8]).toLowerCase() !== 'active') return out_({ ok: false, error: 'Account suspended. Contact your lecturer.' });
       if (hashPw_(pwIn, String(f.row[2])) !== String(f.row[1])) return out_({ ok: false, error: 'Incorrect password.' });
       var emFound = String(f.row[0]).trim().toLowerCase();
       var roleFound = String(f.row[3]);
@@ -186,14 +293,14 @@ function doPost(e) {
       var tacR = String(Math.floor(100000 + Math.random() * 900000));
       var nowR = new Date();
       s.t.appendRow([emailR, tacR, 'reset', new Date(nowR.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', nowR.toISOString()]);
-      MailApp.sendEmail({ to: emailR, subject: '[' + COURSE_TITLE + '] Kod TAC Reset Password: ' + tacR, body: 'Kod TAC 6-digit reset kata laluan anda: ' + tacR + ' (sah ' + TAC_EXPIRY_MIN + ' minit).' });
-      return out_({ ok: true, message: 'Reset TAC sent to ' + emailR + '.' });
+      MailApp.sendEmail({ to: emailR, subject: '[' + COURSE_TITLE + '] Password Reset TAC: ' + tacR, body: 'Your 6-digit password reset TAC is: ' + tacR + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
+      return out_({ ok: true, message: '6-digit Reset TAC sent to ' + emailR + '.' });
     }
 
-    if (act === 'verify_reset_password') {
+    if (act === 'reset_password' || act === 'verify_reset_password') {
       var emailV = String(b.email || '').trim().toLowerCase();
-      var pwV = String(b.new_password || '');
-      if (pwV.length < 6) return out_({ ok: false, error: 'New password min 6 chars.' });
+      var pwV = String(b.new_password || b.password || '');
+      if (pwV.length < 6) return out_({ ok: false, error: 'New password must be at least 6 characters.' });
       var fV = findUser_(s.u, emailV);
       if (!fV) return out_({ ok: false, error: 'Account not found.' });
       var tcV = checkTac_(s.t, emailV, String(b.tac || '').trim(), 'reset');
@@ -202,17 +309,22 @@ function doPost(e) {
       var saltV = Utilities.getUuid().slice(0, 12);
       s.u.getRange(fV.rowIndex, 2).setValue(hashPw_(pwV, saltV));
       s.u.getRange(fV.rowIndex, 3).setValue(saltV);
-      return out_({ ok: true, message: 'Password updated! Please login.' });
+      return out_({ ok: true, message: 'Password updated! Please log in.' });
     }
 
-    if (act === 'log_progress') {
-      var uAuth = verifyToken_(b.token);
-      if (!uAuth) return out_({ ok: false, error: 'Valid login session required.' });
-      var fu = findUser_(s.u, uAuth.email);
-      var nm = fu ? String(fu.row[4]) : uAuth.email;
-      var mt = fu ? String(fu.row[5]) : '-';
-      var cl = fu ? String(fu.row[6]) : '-';
-      s.r.appendRow([new Date().toISOString(), uAuth.email, nm, mt, cl, String(b.activity || 'Quiz'), String(b.topic || ''), String(b.score || ''), String(b.detail || '')]);
+    if (act === 'log_progress' || act === 'save_record' || act === '') {
+      var uAuth = b.token ? verifyToken_(b.token) : null;
+      var fu = uAuth ? findUser_(s.u, uAuth.email) : null;
+      var nm = fu ? String(fu.row[4]) : String(b.name || (uAuth ? uAuth.email : 'Student'));
+      var mt = fu ? String(fu.row[5]) : String(b.matric || '-');
+      var cl = fu ? String(fu.row[6]) : String(b.student_class || '-');
+      var emLog = uAuth ? uAuth.email : String(b.email || '-');
+      var headersR = s.r.getRange(1, 1, 1, s.r.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim().toLowerCase(); });
+      if (headersR.length >= 9 && headersR[1] === 'email') {
+        s.r.appendRow([new Date().toISOString(), emLog, nm, mt, cl, String(b.activity || b.progress || 'Quiz'), String(b.topic || ''), String(b.score || ''), String(b.detail || '')]);
+      } else {
+        s.r.appendRow([new Date().toISOString(), mt, nm, cl, String(b.topic || ''), String(b.progress || b.activity || '100%'), String(b.score || '')]);
+      }
       return out_({ ok: true, message: 'Record saved.' });
     }
 
@@ -222,53 +334,37 @@ function doPost(e) {
     }
 
     if (act === 'admin_list_users') {
-      var rowsU = s.u.getDataRange().getValues();
-      var users = [];
-      for (var iU = 1; iU < rowsU.length; iU++) {
-        users.push({ email: rowsU[iU][0], role: rowsU[iU][3], name: rowsU[iU][4], matric: rowsU[iU][5], student_class: rowsU[iU][6], verified: rowsU[iU][7], status: rowsU[iU][8], last_login: rowsU[iU][10] });
-      }
-      return out_({ ok: true, users: users });
+      return out_({ ok: true, users: listAllUsers_(s.u) });
     }
 
     if (act === 'admin_list_records') {
-      var rowsR = s.r.getDataRange().getValues();
-      var records = [];
-      for (var iR = rowsR.length - 1; iR >= 1; iR--) {
-        records.push({ timestamp: rowsR[iR][0], email: rowsR[iR][1], name: rowsR[iR][2], matric: rowsR[iR][3], student_class: rowsR[iR][4], activity: rowsR[iR][5], topic: rowsR[iR][6], score: rowsR[iR][7], detail: rowsR[iR][8] });
-      }
-      return out_({ ok: true, records: records });
+      return out_({ ok: true, records: listAllRecords_(s.r) });
     }
 
     if (act === 'admin_reset_password') {
-      var emailA = String(b.target_email || '').trim().toLowerCase();
+      var emailA = String(b.target_email || b.email || '').trim().toLowerCase();
       var pwA = String(b.new_password || '');
-      if (pwA.length < 6) return out_({ ok: false, error: 'Password min 6 chars.' });
+      if (pwA.length < 6) return out_({ ok: false, error: 'Password must be at least 6 characters.' });
       var fA = findUser_(s.u, emailA);
       if (!fA) return out_({ ok: false, error: 'User not found.' });
       var saltA = Utilities.getUuid().slice(0, 12);
       s.u.getRange(fA.rowIndex, 2).setValue(hashPw_(pwA, saltA));
       s.u.getRange(fA.rowIndex, 3).setValue(saltA);
       if (b.notify_email !== false) {
-        try { MailApp.sendEmail({ to: emailA, subject: '[' + COURSE_TITLE + '] Kata Laluan Ditetapkan Semula', body: 'Kata laluan sementara baharu anda: ' + pwA }); } catch (errMail) {}
+        try { MailApp.sendEmail({ to: emailA, subject: '[' + COURSE_TITLE + '] Password Reset Notice', body: 'Your temporary password has been reset to: ' + pwA }); } catch (errMail) {}
       }
       return out_({ ok: true, message: 'Password reset for ' + emailA + '.' });
     }
 
     if (act === 'admin_list_access_codes') {
-      var rowsC = s.c.getDataRange().getValues();
-      var codes = [];
-      for (var iC = 1; iC < rowsC.length; iC++) {
-        var expC = String(rowsC[iC][2]);
-        codes.push({ code: String(rowsC[iC][0]), label: String(rowsC[iC][1]), expires_at: expC, status: String(rowsC[iC][3]).toLowerCase(), expired: isNaN(Date.parse(expC)) || Date.now() > Date.parse(expC) });
-      }
-      return out_({ ok: true, codes: codes });
+      return out_({ ok: true, codes: listAllCodes_(s.c) });
     }
 
-    if (act === 'admin_create_access_code') {
+    if (act === 'create_code' || act === 'admin_create_access_code') {
       var codeN = String(b.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       var labelN = String(b.label || 'Class Code').trim();
       var expN = String(b.expires_at || '').trim();
-      if (codeN.length < 4 || isNaN(Date.parse(expN))) return out_({ ok: false, error: 'Valid code (min 4 chars) & expiry date required.' });
+      if (codeN.length < 4 || isNaN(Date.parse(expN))) return out_({ ok: false, error: 'Valid code (min 4 chars) and expiry date required.' });
       var rowsN = s.c.getDataRange().getValues();
       for (var iN = 1; iN < rowsN.length; iN++) {
         if (String(rowsN[iN][0]).trim().toUpperCase() === codeN) {
@@ -282,7 +378,7 @@ function doPost(e) {
       return out_({ ok: true, message: 'Access Code ' + codeN + ' created.' });
     }
 
-    if (act === 'admin_toggle_access_code') {
+    if (act === 'toggle_code' || act === 'admin_toggle_access_code') {
       var codeT = String(b.code || '').trim().toUpperCase();
       var stT = String(b.status || 'disabled').trim().toLowerCase();
       var rowsT = s.c.getDataRange().getValues();

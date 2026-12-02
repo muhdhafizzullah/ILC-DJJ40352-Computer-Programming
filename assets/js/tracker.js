@@ -63,18 +63,27 @@ const DJMTracker = (function () {
     return Math.min(100, Math.round((count / totalSections) * 100));
   }
 
+  function getEndpoint() {
+    if (window.DJJAuth && typeof window.DJJAuth.getApiUrl === 'function') {
+      return window.DJJAuth.getApiUrl();
+    }
+    return DEFAULT_ENDPOINT;
+  }
+
   async function logRecord(activity, topicId, scoreStr, detail) {
     try {
       const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
-      if (!sess || !sess.token || !DEFAULT_ENDPOINT) return { ok: false };
-      const res = await fetch(DEFAULT_ENDPOINT, {
+      const endpoint = getEndpoint();
+      if (!sess || !sess.token || !endpoint) return { ok: false };
+      const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
         body: JSON.stringify({
           action: 'log_progress',
           token: sess.token,
           activity: String(activity || 'Quiz'),
           topic: 'Topic ' + topicId,
+          progress: String(activity || '100%'),
           score: String(scoreStr || ''),
           detail: String(detail || '')
         })

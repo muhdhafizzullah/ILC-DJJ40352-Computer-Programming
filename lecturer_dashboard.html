@@ -9,30 +9,82 @@
   <script src="assets/js/auth-config.js"></script>
   <script src="assets/js/auth.js"></script>
   <style>
-    .dash-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.25rem 0; }
-    .dash-tab {
-      background: #FFFFFF; color: var(--color-navy); border: 1.5px solid var(--color-border);
-      padding: 0.6rem 1rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.5rem;
     }
-    .dash-tab.active { background: var(--color-navy); color: #FFE4A3; border-color: var(--color-navy); }
-    .dash-panel { display: none; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 1.25rem; box-shadow: var(--shadow-sm); }
-    .dash-panel.active { display: block; }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-top: 4px solid var(--color-blue);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.gold { border-top-color: var(--color-gold); }
+    .kpi-card.navy { border-top-color: var(--color-navy); }
+    .kpi-label { font-size: 0.84rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-value { font-size: 2rem; font-weight: 800; color: var(--color-navy); margin: 0.25rem 0 0.1rem; line-height: 1.15; }
+    .kpi-sub { font-size: 0.8rem; color: var(--color-muted); }
+
+    .dash-section {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .dash-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--color-light);
+    }
+    .dash-section-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--color-navy);
+    }
     .dash-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 0.85rem; }
-    .dash-field label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--color-navy); margin-bottom: 0.3rem; }
-    .dash-field input { width: 100%; padding: 0.55rem 0.75rem; font-size: 0.95rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); }
+    .dash-field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--color-navy); margin-bottom: 0.3rem; }
+    .dash-field input { width: 100%; padding: 0.55rem 0.75rem; font-size: 0.94rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); }
     .dash-toolbar { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 0.85rem; }
-    .dash-search { flex: 1; min-width: 220px; padding: 0.55rem 0.8rem; font-size: 0.95rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); }
-    .dash-btn { background: var(--color-blue); color: #FFFFFF; border: none; padding: 0.55rem 1rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+    .dash-search { flex: 1; min-width: 220px; padding: 0.55rem 0.8rem; font-size: 0.94rem; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); }
+    .dash-btn { background: var(--color-blue); color: #FFFFFF; border: none; padding: 0.55rem 1rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; font-size: 0.88rem; }
     .dash-btn:hover { background: var(--color-blue-dark); }
     .dash-btn-gold { background: var(--color-gold); color: var(--color-navy); }
+    .dash-btn-gold:hover { background: #F0BC4D; }
     .dash-btn-danger { background: #B91C1C; color: #FFFFFF; }
     .dash-btn-ok { background: #15803D; color: #FFFFFF; }
     .dash-status { padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); margin: 0.75rem 0; font-size: 0.9rem; display: none; }
     .dash-status.ok { display: block; background: #E8F6EC; color: #14532D; border: 1px solid #86EFAC; }
     .dash-status.error { display: block; background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
     .dash-status.info { display: block; background: #FFF8E6; color: #7A5200; border: 1px solid #E1AB37; }
-    .pill-active { background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
-    .pill-off { background: #FEE2E2; color: #991B1B; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+    .pill-active { background: #DCFCE7; color: #166534; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .pill-expired { background: #FEF3C7; color: #92400E; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .pill-off { background: #FEE2E2; color: #991B1B; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+    .pill-admin { background: #E1AB37; color: #14304E; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.76rem; }
+    .pill-staff { background: #DBEAFE; color: #1E40AF; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.76rem; }
+    .code-gs-pre {
+      background: #18222E;
+      color: #E2E8F0;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      max-height: 360px;
+      overflow: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      white-space: pre;
+      margin-top: 0.75rem;
+    }
   </style>
 </head>
 <body>
@@ -68,24 +120,61 @@
   <main id="main-content" class="page-shell">
     <section class="topic-hero">
       <span class="topic-kicker">Administrator &amp; Staff Console • JMHZ</span>
-      <h2>📊 DJJ40352 Course Management Dashboard</h2>
-      <p>Manage Lecturer Access Codes (with custom expiry date &amp; time), view registered users, reset student passwords, inspect quiz &amp; paper-work records, and copy the backend <code>Code.gs</code> script.</p>
+      <h2>📊 DJJ40352 Lecturer &amp; Course Management Dashboard</h2>
+      <p>Strictly restricted to Admin &amp; Staff accounts. Monitor registered students, manage timed class access codes, review topic progress &amp; quiz scores, and manage Google Sheets backend integration.</p>
     </section>
 
-    <div class="dash-tabs" role="tablist">
-      <button type="button" class="dash-tab active" data-tab="codes" role="tab">🔑 Access Codes &amp; Expiry</button>
-      <button type="button" class="dash-tab" data-tab="users" role="tab">👥 Registered Users &amp; Reset</button>
-      <button type="button" class="dash-tab" data-tab="records" role="tab">📈 Quiz &amp; Paper-Work Records</button>
-      <button type="button" class="dash-tab" data-tab="setup" role="tab">⚙️ Copy Code.gs &amp; Guide</button>
-    </div>
+    <!-- TOP 4 KPI CARDS -->
+    <section class="kpi-grid" aria-label="Course key metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Registered Students</div>
+        <div class="kpi-value" id="kpiStudents">0</div>
+        <div class="kpi-sub">Student accounts only (excludes Admin/Staff)</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-label">Quiz &amp; Practice Records</div>
+        <div class="kpi-value" id="kpiRecords">0</div>
+        <div class="kpi-sub">Logged in Rekod_Kemajuan_Kuiz</div>
+      </div>
+      <div class="kpi-card navy">
+        <div class="kpi-label">Active Classes</div>
+        <div class="kpi-value" id="kpiClasses">0</div>
+        <div class="kpi-sub">Distinct student classes only</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active Access Codes</div>
+        <div class="kpi-value" id="kpiCodes">0</div>
+        <div class="kpi-sub">Valid &amp; unexpired codes</div>
+      </div>
+    </section>
 
-    <!-- TAB 1: ACCESS CODES -->
-    <section id="panel-codes" class="dash-panel active">
-      <h3 style="color:var(--color-navy);margin-bottom:0.85rem;">🔑 Create / Update Student Access Code</h3>
+    <!-- SECTION 1: GOOGLE SHEETS CONNECTION -->
+    <section class="dash-section" id="sec-connection">
+      <div class="dash-section-head">
+        <h3>1. 🔗 Google Sheets Connection (Apps Script Web App URL)</h3>
+        <button type="button" class="dash-btn" id="btnReloadAll">🔄 Reload All Data</button>
+      </div>
+      <div class="dash-field" style="margin-bottom:0.75rem;">
+        <label for="inpApiUrl">Deployed Apps Script Web App URL (<code>/exec</code>)</label>
+        <input type="url" id="inpApiUrl" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <button type="button" class="dash-btn" id="btnSaveApiUrl">💾 Save &amp; Load Data</button>
+        <button type="button" class="dash-btn dash-btn-gold" id="btnCopyInvite">🔗 Copy Student Registration Link</button>
+      </div>
+      <div id="apiStatus" class="dash-status" role="status"></div>
+    </section>
+
+    <!-- SECTION 1B: ACCESS CODE MANAGER -->
+    <section class="dash-section" id="sec-codes">
+      <div class="dash-section-head">
+        <h3>1B. 🔑 Student Access Code Manager (Tab: <code>Access_Codes</code>)</h3>
+        <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshCodes">🔄 Refresh Codes</button>
+      </div>
       <form id="formCreateCode" style="background:var(--color-light);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--color-border);margin-bottom:1rem;">
         <div class="dash-form-grid">
           <div class="dash-field">
-            <label for="inpCode">Access Code (e.g. DKM3A-W1)</label>
+            <label for="inpCode">Custom Access Code (UPPERCASE)</label>
             <input type="text" id="inpCode" placeholder="e.g. DJJ40352-W1" style="text-transform:uppercase;font-weight:700;" required>
           </div>
           <div class="dash-field">
@@ -93,12 +182,11 @@
             <input type="text" id="inpLabel" placeholder="e.g. Session 2026/2027 - DKM3A">
           </div>
           <div class="dash-field">
-            <label for="inpExpiry">Expiry Date &amp; Time</label>
+            <label for="inpExpiry">Expiry Date &amp; Time (Default +24 Hours)</label>
             <input type="datetime-local" id="inpExpiry" required>
           </div>
         </div>
-        <button type="submit" class="dash-btn">💾 Save Access Code</button>
-        <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshCodes" style="margin-left:0.5rem;">🔄 Refresh</button>
+        <button type="submit" class="dash-btn">➕ Create / Update Access Code</button>
         <div id="codeStatus" class="dash-status" role="status"></div>
       </form>
       <div class="table-wrap">
@@ -111,56 +199,103 @@
       </div>
     </section>
 
-    <!-- TAB 2: REGISTERED USERS -->
-    <section id="panel-users" class="dash-panel">
-      <div class="dash-toolbar">
-        <input type="search" id="userSearch" class="dash-search" placeholder="Search by name, registration no., class, or email...">
-        <button type="button" class="dash-btn" id="btnRefreshUsers">🔄 Refresh</button>
-        <button type="button" class="dash-btn dash-btn-gold" id="btnExportUsers">📥 Export CSV</button>
+    <!-- SECTION 2: REGISTERED STUDENTS ONLY -->
+    <section class="dash-section" id="sec-students">
+      <div class="dash-section-head">
+        <h3>2. 🎓 Registered Students List (Students Only)</h3>
+        <button type="button" class="dash-btn dash-btn-gold" id="btnExportStudents">📥 Export CSV (Students)</button>
       </div>
-      <div id="userStatus" class="dash-status" role="status"></div>
+      <div class="dash-toolbar">
+        <input type="search" id="studentSearch" class="dash-search" placeholder="Search name / matric / class...">
+      </div>
+      <div id="studentStatus" class="dash-status" role="status"></div>
       <div class="table-wrap">
         <table class="notes-table">
           <thead>
-            <tr><th>Name</th><th>Email</th><th>Registration No.</th><th>Class</th><th>Role</th><th>Status</th><th>Action</th></tr>
+            <tr>
+              <th>#</th>
+              <th>Matric No.</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Class</th>
+              <th>Access Code</th>
+              <th>Admin Action</th>
+            </tr>
           </thead>
-          <tbody id="usersTbody"><tr><td colspan="7">Click Refresh or wait...</td></tr></tbody>
+          <tbody id="studentsTbody"><tr><td colspan="7">Loading students...</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <!-- TAB 3: QUIZ & PAPER-WORK RECORDS -->
-    <section id="panel-records" class="dash-panel">
-      <div class="dash-toolbar">
-        <input type="search" id="recSearch" class="dash-search" placeholder="Search by name, registration no., topic, or activity...">
-        <button type="button" class="dash-btn" id="btnRefreshRecords">🔄 Refresh</button>
+    <!-- SECTION 3: REGISTERED ADMIN & STAFF (SEPARATE TABLE) -->
+    <section class="dash-section" id="sec-staff">
+      <div class="dash-section-head">
+        <h3>3. 🛡️ Registered Admin &amp; Staff List (Separate Table)</h3>
+      </div>
+      <div id="staffStatus" class="dash-status" role="status"></div>
+      <div class="table-wrap">
+        <table class="notes-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Staff Code</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Department / Unit</th>
+              <th>Role</th>
+              <th>Admin Action</th>
+            </tr>
+          </thead>
+          <tbody id="staffTbody"><tr><td colspan="7">Loading staff &amp; admin accounts...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TOPIC PROGRESS & QUIZ SCORE RECORDS -->
+    <section class="dash-section" id="sec-records">
+      <div class="dash-section-head">
+        <h3>4. 📈 Topic Progress &amp; Quiz Score Records (Tab: <code>Rekod_Kemajuan_Kuiz</code>)</h3>
         <button type="button" class="dash-btn dash-btn-gold" id="btnExportRecords">📥 Export CSV</button>
+      </div>
+      <div class="dash-toolbar">
+        <input type="search" id="recSearch" class="dash-search" placeholder="Search by matric, student name, class, or topic...">
       </div>
       <div id="recStatus" class="dash-status" role="status"></div>
       <div class="table-wrap">
         <table class="notes-table">
           <thead>
-            <tr><th>Timestamp</th><th>Name</th><th>Registration No.</th><th>Class</th><th>Activity</th><th>Topic</th><th>Score</th><th>Detail</th></tr>
+            <tr>
+              <th>Submitted At</th>
+              <th>Matric No.</th>
+              <th>Student Name</th>
+              <th>Class</th>
+              <th>Topic</th>
+              <th>Progress / Activity</th>
+              <th>Quiz / Practice Score</th>
+            </tr>
           </thead>
-          <tbody id="recordsTbody"><tr><td colspan="8">Loading records...</td></tr></tbody>
+          <tbody id="recordsTbody"><tr><td colspan="7">Loading records...</td></tr></tbody>
         </table>
       </div>
     </section>
 
-    <!-- TAB 4: CODE.GS SETUP & 1-CLICK COPY -->
-    <section id="panel-setup" class="dash-panel">
-      <h3 style="color:var(--color-navy);margin-bottom:0.5rem;">⚙️ Google Apps Script Backend (<code>auth_backend/Code.gs</code>)</h3>
-      <p style="margin-bottom:0.85rem;">This script is 100% pure ASCII (starting directly with <code>var</code> on line 1) and automatically creates 4 tabs in your Google Sheet: <code>Users</code>, <code>TAC_Codes</code>, <code>Access_Codes</code>, and <code>Rekod_Kemajuan_Kuiz</code>.</p>
-      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.85rem;">
-        <button type="button" class="dash-btn dash-btn-gold" id="btnCopyCodeGs">📋 Copy Full Code.gs (1-Click)</button>
-        <a href="auth_backend/Code.gs" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">📄 Open Code.gs File</a>
+    <!-- SECTION 5: GOOGLE SHEET SETUP GUIDE + FULL CODE.GS -->
+    <section class="dash-section" id="sec-setup">
+      <div class="dash-section-head">
+        <h3>5. ⚙️ Google Sheet Setup Guide (2 Minutes) &amp; <code>google-sheets/Code.gs</code></h3>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="dash-btn dash-btn-gold" id="btnCopyCodeGs">📋 Copy Code.gs</button>
+          <a href="google-sheets/Code.gs" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">📄 Open Raw File</a>
+        </div>
       </div>
-      <div id="copyGsStatus" class="dash-status" role="status"></div>
-      <ol style="margin-left:1.35rem;line-height:1.7;">
+      <p style="margin-bottom:0.65rem;">100% pure ASCII script starting directly with <code>var</code> on line 1. Automatically creates 4 tabs: <code>Users</code>, <code>TAC_Codes</code>, <code>Access_Codes</code>, and <code>Rekod_Kemajuan_Kuiz</code>.</p>
+      <ol style="margin-left:1.35rem;line-height:1.7;margin-bottom:0.75rem;">
         <li>Open your course Google Sheet &rarr; <strong>Extensions &rarr; Apps Script</strong>.</li>
-        <li>Press <code>Ctrl + A</code> &rarr; <code>Delete</code> &rarr; paste the code from <strong>Copy Full Code.gs</strong> &rarr; <strong>Save</strong>.</li>
-        <li>Click <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</strong> (ensure <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>) &rarr; <strong>Deploy</strong>.</li>
+        <li>Press <code>Ctrl + A</code> &rarr; <code>Delete</code> &rarr; click <strong>📋 Copy Code.gs</strong> above &rarr; paste &rarr; <strong>Save</strong>.</li>
+        <li>Click <strong>Deploy &rarr; Manage deployments &rarr; Edit &rarr; New version</strong> (set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>) &rarr; <strong>Deploy</strong>.</li>
       </ol>
+      <div id="copyGsStatus" class="dash-status" role="status"></div>
+      <pre id="codeGsPre" class="code-gs-pre">Loading google-sheets/Code.gs...</pre>
     </section>
   </main>
 
@@ -177,14 +312,34 @@
       if (!sess || !window.DJJAuth.hasStaffAccess(sess.user)) return;
       const token = sess.token;
 
-      const d = new Date(Date.now() + 7 * 86400000);
+      // Default expiry = +24 hours
+      const d = new Date(Date.now() + 24 * 60 * 60 * 1000);
       const pad = n => String(n).padStart(2, '0');
-      document.getElementById('inpExpiry').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T23:59`;
+      document.getElementById('inpExpiry').value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+      // Initialize API URL input
+      const inpApiUrl = document.getElementById('inpApiUrl');
+      inpApiUrl.value = window.DJJAuth.getApiUrl();
 
       function showSt(id, cls, msg) {
         const el = document.getElementById(id);
         el.className = 'dash-status ' + cls;
         el.textContent = msg;
+      }
+
+      function escHtml(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function isStudentRole(user) {
+        const r = String((user && user.role) || '').trim().toLowerCase();
+        return r === 'student';
+      }
+
+      function isStaffOrAdminRole(user) {
+        const r = String((user && user.role) || '').trim().toLowerCase();
+        return r.includes('admin') || r.includes('staff');
       }
 
       function exportCsv(filename, headers, rows) {
@@ -197,44 +352,47 @@
         a.click();
       }
 
-      document.querySelectorAll('.dash-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.dash-tab').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.dash-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
-          if (btn.dataset.tab === 'users') loadUsers();
-          if (btn.dataset.tab === 'records') loadRecords();
-          if (btn.dataset.tab === 'codes') loadCodes();
-        });
-      });
+      let studentUsers = [];
+      let staffUsers = [];
+      let allRecords = [];
+      let allCodes = [];
 
-      async function loadCodes() {
+      function updateKpis() {
+        document.getElementById('kpiStudents').textContent = String(studentUsers.length);
+        document.getElementById('kpiRecords').textContent = String(allRecords.length);
+
+        const classSet = new Set();
+        studentUsers.forEach(s => {
+          const cls = String(s.student_class || '').trim().toUpperCase();
+          if (cls && cls !== '-' && cls !== 'JKM' && cls !== 'JKM PMM') classSet.add(cls);
+        });
+        document.getElementById('kpiClasses').textContent = String(classSet.size);
+
+        const activeCodeCount = allCodes.filter(c => c.status === 'active' && !c.expired).length;
+        document.getElementById('kpiCodes').textContent = String(activeCodeCount);
+      }
+
+      function renderCodes() {
         const tbody = document.getElementById('codesTbody');
-        tbody.innerHTML = '<tr><td colspan="5">Loading access codes...</td></tr>';
-        const resp = await window.DJJAuth.apiCall({ action: 'admin_list_access_codes', token });
-        if (!resp.ok) {
-          tbody.innerHTML = `<tr><td colspan="5" style="color:#991B1B;">${resp.error || 'Failed to load access codes.'}</td></tr>`;
-          return;
-        }
-        const codes = resp.codes || [];
-        if (!codes.length) {
+        if (!allCodes.length) {
           tbody.innerHTML = '<tr><td colspan="5">No access codes yet. Create your first code above.</td></tr>';
           return;
         }
-        tbody.innerHTML = codes.map(c => {
+        tbody.innerHTML = allCodes.map(c => {
           const isOff = c.status !== 'active';
-          const badge = isOff ? '<span class="pill-off">DISABLED</span>' : (c.expired ? '<span class="pill-off">EXPIRED</span>' : '<span class="pill-active">ACTIVE</span>');
+          const badge = isOff
+            ? '<span class="pill-off">DISABLED</span>'
+            : (c.expired ? '<span class="pill-expired">EXPIRED</span>' : '<span class="pill-active">ACTIVE</span>');
           const nextSt = isOff ? 'active' : 'disabled';
           const btnCls = isOff ? 'dash-btn dash-btn-ok' : 'dash-btn dash-btn-danger';
           const btnTxt = isOff ? '✅ Enable' : '🚫 Disable';
           const expStr = c.expires_at ? new Date(c.expires_at).toLocaleString() : '-';
           return `<tr>
-            <td><strong><code>${c.code}</code></strong></td>
-            <td>${c.label || '-'}</td>
-            <td>${expStr}</td>
+            <td><strong><code>${escHtml(c.code)}</code></strong></td>
+            <td>${escHtml(c.label || '-')}</td>
+            <td>${escHtml(expStr)}</td>
             <td>${badge}</td>
-            <td><button type="button" class="${btnCls}" data-toggle="${c.code}" data-next="${nextSt}">${btnTxt}</button></td>
+            <td><button type="button" class="${btnCls}" data-toggle="${escHtml(c.code)}" data-next="${nextSt}">${btnTxt}</button></td>
           </tr>`;
         }).join('');
 
@@ -246,140 +404,221 @@
             const r = await window.DJJAuth.apiCall({ action: 'admin_toggle_access_code', token, code, status: nextSt });
             if (!r.ok) { showSt('codeStatus', 'error', r.error || 'Failed to update code status.'); return; }
             showSt('codeStatus', 'ok', r.message || 'Access code status updated.');
-            loadCodes();
+            loadAllData();
           });
         });
       }
 
+      function attachResetHandlers(container, statusElId) {
+        container.querySelectorAll('[data-reset]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const targetEmail = btn.getAttribute('data-reset');
+            const tempPw = 'PMM' + Math.floor(100000 + Math.random() * 900000);
+            if (!confirm(`Reset password for ${targetEmail}?\nTemporary password: ${tempPw}\n(Will be emailed automatically to the user)`)) return;
+            showSt(statusElId, 'info', `Resetting password for ${targetEmail}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_reset_password', token, target_email: targetEmail, new_password: tempPw, notify_email: true });
+            if (!r.ok) { showSt(statusElId, 'error', r.error || 'Password reset failed.'); return; }
+            showSt(statusElId, 'ok', `${r.message} Temporary password: ${tempPw}`);
+          });
+        });
+      }
+
+      function renderStudents(filter = '') {
+        const tbody = document.getElementById('studentsTbody');
+        const q = filter.trim().toLowerCase();
+        const rows = studentUsers.filter(u =>
+          !q || [u.name, u.email, u.matric, u.student_class, u.access_code_used].some(v => String(v || '').toLowerCase().includes(q))
+        );
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7">No registered students yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map((u, idx) => `<tr>
+          <td>${idx + 1}</td>
+          <td><code>${escHtml(u.matric || '-')}</code></td>
+          <td><strong>${escHtml(u.name || '-')}</strong></td>
+          <td>${escHtml(u.email)}</td>
+          <td>${escHtml(u.student_class || '-')}</td>
+          <td><code>${escHtml(u.access_code_used || '-')}</code></td>
+          <td><button type="button" class="dash-btn dash-btn-gold" data-reset="${escHtml(u.email)}">🔑 Reset Password</button></td>
+        </tr>`).join('');
+        attachResetHandlers(tbody, 'studentStatus');
+      }
+
+      function renderStaff() {
+        const tbody = document.getElementById('staffTbody');
+        if (!staffUsers.length) {
+          tbody.innerHTML = '<tr><td colspan="7">No Admin or Staff records found.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = staffUsers.map((u, idx) => {
+          const rLow = String(u.role || '').toLowerCase();
+          const badges = [];
+          if (rLow.includes('admin')) badges.push('<span class="pill-admin">ADMIN</span>');
+          if (rLow.includes('staff')) badges.push('<span class="pill-staff">STAFF</span>');
+          return `<tr>
+            <td>${idx + 1}</td>
+            <td><code>${escHtml(u.matric || '-')}</code></td>
+            <td><strong>${escHtml(u.name || '-')}</strong></td>
+            <td>${escHtml(u.email)}</td>
+            <td>${escHtml(u.student_class || 'JKM PMM')}</td>
+            <td>${badges.join(' ') || escHtml(u.role)}</td>
+            <td><button type="button" class="dash-btn dash-btn-gold" data-reset="${escHtml(u.email)}">🔑 Reset Password</button></td>
+          </tr>`;
+        }).join('');
+        attachResetHandlers(tbody, 'staffStatus');
+      }
+
+      function renderRecords(filter = '') {
+        const tbody = document.getElementById('recordsTbody');
+        const q = filter.trim().toLowerCase();
+        const rows = allRecords.filter(r =>
+          !q || [r.name, r.matric, r.student_class, r.topic, r.progress, r.activity, r.score].some(v => String(v || '').toLowerCase().includes(q))
+        );
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7">No quiz or progress records yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(r => {
+          const ts = r.timestamp ? new Date(r.timestamp).toLocaleString() : '-';
+          const prog = r.progress || r.activity || '-';
+          const scoreTxt = r.detail ? `${r.score} (${r.detail})` : (r.score || '-');
+          return `<tr>
+            <td>${escHtml(ts)}</td>
+            <td><code>${escHtml(r.matric || '-')}</code></td>
+            <td>${escHtml(r.name || '-')}</td>
+            <td>${escHtml(r.student_class || '-')}</td>
+            <td>${escHtml(r.topic || '-')}</td>
+            <td>${escHtml(prog)}</td>
+            <td><strong>${escHtml(scoreTxt)}</strong></td>
+          </tr>`;
+        }).join('');
+      }
+
+      async function loadAllData() {
+        const [uResp, rResp, cResp] = await Promise.all([
+          window.DJJAuth.apiCall({ action: 'admin_list_users', token }),
+          window.DJJAuth.apiCall({ action: 'admin_list_records', token }),
+          window.DJJAuth.apiCall({ action: 'admin_list_access_codes', token })
+        ]);
+
+        if (uResp && uResp.ok && Array.isArray(uResp.users)) {
+          studentUsers = uResp.users.filter(isStudentRole);
+          staffUsers = uResp.users.filter(isStaffOrAdminRole);
+        } else {
+          studentUsers = [];
+          staffUsers = [];
+          showSt('studentStatus', 'error', (uResp && uResp.error) || 'Failed to load user list.');
+        }
+
+        if (rResp && rResp.ok && Array.isArray(rResp.records)) {
+          allRecords = rResp.records;
+        } else {
+          allRecords = [];
+          showSt('recStatus', 'error', (rResp && rResp.error) || 'Failed to load progress records.');
+        }
+
+        if (cResp && cResp.ok && Array.isArray(cResp.codes)) {
+          allCodes = cResp.codes;
+        } else {
+          allCodes = [];
+          showSt('codeStatus', 'error', (cResp && cResp.error) || 'Failed to load access codes.');
+        }
+
+        updateKpis();
+        renderCodes();
+        renderStudents(document.getElementById('studentSearch').value);
+        renderStaff();
+        renderRecords(document.getElementById('recSearch').value);
+      }
+
+      // Section 1: Save API URL & Copy Invite Link
+      document.getElementById('btnSaveApiUrl').addEventListener('click', () => {
+        const url = inpApiUrl.value.trim();
+        if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(url)) {
+          showSt('apiStatus', 'error', 'Please enter a valid Google Apps Script Web App URL ending with /exec.');
+          return;
+        }
+        window.DJJAuth.setApiUrl(url);
+        showSt('apiStatus', 'ok', '✅ Web App URL saved! Reloading live data from Google Sheets...');
+        loadAllData();
+      });
+
+      document.getElementById('btnCopyInvite').addEventListener('click', async () => {
+        const apiUrl = window.DJJAuth.getApiUrl();
+        const base = window.location.href.replace(/lecturer_dashboard\.html.*$/i, 'login.html');
+        const inviteUrl = base + '?api=' + encodeURIComponent(apiUrl);
+        try {
+          await navigator.clipboard.writeText(inviteUrl);
+          showSt('apiStatus', 'ok', '✅ Student registration link copied: ' + inviteUrl);
+        } catch (err) {
+          showSt('apiStatus', 'info', 'Student registration link: ' + inviteUrl);
+        }
+      });
+
+      document.getElementById('btnReloadAll').addEventListener('click', loadAllData);
+      document.getElementById('btnRefreshCodes').addEventListener('click', loadAllData);
+
+      // Section 1B: Create / Update Access Code
       document.getElementById('formCreateCode').addEventListener('submit', async (e) => {
         e.preventDefault();
         const code = document.getElementById('inpCode').value.trim().toUpperCase();
-        const label = document.getElementById('inpLabel').value.trim();
-        const expVal = document.getElementById('inpExpiry').value;
-        showSt('codeStatus', 'info', 'Saving access code...');
-        const resp = await window.DJJAuth.apiCall({
+        const label = document.getElementById('inpLabel').value.trim() || 'Class Code';
+        const expLocal = document.getElementById('inpExpiry').value;
+        if (!code || !expLocal) return;
+        showSt('codeStatus', 'info', `Saving Access Code ${code}...`);
+        const r = await window.DJJAuth.apiCall({
           action: 'admin_create_access_code',
           token,
           code,
           label,
-          expires_at: new Date(expVal).toISOString()
+          expires_at: new Date(expLocal).toISOString()
         });
-        if (!resp.ok) { showSt('codeStatus', 'error', resp.error || 'Failed to save access code.'); return; }
-        showSt('codeStatus', 'ok', resp.message || 'Access code saved!');
+        if (!r.ok) { showSt('codeStatus', 'error', r.error || 'Failed to save access code.'); return; }
+        showSt('codeStatus', 'ok', r.message || `Access Code ${code} saved.`);
         document.getElementById('inpCode').value = '';
-        loadCodes();
-      });
-      document.getElementById('btnRefreshCodes').addEventListener('click', loadCodes);
-
-      let cachedUsers = [];
-      function renderUsers() {
-        const q = (document.getElementById('userSearch').value || '').trim().toLowerCase();
-        const filtered = cachedUsers.filter(u =>
-          !q || `${u.name} ${u.email} ${u.matric} ${u.student_class} ${u.role}`.toLowerCase().includes(q)
-        );
-        const tbody = document.getElementById('usersTbody');
-        if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="7">No matching users found.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = filtered.map(u => `
-          <tr>
-            <td>${u.name}</td>
-            <td>${u.email}</td>
-            <td><code>${u.matric}</code></td>
-            <td>${u.student_class}</td>
-            <td><strong>${u.role}</strong></td>
-            <td>${u.status}</td>
-            <td><button type="button" class="dash-btn" data-reset="${u.email}">🔑 Reset Pass</button></td>
-          </tr>
-        `).join('');
-
-        tbody.querySelectorAll('[data-reset]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            const target_email = btn.getAttribute('data-reset');
-            const autoTemp = 'PMM' + Math.floor(100000 + Math.random() * 900000);
-            const new_password = prompt(`New temporary password for ${target_email} (min 6 characters):`, autoTemp);
-            if (!new_password || new_password.length < 6) return;
-            const notify_email = confirm(`Email the new temporary password directly to ${target_email}?`);
-            showSt('userStatus', 'info', `Resetting password for ${target_email}...`);
-            const r = await window.DJJAuth.apiCall({ action: 'admin_reset_password', token, target_email, new_password, notify_email });
-            if (!r.ok) { showSt('userStatus', 'error', r.error || 'Failed to reset password.'); return; }
-            showSt('userStatus', 'ok', r.message || 'Password reset successfully.');
-          });
-        });
-      }
-
-      async function loadUsers() {
-        document.getElementById('usersTbody').innerHTML = '<tr><td colspan="7">Loading users...</td></tr>';
-        const resp = await window.DJJAuth.apiCall({ action: 'admin_list_users', token });
-        if (!resp.ok) {
-          showSt('userStatus', 'error', resp.error || 'Failed to load user list.');
-          return;
-        }
-        cachedUsers = resp.users || [];
-        renderUsers();
-      }
-      document.getElementById('userSearch').addEventListener('input', renderUsers);
-      document.getElementById('btnRefreshUsers').addEventListener('click', loadUsers);
-      document.getElementById('btnExportUsers').addEventListener('click', () => {
-        exportCsv('DJJ40352_Users.csv', ['Name','Email','Matric','Class','Role','Status'],
-          cachedUsers.map(u => [u.name, u.email, u.matric, u.student_class, u.role, u.status]));
+        loadAllData();
       });
 
-      let cachedRecords = [];
-      function renderRecords() {
-        const q = (document.getElementById('recSearch').value || '').trim().toLowerCase();
-        const filtered = cachedRecords.filter(r =>
-          !q || `${r.name} ${r.matric} ${r.student_class} ${r.topic} ${r.activity} ${r.score}`.toLowerCase().includes(q)
-        );
-        const tbody = document.getElementById('recordsTbody');
-        if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="8">No quiz or paper-work records yet.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = filtered.map(r => `
-          <tr>
-            <td>${r.timestamp ? new Date(r.timestamp).toLocaleString() : '-'}</td>
-            <td>${r.name}</td>
-            <td><code>${r.matric}</code></td>
-            <td>${r.student_class}</td>
-            <td>${r.activity}</td>
-            <td>${r.topic}</td>
-            <td><strong>${r.score}</strong></td>
-            <td>${r.detail || ''}</td>
-          </tr>
-        `).join('');
-      }
+      // Live search & CSV export
+      document.getElementById('studentSearch').addEventListener('input', e => renderStudents(e.target.value));
+      document.getElementById('recSearch').addEventListener('input', e => renderRecords(e.target.value));
 
-      async function loadRecords() {
-        document.getElementById('recordsTbody').innerHTML = '<tr><td colspan="8">Loading records...</td></tr>';
-        const resp = await window.DJJAuth.apiCall({ action: 'admin_list_records', token });
-        if (!resp.ok) {
-          showSt('recStatus', 'error', resp.error || 'Failed to load records (ensure latest Code.gs is deployed).');
-          return;
-        }
-        cachedRecords = resp.records || [];
-        renderRecords();
-      }
-      document.getElementById('recSearch').addEventListener('input', renderRecords);
-      document.getElementById('btnRefreshRecords').addEventListener('click', loadRecords);
+      document.getElementById('btnExportStudents').addEventListener('click', () => {
+        exportCsv('DJJ40352_Registered_Students.csv',
+          ['No', 'Matric No', 'Full Name', 'Email', 'Class', 'Access Code'],
+          studentUsers.map((u, i) => [i + 1, u.matric, u.name, u.email, u.student_class, u.access_code_used || '']));
+      });
+
       document.getElementById('btnExportRecords').addEventListener('click', () => {
-        exportCsv('DJJ40352_Quiz_Progress.csv', ['Timestamp','Name','Matric','Class','Activity','Topic','Score','Detail'],
-          cachedRecords.map(r => [r.timestamp, r.name, r.matric, r.student_class, r.activity, r.topic, r.score, r.detail]));
+        exportCsv('DJJ40352_Quiz_Progress_Records.csv',
+          ['Submitted At', 'Matric No', 'Student Name', 'Class', 'Topic', 'Progress / Activity', 'Score'],
+          allRecords.map(r => [r.timestamp, r.matric, r.name, r.student_class, r.topic, r.progress || r.activity || '', r.score]));
       });
+
+      // Section 5: Load & Copy google-sheets/Code.gs
+      let cachedCodeGs = '';
+      fetch('google-sheets/Code.gs')
+        .then(r => r.text())
+        .then(txt => {
+          cachedCodeGs = txt;
+          document.getElementById('codeGsPre').textContent = txt;
+        })
+        .catch(() => {
+          document.getElementById('codeGsPre').textContent = 'Unable to load google-sheets/Code.gs directly. Open the raw file link above.';
+        });
 
       document.getElementById('btnCopyCodeGs').addEventListener('click', async () => {
         try {
-          const res = await fetch('auth_backend/Code.gs');
-          const txt = await res.text();
+          const txt = cachedCodeGs || await (await fetch('google-sheets/Code.gs')).text();
           await navigator.clipboard.writeText(txt);
-          showSt('copyGsStatus', 'ok', '✅ Full Code.gs copied to clipboard! Paste directly into Apps Script Editor.');
+          showSt('copyGsStatus', 'ok', '✅ Full google-sheets/Code.gs copied to clipboard! Paste into Apps Script and deploy a new version.');
         } catch (err) {
-          showSt('copyGsStatus', 'error', 'Unable to copy automatically: ' + err.message);
+          showSt('copyGsStatus', 'error', 'Copy failed. Click "Open Raw File" and copy manually.');
         }
       });
 
-      loadCodes();
+      loadAllData();
     });
   </script>
 </body>

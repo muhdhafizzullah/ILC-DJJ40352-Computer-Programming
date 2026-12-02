@@ -7,8 +7,36 @@
  */
 (function () {
   const STORAGE_KEY = 'djj40352_auth_session_v1';
+  const API_URL_KEY = 'djj40352_api_url_v1';
   const cfg = window.DJJ_AUTH_CONFIG || {};
   const SESSION_MS = (cfg.SESSION_HOURS || 12) * 60 * 60 * 1000;
+
+  function getApiUrl() {
+    try {
+      const saved = window.localStorage.getItem(API_URL_KEY);
+      if (saved && /^https:\/\/script\.google\.com\/macros\/s\//i.test(saved.trim())) {
+        return saved.trim();
+      }
+    } catch (e) {}
+    return String(cfg.AUTH_API_URL || '').trim();
+  }
+
+  function setApiUrl(url) {
+    const clean = String(url || '').trim();
+    try {
+      if (clean) window.localStorage.setItem(API_URL_KEY, clean);
+      else window.localStorage.removeItem(API_URL_KEY);
+    } catch (e) {}
+    return clean || String(cfg.AUTH_API_URL || '').trim();
+  }
+
+  // Auto-sync ?api=<WEB_APP_URL> from invite links into localStorage
+  try {
+    const pApi = new URLSearchParams(window.location.search).get('api');
+    if (pApi && /^https:\/\/script\.google\.com\/macros\/s\//i.test(pApi.trim())) {
+      setApiUrl(pApi.trim());
+    }
+  } catch (e) {}
 
   // Helpers exposed globally for login.html, lecturer_dashboard.html, interactive_slides.html, tracker.js
   async function sha256Hex(text) {
@@ -48,8 +76,21 @@
     return r.includes('admin') || r.includes('staff');
   }
 
+  async function apiGet(params) {
+    const url = getApiUrl();
+    if (!url) return { ok: false, error: 'Auth API URL not configured.' };
+    try {
+      const qs = new URLSearchParams(params || {}).toString();
+      const res = await fetch(url + (url.includes('?') ? '&' : '?') + qs, { method: 'GET' });
+      const text = await res.text();
+      return JSON.parse(text);
+    } catch (err) {
+      return { ok: false, error: 'Connection error: ' + err.message };
+    }
+  }
+
   async function apiCall(payload) {
-    const url = (cfg.AUTH_API_URL || '').trim();
+    const url = getApiUrl();
     if (!url) return { ok: false, error: 'Auth API URL not configured.' };
     // Map Lecturer Code (JMHZ) to official PMM admin email so JMHZ works immediately
     if (payload && payload.action === 'login') {
@@ -61,7 +102,7 @@
     try {
       const res = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
         body: JSON.stringify(payload)
       });
       const text = await res.text();
@@ -83,7 +124,7 @@
                 role: reqRole === 'staff' ? 'staff' : 'admin,staff',
                 name: cfg.ADMIN_NAME || 'Muhammad Hafizzullah bin Zakaria (JMHZ)',
                 matric: cfg.ADMIN_CODE || 'JMHZ',
-                student_class: 'JKM'
+                student_class: 'JKM PMM'
               }
             };
           }
@@ -98,6 +139,9 @@
     saveSession,
     clearSession,
     hasStaffAccess,
+    getApiUrl,
+    setApiUrl,
+    apiGet,
     apiCall,
     sha256Hex
   };
