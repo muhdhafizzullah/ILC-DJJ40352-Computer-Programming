@@ -1,0 +1,67 @@
+# HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
+> **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
+> **Kemas Kini Terakhir:** 2 Disember 2026
+
+---
+
+## 1. Maklumat Repositori & Pautan Live
+- **Kursus:** DJJ40352 – Computer Programming (Jabatan Kejuruteraan Mekanikal, Politeknik Merlimau Melaka)
+- **Kod Dokumen Rasmi:** `PMM/DJJ40352/JMHZ/V2027-E1`
+- **Folder Tempatan (OneDrive):** `E:\OneDrive - Politeknik merlimau melaka\Documents\Antigravity\ILC- DJJ40352-C Programming\djj40352`
+- **GitHub Remote:** `https://github.com/muhdhafizzullah/ILC-DJJ40352-Computer-Programming.git`
+- **GitHub Pages Live URL:** `https://muhdhafizzullah.github.io/ILC-DJJ40352-Computer-Programming/`
+- **Google Apps Script Web App URL (`/exec`):**
+  `https://script.google.com/macros/s/AKfycbx6p--7C3YQPqq-xWuReqtsXH2wakBqeDMakslCBOZwTh5GeHtluDKp8qEki_m0qNaD/exec`
+- **MQTT Live Slides Broker & Topik Terasing:**
+  - Broker: `wss://broker.emqx.io:8084/mqtt`
+  - Topik: `pmm/djj40352/live/<ROOM_CODE>` (terasing daripada `pmm/djj20263/...`)
+
+---
+
+## 2. Peraturan Wajib (JANGAN Langgar di Mana-Mana PC)
+1. **Zero Removal Rule:** Jangan buang mana-mana nota asal, contoh kod C, kuiz, makmal visual HTML5 Canvas, *Paper-Work Auto-Checker*, glosari, atau `fallback-content/topic1..6-notes-and-quiz.txt`.
+2. **Zero Dummy Data Rule:** Jangan masukkan sebarang akaun pelajar palsu, rekod kuiz palsu, atau kod akses palsu dalam repo atau Google Sheet.
+3. **Zero Plaintext Passwords:** Jangan tulis kata laluan teks biasa dalam mana-mana fail repo. Hanya simpan hash **SHA-256** (`ADMIN_SHA256` dalam `assets/js/auth-config.js` & `ADMIN_SALT` + `ADMIN_SALTED_HASH` dalam `google-sheets/Code.gs`).
+4. **100% Bahasa Inggeris dalam Laman ILC:** Semua teks antaramuka, makmal, *Paper-Work Auto-Checker*, portal log masuk, dashboard staf, dan e-mel `Code.gs` mesti dalam Bahasa Inggeris (nama rasmi *Politeknik Merlimau Melaka* & nama tab Sheet `Rekod_Kemajuan_Kuiz` dikekalkan).
+5. **100% Pure-ASCII `Code.gs`:** Fail `google-sheets/Code.gs` (dan salinan `auth_backend/Code.gs`) mesti bermula terus dengan `var` di baris 1 (tiada komen `/**` di baris 1) dan tiada aksara non-ASCII.
+6. **Fokus GitHub Pages Sahaja:** 100% statik HTML5 + CSS3 + Vanilla JS (tanpa build framework, tanpa Vercel/Streamlit untuk hosting utama).
+
+---
+
+## 3. Struktur Fail Utama Projek
+| Fail / Folder | Fungsi |
+|---|---|
+| `index.html`, `topic1.html`–`topic6.html`, `glossary.html` | Halaman kandungan kursus DJJ40352 (V2027-E1), 100% Bahasa Inggeris, dilindungi Zero-Flash Auth Gate. |
+| `login.html` | Portal log masuk tunggal (dropdown `Student` / `Staff` / `Admin`), daftar 3-lapisan Email TAC + cooldown 60s, reset password layan diri, dan auto-sync `?api=...`. |
+| `lecturer_dashboard.html` | Dashboard khusus `admin`/`staff` sahaja (Zero-Flash Role Guard): 4 Kad KPI, sambungan Google Sheet + pautan jemputan pelajar, Pengurusan Kod Akses (`+24h` default), Jadual Pelajar & Jadual Admin/Staf terasing, Rekod Kuiz, dan salin 1-klik `Code.gs`. |
+| `interactive_slides.html` | Live Slides 8K PDF.js (`transform: none` pada 100%), zoom 100%–500%, responsif 4" telefon ke 48" TV (`100dvh`), Immersive Fullscreen, & MQTT Sync (`pmm/djj40352/live/...`). |
+| `assets/js/auth-config.js` & `assets/js/auth.js` | Konfigurasi API, SHA-256 admin hash, Zero-Flash Gate, status bar pengguna, `getApiUrl`/`setApiUrl`, `apiGet`, & `apiCall`. |
+| `assets/js/tracker.js` | Penjejak kemajuan topik (`localStorage` dalam `try/catch`) & log rekod ke `Rekod_Kemajuan_Kuiz`. |
+| `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
+| `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* untuk Topik 1–6. |
+| `google-sheets/Code.gs` & `auth_backend/Code.gs` | Backend Google Apps Script (diselaraskan 100% sama), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
+| `quality_check.js` | Skrip semakan QA automatik (`node quality_check.js` → wajib `Total failures: 0`). |
+
+---
+
+## 4. Status Semasa (Terkini)
+- [x] Semua 6 topik, glosari, `fallback-content/*.txt`, dan `search-data.js` dibina daripada dek V2027-E1.
+- [x] 100% kandungan laman ILC diseragamkan ke **Bahasa Inggeris**.
+- [x] Kerangka diseragamkan 100% mengikut standard **ILC DJJ20263** (4 Kad KPI, Jadual Pelajar vs Admin/Staf terasing, `?api=...` auto-sync, live `GET ?action=verify_code`, cooldown 60s).
+- [x] Apps Script Web App (`/exec`) telah dikemas kini & diuji secara langsung (`GET ?action=verify_code` lulus).
+- [x] `node quality_check.js` lulus **100% (`Total failures: 0`)**.
+- [ ] **Sila semak `git status`** jika baru bertukar PC untuk pastikan semua perubahan terkini telah di-`push` / di-`pull`.
+
+---
+
+## 5. Cara Sambung Kerja di PC Lain (2 Langkah)
+### Langkah 1: Segerakkan Repositori
+```powershell
+git pull origin main
+node quality_check.js
+```
+
+### Langkah 2: Salin-Tampal Prompt Ini ke Chat Antigravity di PC Baharu
+```text
+Baca fail HANDOFF.md dalam repositori ILC-DJJ40352-Computer-Programming ini dahulu untuk faham keseluruhan seni bina, pautan live, peraturan wajib (Zero Removal, Zero Dummy Data, Zero Plaintext Passwords, 100% English ILC, GitHub Pages only), dan status terkini projek. Selepas itu, bantu saya dengan tugasan seterusnya: [TULIS TUGASAN ANDA DI SINI]
+```
