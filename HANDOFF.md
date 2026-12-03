@@ -53,6 +53,7 @@
 - [x] Apps Script Web App (`/exec`) telah dikemas kini & diuji secara langsung (`GET ?action=verify_code` lulus).
 - [x] `node quality_check.js` lulus **100% (`Total failures: 0`)**.
 - [x] Peraturan projek (`GEMINI.md`) dan skill global (`pmm-ilc-github-pages`) telah dicipta melalui `/learn` untuk penyeragaman automatik merentas kursus PMM ILC.
+- [x] Semua halaman kandungan (`index.html`, `topic1.html`–`topic6.html`, `glossary.html`) mengandungi kad petikan sumber (`card-sources`) rasmi (JPPKK/PMM V2027-E1, ISO/IEC 9899:2024 C23, GCC, MISRA C:2025, CISA, datasheet MCU, MIDA NIMP/NSS) dan disemak automatik oleh `quality_check.js`.
 - [ ] **Sila semak `git status`** jika baru bertukar PC untuk pastikan semua perubahan terkini telah di-`push` / di-`pull`.
 
 ---

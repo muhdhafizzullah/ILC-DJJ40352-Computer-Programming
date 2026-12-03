@@ -33,7 +33,11 @@ for (const p of htmlPages) {
   }
 }
 
-// 2. Topic 1-6 labs, paper-work checker, fallback files
+// 2. Topic 1-6 labs, paper-work checker, source citations, fallback files
+for (const citedPage of ['index.html', 'glossary.html', 'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'topic6.html']) {
+  const txt = fs.readFileSync(path.join(root, citedPage), 'utf8');
+  check(txt.includes('card-sources'), `${citedPage} includes Sources & Citations card`);
+}
 for (let t = 1; t <= 6; t++) {
   const txt = fs.readFileSync(path.join(root, `topic${t}.html`), 'utf8');
   check(txt.includes(`data-djj-lab="t${t}"`), `topic${t}.html includes Interactive Visual Lab`);
