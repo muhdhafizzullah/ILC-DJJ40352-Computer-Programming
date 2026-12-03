@@ -64,8 +64,8 @@ for (const jf of jsFiles) {
   }
 }
 
-// 4. Pure-ASCII Code.gs (both google-sheets/Code.gs and auth_backend/Code.gs)
-for (const gsRel of ['google-sheets/Code.gs', 'auth_backend/Code.gs']) {
+// 4. Pure-ASCII Code.gs (google-sheets/Code.gs)
+for (const gsRel of ['google-sheets/Code.gs']) {
   const codeGsPath = path.join(root, gsRel);
   check(fs.existsSync(codeGsPath), `${gsRel} exists`);
   if (!fs.existsSync(codeGsPath)) continue;
@@ -98,7 +98,7 @@ check(slidesTxt.includes('pmm/djj40352/'), 'interactive_slides.html uses isolate
 check(slidesTxt.includes("transform = 'none'"), 'interactive_slides.html enforces zero-blur transform: none at 100%');
 
 // 7. Security: ZERO plaintext default passwords & ZERO dummy data
-const scanFiles = [...htmlPages, ...jsFiles, 'google-sheets/Code.gs', 'auth_backend/Code.gs'];
+const scanFiles = [...htmlPages, ...jsFiles, 'google-sheets/Code.gs'];
 const forbidden = ['Pmm2022' + '@hafiz', 'dummy@student', 'test_student@'];
 for (const sf of scanFiles) {
   const full = path.join(root, sf);

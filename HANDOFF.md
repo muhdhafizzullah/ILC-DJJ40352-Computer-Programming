@@ -23,7 +23,7 @@
 2. **Zero Dummy Data Rule:** Jangan masukkan sebarang akaun pelajar palsu, rekod kuiz palsu, atau kod akses palsu dalam repo atau Google Sheet.
 3. **Zero Plaintext Passwords:** Jangan tulis kata laluan teks biasa dalam mana-mana fail repo. Hanya simpan hash **SHA-256** (`ADMIN_SHA256` dalam `assets/js/auth-config.js` & `ADMIN_SALT` + `ADMIN_SALTED_HASH` dalam `google-sheets/Code.gs`).
 4. **100% Bahasa Inggeris dalam Laman ILC:** Semua teks antaramuka, makmal, *Paper-Work Auto-Checker*, portal log masuk, dashboard staf, dan e-mel `Code.gs` mesti dalam Bahasa Inggeris (nama rasmi *Politeknik Merlimau Melaka* & nama tab Sheet `Rekod_Kemajuan_Kuiz` dikekalkan).
-5. **100% Pure-ASCII `Code.gs`:** Fail `google-sheets/Code.gs` (dan salinan `auth_backend/Code.gs`) mesti bermula terus dengan `var` di baris 1 (tiada komen `/**` di baris 1) dan tiada aksara non-ASCII.
+5. **100% Pure-ASCII `Code.gs`:** Fail `google-sheets/Code.gs` mesti bermula terus dengan `var` di baris 1 (tiada komen `/**` di baris 1) dan tiada aksara non-ASCII.
 6. **Fokus GitHub Pages Sahaja:** 100% statik HTML5 + CSS3 + Vanilla JS (tanpa build framework, tanpa Vercel/Streamlit untuk hosting utama).
 
 ---
@@ -39,7 +39,8 @@
 | `assets/js/tracker.js` | Penjejak kemajuan topik (`localStorage` dalam `try/catch`) & log rekod ke `Rekod_Kemajuan_Kuiz`. |
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
 | `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* untuk Topik 1–6. |
-| `google-sheets/Code.gs` & `auth_backend/Code.gs` | Backend Google Apps Script (diselaraskan 100% sama), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
+| `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
+| `../Source_PPTX/` | Salinan induk 6 slaid PowerPoint boleh sunting (`DJJ40352_Topic1..6_UPDATED_V2027-E1.pptx`, disimpan di luar repo GitHub Pages). |
 | `quality_check.js` | Skrip semakan QA automatik (`node quality_check.js` → wajib `Total failures: 0`). |
 | `GEMINI.md` | Peraturan projek (*project rule*) yang auto-dimuatkan oleh Antigravity dalam repositori ini. |
 | `HANDOFF.md` | Panduan serah-tugas merentas PC (dikemas kini selepas setiap pencapaian utama). |

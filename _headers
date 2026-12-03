@@ -1,3 +1,0 @@
-/*
-  Content-Security-Policy: frame-ancestors 'self' https://sites.google.com https://*.google.com https://*.googleusercontent.com
-  Access-Control-Allow-Origin: *
