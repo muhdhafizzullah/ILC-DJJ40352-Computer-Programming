@@ -113,6 +113,20 @@ Programming combines problem analysis, algorithm design, coding and testing to m
             Key Idea: AI-generated code is a proposal, not proof of correctness. Plan with IPO, compile it, test it with your own cases, and be able to explain every line.
 
 ## 1.1 Programming Concepts and Terminology
+1.1.0 Fundamental Programming Terminology (Slides 12-14 & 27)
+- Program: A designed, ordered set of instructions that transforms input data into a useful result.
+- Programmer: A person who analyses a problem, designs an algorithm, writes source code, compiles, tests and maintains programs.
+- Programming: The disciplined process of planning, designing, coding, testing, debugging and refining a software solution (Analyse -> Design -> Code -> Test).
+- Programming Language: A formal language with defined grammar (Syntax = how code is written) and meaning (Semantics = what code does).
+- Source Code: Human-readable statements written by the programmer in a text file (e.g. main.c).
+- Compiler: A translator program (e.g. GCC, Clang) that converts source code into machine code / executable before running.
+- Assembler: Translates low-level assembly mnemonics (e.g. LOAD A, #2) into binary machine opcodes.
+- Interpreter: Processes and executes program instructions at runtime.
+- Execute (Execution): The CPU running a compiled program's machine instructions via the Fetch -> Decode -> Execute -> Store cycle.
+
+History, Pioneers & Evolution of the C Language (Kochan 4th Ed.; Dey & Ghosh; Slide 19)
+- Origins (1969-1972 at AT&T Bell Laboratories): ALGOL 60 (1960) -> BCPL (Martin Richards, 1967) -> B (Ken Thompson, 1969) -> Traditional C (Dennis M. Ritchie, 1972, created to rewrite UNIX) -> K&R C (Brian W. Kernighan & Dennis M. Ritchie, 1978, popularised "Hello, World!") -> ANSI C89 / ISO C90 -> C99 -> C11 -> C17 -> C23 (ISO/IEC 9899:2024).
+
 1.1.1 Types of Programming Language
 
         

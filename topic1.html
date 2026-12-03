@@ -166,12 +166,66 @@
   </div>
   <div class="section-body" id="t1-1-body">
     
+        <h3>1.1.0 Fundamental Programming Terminology (Slides 12–14 &amp; 27)</h3>
+        <p>Before writing C code, engineers use precise terminology to describe how human ideas become running computer instructions. Like a <strong>workshop recipe</strong> (Slide 13: <em>Ingredients = Input, Recipe Steps = Process, Meal = Output</em>), a computer follows instructions literally in exact order and never guesses what the programmer meant.</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Term</th><th>Clear Definition</th><th>Role in Software Development</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Program</strong></td><td>A designed, ordered set of instructions that transforms input data into a useful result.</td><td>Turns a real-world engineering problem into an automated solution.</td></tr>
+              <tr><td><strong>Programmer</strong></td><td>A person who analyses a problem, designs an algorithm, writes source code, compiles, tests and maintains programs.</td><td>Translates human engineering requirements into exact, verifiable computer instructions.</td></tr>
+              <tr><td><strong>Programming</strong></td><td>The disciplined process of planning, designing, coding, testing, debugging and refining a software solution.</td><td>Covers the full workflow (<code>Analyse &rarr; Design &rarr; Code &rarr; Test</code>), not just typing code.</td></tr>
+              <tr><td><strong>Programming Language</strong></td><td>A formal language with defined grammar (<strong>Syntax</strong> = how code is written) and meaning (<strong>Semantics</strong> = what code does).</td><td>Provides an unambiguous notation that a computer system can translate and run.</td></tr>
+              <tr><td><strong>Source Code</strong></td><td>Human-readable statements and declarations written by the programmer in a text file (e.g. <code>main.c</code>).</td><td>Serves as the editable starting point fed into a compiler.</td></tr>
+              <tr><td><strong>Compiler</strong></td><td>A translator program (such as <strong>GCC</strong> or <strong>Clang</strong>) that converts entire source code into machine code / an executable file before running.</td><td>Checks grammar (syntax errors), performs optimisations, and builds the runnable binary.</td></tr>
+              <tr><td><strong>Assembler</strong></td><td>A translator that converts low-level assembly mnemonics (e.g. <code>LOAD A, #2</code>) into binary machine opcodes.</td><td>Bridges symbolic assembly instructions to processor-specific binary instructions.</td></tr>
+              <tr><td><strong>Interpreter</strong></td><td>A runtime program that reads and executes source instructions directly line-by-line (or via bytecode) without producing a standalone native binary first.</td><td>Enables rapid interactive execution (many modern toolchains combine compilation and interpretation).</td></tr>
+              <tr><td><strong>Execute (Execution)</strong></td><td>The act of the CPU running a compiled program's machine instructions via the <strong>Fetch &rarr; Decode &rarr; Execute &rarr; Store</strong> cycle.</td><td>Produces the actual runtime behaviour and output on screen or hardware peripherals.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>History, Pioneers &amp; Evolution of the C Language</h3>
+        <p>Understanding where C came from explains why it remains the backbone of operating systems, microcontrollers and industrial embedded systems more than five decades after its creation (Ref: Kochan, <em>Programming in C</em>; Dey &amp; Ghosh, <em>Computer Fundamentals and Programming in C</em>).</p>
+        <ul>
+          <li><strong>Origins at AT&amp;T Bell Laboratories (1969–1972):</strong> C evolved from earlier systems languages: <strong>ALGOL 60</strong> (1960, structured block concepts) &rarr; <strong>BCPL</strong> (1967) &rarr; <strong>B</strong> (1969) &rarr; <strong>C</strong> (1972). Dennis Ritchie created C specifically to rewrite and port the <strong>UNIX</strong> operating system so it would no longer be tied to a single computer's assembly language.</li>
+          <li><strong>Why C Succeeded:</strong> C combined the readability and portability of a high-level language with direct, efficient access to memory and hardware registers — earning its reputation as a <em>"middle-level"</em> or <em>systems-capable high-level language</em>.</li>
+          <li><strong>Evolution Lineage:</strong> <code>ALGOL 60 (1960) &rarr; BCPL (1967) &rarr; B (1969) &rarr; Traditional C (1972) &rarr; K&amp;R C (1978) &rarr; ANSI C89 / ISO C90 &rarr; C99 &rarr; C11 &rarr; C17 &rarr; C23 (ISO/IEC 9899:2024)</code>.</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Key Pioneer</th><th>Major Contribution to C</th><th>Historical Significance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Martin Richards</strong></td><td>Created <strong>BCPL</strong> (Basic Combined Programming Language, 1967) at Cambridge University.</td><td>Introduced typeless systems-programming ideas that directly inspired the B language.</td></tr>
+              <tr><td><strong>Ken Thompson</strong></td><td>Created the <strong>B</strong> language (1969) and co-created the <strong>UNIX</strong> operating system at Bell Labs.</td><td>Shaped C's compact syntax and UNIX design philosophy (1983 ACM Turing Award laureate).</td></tr>
+              <tr><td><strong>Dennis M. Ritchie</strong></td><td><strong>Creator of the C language (1972)</strong> and co-creator of UNIX at AT&amp;T Bell Laboratories.</td><td>Added data types, structures and hardware efficiency to B, enabling portable operating systems and embedded firmware (1983 ACM Turing Award laureate).</td></tr>
+              <tr><td><strong>Brian W. Kernighan</strong></td><td>Co-authored <em>The C Programming Language</em> (1978) with Dennis Ritchie — widely known as <strong>K&amp;R C</strong>.</td><td>Established the de-facto C specification before ANSI C89 and popularised the classic <code>"Hello, World!"</code> introductory program.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h3>1.1.1 Types of Programming Language</h3>
         <ul>
           <li><strong>Machine Language:</strong> Processor-specific binary instructions understood directly by the CPU.</li>
           <li><strong>Assembly Language:</strong> Uses mnemonic instructions and symbolic operands for a specific processor architecture.</li>
           <li><strong>High-Level Language (C):</strong> Human-readable statements that express calculations with fewer architecture-specific details, while still giving control over memory and data types.</li>
         </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Language Level</th><th>Add 2 + 3 Example (Slides 16–18)</th><th>Translation Needed</th><th>Key Characteristics</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Machine Language</strong> (Low-Level)</td><td><code>0001 0010</code> (LOAD 2)<br><code>0010 0011</code> (ADD 3)<br><code>0011 1110</code> (STORE [14])</td><td>None (CPU executes binary directly)</td><td>Fastest direct execution, but error-prone, unreadable and tied to one CPU architecture.</td></tr>
+              <tr><td><strong>Assembly Language</strong> (Low-Level)</td><td><code>LOAD A, #2</code><br><code>ADD A, #3</code><br><code>STORE A, [14]</code></td><td><strong>Assembler</strong> &rarr; Machine code</td><td>Uses symbolic mnemonics (easier than binary), but still tied to a specific processor ISA.</td></tr>
+              <tr><td><strong>High-Level Language (C)</strong></td><td><code>int a = 2, b = 3;</code><br><code>int result = a + b;</code></td><td><strong>Compiler</strong> (GCC/Clang) &rarr; Machine code</td><td>Human-readable, portable across CPUs, and still gives low-level control over memory &amp; types.</td></tr>
+            </tbody>
+          </table>
+        </div>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -226,9 +280,16 @@ int main(void)
 </aside>
         <h3>1.1.2 Programming Paradigms</h3>
         <ul>
-          <li><strong>Structured Programming:</strong> Organises logic using three control structures: Sequence, Selection and Iteration.</li>
-          <li><strong>Modular Programming:</strong> Breaks a large program into smaller functions or modules with defined responsibilities (benefits: reuse, testing, maintenance, collaboration).</li>
+          <li><strong>Structured Programming:</strong> Organises logic using three control structures: <strong>Sequence</strong> (execute statements one after another), <strong>Selection</strong> (choose a path using conditions such as <code>if/else</code>), and <strong>Iteration</strong> (repeat steps using loops such as <code>for/while</code>) — Slide 22.</li>
+          <li><strong>Modular Programming (Divide &amp; Conquer):</strong> Breaks a large program into smaller functions or modules with defined responsibilities (e.g. <code>Main Program &rarr; Read Input | Calculate | Display</code>; benefits: reuse, testing, maintenance, collaboration) — Slide 23.</li>
           <li><strong>Object-Oriented Programming:</strong> Organises software around objects combining data and behaviour (common in C++ and Java). C supports structured and modular programming; it is not a native class-based object-oriented language.</li>
+        </ul>
+        <h4>Where C Is Used in Engineering (Slide 24)</h4>
+        <ul>
+          <li><strong>Embedded Systems:</strong> Reading sensors and controlling hardware peripherals (e.g. monitoring a temperature sensor and activating a cooling fan above a threshold).</li>
+          <li><strong>Scientific Computing:</strong> Calculating, modelling and analysing numerical engineering data.</li>
+          <li><strong>Industrial Automation:</strong> Implementing real-time logic for process monitoring and machine control.</li>
+          <li><strong>Data Acquisition:</strong> Collecting, filtering and converting physical measurements.</li>
         </ul>
         
 <aside class="card card-current-note">
@@ -279,14 +340,30 @@ int main(void)
         </ul>
         <h3>1.2.3 IPO, 1.2.4 Flowchart &amp; 1.2.5 Design Tools</h3>
         <ul>
-          <li><strong>IPO Chart:</strong> Separates Input, Processing rules and Output before writing code.</li>
-          <li><strong>Flowchart:</strong> Graphical representation of algorithm flow using standard symbols (terminal, input/output, process, decision, flowlines).</li>
-          <li><strong>Pseudocode:</strong> Structured plain-language algorithm independent of exact C syntax (for example <code>INPUT</code>, <code>SET</code>, <code>OUTPUT</code>).</li>
+          <li><strong>Algorithm (Slide 41):</strong> A finite, ordered, unambiguous set of steps for solving a problem, independent of any specific programming language.</li>
+          <li><strong>IPO Chart:</strong> Separates Input, Processing rules and Output before writing code. Example (Slides 31–32): <em>Input</em> = Power <code>P</code> (W), Time <code>t</code> (h); <em>Process</em> = <code>E = P &times; t</code> (check unit Wh); <em>Output</em> = Energy <code>E</code> (Wh / kWh).</li>
+          <li><strong>Flowchart:</strong> Graphical representation of algorithm flow using standard ANSI symbols (label decision branches clearly with <code>YES</code> / <code>NO</code>).</li>
+          <li><strong>Pseudocode:</strong> Structured plain-language algorithm independent of exact C syntax (one action per line, indentation shows structure, e.g. <code>BEGIN</code>, <code>INPUT</code>, <code>SET</code>, <code>OUTPUT</code>, <code>END</code> — Slide 35).</li>
         </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>ANSI Flowchart Symbol (Slide 34)</th><th>Function / Role</th><th>Typical Label Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Oval / Stadium (Terminal)</strong></td><td>Marks the beginning or termination of an algorithm.</td><td><code>START</code> / <code>END</code></td></tr>
+              <tr><td><strong>Parallelogram (Input / Output)</strong></td><td>Reads input data or displays output results.</td><td><code>INPUT P, t</code> / <code>OUTPUT E</code></td></tr>
+              <tr><td><strong>Rectangle (Process)</strong></td><td>Performs a calculation, formula or assignment operation.</td><td><code>E = P * t</code></td></tr>
+              <tr><td><strong>Diamond (Decision)</strong></td><td>Tests a condition and branches flow along labelled <code>YES</code> / <code>NO</code> paths.</td><td><code>temp &gt; 80 ?</code></td></tr>
+              <tr><td><strong>Arrow (Flowline)</strong></td><td>Shows the exact direction of execution from one step to the next.</td><td><code>&darr;</code> / <code>YES &rarr;</code> / <code>NO &rarr;</code></td></tr>
+            </tbody>
+          </table>
+        </div>
         <h3>1.2.6 Source Code, Testing &amp; Debugging • 1.2.7 Error Types</h3>
+        <p><strong>Development &amp; Debugging Cycle (Slide 38):</strong> <code>Write code &rarr; Compile &rarr; Run &rarr; Inspect &rarr; Correct</code>. <strong>Testing</strong> verifies output against known hand-calculated test cases; <strong>Debugging</strong> locates and fixes defects by reading compiler messages and tracing variable values step-by-step.</p>
         <ul>
-          <li><strong>Syntax error:</strong> Violates C language grammar (caught by the compiler, e.g. missing semicolon).</li>
-          <li><strong>Runtime error:</strong> Occurs during program execution.</li>
+          <li><strong>Syntax error:</strong> Violates C language grammar (caught by the compiler, e.g. missing semicolon <code>;</code> or typo in identifier).</li>
+          <li><strong>Runtime error:</strong> Occurs during program execution (e.g. integer division by zero or failed file open).</li>
           <li><strong>Logic error:</strong> Defect in reasoning or formula that still compiles and runs but produces the wrong result (e.g. adding instead of multiplying for area).</li>
         </ul>
         
@@ -330,11 +407,23 @@ printf(&quot;%d&quot;, totl);</code></pre>
   <div class="section-body" id="t1-3-body">
     
         <ul>
-          <li><strong>Identifier:</strong> A programmer-defined name for a variable, function or other object (e.g. <code>sensorValue</code>). Must follow C naming rules: starts with a letter or underscore, no spaces, no reserved keyword, case-sensitive.</li>
-          <li><strong>Variable:</strong> A named object whose stored value can change during execution (e.g. <code>int count = 0;</code>).</li>
-          <li><strong>Constant:</strong> A value or object intended not to be modified (e.g. <code>const int limit = 10;</code>).</li>
-          <li><strong>1.3.2 Keywords in C:</strong> Reserved words with predefined meaning in C (e.g. <code>int</code>, <code>return</code>, <code>if</code>, <code>float</code>) that cannot be used as ordinary identifiers.</li>
+          <li><strong>Identifier:</strong> A programmer-defined name for a variable, function or other object (e.g. <code>sensorValue</code>). Must follow C naming rules: starts with a letter or underscore, no spaces, no reserved keyword, case-sensitive (<code>total</code>, <code>Total</code> and <code>TOTAL</code> are three different names).</li>
+          <li><strong>Variable:</strong> A named storage location whose stored value can change during execution (e.g. <code>int count = 0; count = count + 1;</code>).</li>
+          <li><strong>Constant:</strong> A value or object intended not to be modified (e.g. <code>const float PI = 3.14159f;</code> or <code>const int limit = 10;</code>).</li>
+          <li><strong>1.3.2 Keywords in C (Slide 45):</strong> Reserved words with predefined meaning in C that cannot be used as ordinary identifiers: <code>int</code>, <code>char</code>, <code>float</code>, <code>double</code>, <code>if</code>, <code>else</code>, <code>switch</code>, <code>case</code>, <code>for</code>, <code>while</code>, <code>do</code>, <code>break</code>, <code>continue</code>, <code>return</code>, <code>const</code>, <code>void</code> (the full list depends on the C standard).</li>
         </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Valid C Identifiers (Slide 44)</th><th>Invalid C Identifiers</th><th>Reason Invalid</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>total</code>, <code>sensorValue</code></td><td><code>2value</code></td><td>Cannot start with a digit.</td></tr>
+              <tr><td><code>_count</code>, <code>value2</code></td><td><code>sensor-value</code></td><td>Hyphen (<code>-</code>) is interpreted as subtraction, not part of a name.</td></tr>
+              <tr><td><code>student_mark</code>, <code>roomTemp</code></td><td><code>float</code> / <code>my value</code></td><td>Reserved keyword / contains a space.</td></tr>
+            </tbody>
+          </table>
+        </div>
         
 <div class="card-task">
   <div class="card-task-title">Activity 3 • Variable, Constant and Identifier Clinic (Slide 46)</div>
@@ -366,13 +455,14 @@ printf(&quot;%d&quot;, totl);</code></pre>
               <tr><th>Data Type</th><th>Typical Use</th><th>Example</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>int</code></td><td>Whole numbers (counters, quantities)</td><td><code>int count = 5;</code></td></tr>
-              <tr><td><code>float</code></td><td>Single-precision floating-point values</td><td><code>float celsius = 25.0f;</code></td></tr>
-              <tr><td><code>double</code></td><td>Double-precision floating-point engineering calculations</td><td><code>double power = 1000.0;</code></td></tr>
-              <tr><td><code>char</code></td><td>Single character value</td><td><code>char grade = 'A';</code></td></tr>
+              <tr><td><code>int</code></td><td>Whole numbers (counters, indexes, discrete quantities)</td><td><code>int count = 5;</code></td></tr>
+              <tr><td><code>float</code></td><td>Single-precision floating-point values (approximate fractional measurements)</td><td><code>float celsius = 25.0f;</code></td></tr>
+              <tr><td><code>double</code></td><td>Double-precision floating-point engineering calculations (higher precision)</td><td><code>double power = 1000.0;</code></td></tr>
+              <tr><td><code>char</code></td><td>Single character value or small integer character code</td><td><code>char grade = 'A';</code></td></tr>
             </tbody>
           </table>
         </div>
+        <p><strong>Implementation &amp; Precision Note (Slides 48–50):</strong> Exact memory size and numeric range depend on the compiler and target processor — use the <code>sizeof</code> operator to inspect object size on your system. Floating-point values (<code>float</code> / <code>double</code>) are approximate representations.</p>
       
   </div>
 </section>
@@ -391,8 +481,21 @@ printf(&quot;%d&quot;, totl);</code></pre>
   <div class="section-body" id="t1-5-body">
     
         <h3>1.5.1 Operator Categories &amp; 1.5.2 Operator Precedence</h3>
+        <p>An <strong>operator</strong> (e.g. <code>+</code>, <code>*</code>) performs an action on one or more <strong>operands</strong> (values or variables such as <code>12</code> and <code>8</code>) to form an <strong>expression</strong> (e.g. <code>12 + 8</code> evaluates to <code>20</code>) — Slides 51 &amp; 58.</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Category (Slide 52)</th><th>Operators</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Arithmetic</strong></td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td><td>Mathematical calculations (<code>%</code> gives integer remainder).</td></tr>
+              <tr><td><strong>Relational</strong></td><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code></td><td>Compare two values (evaluates to <code>1</code> for true or <code>0</code> for false in C).</td></tr>
+              <tr><td><strong>Logical</strong></td><td><code>&amp;&amp;</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</td><td>Combine or invert Boolean conditions (evaluates to <code>1</code> or <code>0</code>).</td></tr>
+              <tr><td><strong>Assignment</strong></td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code></td><td>Store or update a variable's value in memory.</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ul>
-          <li><strong>Arithmetic operators:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (remainder).</li>
           <li><strong>Precedence:</strong> Determines which operation is evaluated first. Use parentheses to make intended grouping clear and less error-prone.</li>
           <li><strong>Integer vs. floating-point division:</strong> Dividing two integers truncates the fractional part (e.g. <code>7 / 2</code> gives <code>3</code>, whereas <code>7.0 / 2</code> gives <code>3.5</code>).</li>
         </ul>
@@ -493,7 +596,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 1</div>
   <h4>Sources for Topic 1 Updated Notes</h4>
-  <p>Checked on 29 November 2026. Figures and tool versions change, so re-check before each semester.</p><ul><li><strong>C23 and GCC 15:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>TIOBE index (via TechRepublic):</strong> techrepublic.com/article/news-tiobe-commentary-jan-2026  •  TIOBE Index, May 2026 ranking</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  Frequently asked questions (version history)</li><li><strong>Malaysia: NIMP 2030 and NSS:</strong> mida.gov.my  •  National Semiconductor Strategy to guide industry up value chain (June 2024)</li><li><strong>AI tools survey:</strong> stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li></ul>
+  <p>Checked on 3 December 2026. Figures and tool versions change, so re-check before each semester.</p><ul><li><strong>Official Course Deck &amp; Curriculum:</strong> Politeknik Merlimau Melaka (JPPKK/PMM), <em>DJJ40352 Computer Programming — Topic 1 Official Lecture Deck (V2027-E1, Slides 1–80)</em></li><li><strong>History, Pioneers &amp; Fundamentals of C:</strong> Stephen G. Kochan, <em>Programming in C (4th Edition)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Brian W. Kernighan &amp; Dennis M. Ritchie, <em>The C Programming Language (1978)</em></li><li><strong>C23 and GCC 15:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>TIOBE index (via TechRepublic):</strong> techrepublic.com/article/news-tiobe-commentary-jan-2026  •  TIOBE Index, May 2026 ranking</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  Frequently asked questions (version history)</li><li><strong>Malaysia: NIMP 2030 and NSS:</strong> mida.gov.my  •  National Semiconductor Strategy to guide industry up value chain (June 2024)</li><li><strong>AI tools survey:</strong> stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li></ul>
 </aside>
       </section>
 
