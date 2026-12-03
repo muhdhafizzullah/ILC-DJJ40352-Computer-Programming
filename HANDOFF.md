@@ -71,7 +71,7 @@
   - **Topik 4:** Jadual header pustaka piawai C, *call-by-value* vs *pointer*, skop `auto`/`static`, & konsep rekursi + panduan keselamatan MISRA C.
   - **Topik 5:** 4 corak emas operator *bitwise* daftar perkakasan (`|=`, `&= ~`, `^=`, `&`).
   - **Topik 6:** Seni bina berbilang fail `.h`/`.c` & bendera GCC profesional (`-Wall -Wextra -Wpedantic`, `-g`, `-fsanitize=address,undefined`, `-O2`).
-- [ ] **Tugasan Seterusnya (Slaid PPTX & PDF):** Guna pek prompt Claude (`CLAUDE_PPTX_UPGRADE_PROMPTS.md`) untuk naik taraf `Materials/01-slide/DJJ40352_Topic1..6_UPDATED_V2027-E1.pptx`, eksport ke `.pdf` dengan nama fail yang sama dalam `Materials/01-slide/`, jalankan `node quality_check.js`, dan `git push` supaya **Live Slides** terus memaparkan dek terkini.
+- [x] Semua 6 dek slaid baharu (`Materials/01-slide/DJJ40352_Topic1..6_UPDATED_V2027-E1.pptx` & `.pdf`) telah diganti dengan versi yang dinaik taraf (selaras dengan nota eBook ILC), disahkan oleh `quality_check.js` (`.pptx` kekal diabaikan oleh `.gitignore`), dan 6 fail `.pdf` terkini telah di-push ke GitHub untuk paparan terus **Live Slides**.
 - [x] `node quality_check.js` lulus **100% (`Total failures: 0`)** dan semua perubahan telah di-push ke GitHub.
 
 ---
