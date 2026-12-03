@@ -1,6 +1,6 @@
 # HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
 > **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
-> **Kemas Kini Terakhir:** 2 Disember 2026
+> **Kemas Kini Terakhir:** 3 Disember 2026
 
 ---
 
@@ -41,6 +41,8 @@
 | `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* untuk Topik 1–6. |
 | `google-sheets/Code.gs` & `auth_backend/Code.gs` | Backend Google Apps Script (diselaraskan 100% sama), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
 | `quality_check.js` | Skrip semakan QA automatik (`node quality_check.js` → wajib `Total failures: 0`). |
+| `GEMINI.md` | Peraturan projek (*project rule*) yang auto-dimuatkan oleh Antigravity dalam repositori ini. |
+| `HANDOFF.md` | Panduan serah-tugas merentas PC (dikemas kini selepas setiap pencapaian utama). |
 
 ---
 
@@ -50,6 +52,7 @@
 - [x] Kerangka diseragamkan 100% mengikut standard **ILC DJJ20263** (4 Kad KPI, Jadual Pelajar vs Admin/Staf terasing, `?api=...` auto-sync, live `GET ?action=verify_code`, cooldown 60s).
 - [x] Apps Script Web App (`/exec`) telah dikemas kini & diuji secara langsung (`GET ?action=verify_code` lulus).
 - [x] `node quality_check.js` lulus **100% (`Total failures: 0`)**.
+- [x] Peraturan projek (`GEMINI.md`) dan skill global (`pmm-ilc-github-pages`) telah dicipta melalui `/learn` untuk penyeragaman automatik merentas kursus PMM ILC.
 - [ ] **Sila semak `git status`** jika baru bertukar PC untuk pastikan semua perubahan terkini telah di-`push` / di-`pull`.
 
 ---
