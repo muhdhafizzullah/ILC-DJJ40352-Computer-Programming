@@ -86,6 +86,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Desktop / Tablet Left Sidebar Hide & Expand Toggle (remembers preference)
+  const topicLayout = document.querySelector('.topic-layout');
+  const tocSidebar = document.querySelector('.toc-sidebar');
+  const tocHeaderRow = document.querySelector('.toc-header-row');
+  if (topicLayout && tocSidebar && tocHeaderRow) {
+    const TOC_COLLAPSE_KEY = 'djj40352_toc_collapsed_v1';
+
+    const hideBtn = document.createElement('button');
+    hideBtn.type = 'button';
+    hideBtn.className = 'toc-desktop-toggle';
+    hideBtn.setAttribute('aria-label', 'Hide Topic Contents sidebar');
+    hideBtn.title = 'Hide sidebar for wider reading view';
+    hideBtn.innerHTML = '&#9664; Hide';
+    tocHeaderRow.appendChild(hideBtn);
+
+    const expandBtn = document.createElement('button');
+    expandBtn.type = 'button';
+    expandBtn.className = 'toc-expand-rail-btn';
+    expandBtn.setAttribute('aria-label', 'Expand Topic Contents sidebar');
+    expandBtn.title = 'Expand Topic Contents sidebar';
+    expandBtn.innerHTML = '&#9654;';
+    tocSidebar.insertBefore(expandBtn, tocSidebar.firstChild);
+
+    function setSidebarCollapsed(collapsed) {
+      topicLayout.classList.toggle('toc-collapsed', collapsed);
+      hideBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      expandBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      try {
+        window.localStorage.setItem(TOC_COLLAPSE_KEY, collapsed ? '1' : '0');
+      } catch (e) {}
+    }
+
+    hideBtn.addEventListener('click', () => setSidebarCollapsed(true));
+    expandBtn.addEventListener('click', () => setSidebarCollapsed(false));
+
+    try {
+      if (window.localStorage.getItem(TOC_COLLAPSE_KEY) === '1') {
+        setSidebarCollapsed(true);
+      }
+    } catch (e) {}
+  }
+
   // 2. Copy Code button
   document.querySelectorAll('.btn-copy-code').forEach((btn) => {
     btn.addEventListener('click', () => {
