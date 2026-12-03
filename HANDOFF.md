@@ -36,7 +36,7 @@
 | `lecturer_dashboard.html` | Dashboard khusus `admin`/`staff` sahaja (Zero-Flash Role Guard): 4 Kad KPI, sambungan Google Sheet + pautan jemputan pelajar, Pengurusan Kod Akses (`+24h` default), Jadual Pelajar & Jadual Admin/Staf terasing, Rekod Kuiz, dan salin 1-klik `Code.gs`. |
 | `interactive_slides.html` | Live Slides 8K PDF.js (`transform: none` pada 100%), zoom 100%–500%, responsif 4" telefon ke 48" TV (`100dvh`), Immersive Fullscreen, & MQTT Sync (`pmm/djj40352/live/...`). |
 | `assets/js/auth-config.js` & `assets/js/auth.js` | Konfigurasi API, SHA-256 admin hash, Zero-Flash Gate, status bar pengguna, `getApiUrl`/`setApiUrl`, `apiGet`, & `apiCall`. |
-| `assets/js/tracker.js` | Penjejak kemajuan topik (`localStorage` dalam `try/catch`) & log rekod ke `Rekod_Kemajuan_Kuiz`. |
+| `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
 | `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* untuk Topik 1–6. |
 | `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
