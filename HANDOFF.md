@@ -33,7 +33,7 @@
 |---|---|
 | `index.html`, `topic1.html`–`topic6.html`, `glossary.html` | Halaman kandungan kursus DJJ40352 (V2027-E1), 100% Bahasa Inggeris, dilindungi Zero-Flash Auth Gate. |
 | `login.html` | Portal log masuk tunggal (dropdown `Student` / `Staff` / `Admin`), daftar 3-lapisan Email TAC + cooldown 60s, reset password layan diri, dan auto-sync `?api=...`. |
-| `lecturer_dashboard.html` | Dashboard khusus `admin`/`staff` sahaja (Zero-Flash Role Guard): 4 Kad KPI, sambungan Google Sheet + pautan jemputan pelajar, Pengurusan Kod Akses (`+24h` default), Jadual Pelajar & Jadual Admin/Staf terasing, Rekod Kuiz, dan salin 1-klik `Code.gs`. |
+| `lecturer_dashboard.html` | Dashboard khusus `admin`/`staff` sahaja (Zero-Flash Role Guard): 4 Kad KPI, sambungan Google Sheet + pautan jemputan pelajar, Pengurusan Kod Akses (`+24h` default), Jadual Pelajar & Jadual Admin/Staf terasing, **Pengurusan Pengguna Penuh khusus Admin (Tambah, Edit, Tetapkan Peranan/Role & Buang)**, Rekod Kuiz/Ulangkaji, dan salin 1-klik `Code.gs`. |
 | `interactive_slides.html` | Live Slides 8K PDF.js (`transform: none` pada 100%), zoom 100%–500%, responsif 4" telefon ke 48" TV (`100dvh`), Immersive Fullscreen, & MQTT Sync (`pmm/djj40352/live/...`). |
 | `assets/js/auth-config.js` & `assets/js/auth.js` | Konfigurasi API, SHA-256 admin hash, Zero-Flash Gate, status bar pengguna, `getApiUrl`/`setApiUrl`, `apiGet`, & `apiCall`. |
 | `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |

@@ -83,6 +83,7 @@ for (const gsRel of ['google-sheets/Code.gs']) {
     check(gs.includes(`'${tab}'`), `${gsRel} auto-creates ${tab} tab`);
   }
   check(gs.includes("act === 'verify_code'") && gs.includes("act === 'list'"), `${gsRel} supports GET verify_code and list`);
+  check(gs.includes("act === 'admin_add_user'") && gs.includes("act === 'admin_edit_user'") && gs.includes("act === 'admin_remove_user'"), `${gsRel} supports Admin user CRUD (add, edit/role, remove)`);
 }
 
 // 5. Lecturer Dashboard strict separation: Students table vs Admin/Staff table + 4 KPI cards
@@ -91,6 +92,7 @@ check(dashTxt.includes('id="studentsTbody"') && dashTxt.includes('id="staffTbody
 check(dashTxt.includes('isStudentRole') && dashTxt.includes('isStaffOrAdminRole'), 'lecturer_dashboard.html strictly filters student vs admin/staff roles');
 check(dashTxt.includes('id="kpiStudents"') && dashTxt.includes('id="kpiRecords"') && dashTxt.includes('id="kpiClasses"') && dashTxt.includes('id="kpiCodes"'), 'lecturer_dashboard.html includes all 4 KPI cards');
 check(dashTxt.includes('btnCopyInvite') && dashTxt.includes('codeGsPre'), 'lecturer_dashboard.html includes Invite Link and Code.gs copy panel');
+check(dashTxt.includes('id="userModal"') && dashTxt.includes('admin_add_user') && dashTxt.includes('admin_edit_user') && dashTxt.includes('admin_remove_user'), 'lecturer_dashboard.html includes Admin User CRUD modal');
 
 // 6. Live Slides MQTT course isolation, zero-blur at 100%, PDF paths & .gitignore protection
 const slidesTxt = fs.readFileSync(path.join(root, 'interactive_slides.html'), 'utf8');

@@ -85,6 +85,31 @@
       white-space: pre;
       margin-top: 0.75rem;
     }
+    .action-btn-group { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
+    .dash-btn-sm { padding: 0.36rem 0.65rem; font-size: 0.8rem; }
+    .user-modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(11, 27, 45, 0.65);
+      z-index: 2000; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .user-modal-overlay.open { display: flex; }
+    .user-modal-box {
+      background: #FFFFFF; width: 100%; max-width: 540px; border-radius: var(--radius-md);
+      border-top: 5px solid var(--color-gold); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 1.25rem 1.4rem; max-height: 92vh; overflow-y: auto;
+    }
+    .user-modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 0.9rem; padding-bottom: 0.55rem; border-bottom: 2px solid var(--color-light);
+    }
+    .user-modal-head h3 { margin: 0; color: var(--color-navy); font-size: 1.1rem; }
+    .user-modal-close {
+      background: transparent; border: none; font-size: 1.5rem; line-height: 1;
+      color: var(--color-muted); cursor: pointer;
+    }
+    .dash-field select {
+      width: 100%; padding: 0.55rem 0.75rem; font-size: 0.94rem;
+      border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); background: #FFFFFF;
+    }
   </style>
 </head>
 <body>
@@ -203,7 +228,10 @@
     <section class="dash-section" id="sec-students">
       <div class="dash-section-head">
         <h3>2. 🎓 Registered Students List (Students Only)</h3>
-        <button type="button" class="dash-btn dash-btn-gold" id="btnExportStudents">📥 Export CSV (Students)</button>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="dash-btn admin-only-ctrl" id="btnAddStudent" style="display:none;">➕ Add Student</button>
+          <button type="button" class="dash-btn dash-btn-gold" id="btnExportStudents">📥 Export CSV (Students)</button>
+        </div>
       </div>
       <div class="dash-toolbar">
         <input type="search" id="studentSearch" class="dash-search" placeholder="Search name / matric / class...">
@@ -231,6 +259,7 @@
     <section class="dash-section" id="sec-staff">
       <div class="dash-section-head">
         <h3>3. 🛡️ Registered Admin &amp; Staff List (Separate Table)</h3>
+        <button type="button" class="dash-btn admin-only-ctrl" id="btnAddStaff" style="display:none;">➕ Add Staff / Admin</button>
       </div>
       <div id="staffStatus" class="dash-status" role="status"></div>
       <div class="table-wrap">
@@ -299,6 +328,71 @@
     </section>
   </main>
 
+  <!-- ADMIN USER MANAGEMENT MODAL (ADD / EDIT / ASSIGN ROLE) -->
+  <div id="userModal" class="user-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="user-modal-box">
+      <div class="user-modal-head">
+        <h3 id="userModalTitle">➕ Add New User</h3>
+        <button type="button" class="user-modal-close" id="btnCloseUserModal" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="formUserCrud">
+        <input type="hidden" id="umMode" value="add">
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label for="umEmail">Email Address</label>
+            <input type="email" id="umEmail" placeholder="e.g. user@pmm.edu.my" required>
+          </div>
+          <div class="dash-field">
+            <label for="umMatric">Matric No. / Staff Code</label>
+            <input type="text" id="umMatric" placeholder="e.g. 14DKM24F1001 or JMHZ" style="text-transform:uppercase;" required>
+          </div>
+        </div>
+        <div class="dash-field" style="margin-bottom:0.85rem;">
+          <label for="umName">Full Name</label>
+          <input type="text" id="umName" placeholder="Full Name" required>
+        </div>
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label for="umClass">Class / Department</label>
+            <input type="text" id="umClass" placeholder="e.g. DKM3A or JKM PMM" style="text-transform:uppercase;" required>
+          </div>
+          <div class="dash-field">
+            <label for="umRole">User Level / Role</label>
+            <select id="umRole" required>
+              <option value="student">👤 Student</option>
+              <option value="staff">🛡️ Staff / Lecturer</option>
+              <option value="admin,staff">👑 Admin &amp; Staff</option>
+            </select>
+          </div>
+        </div>
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label for="umStatus">Account Status</label>
+            <select id="umStatus" required>
+              <option value="active">✅ Active</option>
+              <option value="suspended">🚫 Suspended</option>
+            </select>
+          </div>
+          <div class="dash-field" id="umPasswordWrap">
+            <label for="umPassword">Initial Password (min 6 chars)</label>
+            <input type="text" id="umPassword" placeholder="e.g. PMM202601">
+          </div>
+        </div>
+        <div id="umNotifyWrap" style="margin-bottom:0.85rem;">
+          <label style="display:flex;align-items:center;gap:0.45rem;font-size:0.88rem;color:var(--color-navy);cursor:pointer;">
+            <input type="checkbox" id="umNotifyEmail" checked>
+            <span>📧 Email login credentials to this user automatically</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:0.6rem;justify-content:flex-end;margin-top:0.5rem;">
+          <button type="button" class="btn-outline" id="btnCancelUserModal">Cancel</button>
+          <button type="submit" class="dash-btn" id="btnSaveUserModal">💾 Save User</button>
+        </div>
+        <div id="userModalStatus" class="dash-status" role="status"></div>
+      </form>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="footer-container">
       <div>Politeknik Merlimau Melaka • Mechanical Engineering Department (JKM)</div>
@@ -311,6 +405,13 @@
       const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
       if (!sess || !window.DJJAuth.hasStaffAccess(sess.user)) return;
       const token = sess.token;
+      const isCurrentUserAdmin = String((sess.user && sess.user.role) || '').toLowerCase().includes('admin');
+      const currentUserEmail = String((sess.user && sess.user.email) || '').trim().toLowerCase();
+      const primaryAdminEmail = String((window.DJJ_AUTH_CONFIG && window.DJJ_AUTH_CONFIG.ADMIN_EMAIL) || 'muhdhafizzullah@pmm.edu.my').toLowerCase();
+
+      if (isCurrentUserAdmin) {
+        document.querySelectorAll('.admin-only-ctrl').forEach(el => { el.style.display = ''; });
+      }
 
       // Default expiry = +24 hours
       const d = new Date(Date.now() + 24 * 60 * 60 * 1000);
@@ -354,8 +455,119 @@
 
       let studentUsers = [];
       let staffUsers = [];
+      let allUsersMap = {};
       let allRecords = [];
       let allCodes = [];
+
+      // Admin User CRUD Modal Helpers
+      const userModal = document.getElementById('userModal');
+      const formUserCrud = document.getElementById('formUserCrud');
+      const umMode = document.getElementById('umMode');
+      const umEmail = document.getElementById('umEmail');
+      const umMatric = document.getElementById('umMatric');
+      const umName = document.getElementById('umName');
+      const umClass = document.getElementById('umClass');
+      const umRole = document.getElementById('umRole');
+      const umStatus = document.getElementById('umStatus');
+      const umPassword = document.getElementById('umPassword');
+      const umPasswordWrap = document.getElementById('umPasswordWrap');
+      const umNotifyWrap = document.getElementById('umNotifyWrap');
+      const umNotifyEmail = document.getElementById('umNotifyEmail');
+      const userModalTitle = document.getElementById('userModalTitle');
+      const userModalStatus = document.getElementById('userModalStatus');
+
+      function openAddUserModal(defaultRole) {
+        if (!isCurrentUserAdmin) return;
+        umMode.value = 'add';
+        userModalTitle.textContent = defaultRole === 'student' ? '➕ Add New Student' : '➕ Add New Staff / Admin';
+        umEmail.value = '';
+        umEmail.readOnly = false;
+        umEmail.style.background = '';
+        umMatric.value = '';
+        umName.value = '';
+        umClass.value = defaultRole === 'student' ? '' : 'JKM PMM';
+        umRole.value = defaultRole || 'student';
+        umStatus.value = 'active';
+        umPassword.value = 'PMM' + Math.floor(100000 + Math.random() * 900000);
+        umPassword.required = true;
+        umPasswordWrap.style.display = '';
+        umNotifyWrap.style.display = '';
+        umNotifyEmail.checked = true;
+        userModalStatus.className = 'dash-status';
+        userModal.classList.add('open');
+      }
+
+      function openEditUserModal(email) {
+        if (!isCurrentUserAdmin) return;
+        const u = allUsersMap[String(email || '').toLowerCase()];
+        if (!u) return;
+        umMode.value = 'edit';
+        userModalTitle.textContent = '✏️ Edit User & Assign Role';
+        umEmail.value = u.email;
+        umEmail.readOnly = true;
+        umEmail.style.background = '#F1F5F9';
+        umMatric.value = u.matric || '';
+        umName.value = u.name || '';
+        umClass.value = u.student_class || '';
+        const rLow = String(u.role || 'student').toLowerCase();
+        umRole.value = rLow.includes('admin') ? 'admin,staff' : (rLow.includes('staff') ? 'staff' : 'student');
+        umStatus.value = String(u.status || 'active').toLowerCase() === 'suspended' ? 'suspended' : 'active';
+        umPassword.value = '';
+        umPassword.required = false;
+        umPasswordWrap.style.display = 'none';
+        umNotifyWrap.style.display = 'none';
+        userModalStatus.className = 'dash-status';
+        userModal.classList.add('open');
+      }
+
+      function closeUserModal() {
+        userModal.classList.remove('open');
+      }
+
+      document.getElementById('btnAddStudent').addEventListener('click', () => openAddUserModal('student'));
+      document.getElementById('btnAddStaff').addEventListener('click', () => openAddUserModal('staff'));
+      document.getElementById('btnCloseUserModal').addEventListener('click', closeUserModal);
+      document.getElementById('btnCancelUserModal').addEventListener('click', closeUserModal);
+      userModal.addEventListener('click', (e) => { if (e.target === userModal) closeUserModal(); });
+
+      formUserCrud.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isCurrentUserAdmin) return;
+        const mode = umMode.value;
+        const payload = mode === 'add'
+          ? {
+              action: 'admin_add_user',
+              token,
+              email: umEmail.value.trim().toLowerCase(),
+              matric: umMatric.value.trim().toUpperCase(),
+              name: umName.value.trim(),
+              student_class: umClass.value.trim().toUpperCase(),
+              role: umRole.value,
+              status: umStatus.value,
+              password: umPassword.value,
+              notify_email: umNotifyEmail.checked
+            }
+          : {
+              action: 'admin_edit_user',
+              token,
+              target_email: umEmail.value.trim().toLowerCase(),
+              matric: umMatric.value.trim().toUpperCase(),
+              name: umName.value.trim(),
+              student_class: umClass.value.trim().toUpperCase(),
+              role: umRole.value,
+              status: umStatus.value
+            };
+        showSt('userModalStatus', 'info', mode === 'add' ? 'Creating user account...' : 'Saving user changes...');
+        const r = await window.DJJAuth.apiCall(payload);
+        if (!r.ok) {
+          showSt('userModalStatus', 'error', r.error || 'Operation failed. Ensure latest Code.gs is deployed.');
+          return;
+        }
+        closeUserModal();
+        const targetStatusId = payload.role === 'student' ? 'studentStatus' : 'staffStatus';
+        showSt(targetStatusId, 'ok', '✅ ' + (r.message || 'User saved successfully.'));
+        loadAllData();
+      });
 
       function updateKpis() {
         document.getElementById('kpiStudents').textContent = String(studentUsers.length);
@@ -409,7 +621,24 @@
         });
       }
 
-      function attachResetHandlers(container, statusElId) {
+      function buildUserActionButtons(u) {
+        const em = String(u.email || '').trim().toLowerCase();
+        const isProtected = em === primaryAdminEmail || em === currentUserEmail;
+        const btns = [];
+        if (isCurrentUserAdmin) {
+          btns.push(`<button type="button" class="dash-btn dash-btn-sm" data-edit="${escHtml(u.email)}">✏️ Edit / Role</button>`);
+        }
+        btns.push(`<button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-reset="${escHtml(u.email)}">🔑 Reset PW</button>`);
+        if (isCurrentUserAdmin && !isProtected) {
+          btns.push(`<button type="button" class="dash-btn dash-btn-danger dash-btn-sm" data-remove="${escHtml(u.email)}">🗑️ Remove</button>`);
+        }
+        return `<div class="action-btn-group">${btns.join('')}</div>`;
+      }
+
+      function attachUserRowHandlers(container, statusElId) {
+        container.querySelectorAll('[data-edit]').forEach(btn => {
+          btn.addEventListener('click', () => openEditUserModal(btn.getAttribute('data-edit')));
+        });
         container.querySelectorAll('[data-reset]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const targetEmail = btn.getAttribute('data-reset');
@@ -419,6 +648,17 @@
             const r = await window.DJJAuth.apiCall({ action: 'admin_reset_password', token, target_email: targetEmail, new_password: tempPw, notify_email: true });
             if (!r.ok) { showSt(statusElId, 'error', r.error || 'Password reset failed.'); return; }
             showSt(statusElId, 'ok', `${r.message} Temporary password: ${tempPw}`);
+          });
+        });
+        container.querySelectorAll('[data-remove]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const targetEmail = btn.getAttribute('data-remove');
+            if (!confirm(`⚠️ Permanently remove user "${targetEmail}" from Users?\nThis action cannot be undone.`)) return;
+            showSt(statusElId, 'info', `Removing ${targetEmail}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_remove_user', token, target_email: targetEmail });
+            if (!r.ok) { showSt(statusElId, 'error', r.error || 'Failed to remove user. Ensure latest Code.gs is deployed.'); return; }
+            showSt(statusElId, 'ok', '✅ ' + (r.message || 'User removed.'));
+            loadAllData();
           });
         });
       }
@@ -433,16 +673,19 @@
           tbody.innerHTML = '<tr><td colspan="7">No registered students yet.</td></tr>';
           return;
         }
-        tbody.innerHTML = rows.map((u, idx) => `<tr>
-          <td>${idx + 1}</td>
-          <td><code>${escHtml(u.matric || '-')}</code></td>
-          <td><strong>${escHtml(u.name || '-')}</strong></td>
-          <td>${escHtml(u.email)}</td>
-          <td>${escHtml(u.student_class || '-')}</td>
-          <td><code>${escHtml(u.access_code_used || '-')}</code></td>
-          <td><button type="button" class="dash-btn dash-btn-gold" data-reset="${escHtml(u.email)}">🔑 Reset Password</button></td>
-        </tr>`).join('');
-        attachResetHandlers(tbody, 'studentStatus');
+        tbody.innerHTML = rows.map((u, idx) => {
+          const stBadge = String(u.status || 'active').toLowerCase() === 'suspended' ? ' <span class="pill-off">SUSPENDED</span>' : '';
+          return `<tr>
+            <td>${idx + 1}</td>
+            <td><code>${escHtml(u.matric || '-')}</code></td>
+            <td><strong>${escHtml(u.name || '-')}</strong>${stBadge}</td>
+            <td>${escHtml(u.email)}</td>
+            <td>${escHtml(u.student_class || '-')}</td>
+            <td><code>${escHtml(u.access_code_used || '-')}</code></td>
+            <td>${buildUserActionButtons(u)}</td>
+          </tr>`;
+        }).join('');
+        attachUserRowHandlers(tbody, 'studentStatus');
       }
 
       function renderStaff() {
@@ -456,6 +699,7 @@
           const badges = [];
           if (rLow.includes('admin')) badges.push('<span class="pill-admin">ADMIN</span>');
           if (rLow.includes('staff')) badges.push('<span class="pill-staff">STAFF</span>');
+          if (String(u.status || 'active').toLowerCase() === 'suspended') badges.push('<span class="pill-off">SUSPENDED</span>');
           return `<tr>
             <td>${idx + 1}</td>
             <td><code>${escHtml(u.matric || '-')}</code></td>
@@ -463,10 +707,10 @@
             <td>${escHtml(u.email)}</td>
             <td>${escHtml(u.student_class || 'JKM PMM')}</td>
             <td>${badges.join(' ') || escHtml(u.role)}</td>
-            <td><button type="button" class="dash-btn dash-btn-gold" data-reset="${escHtml(u.email)}">🔑 Reset Password</button></td>
+            <td>${buildUserActionButtons(u)}</td>
           </tr>`;
         }).join('');
-        attachResetHandlers(tbody, 'staffStatus');
+        attachUserRowHandlers(tbody, 'staffStatus');
       }
 
       function renderRecords(filter = '') {
@@ -503,9 +747,12 @@
         ]);
 
         if (uResp && uResp.ok && Array.isArray(uResp.users)) {
+          allUsersMap = {};
+          uResp.users.forEach(u => { allUsersMap[String(u.email || '').toLowerCase()] = u; });
           studentUsers = uResp.users.filter(isStudentRole);
           staffUsers = uResp.users.filter(isStaffOrAdminRole);
         } else {
+          allUsersMap = {};
           studentUsers = [];
           staffUsers = [];
           showSt('studentStatus', 'error', (uResp && uResp.error) || 'Failed to load user list.');

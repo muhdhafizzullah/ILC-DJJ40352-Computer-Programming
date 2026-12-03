@@ -356,6 +356,66 @@ function doPost(e) {
       return out_({ ok: true, message: 'Password reset for ' + emailA + '.' });
     }
 
+    if (act === 'admin_add_user') {
+      if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
+      var newEmail = String(b.email || '').trim().toLowerCase();
+      var newName = String(b.name || '').trim();
+      var newMatric = String(b.matric || '').trim().toUpperCase();
+      var newClass = String(b.student_class || '').trim().toUpperCase();
+      var newRole = String(b.role || 'student').trim().toLowerCase();
+      var newStatus = String(b.status || 'active').trim().toLowerCase();
+      var newPw = String(b.password || '');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) return out_({ ok: false, error: 'Valid email address is required.' });
+      if (!newName || !newMatric || newPw.length < 6) return out_({ ok: false, error: 'Name, Matric/Staff Code, and password (min 6 chars) are required.' });
+      if (newRole !== 'student' && newRole !== 'staff' && newRole !== 'admin,staff') return out_({ ok: false, error: 'Invalid role selected.' });
+      if (newStatus !== 'active' && newStatus !== 'suspended') newStatus = 'active';
+      if (findUser_(s.u, newEmail)) return out_({ ok: false, error: 'Email already exists in Users.' });
+      var saltAdd = Utilities.getUuid().slice(0, 12);
+      var nowAdd = new Date().toISOString();
+      s.u.appendRow([newEmail, hashPw_(newPw, saltAdd), saltAdd, newRole, newName, newMatric, newClass || (newRole === 'student' ? '-' : 'JKM PMM'), 'TRUE', newStatus, nowAdd, '', 'ADMIN_ADDED']);
+      if (b.notify_email === true) {
+        try { MailApp.sendEmail({ to: newEmail, subject: '[' + COURSE_TITLE + '] Account Created', body: 'Your ILC account has been created.\nEmail: ' + newEmail + '\nCode/Matric: ' + newMatric + '\nRole: ' + newRole.toUpperCase() + '\nTemporary Password: ' + newPw }); } catch (errAddMail) {}
+      }
+      return out_({ ok: true, message: 'User ' + newName + ' (' + newEmail + ') added as ' + newRole.toUpperCase() + '.' });
+    }
+
+    if (act === 'admin_edit_user') {
+      if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
+      var editEmail = String(b.target_email || b.email || '').trim().toLowerCase();
+      var fEdit = findUser_(s.u, editEmail);
+      if (!fEdit) return out_({ ok: false, error: 'User not found.' });
+      var updRole = String(b.role || fEdit.row[3]).trim().toLowerCase();
+      var updName = String(b.name || fEdit.row[4]).trim();
+      var updMatric = String(b.matric || fEdit.row[5]).trim().toUpperCase();
+      var updClass = String(b.student_class || fEdit.row[6]).trim().toUpperCase();
+      var updStatus = String(b.status || fEdit.row[8]).trim().toLowerCase();
+      if (updRole !== 'student' && updRole !== 'staff' && updRole !== 'admin,staff') return out_({ ok: false, error: 'Invalid role selected.' });
+      if (updStatus !== 'active' && updStatus !== 'suspended') updStatus = 'active';
+      if (editEmail === ADMIN_EMAIL.toLowerCase()) {
+        if (updRole.indexOf('admin') === -1) return out_({ ok: false, error: 'Primary Admin role cannot be removed.' });
+        if (updStatus !== 'active') return out_({ ok: false, error: 'Primary Admin account cannot be suspended.' });
+      }
+      s.u.getRange(fEdit.rowIndex, 4).setValue(updRole);
+      s.u.getRange(fEdit.rowIndex, 5).setValue(updName);
+      s.u.getRange(fEdit.rowIndex, 6).setValue(updMatric);
+      s.u.getRange(fEdit.rowIndex, 7).setValue(updClass);
+      s.u.getRange(fEdit.rowIndex, 9).setValue(updStatus);
+      return out_({ ok: true, message: 'User ' + updName + ' updated (Role: ' + updRole.toUpperCase() + ', Status: ' + updStatus.toUpperCase() + ').' });
+    }
+
+    if (act === 'admin_remove_user') {
+      if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
+      var delEmail = String(b.target_email || b.email || '').trim().toLowerCase();
+      if (!delEmail) return out_({ ok: false, error: 'Target email is required.' });
+      if (delEmail === ADMIN_EMAIL.toLowerCase() || delEmail === auth.email.toLowerCase()) {
+        return out_({ ok: false, error: 'Primary Admin or currently signed-in Admin cannot be removed.' });
+      }
+      var fDel = findUser_(s.u, delEmail);
+      if (!fDel) return out_({ ok: false, error: 'User not found.' });
+      s.u.deleteRow(fDel.rowIndex);
+      return out_({ ok: true, message: 'User ' + delEmail + ' removed permanently.' });
+    }
+
     if (act === 'admin_list_access_codes') {
       return out_({ ok: true, codes: listAllCodes_(s.c) });
     }
