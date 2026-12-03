@@ -135,9 +135,23 @@
           <li><strong>Preprocessor directive:</strong> Begins with <code>#</code> (for example <code>#include &lt;stdio.h&gt;</code>), processed before compilation proper, and does not end with a semicolon.</li>
           <li><strong>2.1.3 Block in <code>main()</code>:</strong> A pair of braces <code>{ ... }</code> encloses a compound statement (block).</li>
           <li><strong>2.1.4 Return statement:</strong> <code>return 0;</code> ends <code>main()</code> and conventionally reports successful completion to the host environment; it does not print <code>0</code> on screen.</li>
-          <li><strong>2.1.5 Comments:</strong> Explain intent, assumptions or non-obvious decisions.</li>
+          <li><strong>2.1.5 Comments:</strong> Explain intent, assumptions or non-obvious decisions. C supports single-line comments (<code>// comment</code>, introduced in C99) and multi-line block comments (<code>/* comment */</code>, never nested).</li>
+          <li><strong>Block Scope Rule (Slide 20; Kochan Ch. 3):</strong> A variable declared inside braces <code>{ ... }</code> exists only within that block and cannot be accessed outside it.</li>
           <li><strong>Compilation pipeline:</strong> Source (<code>.c</code>) &rarr; preprocess/compile &rarr; object &rarr; link &rarr; executable &rarr; run. Terminal command example: <code>gcc program.c -o program</code>.</li>
         </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Build Stage (Kochan Ch. 2; Dey &amp; Ghosh)</th><th>Tool</th><th>Input &rarr; Output</th><th>What Happens</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Preprocessing</strong></td><td>C Preprocessor (<code>cpp</code>)</td><td><code>.c</code> &rarr; <code>.i</code></td><td>Expands <code>#include</code> headers, <code>#define</code> macros, and strips comments.</td></tr>
+              <tr><td><strong>2. Compilation</strong></td><td>C Compiler (<code>gcc</code>/<code>clang</code>)</td><td><code>.i</code> &rarr; <code>.s</code></td><td>Checks syntax &amp; types, optimises code, and translates C into assembly.</td></tr>
+              <tr><td><strong>3. Assembly</strong></td><td>Assembler (<code>as</code>)</td><td><code>.s</code> &rarr; <code>.o</code></td><td>Converts assembly mnemonics into binary machine-code object files.</td></tr>
+              <tr><td><strong>4. Linking</strong></td><td>Linker (<code>ld</code>)</td><td><code>.o</code> + libs &rarr; Executable</td><td>Resolves library calls (e.g. <code>printf</code>, <code>sqrt</code>) into a runnable binary.</td></tr>
+            </tbody>
+          </table>
+        </div>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -343,8 +357,21 @@ status = 00000101</pre>
           
 </aside>
         <h3>2.2.1 Standard Input: <code>scanf()</code>, <code>gets()</code> and <code>fgets()</code></h3>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Format Specifier (Slides 40–42; Kochan Ch. 15)</th><th>Matching Data Type</th><th>Common Escape Sequences</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>%d</code> / <code>%i</code></td><td>Signed decimal <code>int</code></td><td><code>\n</code> — Newline</td></tr>
+              <tr><td><code>%u</code> / <code>%ld</code></td><td><code>unsigned int</code> / <code>long int</code></td><td><code>\t</code> — Horizontal tab</td></tr>
+              <tr><td><code>%f</code> (<code>printf</code>) / <code>%lf</code> (<code>scanf</code>)</td><td><code>float</code> / <code>double</code> (use <code>%.2f</code> for 2 decimals)</td><td><code>\\</code> — Literal backslash</td></tr>
+              <tr><td><code>%c</code> / <code>%s</code> / <code>%%</code></td><td>Single <code>char</code> / string / literal <code>%</code> sign</td><td><code>\"</code> &amp; <code>\'</code> — Double / single quote</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ul>
-          <li><code>scanf()</code> reads formatted input; for most scalar variables pass the address using <code>&amp;</code> (e.g. <code>scanf("%d", &amp;count);</code>) and check the return value (number of successfully assigned items or <code>EOF</code>).</li>
+          <li><code>scanf()</code> reads formatted input; for most scalar variables pass the address using <code>&amp;</code> (e.g. <code>scanf("%d", &amp;count);</code>) and check the return value (number of successfully assigned items or <code>EOF</code>). <strong>Classic Buffer Tip (Kochan / Dey &amp; Ghosh):</strong> When reading a <code>char</code> after a number, add a leading space (<code>scanf(" %c", &amp;ch);</code>) so <code>scanf()</code> skips any leftover newline (<code>\n</code>) in the input buffer.</li>
           <li><strong><code>gets()</code> — syllabus note and safety (Slide 54):</strong> <code>gets()</code> was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. <strong><code>gets()</code> was removed from the C standard in C11 and must not be used in new code.</strong></li>
           <li><strong><code>fgets()</code> — safer line input (Slide 55):</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
         </ul>
@@ -490,7 +517,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 2</div>
   <h4>Sources for Topic 2 Updated Notes</h4>
-  <p>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>C23 and GCC:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>printf %b and 0b literals:</strong> open-std.org/jtc1/sc22/wg14/www/docs/n2630.pdf (WG14 proposal for the %b specifier)</li><li><strong>Sanitizer and warning flags:</strong> GCC manual: Instrumentation Options and Warning Options (gcc.gnu.org/onlinedocs)</li><li><strong>fgets and strtol:</strong> C library references: en.cppreference.com/w/c/io/fgets  •  en.cppreference.com/w/c/string/byte/strtol</li></ul>
+  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 2 Official Lecture Deck (V2027-E1, Slides 1–78)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>C23 and GCC:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>printf %b and 0b literals:</strong> open-std.org/jtc1/sc22/wg14/www/docs/n2630.pdf (WG14 proposal for the %b specifier)</li><li><strong>Sanitizer and warning flags:</strong> GCC manual: Instrumentation Options and Warning Options (gcc.gnu.org/onlinedocs)</li><li><strong>fgets and strtol:</strong> C library references: en.cppreference.com/w/c/io/fgets  •  en.cppreference.com/w/c/string/byte/strtol</li></ul>
 </aside>
       </section>
 

@@ -112,6 +112,20 @@
           <li><strong>Predefined functions:</strong> Supplied by C standard library headers or other libraries (e.g. <code>printf()</code> and <code>scanf()</code> in <code>&lt;stdio.h&gt;</code>; <code>sqrt()</code> in <code>&lt;math.h&gt;</code>). Include the matching header so the compiler can check calls.</li>
           <li><strong>User-defined functions:</strong> Written by the programmer with a meaningful name, parameters, return type and one clear responsibility (e.g. <code>calculateRPM()</code>, <code>isWithinTolerance()</code>, <code>convertCtoF()</code>). Keep <code>main()</code> responsible for coordinating the overall sequence.</li>
         </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Standard C Header (Kochan Ch. 7 &amp; App. B)</th><th>Common Predefined Functions / Types</th><th>Engineering Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf</code>, <code>scanf</code>, <code>fgets</code>, <code>puts</code></td><td>Console &amp; file I/O formatting.</td></tr>
+              <tr><td><code>&lt;math.h&gt;</code></td><td><code>sqrt</code>, <code>pow</code>, <code>sin</code>, <code>cos</code>, <code>fabs</code></td><td>Engineering formulas (link with <code>-lm</code> on Linux/GCC).</td></tr>
+              <tr><td><code>&lt;stdlib.h&gt;</code></td><td><code>strtol</code>, <code>strtod</code>, <code>abs</code>, <code>rand</code>, <code>exit</code></td><td>String-to-number parsing &amp; utilities.</td></tr>
+              <tr><td><code>&lt;string.h&gt;</code></td><td><code>strlen</code>, <code>strcmp</code>, <code>strncpy</code></td><td>Safe inspection and handling of C strings.</td></tr>
+              <tr><td><code>&lt;stdint.h&gt;</code> / <code>&lt;stdbool.h&gt;</code></td><td><code>uint8_t</code>, <code>int32_t</code> / <code>bool</code>, <code>true</code>, <code>false</code></td><td>Exact-width embedded types &amp; portable Booleans.</td></tr>
+            </tbody>
+          </table>
+        </div>
       
   </div>
 </section>
@@ -133,6 +147,8 @@
           <li><strong>Function prototype:</strong> Declares the function name, return type and parameter types before <code>main()</code> so the compiler checks calls (declaration first; implementation later).</li>
           <li><strong>Function definition:</strong> Contains the function header and body with the statements that execute.</li>
           <li><strong>Parameters vs. arguments:</strong> Parameters are local variables declared in the function header (e.g. <code>double length, double width</code>); arguments are the actual values supplied by the caller (e.g. <code>4.0, 2.5</code>).</li>
+          <li><strong>Call-by-Value vs. Pointers &amp; Storage Scope (Kochan Ch. 7; Dey &amp; Ghosh Ch. 8):</strong> By default, C passes arguments <em>by value</em> (the function receives a copy, so modifying a parameter does not alter the caller's variable). To modify a caller's variable or return multiple results, pass its memory address (a pointer, e.g. <code>&amp;x</code>). Local variables (<code>auto</code>) exist only while the function runs; <code>static</code> local variables retain their value between calls. Minimise global variables to keep modules testable.</li>
+          <li><strong>Recursion Concept Note:</strong> A function that calls itself must always include a clear <strong>base case</strong> (stopping condition) and a <strong>recursive step</strong> moving toward it (e.g. factorial <code>n! = n * (n - 1)!</code>). In embedded/safety-critical C (MISRA C), iteration is generally preferred over recursion to avoid stack overflow.</li>
           <li><strong>Compile cleanly:</strong> Use <code>-Wall -Wextra -pedantic</code> in GCC practice to detect incompatible types, return-type errors or pointer mismatches.</li>
         </ul>
         
@@ -614,7 +630,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 4</div>
   <h4>Sources for Topic 4 Updated Notes</h4>
-  <p>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <code>&lt;assert.h&gt;</code>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li></ul>
+  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 4 Official Lecture Deck (V2027-E1, Slides 1–69)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <code>&lt;assert.h&gt;</code>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li></ul>
 </aside>
       </section>
 

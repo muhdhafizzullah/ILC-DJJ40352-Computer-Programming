@@ -112,6 +112,21 @@
           <li><strong>Core Peripherals &amp; Interfaces:</strong> <strong>GPIO</strong> (digital I/O), <strong>Clock</strong> (timing reference in Hz/MHz), <strong>Reset</strong> (defined startup via reset vector), <strong>ADC</strong> (analogue voltage to digital number), <strong>PWM</strong> (periodic digital waveform with controllable duty cycle), <strong>Timers / Interrupts / Polling</strong>, and digital communication (<strong>UART</strong>, SPI, I2C).</li>
           <li><strong>I/O Signal vs. Power Signal (Slide 25 &amp; 47):</strong> MCU GPIO pins are designed for logic-level signals within datasheet limits. <strong>Never connect a motor, solenoid or heater directly to a GPIO pin</strong>; use a properly rated driver/interface circuit and check the datasheet and pinout first.</li>
         </ul>
+        <h4>Bitwise Operators in Embedded C (Kochan Ch. 11; Modern C)</h4>
+        <p>Microcontroller peripheral registers pack multiple control flags into a single 8-bit or 32-bit unsigned integer. Embedded C programmers use <strong>bitwise operators</strong> to read or modify individual bits without disturbing neighbouring flags:</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Operation</th><th>Bitwise Pattern</th><th>Embedded Engineering Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Set bit <code>n</code></strong></td><td><code>reg |= (1U &lt;&lt; n);</code></td><td>Turn ON a specific LED, relay flag, or peripheral enable bit.</td></tr>
+              <tr><td><strong>Clear bit <code>n</code></strong></td><td><code>reg &amp;= ~(1U &lt;&lt; n);</code></td><td>Turn OFF a specific bit while keeping all other bits unchanged.</td></tr>
+              <tr><td><strong>Toggle bit <code>n</code></strong></td><td><code>reg ^= (1U &lt;&lt; n);</code></td><td>Flip a bit (e.g. blink a status LED every timer tick).</td></tr>
+              <tr><td><strong>Test bit <code>n</code></strong></td><td><code>if (reg &amp; (1U &lt;&lt; n))</code></td><td>Check whether a sensor/button/fault flag bit is currently HIGH (<code>1</code>).</td></tr>
+            </tbody>
+          </table>
+        </div>
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
@@ -399,7 +414,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 5</div>
   <h4>Sources for Topic 5 Updated Notes</h4>
-  <p>Checked on 29 November 2026. Code compiled and run on a PC (GCC 13.3, -std=c2x), not on a board.</p><ul><li><strong>Arduino UNO Q:</strong> docs.arduino.cc/hardware/uno-q and arduino.cc/product-uno-q (QRB2210 MPU + STM32U585 MCU)</li><li><strong>UNO R4 vs UNO Q:</strong> heise.de report on UNO Q: STM32U585 Cortex-M33 160 MHz, UNO R4 RA4M1 Cortex-M4 48 MHz</li><li><strong>ESP8266 status:</strong> Espressif ESP8266EX datasheet v7.1 (Nov 2025, NRND) and espressif.com/products/longevity-commitment</li><li><strong>Toolchains:</strong> ST (STM32CubeIDE for VS Code, STM32CubeMX2), Espressif (ESP-IDF) and Arduino official documentation</li></ul>
+  <p>Checked on 3 December 2026. Code compiled and run on a PC (GCC 13.3, -std=c2x), not on a board.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 5 Official Lecture Deck (V2027-E1)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed., Ch. 11 Bit Operations)</em>; Jens Gustedt, <em>Modern C</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em></li><li><strong>Arduino UNO Q:</strong> docs.arduino.cc/hardware/uno-q and arduino.cc/product-uno-q (QRB2210 MPU + STM32U585 MCU)</li><li><strong>UNO R4 vs UNO Q:</strong> heise.de report on UNO Q: STM32U585 Cortex-M33 160 MHz, UNO R4 RA4M1 Cortex-M4 48 MHz</li><li><strong>ESP8266 status:</strong> Espressif ESP8266EX datasheet v7.1 (Nov 2025, NRND) and espressif.com/products/longevity-commitment</li><li><strong>Toolchains:</strong> ST (STM32CubeIDE for VS Code, STM32CubeMX2), Espressif (ESP-IDF) and Arduino official documentation</li></ul>
 </aside>
       </section>
 

@@ -110,7 +110,21 @@
           <li>Control statements change the normal sequential execution order based on conditions or repetition rules.</li>
           <li>In C, <code>0</code> represents false and any non-zero value represents true.</li>
           <li>Use relational operators (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>), with parentheses for clarity.</li>
+          <li><strong>Short-Circuit Evaluation &amp; Ternary Operator (Kochan Ch. 5; Modern C):</strong> In <code>A &amp;&amp; B</code>, if <code>A</code> is false (<code>0</code>), C skips evaluating <code>B</code> (useful for guards like <code>b != 0 &amp;&amp; a / b &gt; 2</code>). For compact two-way expressions, C provides the conditional ternary operator: <code>condition ? expr_if_true : expr_if_false</code>.</li>
         </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Condition A</th><th>Condition B</th><th><code>A &amp;&amp; B</code> (AND)</th><th><code>A || B</code> (OR)</th><th><code>!A</code> (NOT)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>1</code> (True)</td><td><code>1</code> (True)</td><td><code>1</code> (True)</td><td><code>1</code> (True)</td><td><code>0</code> (False)</td></tr>
+              <tr><td><code>1</code> (True)</td><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>1</code> (True)</td><td><code>0</code> (False)</td></tr>
+              <tr><td><code>0</code> (False)</td><td><code>1</code> (True)</td><td><code>0</code> (False)</td><td><code>1</code> (True)</td><td><code>1</code> (True)</td></tr>
+              <tr><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>1</code> (True)</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h3>3.1.2 <code>if</code>, <code>if-else</code>, <code>else-if</code> and <code>switch</code></h3>
         
 <div class="code-block-wrapper">
@@ -628,7 +642,8 @@ int main(void)
   
 </div>
         <h3>3.3.3 Multidimensional Arrays</h3>
-        <p>A two-dimensional array represents a table of rows and columns. C also permits 3D+ arrays such as <code>temperature[layer][row][column]</code>.</p>
+        <p>A two-dimensional array represents a table of rows and columns (stored in <strong>row-major order</strong> in contiguous RAM). C also permits 3D+ arrays such as <code>temperature[layer][row][column]</code>.</p>
+        <p><strong>Strings as Null-Terminated <code>char</code> Arrays (Kochan Ch. 9; Dey &amp; Ghosh Ch. 7):</strong> Standard C has no built-in <code>string</code> keyword — text is stored in a <code>char</code> array ending with the null character <code>'\0'</code> (for example, <code>char unit[4] = "rpm";</code> occupies 4 bytes: <code>'r'</code>, <code>'p'</code>, <code>'m'</code>, <code>'\0'</code>). Always reserve <code>length + 1</code> bytes for the null terminator.</p>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -727,7 +742,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 3</div>
   <h4>Sources for Topic 3 Updated Notes</h4>
-  <p>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>MISRA C:2025:</strong> misra.org.uk  •  MISRA C:2025 release information (March 2025)</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>Sanitizer flags:</strong> GCC manual: Instrumentation Options (gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)</li><li><strong>Vibration monitoring example:</strong> MDPI Sensors (2025): low-cost ESP32 and MEMS accelerometer vibration monitoring with RMS and FFT (mdpi.com/journal/sensors)</li></ul>
+  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 3 Official Lecture Deck (V2027-E1, Slides 1–91)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  MISRA C:2025 release information (March 2025)</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>Sanitizer flags:</strong> GCC manual: Instrumentation Options (gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)</li><li><strong>Vibration monitoring example:</strong> MDPI Sensors (2025): low-cost ESP32 and MEMS accelerometer vibration monitoring with RMS and FFT (mdpi.com/journal/sensors)</li></ul>
 </aside>
       </section>
 

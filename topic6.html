@@ -149,6 +149,21 @@
           <li><strong>6.1.6 Debugging &amp; 6.1.7 Common Problems:</strong> Reproduce with exact input, read the first diagnostic, isolate and change one factor at a time.</li>
           <li><strong>6.1.8 Code Readability &amp; Source Control:</strong> Consistent indentation, meaningful names and small versioned commits.</li>
         </ul>
+        <h4>Multi-File C Architecture &amp; Professional Compiler Flags (Kochan Ch. 14; Modern C)</h4>
+        <p>As engineering projects grow beyond a single file, C separates <strong>interface</strong> from <strong>implementation</strong> using header files (<code>.h</code>) protected by include guards (<code>#ifndef ... #define ... #endif</code>) and source files (<code>.c</code>):</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Practice / GCC Flag</th><th>Role in Professional C Engineering</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>sensor.h</code> + <code>sensor.c</code> + <code>main.c</code></td><td>Header declares prototypes &amp; constants; <code>.c</code> implements logic; <code>main.c</code> coordinates workflow.</td></tr>
+              <tr><td><code>-Wall -Wextra -Wpedantic</code></td><td>Enables strict compiler warnings for unused variables, type mismatches, and non-standard C extensions.</td></tr>
+              <tr><td><code>-g</code> &amp; <code>-fsanitize=address,undefined</code></td><td>Embeds debug symbols (for GDB/VS Code) and detects out-of-bounds array accesses or undefined behaviour during testing.</td></tr>
+              <tr><td><code>-O2</code></td><td>Enables safe production optimisation once all unit tests pass.</td></tr>
+            </tbody>
+          </table>
+        </div>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -455,7 +470,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 6</div>
   <h4>Sources for Topic 6 Updated Notes</h4>
-  <p>Checked on 29 November 2026. Code compiled and run on a PC (GCC 13.3), not on a board. Make and git steps were also run.</p><ul><li><strong>GRBL:</strong> github.com/grbl/grbl  •  "written in optimized C that will run on a straight Arduino"</li><li><strong>STM32N6:</strong> st.com/stm32n6 and the STM32N6x7 product page (Cortex-M55 at 800 MHz, Neural-ART NPU)</li><li><strong>GCC options:</strong> GCC manual: C dialect options and warning options (gcc.gnu.org/onlinedocs/gcc)</li><li><strong>Git and make:</strong> git-scm.com documentation (git commit, git log) and the GNU make manual</li></ul>
+  <p>Checked on 3 December 2026. Code compiled and run on a PC (GCC 13.3), not on a board. Make and git steps were also run.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 6 Official Lecture Deck (V2027-E1)</em>; Jens Gustedt, <em>Modern C</em>; Stephen G. Kochan, <em>Programming in C (4th Ed., Ch. 14 Larger Programs)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em></li><li><strong>GRBL:</strong> github.com/grbl/grbl  •  "written in optimized C that will run on a straight Arduino"</li><li><strong>STM32N6:</strong> st.com/stm32n6 and the STM32N6x7 product page (Cortex-M55 at 800 MHz, Neural-ART NPU)</li><li><strong>GCC options:</strong> GCC manual: C dialect options and warning options (gcc.gnu.org/onlinedocs/gcc)</li><li><strong>Git and make:</strong> git-scm.com documentation (git commit, git log) and the GNU make manual</li></ul>
 </aside>
       </section>
 
