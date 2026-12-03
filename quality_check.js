@@ -49,8 +49,9 @@ for (let t = 1; t <= 6; t++) {
 const jsFiles = [
   'assets/js/auth-config.js', 'assets/js/auth.js', 'assets/js/tracker.js',
   'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js',
-  'assets/js/calc-checker.js', 'assets/js/search-data.js'
+  'assets/js/topic1-builders.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js'
 ];
+check(fs.readFileSync(path.join(root, 'topic1.html'), 'utf8').includes('data-djj-t12-builders'), 'topic1.html includes Topic 1.2 Interactive Builders (IPO, Flowchart, Pseudocode)');
 for (const jf of jsFiles) {
   const full = path.join(root, jf);
   check(fs.existsSync(full), `${jf} exists`);

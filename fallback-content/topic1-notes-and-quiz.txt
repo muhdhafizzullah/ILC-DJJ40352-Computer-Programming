@@ -378,7 +378,7 @@ int main(void)
     double power = 1000.0;
     double time = 2.0;
     double energy = power * time;
-    printf("Energy = %.2f Wh\\n", energy);
+    printf("Energy = %.2f Wh\n", energy);
     return 0;
 }
 

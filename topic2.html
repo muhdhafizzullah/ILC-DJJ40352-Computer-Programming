@@ -198,12 +198,13 @@ int main(void)
            overheat ? &quot;YES&quot; : &quot;NO&quot;);
     return 0;
 }</code></pre>
-  <div class="code-caption">Tested by deck authors: GCC 13.3, <code>-std=c2x</code>, printed <code>Overheat: YES</code>. With <code>-std=c17</code> this program does not compile.</div>
+  <div class="code-caption">Tested by deck authors: GCC 13.3, <code>-std=c2x</code>, printed <code>Overheat: YES</code>. With <code>-std=c17</code> (including OnlineGDB's default C setting) this program will not compile unless C23 mode is enabled.</div>
 </div>
             <ul>
-              <li><code>constexpr</code> names a compile-time constant.</li>
-              <li><code>bool</code>, <code>true</code> and <code>false</code> are keywords in C23, so <code>stdbool.h</code> is not needed.</li>
+              <li><code>constexpr</code> names a compile-time constant (C23 only).</li>
+              <li><code>bool</code>, <code>true</code> and <code>false</code> are keywords in C23, so <code>&lt;stdbool.h&gt;</code> is not needed.</li>
               <li>Compile with <code>gcc -std=c23</code> (GCC 14 or newer) or <code>-std=c2x</code> (GCC 13).</li>
+              <li><strong>Running on OnlineGDB?</strong> OnlineGDB defaults to C17/GNU17, which rejects <code>constexpr</code> and <code>bool</code> without <code>&lt;stdbool.h&gt;</code>. Either click the <strong>&#9881; Settings &rarr; Extra Compiler Flags</strong> icon and add <code>-std=c23</code> (or <code>-std=c2x</code>), or use the C11/C17-compatible equivalent below: add <code>#include &lt;stdbool.h&gt;</code> and change <code>constexpr int LIMIT_C = 90;</code> to <code>const int LIMIT_C = 90;</code>.</li>
             </ul>
             
 <div class="predict-widget">
@@ -316,7 +317,7 @@ int main(void)
     printf(&quot;status = %08b\n&quot;, status);
     return 0;
 }</code></pre>
-  <div class="code-caption">Library support varies; test on your own compiler and board library. Older fallback: loop with a mask and shift.</div>
+  <div class="code-caption">Requires C23 library support (e.g. GCC 13+/14+ with glibc 2.38+ and <code>-std=c23</code> / <code>-std=c2x</code>). On OnlineGDB's default C17 environment or older C libraries, <code>%b</code> may not format as binary — use a bit-mask loop (<code>(status &gt;&gt; i) &amp; 1</code>) as a portable C11/C17 fallback.</div>
 </div>
             
 <div class="predict-widget">

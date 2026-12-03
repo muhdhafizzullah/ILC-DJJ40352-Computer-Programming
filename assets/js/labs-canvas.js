@@ -10,6 +10,14 @@
           <span class="lab-badge">🧪 Interactive Lab • Topic 1</span>
           <h3>Operator Precedence &amp; Integer vs. Float Division Evaluator</h3>
         </div>
+        <div class="lab-instructions">
+          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <ol>
+            <li>Choose <code>2 + 3 * 4</code> and then <code>(2 + 3) * 4</code> under <strong>Preset</strong> to see how parentheses change evaluation order (<code>14</code> vs. <code>20</code>).</li>
+            <li>Compare <code>5 / 2 (Integer Division Trap)</code> against <code>5.0 / 2 (Floating-Point Division)</code> to observe why C drops the decimal part for two <code>int</code> values.</li>
+            <li>Select <code>10 / 0 (Divide-by-Zero Fault)</code> or enter your own <strong>A, B, C</strong> values to inspect the live safety diagnostic.</li>
+          </ol>
+        </div>
         <div class="lab-controls">
           <label>Preset:
             <select id="t1-preset">
@@ -55,9 +63,16 @@
       fault.innerHTML = '';
 
       if ((m === 'intdiv' || m === 'fltdiv' || m === 'mod') && b === 0) {
-        out.innerHTML = `<code>${a} ${m === 'mod' ? '%' : '/'} 0</code> &rarr; <strong>UNDEFINED BEHAVIOUR</strong>`;
-        fault.style.display = 'block';
-        fault.innerHTML = '<strong>💥 Why Doesn\'t This Work?</strong> Division or modulo by <code>0</code> is <em>undefined behaviour</em> in C and causes a runtime crash. Always check <code>if (b != 0)</code> before dividing!';
+        if (m === 'fltdiv') {
+          const fltRes = a === 0 ? 'NaN' : (a > 0 ? 'inf' : '-inf');
+          out.innerHTML = `<code>${a}.0 / 0</code> &rarr; <strong>${fltRes} (IEEE-754) / Invalid Engineering Result</strong>`;
+          fault.style.display = 'block';
+          fault.innerHTML = '<strong>⚠️ Why Doesn\'t This Work?</strong> Floating-point division by <code>0.0</code> produces <code>inf</code> or <code>NaN</code> on IEEE-754 systems (not a valid physical measurement). Always check <code>if (b != 0)</code> before dividing!';
+        } else {
+          out.innerHTML = `<code>${a} ${m === 'mod' ? '%' : '/'} 0</code> &rarr; <strong>UNDEFINED BEHAVIOUR</strong>`;
+          fault.style.display = 'block';
+          fault.innerHTML = '<strong>💥 Why Doesn\'t This Work?</strong> Integer division or modulo by <code>0</code> is <em>undefined behaviour</em> in C and causes a runtime crash (SIGFPE). Always check <code>if (b != 0)</code> before dividing!';
+        }
         return;
       }
 
@@ -110,6 +125,15 @@
         <div class="lab-header">
           <span class="lab-badge">🧪 Interactive Lab • Topic 2</span>
           <h3><code>printf()</code> Format Specifier &amp; C23 <code>%b</code> Binary Visualizer</h3>
+        </div>
+        <div class="lab-instructions">
+          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 4 Steps:</div>
+          <ol>
+            <li>Enter a whole number in <strong>Value</strong> (e.g. <code>5</code>, <code>4</code>, <code>12</code>, or <code>255</code>) and watch which bits turn on in the <strong>8-bit Binary Register</strong> (Bit 7 down to Bit 0).</li>
+            <li>Switch <strong>Specifier</strong> between <code>%08b</code> (padded to 8 bits) and <code>%b</code> (no leading zeros) to compare the <strong>Console Output</strong>.</li>
+            <li>Type a decimal number (e.g. <code>25.75</code>) and test <code>%.2f</code> vs. <code>%8.2f</code> to see decimal precision and field-width padding.</li>
+            <li>Choose <code>%d with double (Type Mismatch!)</code> to see why mismatched format specifiers cause undefined behaviour.</li>
+          </ol>
         </div>
         <div class="lab-controls">
           <label>Value: <input type="number" id="t2-val" value="5" step="0.25" style="width:95px;"></label>
@@ -177,8 +201,9 @@
 
       let printed = '';
       let sizeInfo = '';
-      if (spec === '%08b') { printed = bin8; sizeInfo = 'unsigned int (typically 4 bytes on PC)'; }
-      else if (spec === '%b') { printed = u8.toString(2); sizeInfo = 'unsigned int (typically 4 bytes on PC)'; }
+      const uInt = Math.floor(Math.abs(raw));
+      if (spec === '%08b') { printed = uInt.toString(2).padStart(8, '0'); sizeInfo = 'unsigned int (typically 4 bytes on PC; canvas shows 8-bit view 0..255)'; }
+      else if (spec === '%b') { printed = uInt.toString(2); sizeInfo = 'unsigned int (typically 4 bytes on PC; canvas shows 8-bit view 0..255)'; }
       else if (spec === '%d') { printed = String(Math.trunc(raw)); sizeInfo = 'int (typically 4 bytes on PC, 2 bytes on 16-bit MCU)'; }
       else if (spec === '%.2f') { printed = raw.toFixed(2); sizeInfo = 'double (8 bytes IEEE-754)'; }
       else if (spec === '%8.2f') { printed = raw.toFixed(2).padStart(8, ' '); sizeInfo = 'double (8 bytes) padded to width 8'; }
@@ -199,6 +224,14 @@
         <div class="lab-header">
           <span class="lab-badge">🧪 Interactive Lab • Topic 3</span>
           <h3>Loop Step-Tracer &amp; 1D Array Bounds Safety Visualizer</h3>
+        </div>
+        <div class="lab-instructions">
+          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <ol>
+            <li>Switch <strong>Loop</strong> between <code>for</code>, <code>while</code>, and <code>do-while</code> — try setting <code>start = 6</code> and <code>end = 5</code> to see why <code>do-while</code> still executes once while <code>for</code>/<code>while</code> run 0 times.</li>
+            <li>Set <code>step = 0</code> (or negative) to trigger the <strong>Infinite Loop Risk</strong> warning.</li>
+            <li>Drag the <strong>Array Index</strong> slider across valid indices <code>0..4</code> (green) and outside to <code>-1</code> or <code>5</code> (red) to observe out-of-bounds memory corruption.</li>
+          </ol>
         </div>
         <div class="lab-controls">
           <label>Loop:
@@ -308,6 +341,14 @@
           <span class="lab-badge">🧪 Interactive Lab • Topic 4</span>
           <h3>Call-by-Value vs. Call-by-Reference (Pass by Pointer <code>&amp;</code> / <code>*</code>)</h3>
         </div>
+        <div class="lab-instructions">
+          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <ol>
+            <li>Select <code>Call by Value: changeValue(x)</code> and click <strong>▶ Simulate Function Call</strong> — observe that caller <code>x</code> stays <code>10</code> while only the local copy changes to <code>99</code>.</li>
+            <li>Switch to <code>Pass by Pointer: setValue(&amp;x)</code> and click <strong>▶ Simulate Function Call</strong> — follow the green pointer arrow (<code>*p -&gt; 0x7FF0</code>) updating caller <code>x</code> directly to <code>99</code>.</li>
+            <li>Select <code>NULL Pointer Dereference (*p = 99)</code> and simulate to see why checking <code>if (p != NULL)</code> prevents a segmentation fault crash.</li>
+          </ol>
+        </div>
         <div class="lab-controls">
           <label>Mode:
             <select id="t4-mode">
@@ -410,6 +451,14 @@
         <div class="lab-header">
           <span class="lab-badge">🧪 Interactive Lab • Topic 5</span>
           <h3>ADC Voltage Scaling &amp; PWM Oscilloscope + GPIO Safety Check</h3>
+        </div>
+        <div class="lab-instructions">
+          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <ol>
+            <li>Change <strong>ADC Bits</strong> (<code>12-bit</code> vs. <code>10-bit</code>), <strong>Vref</strong>, and drag <strong>Vin</strong> to observe how the raw ADC count converts to integer millivolts (<code>mV</code>).</li>
+            <li>Move the <strong>PWM Duty</strong> slider (<code>0%</code>–<code>100%</code>) and watch the oscilloscope pulse width and average voltage (<code>Vavg</code>) update in real time.</li>
+            <li>Select <code>DC Motor Direct on GPIO (150 mA!)</code> under <strong>GPIO Load</strong> to trigger the overcurrent safety fault and see why a MOSFET driver is required.</li>
+          </ol>
         </div>
         <div class="lab-controls">
           <label>ADC Bits:
@@ -520,6 +569,14 @@
         <div class="lab-header">
           <span class="lab-badge">🧪 Interactive Lab • Topic 6</span>
           <h3>Hysteresis Cooling-Fan Controller Simulator (Deadband Anti-Chatter)</h3>
+        </div>
+        <div class="lab-instructions">
+          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <ol>
+            <li>Drag <strong>Sensor Temp</strong> upward past <code>80 °C</code> (red dashed line) to turn the cooling fan <strong>ON</strong>.</li>
+            <li>Slowly lower <strong>Sensor Temp</strong> into the yellow deadband (<code>76–79 °C</code>) — notice the fan <strong>holds its ON state</strong> instead of rapidly switching off.</li>
+            <li>Lower it to <code>75 °C</code> (blue dashed line) to turn the fan <strong>OFF</strong>, then try setting <code>OFF Limit &gt;= ON Limit</code> to observe the anti-chatter fault warning.</li>
+          </ol>
         </div>
         <div class="lab-controls">
           <label>Sensor Temp: <input type="range" id="t6-temp" min="50" max="100" value="72"> <strong id="t6-temp-lbl">72 °C</strong></label>

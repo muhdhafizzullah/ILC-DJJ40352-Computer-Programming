@@ -152,14 +152,16 @@ int main(void)
     return 0;
 }
 
-  Tested by deck authors: GCC 13.3, -std=c2x, printed Overheat: YES. With -std=c17 this program does not compile.
+  Tested by deck authors: GCC 13.3, -std=c2x, printed Overheat: YES. With -std=c17 (including OnlineGDB's default C setting) this program will not compile unless C23 mode is enabled.
 
             
-              - constexpr names a compile-time constant.
+              - constexpr names a compile-time constant (C23 only).
 
-              - bool, true and false are keywords in C23, so stdbool.h is not needed.
+              - bool, true and false are keywords in C23, so <stdbool.h> is not needed.
 
               - Compile with gcc -std=c23 (GCC 14 or newer) or -std=c2x (GCC 13).
+
+              - Running on OnlineGDB? Add -std=c23 (or -std=c2x) under Settings -> Extra Compiler Flags, or use the C11/C17 equivalent: add #include <stdbool.h> and change constexpr int LIMIT_C = 90; to const int LIMIT_C = 90;.
 
             
             

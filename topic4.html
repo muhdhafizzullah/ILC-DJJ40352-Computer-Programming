@@ -184,7 +184,7 @@ int main(void)
     printf(&quot;Temp = %d C\n&quot;, t);
     return 0;
 }</code></pre>
-  <div class="code-caption">C23 is ISO/IEC 9899:2024. Compile with <code>-std=c2x</code> (GCC 13) or <code>-std=c23</code> (GCC 14 or newer). In C23, <code>f()</code> declares no parameters (same as <code>f(void)</code>); keep writing <code>f(void)</code> for clarity.</div>
+  <div class="code-caption">C23 is ISO/IEC 9899:2024. Compile with <code>-std=c2x</code> (GCC 13) or <code>-std=c23</code> (GCC 14 or newer). On OnlineGDB (which defaults to C17), add <code>-std=c23</code> or <code>-std=c2x</code> in <strong>&#9881; Settings &rarr; Extra Compiler Flags</strong> (or remove <code>[[nodiscard]]</code> to run in C17 mode). In C23, <code>f()</code> declares no parameters (same as <code>f(void)</code>); keep writing <code>f(void)</code> for clarity.</div>
 </div>
             
 <div class="predict-widget">
@@ -614,7 +614,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 4</div>
   <h4>Sources for Topic 4 Updated Notes</h4>
-  <p>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <assert.h>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li></ul>
+  <p>Checked on 29 November 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <code>&lt;assert.h&gt;</code>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li></ul>
 </aside>
       </section>
 

@@ -38,6 +38,7 @@
 | `assets/js/auth-config.js` & `assets/js/auth.js` | Konfigurasi API, SHA-256 admin hash, Zero-Flash Gate, status bar pengguna, `getApiUrl`/`setApiUrl`, `apiGet`, & `apiCall`. |
 | `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
+| `assets/js/topic1-builders.js` | 3 Pembina Interaktif Topik 1.2 (*IPO Chart Builder*, *ANSI Flowchart Drag-and-Drop + Arrows + Parameter Builder + Live SVG*, & *Pseudocode Builder*) dengan bank 6 soalan kejuruteraan rawak & log `DJMTracker`. |
 | `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* untuk Topik 1–6. |
 | `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
 | `Materials/01-slide/` | 6 fail `.pdf` slaid (digunakan oleh `interactive_slides.html` di GitHub Pages) & 6 fail induk `.pptx` (diabaikan oleh `.gitignore`, simpanan OneDrive). |
@@ -61,7 +62,9 @@
 - [x] Bar kemajuan berturutan (*sequential section lock*) + rekod automatik bukti pembelajaran & ulangkaji kendiri (termasuk tempoh masa aktif) terus ke Google Sheets `Rekod_Kemajuan_Kuiz` (`assets/js/tracker.js`).
 - [x] Ikon **◀ Hide / ▶ Expand** ditambah pada panel kiri *Topic Contents* di semua Topik 1–6 (`assets/css/style.css` + `assets/js/app.js`) dengan memori pilihan `localStorage`.
 - [x] Pengurusan Pengguna Penuh khusus **Admin** (**Add, Edit, Assign Role/Level, Status Active/Suspended, & Remove**) ditambah pada `lecturer_dashboard.html` & `google-sheets/Code.gs`, dan deployment Apps Script `/exec` telah diuji secara langsung.
-- [ ] **Sila semak `git status`** jika baru bertukar PC untuk pastikan semua perubahan terkini telah di-`push` / di-`pull`.
+- [x] Semakan menyeluruh kandungan ILC selesai: betulkan `\\n` Topik 1, `<assert.h>` Topik 4, panduan flag `-std=c23` / versi C17 OnlineGDB (Topik 2 & 4), buang butang OnlineGDB pada Makefile/Git (Topik 6), dan tambah kotak **🎯 Activity Instructions** pada semua 6 Makmal Visual (`assets/js/labs-canvas.js` + `assets/css/components.css`).
+- [x] 3 Aktiviti Interaktif Topik 1.2 dibina & diintegrasikan dalam `topic1.html` (`assets/js/topic1-builders.js` + `assets/css/components.css`, 100% Bahasa Inggeris, Zero Removal): **1.2A IPO Chart Builder**, **1.2B Flowchart Builder (ANSI Shapes + Flowline Arrows + Parameter Builder + Live SVG, mesra desktop & telefon)**, dan **1.2C Pseudocode Builder**, lengkap dengan bank 6 soalan rawak kejuruteraan, kotak arahan, maklum balas segera, dan log automatik ke `DJMTracker`.
+- [x] `node quality_check.js` lulus **100% (`Total failures: 0`)** termasuk semakan fail baharu `assets/js/topic1-builders.js`, dan semua perubahan telah di-push ke GitHub.
 
 ---
 
