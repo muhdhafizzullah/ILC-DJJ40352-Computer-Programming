@@ -7,7 +7,7 @@
 ## 1. Maklumat Repositori & Pautan Live
 - **Kursus:** DJJ40352 – Computer Programming (Jabatan Kejuruteraan Mekanikal, Politeknik Merlimau Melaka)
 - **Kod Dokumen Rasmi:** `PMM/DJJ40352/JMHZ/V2027-E1`
-- **Folder Tempatan (OneDrive):** `E:\OneDrive - Politeknik merlimau melaka\Documents\Antigravity\ILC- DJJ40352-C Programming\djj40352`
+- **Folder Tempatan (OneDrive / Git Root):** `E:\OneDrive - Politeknik merlimau melaka\Documents\Antigravity\ILC- DJJ40352-C Programming`
 - **GitHub Remote:** `https://github.com/muhdhafizzullah/ILC-DJJ40352-Computer-Programming.git`
 - **GitHub Pages Live URL:** `https://muhdhafizzullah.github.io/ILC-DJJ40352-Computer-Programming/`
 - **Google Apps Script Web App URL (`/exec`):**
@@ -40,7 +40,9 @@
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
 | `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* untuk Topik 1–6. |
 | `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
-| `../Source_PPTX/` | Salinan induk 6 slaid PowerPoint boleh sunting (`DJJ40352_Topic1..6_UPDATED_V2027-E1.pptx`, disimpan di luar repo GitHub Pages). |
+| `Materials/01-slide/` | 6 fail `.pdf` slaid (digunakan oleh `interactive_slides.html` di GitHub Pages) & 6 fail induk `.pptx` (diabaikan oleh `.gitignore`, simpanan OneDrive). |
+| `Materials/02-ebook/` | Rujukan eBook tempatan (diabaikan oleh `.gitignore` — **tidak** di-push ke GitHub). |
+| `.gitignore` | Menyekat `Materials/02-ebook/` dan `*.pptx` daripada ditolak ke GitHub. |
 | `quality_check.js` | Skrip semakan QA automatik (`node quality_check.js` → wajib `Total failures: 0`). |
 | `GEMINI.md` | Peraturan projek (*project rule*) yang auto-dimuatkan oleh Antigravity dalam repositori ini. |
 | `HANDOFF.md` | Panduan serah-tugas merentas PC (dikemas kini selepas setiap pencapaian utama). |

@@ -92,10 +92,16 @@ check(dashTxt.includes('isStudentRole') && dashTxt.includes('isStaffOrAdminRole'
 check(dashTxt.includes('id="kpiStudents"') && dashTxt.includes('id="kpiRecords"') && dashTxt.includes('id="kpiClasses"') && dashTxt.includes('id="kpiCodes"'), 'lecturer_dashboard.html includes all 4 KPI cards');
 check(dashTxt.includes('btnCopyInvite') && dashTxt.includes('codeGsPre'), 'lecturer_dashboard.html includes Invite Link and Code.gs copy panel');
 
-// 6. Live Slides MQTT course isolation & zero-blur at 100%
+// 6. Live Slides MQTT course isolation, zero-blur at 100%, PDF paths & .gitignore protection
 const slidesTxt = fs.readFileSync(path.join(root, 'interactive_slides.html'), 'utf8');
 check(slidesTxt.includes('pmm/djj40352/'), 'interactive_slides.html uses isolated pmm/djj40352/ MQTT topic');
 check(slidesTxt.includes("transform = 'none'"), 'interactive_slides.html enforces zero-blur transform: none at 100%');
+for (let t = 1; t <= 6; t++) {
+  const pdfRel = `Materials/01-slide/DJJ40352_Topic${t}_UPDATED_V2027-E1.pdf`;
+  check(slidesTxt.includes(pdfRel) && fs.existsSync(path.join(root, pdfRel)), `Live Slides PDF exists & linked: ${pdfRel}`);
+}
+const giPath = path.join(root, '.gitignore');
+check(fs.existsSync(giPath) && fs.readFileSync(giPath, 'utf8').includes('Materials/02-ebook/'), '.gitignore excludes Materials/02-ebook/ from GitHub');
 
 // 7. Security: ZERO plaintext default passwords & ZERO dummy data
 const scanFiles = [...htmlPages, ...jsFiles, 'google-sheets/Code.gs'];
