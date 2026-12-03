@@ -244,6 +244,10 @@ int main(void)
 
           - for suits known counter patterns; while tests before the body (0 or more passes); do-while tests after the body (1 or more passes).
 
+          - Pre-Test Loops (Entry-Controlled — for & while): Condition is checked BEFORE the loop body. If initially false (0), the body executes 0 times. Best for fixed counts (for) or sentinel/event conditions (while).
+
+          - Post-Test Loop (Exit-Controlled — do-while): Loop body runs first, then condition is checked AFTER the body (mandatory trailing semicolon: while (cond);). Guaranteed to run at least 1 time. Best for menus and input validation prompts.
+
         
         
 

@@ -295,6 +295,24 @@ int main(void)
           <li><strong>Loop anatomy:</strong> Initialise &rarr; test &rarr; body &rarr; update &rarr; test again.</li>
           <li><code>for</code> suits known counter patterns; <code>while</code> tests before the body (0 or more passes); <code>do-while</code> tests after the body (1 or more passes).</li>
         </ul>
+        <h4>Pre-Test Loops (Entry-Controlled) vs. Post-Test Loops (Exit-Controlled) (Slide 39; Kochan Ch. 4; Dey &amp; Ghosh Ch. 5)</h4>
+        <p>In structured C programming, loops are classified by <strong>when the stopping condition is tested</strong>:</p>
+        <ul>
+          <li><strong>Pre-Test Loop (Entry-Controlled — <code>for</code> and <code>while</code>):</strong> The condition is evaluated <em>before</em> entering the loop body. If the condition is initially false (<code>0</code>), the body executes <strong>zero times</strong>.</li>
+          <li><strong>Post-Test Loop (Exit-Controlled — <code>do-while</code>):</strong> The loop body executes first, and the condition is evaluated <em>after</em> the body (note the mandatory trailing semicolon <code>while (condition);</code>). Even if the condition is false on the first check, the body is guaranteed to execute <strong>at least once</strong>.</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Loop Statement</th><th>Category</th><th>When Condition Is Checked</th><th>Minimum Executions</th><th>Best Engineering Use Case</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>for</code></td><td><strong>Pre-Test</strong> (Entry-Controlled)</td><td>Before each iteration (top)</td><td><code>0</code> times</td><td>Fixed/known iteration counts (e.g. sampling 10 sensor readings, scanning an array).</td></tr>
+              <tr><td><code>while</code></td><td><strong>Pre-Test</strong> (Entry-Controlled)</td><td>Before each iteration (top)</td><td><code>0</code> times</td><td>Event/sentinel-driven loops where count is unknown (e.g. wait until temperature drops below 60 &deg;C).</td></tr>
+              <tr><td><code>do-while</code></td><td><strong>Post-Test</strong> (Exit-Controlled)</td><td>After each iteration (bottom)</td><td><code>1</code> time (guaranteed)</td><td>Interactive menus, password/input validation prompts that must run at least once.</td></tr>
+            </tbody>
+          </table>
+        </div>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
