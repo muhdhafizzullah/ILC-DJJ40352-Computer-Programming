@@ -532,6 +532,13 @@ again: <span class="code-comment">// Destination label</span>
         <ul>
           <li>An array stores a fixed number of elements of the same type in contiguous memory, indexed starting from <code>0</code> up to <code>size - 1</code>.</li>
           <li>Declaration form: <code>type name[size];</code></li>
+          <li><strong>Key Array Terminology (Kochan Ch. 6; Dey &amp; Ghosh Ch. 7):</strong>
+            <ul>
+              <li><strong>Element:</strong> Each individual data item stored inside the array (e.g. in <code>int temp_c[5] = {61, 64, 70, 68, 66};</code>, the first element is <code>temp_c[0]</code> with value <code>61</code>, and the fifth element is <code>temp_c[4]</code> with value <code>66</code>).</li>
+              <li><strong>Index / Subscript:</strong> The zero-based integer position inside square brackets <code>[ ]</code> used to locate a specific element (valid range: <code>0</code> to <code>size - 1</code>).</li>
+              <li><strong>Array Size &amp; Memory Footprint:</strong> Total bytes reserved = <code>number_of_elements &times; sizeof(element_type)</code> in adjacent RAM addresses.</li>
+            </ul>
+          </li>
         </ul>
         
 <aside class="card card-current-note">
@@ -659,8 +666,21 @@ int main(void)
 }</code></pre>
   
 </div>
-        <h3>3.3.3 Multidimensional Arrays</h3>
-        <p>A two-dimensional array represents a table of rows and columns (stored in <strong>row-major order</strong> in contiguous RAM). C also permits 3D+ arrays such as <code>temperature[layer][row][column]</code>.</p>
+        <h3>3.3.3 Multidimensional Arrays (2D, 3D &amp; Multi-Dimensional)</h3>
+        <p>A <strong>multidimensional array</strong> is an "array of arrays" using two or more subscripts (stored in <strong>row-major order</strong> in contiguous RAM). Choosing the right dimension matches the physical geometry of your engineering data (Slides 70–74; Kochan Ch. 6; Dey &amp; Ghosh Ch. 7):</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Array Dimension</th><th>Declaration Example</th><th>Total Elements</th><th>Element Access</th><th>Engineering Application</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1-Dimensional (1D)</strong></td><td><code>double s[5];</code></td><td><code>5</code></td><td><code>s[i]</code></td><td>Time-series readings from 1 sensor, list of test scores.</td></tr>
+              <tr><td><strong>2-Dimensional (2D)</strong></td><td><code>int mat[2][3];</code></td><td><code>2 &times; 3 = 6</code></td><td><code>mat[row][col]</code></td><td>Rows &amp; columns table: CNC inspection matrix, shift vs. machine logs.</td></tr>
+              <tr><td><strong>3-Dimensional (3D)</strong></td><td><code>double t[2][2][3];</code></td><td><code>2 &times; 2 &times; 3 = 12</code></td><td><code>t[layer][row][col]</code></td><td>3D thermal grid in a furnace, RGB image pixels, multi-floor sensor racks.</td></tr>
+              <tr><td><strong>Multi-Dimensional (N-D)</strong></td><td><code>float g[d1][d2]...[dn];</code></td><td><code>d1 &times; d2 &times; ... &times; dn</code></td><td><code>g[i1][i2]...[in]</code></td><td>Finite-element simulation grids (X, Y, Z, time) — requires N nested loops.</td></tr>
+            </tbody>
+          </table>
+        </div>
         <p><strong>Strings as Null-Terminated <code>char</code> Arrays (Kochan Ch. 9; Dey &amp; Ghosh Ch. 7):</strong> Standard C has no built-in <code>string</code> keyword — text is stored in a <code>char</code> array ending with the null character <code>'\0'</code> (for example, <code>char unit[4] = "rpm";</code> occupies 4 bytes: <code>'r'</code>, <code>'p'</code>, <code>'m'</code>, <code>'\0'</code>). Always reserve <code>length + 1</code> bytes for the null terminator.</p>
         
 <div class="code-block-wrapper">
@@ -685,6 +705,35 @@ int main(void)
     return 0; <span class="code-comment">// Success</span>
 }</code></pre>
   <div class="code-caption">Nested-loop pattern: rows loop outside; columns loop inside.</div>
+</div>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">3-Dimensional (3D) Array Example — Furnace Thermal Grid (2 &times; 2 &times; 3)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+int main(void)
+{
+    <span class="code-comment">// 2 layers x 2 rows x 3 columns = 12 elements</span>
+    int temp[2][2][3] = {
+        { {60, 62, 65}, {61, 63, 66} },  <span class="code-comment">// Layer 0</span>
+        { {70, 72, 74}, {71, 73, 75} }   <span class="code-comment">// Layer 1</span>
+    };
+    for (int layer = 0; layer &lt; 2; layer++) {
+        printf(&quot;Layer %d:\n&quot;, layer);
+        for (int r = 0; r &lt; 2; r++) {
+            for (int c = 0; c &lt; 3; c++)
+                printf(&quot;%d &quot;, temp[layer][r][c]);
+            printf(&quot;\n&quot;);
+        }
+    }
+    return 0;
+}</code></pre>
+  <div class="code-caption">A 3D array uses three subscripts <code>[layer][row][col]</code> and three nested <code>for</code> loops to visit all <code>2 &times; 2 &times; 3 = 12</code> elements.</div>
 </div>
         
 <aside class="card card-spotlight">
