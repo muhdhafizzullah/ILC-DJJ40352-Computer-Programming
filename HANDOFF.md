@@ -57,6 +57,10 @@
 - [x] `node quality_check.js` lulus **100% (`Total failures: 0`)**.
 - [x] Peraturan projek (`GEMINI.md`) dan skill global (`pmm-ilc-github-pages`) telah dicipta melalui `/learn` untuk penyeragaman automatik merentas kursus PMM ILC.
 - [x] Semua halaman kandungan (`index.html`, `topic1.html`–`topic6.html`, `glossary.html`) mengandungi kad petikan sumber (`card-sources`) rasmi (JPPKK/PMM V2027-E1, ISO/IEC 9899:2024 C23, GCC, MISRA C:2025, CISA, datasheet MCU, MIDA NIMP/NSS) dan disemak automatik oleh `quality_check.js`.
+- [x] Repo dibersihkan daripada semua fail redundant (Streamlit, Vercel, `auth_backend`, pendua `slides/`, `.pptx`), disusun rata di root dengan `Materials/01-slide/*.pdf`, dan dilindungi `.gitignore` (`Materials/02-ebook/` & `*.pptx` disekat daripada GitHub).
+- [x] Bar kemajuan berturutan (*sequential section lock*) + rekod automatik bukti pembelajaran & ulangkaji kendiri (termasuk tempoh masa aktif) terus ke Google Sheets `Rekod_Kemajuan_Kuiz` (`assets/js/tracker.js`).
+- [x] Ikon **◀ Hide / ▶ Expand** ditambah pada panel kiri *Topic Contents* di semua Topik 1–6 (`assets/css/style.css` + `assets/js/app.js`) dengan memori pilihan `localStorage`.
+- [x] Pengurusan Pengguna Penuh khusus **Admin** (**Add, Edit, Assign Role/Level, Status Active/Suspended, & Remove**) ditambah pada `lecturer_dashboard.html` & `google-sheets/Code.gs`, dan deployment Apps Script `/exec` telah diuji secara langsung.
 - [ ] **Sila semak `git status`** jika baru bertukar PC untuk pastikan semua perubahan terkini telah di-`push` / di-`pull`.
 
 ---
