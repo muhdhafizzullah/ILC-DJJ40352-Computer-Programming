@@ -208,6 +208,16 @@
           </table>
         </div>
 
+        <h4>Why C Remains Relevant After More Than 50 Years (Since 1972)</h4>
+        <p>Even though C was created in 1972 — over five decades ago — it continues to power critical modern engineering systems alongside newer languages:</p>
+        <ul>
+          <li><strong>Direct Hardware &amp; Memory Access:</strong> C lets engineers manipulate memory addresses (pointers), individual bits, and hardware registers directly — essential for microcontrollers, sensors, actuators and device drivers.</li>
+          <li><strong>Deterministic Speed &amp; Tiny Footprint:</strong> C compiles straight to native machine code with no garbage-collector pauses, making it ideal for real-time control loops and resource-constrained embedded chips (STM32, ESP32, AVR, PIC).</li>
+          <li><strong>Foundation of Modern Software ("Lingua Franca"):</strong> Operating system kernels (Linux, Windows, macOS), databases (SQLite, PostgreSQL), Git, and even the standard <strong>Python (CPython)</strong> interpreter are built in C.</li>
+          <li><strong>Extreme Portability:</strong> Standard ISO C runs on virtually every processor ever manufactured, from tiny 8-bit industrial controllers to supercomputers.</li>
+          <li><strong>Strong Engineering Foundation:</strong> Mastering C reveals how memory, data types, expressions and compilation truly work beneath the surface — making it much easier to learn C++, Java, Python or Rust later.</li>
+        </ul>
+
         <h3>1.1.1 Types of Programming Language</h3>
         <ul>
           <li><strong>Machine Language:</strong> Processor-specific binary instructions understood directly by the CPU.</li>
@@ -284,6 +294,23 @@ int main(void)
           <li><strong>Modular Programming (Divide &amp; Conquer):</strong> Breaks a large program into smaller functions or modules with defined responsibilities (e.g. <code>Main Program &rarr; Read Input | Calculate | Display</code>; benefits: reuse, testing, maintenance, collaboration) — Slide 23.</li>
           <li><strong>Object-Oriented Programming:</strong> Organises software around objects combining data and behaviour (common in C++ and Java). C supports structured and modular programming; it is not a native class-based object-oriented language.</li>
         </ul>
+        <h4>Comparing Popular Programming Languages: C vs. C++ vs. Python vs. Java vs. JavaScript</h4>
+        <p>As an engineering student, knowing how major programming languages differ helps you choose the right tool for each job:</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Language</th><th>Execution Model</th><th>Primary Paradigm</th><th>Memory Control</th><th>Typical Engineering &amp; Industry Uses</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>C</strong></td><td>Compiled (native binary via GCC/Clang)</td><td>Structured &amp; Modular (Procedural)</td><td>Manual (fast, deterministic, minimal overhead)</td><td>Embedded firmware, microcontrollers, OS kernels, device drivers, real-time control.</td></tr>
+              <tr><td><strong>C++</strong></td><td>Compiled (native binary)</td><td>Multi-paradigm (OOP + Procedural + Generic)</td><td>Manual / RAII smart pointers</td><td>Robotics (ROS), automotive ECUs, CAD/CAE engines, 3D simulation, high-speed systems.</td></tr>
+              <tr><td><strong>Python</strong></td><td>Interpreted / Bytecode (CPython)</td><td>Multi-paradigm (Scripting, OOP, Functional)</td><td>Automatic (Garbage Collected)</td><td>AI / Machine Learning, data analysis, lab test automation, rapid prototyping.</td></tr>
+              <tr><td><strong>Java</strong></td><td>Compiled to JVM Bytecode + JIT</td><td>Object-Oriented (Class-based)</td><td>Automatic (Garbage Collected)</td><td>Enterprise backends, Android apps, industrial SCADA/web platforms.</td></tr>
+              <tr><td><strong>JavaScript</strong></td><td>Interpreted / JIT (Browser &amp; Node.js)</td><td>Event-driven, Functional &amp; OOP</td><td>Automatic (Garbage Collected)</td><td>Interactive web dashboards, IoT monitoring portals, browser applications.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h4>Where C Is Used in Engineering (Slide 24)</h4>
         <ul>
           <li><strong>Embedded Systems:</strong> Reading sensors and controlling hardware peripherals (e.g. monitoring a temperature sensor and activating a cooling fan above a threshold).</li>

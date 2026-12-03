@@ -126,6 +126,13 @@ Programming combines problem analysis, algorithm design, coding and testing to m
 
 History, Pioneers & Evolution of the C Language (Kochan 4th Ed.; Dey & Ghosh; Slide 19)
 - Origins (1969-1972 at AT&T Bell Laboratories): ALGOL 60 (1960) -> BCPL (Martin Richards, 1967) -> B (Ken Thompson, 1969) -> Traditional C (Dennis M. Ritchie, 1972, created to rewrite UNIX) -> K&R C (Brian W. Kernighan & Dennis M. Ritchie, 1978, popularised "Hello, World!") -> ANSI C89 / ISO C90 -> C99 -> C11 -> C17 -> C23 (ISO/IEC 9899:2024).
+- Why C Remains Relevant After 50+ Years (Since 1972): Direct hardware & memory access (pointers, registers), deterministic real-time speed & tiny footprint (no garbage collector pauses), foundation of modern OS kernels (Linux/Windows/macOS) & CPython, extreme portability across CPUs, and strong engineering foundation for learning C++, Java, Python or Rust.
+- Comparing Popular Languages:
+  * C: Compiled native binary, Structured/Modular, manual memory control — embedded firmware, microcontrollers, OS kernels, drivers.
+  * C++: Compiled native binary, Multi-paradigm (OOP + Procedural + Generic), manual/RAII memory — robotics, ECUs, CAD/simulation.
+  * Python: Interpreted/Bytecode (CPython), Multi-paradigm, garbage-collected — AI/ML, data analysis, test automation, rapid prototyping.
+  * Java: JVM Bytecode + JIT, Object-Oriented, garbage-collected — enterprise backends, Android, industrial SCADA/web platforms.
+  * JavaScript: Interpreted/JIT (Browser & Node.js), Event-driven/Multi-paradigm, garbage-collected — interactive web dashboards & IoT portals.
 
 1.1.1 Types of Programming Language
 
