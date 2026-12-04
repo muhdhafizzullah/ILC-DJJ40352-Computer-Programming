@@ -75,6 +75,14 @@
   - **Topik 6:** Seni bina berbilang fail `.h`/`.c` & bendera GCC profesional (`-Wall -Wextra -Wpedantic`, `-g`, `-fsanitize=address,undefined`, `-O2`).
 - [x] Semua 6 dek slaid baharu (`Materials/01-slide/DJJ40352_Topic1..6_UPDATED_V2027-E1.pptx` & `.pdf`) telah diganti dengan versi yang dinaik taraf (selaras dengan nota eBook ILC), disahkan oleh `quality_check.js` (`.pptx` kekal diabaikan oleh `.gitignore`), dan 6 fail `.pdf` terkini telah di-push ke GitHub untuk paparan terus **Live Slides**.
 - [x] `node quality_check.js` lulus **100% (`Total failures: 0`)** dan semua perubahan telah di-push ke GitHub.
+- [ ] **Menunggu Slaid V2027-E2 (5 Topik ETAC):** Selepas Claude siap jana `.pptx` 5 Topik & dieksport ke `.pdf` dalam `Materials/01-slide/`, kemas kini laluan PDF dalam `interactive_slides.html`.
+
+---
+
+## 4B. Pelan Fasa 2 (Simpanan Masa Hadapan — Selepas Perbincangan Team)
+- **Portal Pentaksiran Berterusan 100% CA (`assessments.html`) + Semakan PDF Berasaskan Rubrik:**
+  - Merangkumi penghantaran wajib pelajar bagi **Theoretical Test (20% — CLO1/C3)**, **Practical Work 1 & 2 (40% — CLO2/P4)**, **Practical Test (30% — CLO2/P4)**, dan **Presentation Report (10% — CLO3/A3)**.
+  - Pelajar memuat naik **fail PDF laporan/jawapan** dalam ILC dan sistem menyemak terus berpandukan **rubrik rasmi & skema pemarkahan** (akan dilaksanakan selepas bahan pentaksiran, rubrik & skema dimuktamadkan bersama pasukan pensyarah).
 
 ---
 
