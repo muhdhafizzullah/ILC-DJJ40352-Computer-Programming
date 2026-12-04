@@ -66,91 +66,91 @@ const DJJ_SEARCH_INDEX = [
   {
     "topic": "Topic 2",
     "title": "2.2 Input and Output (2.2.1 – 2.2.3)",
-    "url": "topic2.html#t2-2-io",
+    "url": "topic3.html#t3-1-io",
     "snippet": "2.2.1 Standard Output: printf() and puts() - printf(\"format\", value1, value2, ...); writes formatted output using conversion specifiers: %d (int), %c ...",
     "keywords": "C Fundamentals 2.2 Input and Output (2.2.1 – 2.2.3) 2.2.1 Standard Output: printf() and puts() - printf(\"format\", value1, value2, ...); writes formatted output using conversion specifiers: %d (int), %c (character), %f (floating-point in printf), %lf (accepted for double in printf), %s (null-terminated string). - Precision example: %.2f displays two digits after the decimal point. Field width sets mi"
   },
   {
     "topic": "Topic 3",
     "title": "3.1 Selection Statement (3.1.1 – 3.1.2)",
-    "url": "topic3.html#t3-1",
+    "url": "topic4.html#t3-1",
     "snippet": "3.1.1 Control Statements & Conditions - Control statements change the normal sequential execution order based on conditions or repetition rules. - In ...",
     "keywords": "Control Statements 3.1 Selection Statement (3.1.1 – 3.1.2) 3.1.1 Control Statements & Conditions - Control statements change the normal sequential execution order based on conditions or repetition rules. - In C, 0 represents false and any non-zero value represents true. - Use relational operators (<, <=, >, >=, ==, !=) and logical operators (&&, ||, !), with parentheses for clarity. 3.1.2 if, if-else, else"
   },
   {
     "topic": "Topic 3",
     "title": "3.2 Looping Statement (3.2.1 – 3.2.2)",
-    "url": "topic3.html#t3-2",
+    "url": "topic4.html#t3-2",
     "snippet": "3.2.1 for, while, do-while and Nested Loops - Loop anatomy: Initialise -> test -> body -> update -> test again. - for suits known counter patterns; wh...",
     "keywords": "Control Statements 3.2 Looping Statement (3.2.1 – 3.2.2) 3.2.1 for, while, do-while and Nested Loops - Loop anatomy: Initialise -> test -> body -> update -> test again. - for suits known counter patterns; while tests before the body (0 or more passes); do-while tests after the body (1 or more passes). for Loop: Print a Sequence (Slide 32) Copy Code Open in an online C compiler #include <stdio.h> // Outpu"
   },
   {
     "topic": "Topic 3",
     "title": "3.3 Array Data Structure (3.3.1 – 3.3.3)",
-    "url": "topic3.html#t3-3",
+    "url": "topic4.html#t3-3",
     "snippet": "3.3.1 Concept & 3.3.2 Single-Dimensional Arrays - An array stores a fixed number of elements of the same type in contiguous memory, indexed starting f...",
     "keywords": "Control Statements 3.3 Array Data Structure (3.3.1 – 3.3.3) 3.3.1 Concept & 3.3.2 Single-Dimensional Arrays - An array stores a fixed number of elements of the same type in contiguous memory, indexed starting from 0 up to size - 1. - Declaration form: type name[size]; Current Note 2026 Array Bounds Are Your Job (Slide 64) Bounds Check Before Reading an Array (Slide 64) Copy Code Open in an online C compiler"
   },
   {
     "topic": "Topic 4",
     "title": "4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined",
-    "url": "topic4.html#t4-1-1",
+    "url": "bonus-functions.html#t4-1-1",
     "snippet": "4.1.1 What Is a Function? A function is a named block of C statements designed to perform one clear task. Like workshop stations on a production line ...",
     "keywords": "Functions 4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined 4.1.1 What Is a Function? A function is a named block of C statements designed to perform one clear task. Like workshop stations on a production line (input -> operation -> output), functions reduce duplicated code and make testing, debugging and maintenance easier. 4.1.2 Predefined & User-Defined Functions • 4.1.3 Comparison - Predefined functions"
   },
   {
     "topic": "Topic 4",
     "title": "4.1.4 Function Prototype, Definition, Parameters & Arguments",
-    "url": "topic4.html#t4-1-4",
+    "url": "bonus-functions.html#t4-1-4",
     "snippet": "- Function prototype: Declares the function name, return type and parameter types before main() so the compiler checks calls (declaration first; imple...",
     "keywords": "Functions 4.1.4 Function Prototype, Definition, Parameters & Arguments - Function prototype: Declares the function name, return type and parameter types before main() so the compiler checks calls (declaration first; implementation later). - Function definition: Contains the function header and body with the statements that execute. - Parameters vs. arguments: Parameters are local variables declared in the function hea"
   },
   {
     "topic": "Topic 4",
     "title": "4.1.5 Call by Value vs. Call by Reference (Pass by Pointer)",
-    "url": "topic4.html#t4-1-5",
+    "url": "bonus-functions.html#t4-1-5",
     "snippet": "In C, function arguments are passed by value. Argument values initialise local parameter copies when the function starts, so changing a parameter does...",
     "keywords": "Functions 4.1.5 Call by Value vs. Call by Reference (Pass by Pointer) In C, function arguments are passed by value. Argument values initialise local parameter copies when the function starts, so changing a parameter does not change the caller's variable. Call by Value: Demonstration (Slide 41) Copy Code Open in an online C compiler #include <stdio.h> // Output void changeValue(int value); // Prototype int main(void) "
   },
   {
     "topic": "Topic 5",
     "title": "5.1.1 Microcontroller Concept Overview",
-    "url": "topic5.html#t5-1-1",
+    "url": "topic5.html#t5-3",
     "snippet": "What Is a Microcontroller (MCU)? - A microcontroller (MCU) is an integrated circuit containing a processor core (CPU), memory and peripheral interface...",
     "keywords": "Microcontroller Fundamentals 5.1.1 Microcontroller Concept Overview What Is a Microcontroller (MCU)? - A microcontroller (MCU) is an integrated circuit containing a processor core (CPU), memory and peripheral interfaces on one chip, designed for dedicated tasks inside an embedded system. - MCU vs. Microprocessor (MPU): An MCU typically integrates CPU, memory and common peripherals on one chip for embedded control, "
   },
   {
     "topic": "Topic 5",
     "title": "5.1.2 Microcontroller Coding Structure",
-    "url": "topic5.html#t5-1-2",
+    "url": "topic5.html#t5-4",
     "snippet": "Firmware, Build Pipeline & Embedded C Skeleton - Firmware is software stored in non-volatile memory to operate an embedded device. - Build pipeline: S...",
     "keywords": "Microcontroller Fundamentals 5.1.2 Microcontroller Coding Structure Firmware, Build Pipeline & Embedded C Skeleton - Firmware is software stored in non-volatile memory to operate an embedded device. - Build pipeline: Source (*.c / *.h) -> preprocess -> compile -> assemble -> link -> firmware image -> flash/program target -> run & debug. - Typical execution flow: Reset -> startup -> initialise hardware once -> infin"
   },
   {
     "topic": "Topic 6",
     "title": "Orientation: Practical Work Selection & Engineering Cycle",
-    "url": "topic6.html#t6-orientation",
+    "url": "topic5.html#t5-5",
     "snippet": "Important • Course Syllabus Alignment (Slide 3) How Practical Work Is Selected - Only the practicals set by your lecturer are required. The course syl...",
     "keywords": "Practical Work Orientation: Practical Work Selection & Engineering Cycle Important • Course Syllabus Alignment (Slide 3) How Practical Work Is Selected - Only the practicals set by your lecturer are required. The course syllabus states that only three practical works are to be carried out from Topics 1.0–6.0. - Selection depends on the laboratory apparatus and facilities available at each polytechnic. - Topic 6 provides"
   },
   {
     "topic": "Topic 6",
     "title": "6.1 Construct Programming Using Programming Software (6.1.1 – 6.1.8)",
-    "url": "topic6.html#t6-1",
+    "url": "topic5.html#t5-5",
     "snippet": "- 6.1.1 Prepare Environment & 6.1.2 Organise Files: Confirm IDE/editor, C compiler version, dedicated project folder, clear filenames and backups. - 6...",
     "keywords": "Practical Work 6.1 Construct Programming Using Programming Software (6.1.1 – 6.1.8) - 6.1.1 Prepare Environment & 6.1.2 Organise Files: Confirm IDE/editor, C compiler version, dedicated project folder, clear filenames and backups. - 6.1.3 First Test Program: Start with a small hosted C program with known input/output to verify the toolchain before adding complexity. - 6.1.4 Build Process & 6.1.5 Compile, Run and Verify: C source -"
   },
   {
     "topic": "Topic 6",
     "title": "6.2 Construct Programming for an Applied Problem Using a Microcontroller (6.2.1 – 6.2.9)",
-    "url": "topic6.html#t6-2",
+    "url": "topic5.html#t5-5",
     "snippet": "- 6.2.1 Choose Problem & 6.2.2 Requirements: Define measurable functional, input, output, performance requirements and hardware/safety constraints. - ...",
     "keywords": "Practical Work 6.2 Construct Programming for an Applied Problem Using a Microcontroller (6.2.1 – 6.2.9) - 6.2.1 Choose Problem & 6.2.2 Requirements: Define measurable functional, input, output, performance requirements and hardware/safety constraints. - 6.2.3 Block Diagram & 6.2.4 Plan Algorithm: Show sensor -> MCU -> actuator/indicator signal paths and write IPO/pseudocode/flowchart before coding. - 6.2.5 Hardware Interface & Electrical Safety: Chec"
   },
   {
     "topic": "Topic 6",
     "title": "6.3 Perform a Technical Presentation (6.3.1 – 6.3.8)",
-    "url": "topic6.html#t6-3",
+    "url": "topic5.html#t5-5",
     "snippet": "- 6.3.1 Presentation Objectives: Introduce the engineering problem, show system architecture and C logic, demonstrate behaviour and defend test eviden...",
     "keywords": "Practical Work 6.3 Perform a Technical Presentation (6.3.1 – 6.3.8) - 6.3.1 Presentation Objectives: Introduce the engineering problem, show system architecture and C logic, demonstrate behaviour and defend test evidence. - 6.3.2 Recommended Structure: 1. Title & team -> 2. Problem, objectives & requirements -> 3. System block diagram & hardware -> 4. Algorithm & C firmware structure -> 5. Live demo & test results "
   },
@@ -364,4 +364,10 @@ const DJJ_SEARCH_INDEX = [
     "snippet": "C type qualifier telling the compiler an object may change outside normal flow (e.g. hardware register or ISR flag); not an atomicity guarantee.",
     "keywords": "volatile Topic 5 C type qualifier telling the compiler an object may change outside normal flow (e.g. hardware register or ISR flag); not an atomicity guarantee."
   }
+,
+  {"title":"3.2 File Input & Output Operations (fopen, fprintf, fscanf, fclose)","topic":"Topic 3","url":"topic3.html#t3-2-fileio","keywords":"file io fopen fprintf fscanf fgets fclose FILE NULL sensor log text file"},
+  {"title":"4.4 Multi-Dimensional Arrays (2D Arrays)","topic":"Topic 4","url":"topic4.html#t4-4","keywords":"2d array multi-dimensional matrix rows columns nested for loop"},
+  {"title":"5.1 Introduction to Internet of Things (IoT Ecosystem & Protocols)","topic":"Topic 5","url":"topic5.html#t5-1","keywords":"iot ecosystem sensors actuators connectivity wifi ble lorawan mqtt http coap"},
+  {"title":"5.2 IoT Web Application: NodeMCU Web Server & Database","topic":"Topic 5","url":"topic5.html#t5-2","keywords":"nodemcu esp8266 esp32 web server sql nosql mysql firebase database sensor_readings"},
+  {"title":"5.4 Arduino C Project: Digital I/O, DHT11/DHT22 & HC-SR04 Ultrasonic","topic":"Topic 5","url":"topic5.html#t5-4","keywords":"arduino digital io gpio 3.3v nodemcu dht11 dht22 humidity temperature hc-sr04 ultrasonic pulseIn hysteresis"}
 ];
