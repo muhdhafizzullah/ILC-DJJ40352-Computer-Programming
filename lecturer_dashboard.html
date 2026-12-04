@@ -726,7 +726,16 @@
         tbody.innerHTML = rows.map(r => {
           const ts = r.timestamp ? new Date(r.timestamp).toLocaleString() : '-';
           const prog = r.progress || r.activity || '-';
-          const scoreTxt = r.detail ? `${r.score} (${r.detail})` : (r.score || '-');
+          const rawScore = String(r.score || '-');
+          let badgeHtml = '';
+          if (rawScore.includes('HIGH PASTE') || rawScore.includes('POSSIBLE AI')) {
+            badgeHtml = '<span class="pill-off" style="margin-right:6px;">🚨 POSSIBLE AI / HIGH PASTE</span>';
+          } else if (rawScore.includes('MIXED') || rawScore.includes('PARTIAL PASTE')) {
+            badgeHtml = '<span class="pill-expired" style="margin-right:6px;">⚠️ MIXED PASTE</span>';
+          } else if (rawScore.includes('HUMAN-TYPED')) {
+            badgeHtml = '<span class="pill-active" style="margin-right:6px;">✅ HUMAN-TYPED</span>';
+          }
+          const detailHtml = r.detail ? `<div style="font-size:0.78rem;color:#46586C;margin-top:2px;">${escHtml(r.detail)}</div>` : '';
           return `<tr>
             <td>${escHtml(ts)}</td>
             <td><code>${escHtml(r.matric || '-')}</code></td>
@@ -734,7 +743,7 @@
             <td>${escHtml(r.student_class || '-')}</td>
             <td>${escHtml(r.topic || '-')}</td>
             <td>${escHtml(prog)}</td>
-            <td><strong>${escHtml(scoreTxt)}</strong></td>
+            <td>${badgeHtml}<strong>${escHtml(rawScore)}</strong>${detailHtml}</td>
           </tr>`;
         }).join('');
       }

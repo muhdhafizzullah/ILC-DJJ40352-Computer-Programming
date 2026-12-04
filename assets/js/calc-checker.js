@@ -210,10 +210,13 @@
         </div>`;
 
       if (typeof DJMTracker !== 'undefined' && DJMTracker.logRecord) {
-        DJMTracker.logRecord('Paper-Work', topicNum, isCorrect ? '1/1 (PASS)' : '0/1 (RETRY)', `Answer: ${raw}`);
+        const secSpent = Math.max(1, Math.round((Date.now() - (el._startTs || Date.now())) / 1000));
+        const timeStr = `${Math.floor(secSpent / 60)}m ${String(secSpent % 60).padStart(2, '0')}s`;
+        DJMTracker.logRecord('Paper-Work', topicNum, `${isCorrect ? '1/1 (PASS)' : '0/1 (RETRY)'} | Time: ${timeStr}`, `Answer: ${raw} | Time: ${timeStr}`);
       }
     });
 
+    el._startTs = Date.now();
     renderQuestion();
   }
 

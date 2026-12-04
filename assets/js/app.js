@@ -20,6 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('in-iframe');
   }
 
+  // 0B. Dynamically load Task Time & Authorship Telemetry on topic pages with .card-task
+  if (document.querySelector('.card-task') && !document.querySelector('script[src*="task-telemetry.js"]')) {
+    const sc = document.createElement('script');
+    sc.src = 'assets/js/task-telemetry.js';
+    document.body.appendChild(sc);
+  }
+
   // 1. Collapsible sections
   document.querySelectorAll('.section-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

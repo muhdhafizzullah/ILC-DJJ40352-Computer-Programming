@@ -67,9 +67,16 @@ const DJMQuiz = (function () {
       const submitBtn = document.getElementById(`btn-submit-quiz-${topicId}`);
       const retryBtn = document.getElementById(`btn-retry-quiz-${topicId}`);
       const scoreBanner = document.getElementById(`quiz-score-${topicId}`);
+      let quizStartTs = null;
+
+      container.addEventListener('change', () => {
+        if (!quizStartTs) quizStartTs = Date.now();
+      });
 
       submitBtn.addEventListener('click', () => {
         let score = 0;
+        const elapsedSec = quizStartTs ? Math.max(1, Math.round((Date.now() - quizStartTs) / 1000)) : 0;
+        const elapsedTxt = `${Math.floor(elapsedSec / 60)}m ${String(elapsedSec % 60).padStart(2, '0')}s`;
 
         quizData.forEach((q, idx) => {
           const qNum = idx + 1;
@@ -116,7 +123,7 @@ const DJMQuiz = (function () {
         scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
         if (typeof DJMTracker !== 'undefined' && DJMTracker.logRecord) {
-          DJMTracker.logRecord('Quiz', topicId, `${score}/${quizData.length}`, `Topic ${topicId} MCQ Quiz`);
+          DJMTracker.logRecord('Quiz', topicId, `${score}/${quizData.length} | Time: ${elapsedTxt}`, `Topic ${topicId} MCQ Quiz (${elapsedTxt})`);
         }
       });
 
