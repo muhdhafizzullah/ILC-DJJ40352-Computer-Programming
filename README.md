@@ -1,72 +1,56 @@
-# DJJ40352 – Computer Programming Interactive Learning Course
+# DJJ40352 – Computer Programming Interactive Learning Course (ILC)
 
-**Politeknik Merlimau Melaka (PMM) • Jabatan Kejuruteraan Mekanikal**  
-*Document Code: `PMM/DJJ40352/JMHZ/V2027-E1`*
+**Politeknik Merlimau Melaka (PMM) • Jabatan Kejuruteraan Mekanikal (JKM)**  
+*Programme: Diploma in Mechanical Engineering (ETAC) • Document Code: `PMM/DJJ40352/JMHZ/V2027-E1`*
 
 ---
 
 ## Overview
-This repository delivers interactive, mobile-first learning notes for **DJJ40352 – Computer Programming** (Topics 1–6), built with vanilla HTML5, CSS3, and JavaScript (**no build step, zero external dependencies**).
+This repository delivers an interactive, mobile-first **Interactive Learning Course (ILC)** for **DJJ40352 – Computer Programming**, aligned 100% with the **Official 5-Topic ETAC Syllabus** (plus a **Bonus Reference: Functions & Pointers** module), built with vanilla HTML5, CSS3, and JavaScript (**no build step, zero external framework dependencies**).
 
 - **Live GitHub Pages URL:** `https://muhdhafizzullah.github.io/ILC-DJJ40352-Computer-Programming/`
-- **Option A (Main):** Static interactive website (`index.html`, `topic1.html`–`topic6.html`, `glossary.html`, `interactive_slides.html`, `login.html`, `lecturer_dashboard.html`, `assets/`). Works both as a full standalone site on GitHub Pages and embedded inside Google Sites via `Insert > Embed > By URL`.
+- **Course Assessment & SLT:** **100% Continuous Assessment (CA) / 0% Final Examination** (*Theoretical Test 20%*, *Practical Work 40%*, *Practical Test 30%*, *Presentation 10%*) • **Total SLT: 80.0 hours** (*42h Guided Learning & Assessment + 38h Independent Learning*).
+- **Mapped Outcomes:** **CLO1** (C3, PLO1), **CLO2** (P4, PLO3), **CLO3** (A3, PLO11).
+- **Option A (Main):** Static interactive website (`index.html`, `topic1.html`–`topic5.html`, `bonus-functions.html`, `glossary.html`, `interactive_slides.html`, `login.html`, `lecturer_dashboard.html`, `assets/`). Works both standalone on GitHub Pages and embedded inside Google Sites (`Insert > Embed > By URL`).
 - **Option B (Fallback):** Plain-text files in `fallback-content/topic1-notes-and-quiz.txt` through `topic6-notes-and-quiz.txt` containing Google Forms-ready MCQs and Google Sites-ready notes.
 
 ---
 
-## Key Features
-- Collapsible sub-topic sections with hideable/sticky Table of Contents and sequential **Mark as done** progress tracker (`assets/js/tracker.js`) synced to Google Sheets (`Rekod_Kemajuan_Kuiz`).
-- Comprehensive eBook-aligned & official-deck notes for Topics 1–6 (including core programming terminology, C history & pioneers, modern language comparison, 4-stage C build pipeline, Pre-Test vs. Post-Test loops, 1D/2D/3D/N-D arrays, bitwise embedded C, and multi-file projects).
-- **Topic 1.2 Interactive Problem-Solving Studio** (`assets/js/topic1-builders.js`): IPO Chart Builder, Drag-and-Drop ANSI Flowchart Builder (with Flowline Arrows, Parameter Editor & Live SVG Preview), and Pseudocode Builder with randomized engineering problems and `DJMTracker` logging.
-- **6 Interactive HTML5 Canvas Visual Labs** (`assets/js/labs-canvas.js`) with **Activity Instructions** and real-time fault diagnostics, plus **Paper-Work Photo Auto-Checker** (`assets/js/calc-checker.js`).
-- **Live Slides 8K PDF.js Viewer** (`interactive_slides.html`) with MQTT real-time classroom sync (`pmm/djj40352/live/...`), plus unified **Login Portal** (`login.html`) and **Staff/Admin Dashboard** (`lecturer_dashboard.html`).
-- Consolas code blocks (`>= 14px`) with horizontal scroll, **Copy Code** button, and external **"Open in an online C compiler"** links.
-- **Predict the Output** self-check widgets, **Your Task** cards with **Show Hint** toggles, 5 MCQs per topic (30 total), cross-topic search (`/`), searchable **Course Glossary**, and official **Sources** citations.
-- Automated QA gate: run `node quality_check.js` (must report `Total failures: 0`).
+## Official 5-Topic Syllabus Structure (+ Bonus Reference)
+| Page | Official Syllabus Topic | CLO & SLT | Key Highlights |
+|---|---|---|---|
+| `topic1.html` | **Topic 1.0:** Introduction to Programming Concepts | CLO1–2 • 8h | Paradigms, IPO, Flowcharts, Pseudocode, 3 Interactive Builders (`topic1-builders.js`), Data Types, Operators & Expressions |
+| `topic2.html` | **Topic 2.0:** C Fundamentals | CLO1–2 • 5h | C Program Structure, `#include`/`#define`, `main()`, `return`, Comments, 4-Stage Build Pipeline & Debugging |
+| `topic3.html` | **Topic 3.0:** Data Input and Output | CLO1–2 • 5h | Console I/O (`printf`, `puts`, `scanf`, safe `fgets`), Format Specifiers, and **C File I/O** (`fopen`, `fprintf`, `fscanf`, `fclose`) |
+| `topic4.html` | **Topic 4.0:** Control Statements & Arrays | CLO1–2 • 8h | Selection (`if`/`switch`), Loops (`for`/`while`/`do-while`), 1D Arrays, and **2D Multi-Dimensional Arrays** with bounds safety |
+| `topic5.html` | **Topic 5.0:** IoT in Industries & Arduino | CLO1–3 • 17.5h | IoT Ecosystem & MQTT, **NodeMCU Web Server & SQL/NoSQL Database**, Arduino Boards, **DHT11/DHT22 & HC-SR04 Ultrasonic**, Hysteresis Control, & Technical Presentation |
+| `bonus-functions.html` | **Bonus Reference:** Functions & Pointers | Extra Mastery | Predefined vs. User-Defined Functions, Prototypes, Call by Value vs. Pass by Pointer, Callbacks & `assert()` |
 
 ---
 
-## How to Host (Option A)
+## Key Features
+- **Collapsible Sidebar (`◀ Hide / ▶ Expand`) & Guided Sequential Progress (`assets/js/tracker.js`):** Enforces section-by-section completion, isolates progress per student, tracks active revision time, and automatically logs self-directed learning evidence to Google Sheets (`Rekod_Kemajuan_Kuiz`).
+- **Per-Task Timer & Behavioral Authorship Telemetry (`assets/js/task-telemetry.js`, `quiz.js`, `calc-checker.js`):** Every `.card-task` includes a Consolas coding workspace with active elapsed timer and objective typing/paste/tab-switch telemetry (`✅ HUMAN-TYPED` / `⚠️ MIXED PASTE` / `🚨 POSSIBLE AI / HIGH PASTE`) logged directly to the Staff Dashboard.
+- **Topic 1.2 Interactive Problem-Solving Studio (`assets/js/topic1-builders.js`):** IPO Chart Builder, Drag-and-Drop ANSI Flowchart Builder (with Flowline Arrows, Parameter Editor & Live SVG), and Pseudocode Builder.
+- **6 Interactive HTML5 Canvas Visual Labs (`assets/js/labs-canvas.js`)** with **Activity Instructions** and fault diagnostics, plus **Paper-Work Photo Auto-Checker** (`assets/js/calc-checker.js`).
+- **Live Slides 8K PDF.js Viewer (`interactive_slides.html`):** Loads vector PDFs from `Materials/01-slide/` with `transform: none` at 100%, 4" phone to 48" TV (`100dvh`), and role-gated MQTT TLS sync (`pmm/djj40352/live/...`).
+- **Unified Auth Portal (`login.html`) & Staff/Admin Dashboard (`lecturer_dashboard.html`):** 3-layer Email TAC student registration (live `verify_code` + 60s cooldown), 4 KPI cards, separated Student vs. Admin/Staff tables, timed Access Codes, **Admin-only User Management CRUD (Add, Edit, Assign Role/Level, Status, Remove)**, and 1-click Pure-ASCII `google-sheets/Code.gs` copy.
+- **Automated QA Gate:** Run `node quality_check.js` (must report `Total failures: 0`). `.gitignore` strictly excludes `Materials/02-ebook/` and `*.pptx` from GitHub.
 
+---
+
+## How to Host & Embed
 ### GitHub Pages
-1. Commit and push your changes to `https://github.com/muhdhafizzullah/ILC-DJJ40352-Computer-Programming.git`:
-   ```bash
+1. Run QA and push to `https://github.com/muhdhafizzullah/ILC-DJJ40352-Computer-Programming.git`:
+   ```powershell
    node quality_check.js
-   git add .
-   git commit -m "Update DJJ40352 interactive learning course (V2027-E1)"
+   git add -A
+   git commit -m "Update DJJ40352 ILC"
    git push origin main
    ```
 2. In GitHub **Settings > Pages**, confirm **Deploy from a branch** (`main` / `/ (root)`).
-3. Your site updates automatically at `https://muhdhafizzullah.github.io/ILC-DJJ40352-Computer-Programming/`.
 
-### Firebase Hosting (Alternative)
-1. Install the Firebase CLI (`npm install -g firebase-tools`) and run `firebase login`.
-2. Run `firebase init hosting` in this folder, set the public directory to `.` (do not configure as a single-page app).
-3. Deploy with `firebase deploy --only hosting`.
-
----
-
-## How to Embed in Google Sites
-1. Open your Google Site in the editor.
-2. In the right panel, click **Insert > Embed > By URL**.
-3. Paste either:
-   - Full course hub: `https://muhdhafizzullah.github.io/djj40352/index.html`
-   - An individual topic: `https://muhdhafizzullah.github.io/djj40352/topic1.html` (through `topic6.html`)
-4. Choose **Whole page**, click **Insert**, drag the embed frame to full width with comfortable height, and click **Publish**.
-
-### Using Option B (Fallback)
-- Open `fallback-content/topicX-notes-and-quiz.txt`.
-- Copy **Part 1** questions into a **Google Form** quiz.
-- Copy **Part 2** structured notes directly into native **Google Sites** text boxes.
-
----
-
-## How to Update Content When a Teaching Deck Changes
-1. Open the relevant `topicX.html` file in any text editor.
-2. Locate the target sub-topic section (`<section class="topic-section" id="...">`):
-   - Code blocks are inside `<pre class="code-pre"><code>...</code></pre>` (keep code and compiler flags verbatim from the deck).
-   - Expected outputs are inside `<div class="predict-reveal-box"><pre>...</pre></div>`.
-   - Quizzes are defined in `const topicXQuiz = [...]` near the bottom of the file.
-   - Sources are inside `<section id="topicX-sources">`.
-3. Update the matching `fallback-content/topicX-notes-and-quiz.txt` and `assets/js/search-data.js` if headings changed.
-4. Commit and push to GitHub to publish the update.
+### Google Sites Embed
+1. In Google Sites, click **Insert > Embed > By URL**.
+2. Paste `https://muhdhafizzullah.github.io/ILC-DJJ40352-Computer-Programming/index.html` (or any individual topic `topic1.html`–`topic5.html`).
+3. Choose **Whole page**, resize, and click **Publish**.

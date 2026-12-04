@@ -31,7 +31,7 @@
 ## 3. Struktur Fail Utama Projek
 | Fail / Folder | Fungsi |
 |---|---|
-| `index.html`, `topic1.html`–`topic6.html`, `glossary.html` | Halaman kandungan kursus DJJ40352 (V2027-E1), 100% Bahasa Inggeris, dilindungi Zero-Flash Auth Gate. |
+| `index.html`, `topic1.html`–`topic5.html`, `bonus-functions.html`, `glossary.html` | Halaman kandungan rasmi **5 Topik ETAC** (CLO1–3, 100% CA, 80h SLT) + **Bonus: Functions & Pointers** (`bonus-functions.html`), 100% Bahasa Inggeris, dilindungi Zero-Flash Auth Gate (`topic6.html` dialih hala automatik ke `topic5.html#t5-5`). |
 | `login.html` | Portal log masuk tunggal (dropdown `Student` / `Staff` / `Admin`), daftar 3-lapisan Email TAC + cooldown 60s, reset password layan diri, dan auto-sync `?api=...`. |
 | `lecturer_dashboard.html` | Dashboard khusus `admin`/`staff` sahaja (Zero-Flash Role Guard): 4 Kad KPI, sambungan Google Sheet + pautan jemputan pelajar, Pengurusan Kod Akses (`+24h` default), Jadual Pelajar & Jadual Admin/Staf terasing, **Pengurusan Pengguna Penuh khusus Admin (Tambah, Edit, Tetapkan Peranan/Role & Buang)**, Rekod Kuiz/Ulangkaji, dan salin 1-klik `Code.gs`. |
 | `interactive_slides.html` | Live Slides 8K PDF.js (`transform: none` pada 100%), zoom 100%–500%, responsif 4" telefon ke 48" TV (`100dvh`), Immersive Fullscreen, & MQTT Sync (`pmm/djj40352/live/...`). |
@@ -39,7 +39,8 @@
 | `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
 | `assets/js/topic1-builders.js` | 3 Pembina Interaktif Topik 1.2 (*IPO Chart Builder*, *ANSI Flowchart Drag-and-Drop + Arrows + Parameter Builder + Live SVG*, & *Pseudocode Builder*) dengan bank 6 soalan kejuruteraan rawak & log `DJMTracker`. |
-| `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* untuk Topik 1–6. |
+| `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* (dengan pemasa aktiviti) untuk Topik 1–5 & Bonus Reference. |
+| `assets/js/task-telemetry.js` | Editor kod `Consolas` pada setiap kad `.card-task`, pemasa aktif setiap tugasan, dan analisis ketulenan penaipan (`✅ HUMAN-TYPED` / `⚠️ MIXED PASTE` / `🚨 POSSIBLE AI / HIGH PASTE`) terus ke `Rekod_Kemajuan_Kuiz`. |
 | `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 4 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`. |
 | `Materials/01-slide/` | 6 fail `.pdf` slaid (digunakan oleh `interactive_slides.html` di GitHub Pages) & 6 fail induk `.pptx` (diabaikan oleh `.gitignore`, simpanan OneDrive). |
 | `Materials/02-ebook/` | Rujukan eBook tempatan (diabaikan oleh `.gitignore` — **tidak** di-push ke GitHub). |
