@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topic 4: Functions | DJJ40352 – Computer Programming</title>
+  <title>Topic 4: Control Statements &amp; Arrays | DJJ40352 – Computer Programming</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <script src="assets/js/auth-config.js"></script>
@@ -36,7 +36,7 @@
         <li><a href="topic3.html">Topic 3</a></li>
         <li><a href="topic4.html" class="active" aria-current="page">Topic 4</a></li>
         <li><a href="topic5.html">Topic 5</a></li>
-        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="bonus-functions.html">Bonus: Functions</a></li>
         <li><a href="glossary.html">Glossary</a></li>
         <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
@@ -65,22 +65,23 @@
           <span class="toc-title">On This Page</span>
         </div>
         <ul class="toc-list">
-          <li><a href="#t4-1-1"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined</span></a></li>
-          <li><a href="#t4-1-4"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1.4 Function Prototype, Definition, Parameters &amp; Arguments</span></a></li>
-          <li><a href="#t4-1-5"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1.5 Call by Value vs. Call by Reference (Pass by Pointer)</span></a></li>
-          <li><a href="#topic4-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
-          <li><a href="#topic4-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
-          <li><a href="#topic4-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 4 Quiz (5 MCQs)</span></a></li>
-          <li><a href="#topic4-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
+          <li><a href="#t3-1"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1 Selection Statements (4.1.1 – 4.1.6)</span></a></li>
+          <li><a href="#t3-2"><span class="toc-status-dot" aria-hidden="true"></span><span>4.2 Looping Statements (4.2.1 – 4.2.4)</span></a></li>
+          <li><a href="#t3-3"><span class="toc-status-dot" aria-hidden="true"></span><span>4.3 Single-Dimensional Array Data Structure (4.3.1 – 4.3.2)</span></a></li>
+          <li><a href="#t4-4"><span class="toc-status-dot" aria-hidden="true"></span><span>4.4 Multi-Dimensional Arrays (4.4.1 – 4.4.4)</span></a></li>
+          <li><a href="#topic3-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
+          <li><a href="#topic3-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
+          <li><a href="#topic3-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 4 Quiz (5 MCQs)</span></a></li>
+          <li><a href="#topic3-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
         </ul>
       </div>
     </aside>
 
     <div class="topic-main">
       <div class="topic-hero">
-        <span class="topic-kicker">Topic 4.0 • Modularity, Prototypes, Parameters &amp; Pass by Pointer</span>
-        <h2>Functions</h2>
-        <p>Build small functions to solve bigger problems: predefined vs user-defined functions, prototypes, call by value, pointer parameters, callbacks and unit testing.</p>
+        <span class="topic-kicker">Topic 4.0 • Selection, Loops &amp; Array Data Structures</span>
+        <h2>Control Statements</h2>
+        <p>Make programs decide, repeat and store: if/if-else/switch selection, for/while/do-while loops, break/continue/goto, and 1D/2D arrays with bounds safety.</p>
       </div>
 
       <div class="topic-toolbar">
@@ -92,520 +93,699 @@
       </div>
 
       
-<section class="topic-section open" id="t4-1-1">
+<section class="topic-section open" id="t3-1">
   <div class="section-header">
-    <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t4-1-1-body">
+    <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t3-1-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined</span>
+      <span>4.1 Selection Statements (4.1.1 – 4.1.6)</span>
     </button>
     <label class="section-done-label">
-      <input type="checkbox" class="section-done-checkbox" data-section-id="t4-1-1">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t3-1">
       <span>Mark as done</span>
     </label>
   </div>
-  <div class="section-body" id="t4-1-1-body">
+  <div class="section-body" id="t3-1-body">
     
-        <h3>4.1.1 What Is a Function?</h3>
-        <p>A function is a named block of C statements designed to perform one clear task. Like workshop stations on a production line (input &rarr; operation &rarr; output), functions reduce duplicated code and make testing, debugging and maintenance easier.</p>
-        <h3>4.1.2 Predefined &amp; User-Defined Functions • 4.1.3 Comparison</h3>
+        <h3>3.1.1 Control Statements &amp; Conditions</h3>
         <ul>
-          <li><strong>Predefined functions:</strong> Supplied by C standard library headers or other libraries (e.g. <code>printf()</code> and <code>scanf()</code> in <code>&lt;stdio.h&gt;</code>; <code>sqrt()</code> in <code>&lt;math.h&gt;</code>). Include the matching header so the compiler can check calls.</li>
-          <li><strong>User-defined functions:</strong> Written by the programmer with a meaningful name, parameters, return type and one clear responsibility (e.g. <code>calculateRPM()</code>, <code>isWithinTolerance()</code>, <code>convertCtoF()</code>). Keep <code>main()</code> responsible for coordinating the overall sequence.</li>
+          <li>Control statements change the normal sequential execution order based on conditions or repetition rules.</li>
+          <li>In C, <code>0</code> represents false and any non-zero value represents true.</li>
+          <li>Use relational operators (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>) and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>), with parentheses for clarity.</li>
+          <li><strong>Short-Circuit Evaluation &amp; Ternary Operator (Kochan Ch. 5; Modern C):</strong> In <code>A &amp;&amp; B</code>, if <code>A</code> is false (<code>0</code>), C skips evaluating <code>B</code> (useful for guards like <code>b != 0 &amp;&amp; a / b &gt; 2</code>). For compact two-way expressions, C provides the conditional ternary operator: <code>condition ? expr_if_true : expr_if_false</code>.</li>
         </ul>
         <div class="table-wrap">
           <table class="notes-table">
             <thead>
-              <tr><th>Standard C Header (Kochan Ch. 7 &amp; App. B)</th><th>Common Predefined Functions / Types</th><th>Engineering Use</th></tr>
+              <tr><th>Condition A</th><th>Condition B</th><th><code>A &amp;&amp; B</code> (AND)</th><th><code>A || B</code> (OR)</th><th><code>!A</code> (NOT)</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf</code>, <code>scanf</code>, <code>fgets</code>, <code>puts</code></td><td>Console &amp; file I/O formatting.</td></tr>
-              <tr><td><code>&lt;math.h&gt;</code></td><td><code>sqrt</code>, <code>pow</code>, <code>sin</code>, <code>cos</code>, <code>fabs</code></td><td>Engineering formulas (link with <code>-lm</code> on Linux/GCC).</td></tr>
-              <tr><td><code>&lt;stdlib.h&gt;</code></td><td><code>strtol</code>, <code>strtod</code>, <code>abs</code>, <code>rand</code>, <code>exit</code></td><td>String-to-number parsing &amp; utilities.</td></tr>
-              <tr><td><code>&lt;string.h&gt;</code></td><td><code>strlen</code>, <code>strcmp</code>, <code>strncpy</code></td><td>Safe inspection and handling of C strings.</td></tr>
-              <tr><td><code>&lt;stdint.h&gt;</code> / <code>&lt;stdbool.h&gt;</code></td><td><code>uint8_t</code>, <code>int32_t</code> / <code>bool</code>, <code>true</code>, <code>false</code></td><td>Exact-width embedded types &amp; portable Booleans.</td></tr>
+              <tr><td><code>1</code> (True)</td><td><code>1</code> (True)</td><td><code>1</code> (True)</td><td><code>1</code> (True)</td><td><code>0</code> (False)</td></tr>
+              <tr><td><code>1</code> (True)</td><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>1</code> (True)</td><td><code>0</code> (False)</td></tr>
+              <tr><td><code>0</code> (False)</td><td><code>1</code> (True)</td><td><code>0</code> (False)</td><td><code>1</code> (True)</td><td><code>1</code> (True)</td></tr>
+              <tr><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>0</code> (False)</td><td><code>1</code> (True)</td></tr>
             </tbody>
           </table>
         </div>
+        <h3>3.1.2 <code>if</code>, <code>if-else</code>, <code>else-if</code> and <code>switch</code></h3>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">if: Temperature Warning (Slide 13)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Standard output</span>
+int main(void)
+{
+    double temp_C = 85.0; <span class="code-comment">// Example sensor value</span>
+    if (temp_C &gt;= 80.0) <span class="code-comment">// Check warning threshold</span>
+    {
+        puts(&quot;Temperature warning&quot;); <span class="code-comment">// Display alert</span>
+    }
+    return 0; <span class="code-comment">// End successfully</span>
+}</code></pre>
+  <div class="code-caption">Expected behaviour: Input 85.0 °C &rarr; warning; input 65.0 °C &rarr; no warning.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">if-else: Engineering Tolerance (Slide 16)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Standard I/O</span>
+int main(void)
+{
+    double nominal = 25.0; <span class="code-comment">// Nominal dimension</span>
+    double measured = 25.08; <span class="code-comment">// Measured dimension</span>
+    double tol = 0.10; <span class="code-comment">// Allowed absolute deviation</span>
+    double dev = measured - nominal; <span class="code-comment">// Signed deviation</span>
+    if (dev &gt;= -tol &amp;&amp; dev &lt;= tol) <span class="code-comment">// Check both limits</span>
+        puts(&quot;ACCEPT&quot;); <span class="code-comment">// Within tolerance</span>
+    else
+        puts(&quot;CHECK&quot;); <span class="code-comment">// Outside tolerance</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Boundary cases to test: +0.10 mm, &minus;0.10 mm and +0.11 mm for tolerance 0.10 mm. Always brace multi-branch and nested logic to avoid dangling-else confusion.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">else-if: Performance Bands (Slide 20)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int score = 82; <span class="code-comment">// Example score</span>
+    if (score &gt;= 80) <span class="code-comment">// Highest band first</span>
+        puts(&quot;Excellent&quot;);
+    else if (score &gt;= 50) <span class="code-comment">// Middle band</span>
+        puts(&quot;Satisfactory&quot;);
+    else <span class="code-comment">// Below 50</span>
+        puts(&quot;Needs improvement&quot;);
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">switch: Operating Mode Menu (Slide 22)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int mode = 2; <span class="code-comment">// Selected mode code</span>
+    switch (mode) <span class="code-comment">// Select matching case</span>
+    {
+        case 1: puts(&quot;Manual&quot;); break; <span class="code-comment">// Mode 1</span>
+        case 2: puts(&quot;Automatic&quot;); break; <span class="code-comment">// Mode 2</span>
+        case 3: puts(&quot;Maintenance&quot;); break; <span class="code-comment">// Mode 3</span>
+        default: puts(&quot;Invalid mode&quot;); <span class="code-comment">// Other value</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Use <code>if-else</code> for ranges/tolerances and <code>switch</code> for discrete constant choices. End each case with <code>break</code> unless fall-through is intentional and commented.</div>
+</div>
+        
+<aside class="card card-spotlight">
+  <div class="card-label">Application Spotlight</div>
+  <h4>switch as a Machine State Controller (Slide 25)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Machine State Controller (Slide 25)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+enum State { IDLE, RUNNING, FAULT };
+int main(void)
+{
+    const char *name[] = { &quot;IDLE&quot;, &quot;RUNNING&quot;, &quot;FAULT&quot; };
+    enum State state = IDLE;
+    int temp_c = 95;                 <span class="code-comment">// simulated sensor</span>
+    for (int tick = 1; tick &lt;= 3; tick++) {
+        switch (state) {
+        case IDLE:    state = RUNNING;                break;
+        case RUNNING: if (temp_c &gt; 90) state = FAULT; break;
+        case FAULT:   break;
+        }
+        printf(&quot;Tick %d: %s\n&quot;, tick, name[state]);
+    }
+    return 0;
+}</code></pre>
+  <div class="code-caption">Temperature here is simulated. This is a teaching model, not a machine controller.</div>
+</div>
+            
+<div class="predict-widget">
+  <div class="predict-title">Predict the Output: Machine State Controller (Slide 25)</div>
+  <p>Trace <code>tick = 1, 2, 3</code> with <code>temp_c = 95</code> starting from <code>IDLE</code>.</p>
+  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
+  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
+  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+  <div class="predict-reveal-box">
+    <strong>Expected output (from deck):</strong>
+    <pre>Tick 1: RUNNING   |   Tick 2: FAULT   |   Tick 3: FAULT</pre>
+    
+  </div>
+</div>
+            
+<div class="card-task">
+  <div class="card-task-title">Your Task (Slide 25)</div>
+  <p>Change <code>temp_c</code> to <code>80</code>. Predict the three lines, then run and check.</p>
+  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+  <div class="task-hint-content">Check the condition <code>if (temp_c &gt; 90) state = FAULT;</code> when <code>temp_c</code> is 80.</div>
+</div>
+          
+</aside>
       
   </div>
 </section>
 
-<section class="topic-section" id="t4-1-4">
+<section class="topic-section" id="t3-2">
   <div class="section-header">
-    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t4-1-4-body">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t3-2-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>4.1.4 Function Prototype, Definition, Parameters &amp; Arguments</span>
+      <span>4.2 Looping Statements (4.2.1 – 4.2.4)</span>
     </button>
     <label class="section-done-label">
-      <input type="checkbox" class="section-done-checkbox" data-section-id="t4-1-4">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t3-2">
       <span>Mark as done</span>
     </label>
   </div>
-  <div class="section-body" id="t4-1-4-body">
+  <div class="section-body" id="t3-2-body">
     
+        <h3>3.2.1 <code>for</code>, <code>while</code>, <code>do-while</code> and Nested Loops</h3>
         <ul>
-          <li><strong>Function prototype:</strong> Declares the function name, return type and parameter types before <code>main()</code> so the compiler checks calls (declaration first; implementation later).</li>
-          <li><strong>Function definition:</strong> Contains the function header and body with the statements that execute.</li>
-          <li><strong>Parameters vs. arguments:</strong> Parameters are local variables declared in the function header (e.g. <code>double length, double width</code>); arguments are the actual values supplied by the caller (e.g. <code>4.0, 2.5</code>).</li>
-          <li><strong>Call-by-Value vs. Pointers &amp; Storage Scope (Kochan Ch. 7; Dey &amp; Ghosh Ch. 8):</strong> By default, C passes arguments <em>by value</em> (the function receives a copy, so modifying a parameter does not alter the caller's variable). To modify a caller's variable or return multiple results, pass its memory address (a pointer, e.g. <code>&amp;x</code>). Local variables (<code>auto</code>) exist only while the function runs; <code>static</code> local variables retain their value between calls. Minimise global variables to keep modules testable.</li>
-          <li><strong>Recursion Concept Note:</strong> A function that calls itself must always include a clear <strong>base case</strong> (stopping condition) and a <strong>recursive step</strong> moving toward it (e.g. factorial <code>n! = n * (n - 1)!</code>). In embedded/safety-critical C (MISRA C), iteration is generally preferred over recursion to avoid stack overflow.</li>
-          <li><strong>Compile cleanly:</strong> Use <code>-Wall -Wextra -pedantic</code> in GCC practice to detect incompatible types, return-type errors or pointer mismatches.</li>
+          <li><strong>Loop anatomy:</strong> Initialise &rarr; test &rarr; body &rarr; update &rarr; test again.</li>
+          <li><code>for</code> suits known counter patterns; <code>while</code> tests before the body (0 or more passes); <code>do-while</code> tests after the body (1 or more passes).</li>
+        </ul>
+        <h4>Pre-Test Loops (Entry-Controlled) vs. Post-Test Loops (Exit-Controlled) (Slide 39; Kochan Ch. 4; Dey &amp; Ghosh Ch. 5)</h4>
+        <p>In structured C programming, loops are classified by <strong>when the stopping condition is tested</strong>:</p>
+        <ul>
+          <li><strong>Pre-Test Loop (Entry-Controlled — <code>for</code> and <code>while</code>):</strong> The condition is evaluated <em>before</em> entering the loop body. If the condition is initially false (<code>0</code>), the body executes <strong>zero times</strong>.</li>
+          <li><strong>Post-Test Loop (Exit-Controlled — <code>do-while</code>):</strong> The loop body executes first, and the condition is evaluated <em>after</em> the body (note the mandatory trailing semicolon <code>while (condition);</code>). Even if the condition is false on the first check, the body is guaranteed to execute <strong>at least once</strong>.</li>
+        </ul>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Loop Statement</th><th>Category</th><th>When Condition Is Checked</th><th>Minimum Executions</th><th>Best Engineering Use Case</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>for</code></td><td><strong>Pre-Test</strong> (Entry-Controlled)</td><td>Before each iteration (top)</td><td><code>0</code> times</td><td>Fixed/known iteration counts (e.g. sampling 10 sensor readings, scanning an array).</td></tr>
+              <tr><td><code>while</code></td><td><strong>Pre-Test</strong> (Entry-Controlled)</td><td>Before each iteration (top)</td><td><code>0</code> times</td><td>Event/sentinel-driven loops where count is unknown (e.g. wait until temperature drops below 60 &deg;C).</td></tr>
+              <tr><td><code>do-while</code></td><td><strong>Post-Test</strong> (Exit-Controlled)</td><td>After each iteration (bottom)</td><td><code>1</code> time (guaranteed)</td><td>Interactive menus, password/input validation prompts that must run at least once.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">for Loop: Print a Sequence (Slide 32)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Loop counter</span>
+    for (i = 1; i &lt;= 5; i++) <span class="code-comment">// Start, test, update</span>
+    {
+        printf(&quot;%d &quot;, i); <span class="code-comment">// Display current count</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Output: <code>1 2 3 4 5</code></div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">for Loop: Engineering Summation (Slide 34)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Counter</span>
+    double value, total = 0.0; <span class="code-comment">// Input and running sum</span>
+    for (i = 1; i &lt;= 5; i++) <span class="code-comment">// Five readings</span>
+    {
+        value = i * 2.0; <span class="code-comment">// Illustrative reading</span>
+        total += value; <span class="code-comment">// Add reading to total</span>
+    }
+    printf(&quot;Total = %.1f\n&quot;, total); <span class="code-comment">// Display sum</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">while Loop: Process Until Target (Slide 36)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int count = 0; <span class="code-comment">// Initial count</span>
+    while (count &lt; 3) <span class="code-comment">// Test before body</span>
+    {
+        printf(&quot;%d\n&quot;, count); <span class="code-comment">// Display count</span>
+        count++; <span class="code-comment">// Move toward stopping condition</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption"><code>while</code> can skip its body completely when the first condition is false.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">do-while Loop: One Guaranteed Pass (Slide 38)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int attempt = 1; <span class="code-comment">// First attempt</span>
+    do
+    {
+        printf(&quot;Attempt %d\n&quot;, attempt); <span class="code-comment">// Show attempt</span>
+        attempt++; <span class="code-comment">// Update counter</span>
+    } while (attempt &lt;= 1); <span class="code-comment">// Test after body</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Nested Loops: Grid Output (Slide 44)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int row, col; <span class="code-comment">// Row and column counters</span>
+    for (row = 1; row &lt;= 3; row++) <span class="code-comment">// Three rows</span>
+    {
+        for (col = 1; col &lt;= 4; col++) <span class="code-comment">// Four columns</span>
+            printf(&quot;* &quot;); <span class="code-comment">// Print one cell</span>
+        printf(&quot;\n&quot;); <span class="code-comment">// End current row</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">3 rows &times; 4 columns = 12 printed positions.</div>
+</div>
+        <h3>3.2.2 <code>break</code>, <code>continue</code> and <code>goto</code></h3>
+        <ul>
+          <li><code>break</code> immediately exits the nearest enclosing loop or <code>switch</code>.</li>
+          <li><code>continue</code> skips the remaining statements in the current iteration and starts the next iteration (careful in <code>while</code> loops if the update is skipped).</li>
+          <li><code>goto</code> transfers control to a labelled statement within the same function. Recognise it as part of the syllabus; avoid routine use.</li>
         </ul>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Function Prototype &amp; Definition — Rectangle Area (Slide 22)</div>
+    <div class="code-block-title">break: Stop at a Threshold (Slide 46)</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Standard output</span>
-double rectangleArea(double length, double width); <span class="code-comment">// Prototype</span>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
 int main(void)
 {
-    double area = rectangleArea(4.0, 2.5); <span class="code-comment">// Call function</span>
-    printf(&quot;Area = %.2f\n&quot;, area); <span class="code-comment">// Display result</span>
-    return 0; <span class="code-comment">// End program</span>
-}
-double rectangleArea(double length, double width) <span class="code-comment">// Definition</span>
+    int i; <span class="code-comment">// Counter</span>
+    for (i = 1; i &lt;= 10; i++) <span class="code-comment">// Maximum ten passes</span>
+    {
+        if (i == 4) <span class="code-comment">// Stop at four</span>
+            break; <span class="code-comment">// Exit the loop</span>
+        printf(&quot;%d &quot;, i); <span class="code-comment">// Print before stop</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">continue: Skip Invalid Sample (Slide 48)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
 {
-    return length * width; <span class="code-comment">// Return calculated area</span>
+    int i; <span class="code-comment">// Sample number</span>
+    for (i = 1; i &lt;= 5; i++) <span class="code-comment">// Check five samples</span>
+    {
+        if (i == 3) <span class="code-comment">// Sample 3 is excluded</span>
+            continue; <span class="code-comment">// Skip this iteration</span>
+        printf(&quot;Use sample %d\n&quot;, i); <span class="code-comment">// Process other samples</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">goto Example: Simple Trace (Slide 52)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int count = 0; <span class="code-comment">// Initialise counter</span>
+again: <span class="code-comment">// Destination label</span>
+    printf(&quot;%d\n&quot;, count); <span class="code-comment">// Display value</span>
+    count++; <span class="code-comment">// Update counter</span>
+    if (count &lt; 3) <span class="code-comment">// Check whether to repeat</span>
+        goto again; <span class="code-comment">// Jump to label</span>
+    return 0; <span class="code-comment">// Success</span>
 }</code></pre>
   
 </div>
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
-  <h4>C23 Attributes: [[nodiscard]] (Slide 23)</h4>
+  <h4>goto and Safety-Critical Coding Guidelines (Slide 53)</h4>
   
-            
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">[[nodiscard]] Attribute in C23 (Slide 23)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-[[nodiscard]] int read_temp_c(void)
-{
-    return 72;                    <span class="code-comment">// simulated sensor</span>
-}
-int main(void)
-{
-    read_temp_c();                <span class="code-comment">// warning here</span>
-    int t = read_temp_c();        <span class="code-comment">// value is used</span>
-    printf(&quot;Temp = %d C\n&quot;, t);
-    return 0;
-}</code></pre>
-  <div class="code-caption">C23 is ISO/IEC 9899:2024. Compile with <code>-std=c2x</code> (GCC 13) or <code>-std=c23</code> (GCC 14 or newer). On OnlineGDB (which defaults to C17), add <code>-std=c23</code> or <code>-std=c2x</code> in <strong>&#9881; Settings &rarr; Extra Compiler Flags</strong> (or remove <code>[[nodiscard]]</code> to run in C17 mode). In C23, <code>f()</code> declares no parameters (same as <code>f(void)</code>); keep writing <code>f(void)</code> for clarity.</div>
-</div>
-            
-<div class="predict-widget">
-  <div class="predict-title">Predict the Output: [[nodiscard]] Example (Slide 23)</div>
-  <p>Predict the output (and compiler diagnostic) for this program.</p>
-  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
-  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
-  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
-  <div class="predict-reveal-box">
-    <strong>Expected output (from deck):</strong>
-    <pre>Temp = 72 C   (plus a compiler warning for the first call)</pre>
-    
-  </div>
-</div>
-            
-<div class="card-task">
-  <div class="card-task-title">Your Task (Slide 23)</div>
-  <p>Delete the first call, then the <code>[[nodiscard]]</code>. Predict the warnings, then compile with <code>-Wall -Wextra</code>.</p>
-  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
-  <div class="task-hint-content"><code>[[nodiscard]]</code> asks the compiler to warn only when a caller ignores the return value.</div>
-</div>
+            <ul>
+              <li><code>goto</code> is part of the syllabus, so you must know its syntax (some C code uses it to jump to one cleanup section after an error).</li>
+              <li>Jumps make control flow harder to trace and test. Safety-related embedded teams follow guidelines such as <strong>MISRA C:2025</strong> (published March 2025), which favour simple, structured control flow.</li>
+              <li><strong>Check the source:</strong> The exact rules on <code>goto</code>, <code>break</code> and <code>continue</code> are in the licensed MISRA C guideline text; check it before quoting a rule number.</li>
+            </ul>
           
 </aside>
-        <h3>Worked Engineering Function Examples (Slides 34–38 &amp; 53)</h3>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Temperature Conversion (Slide 34)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Standard output</span>
-double celsiusToFahrenheit(double celsius); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    double f1 = celsiusToFahrenheit(25.0); <span class="code-comment">// Convert 25 C</span>
-    double f2 = celsiusToFahrenheit(100.0); <span class="code-comment">// Convert 100 C</span>
-    printf(&quot;25 C = %.1f F\n&quot;, f1); <span class="code-comment">// Show result</span>
-    printf(&quot;100 C = %.1f F\n&quot;, f2); <span class="code-comment">// Show result</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-double celsiusToFahrenheit(double celsius) <span class="code-comment">// Definition</span>
-{
-    return (9.0 / 5.0) * celsius + 32.0; <span class="code-comment">// Formula</span>
-}</code></pre>
-  
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Machining Spindle Speed (Slide 35)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-double spindleRPM(double cuttingSpeed, double diameter); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    double rpm = spindleRPM(120.0, 40.0); <span class="code-comment">// V=120 m/min, D=40 mm</span>
-    printf(&quot;Spindle speed = %.0f rpm\n&quot;, rpm); <span class="code-comment">// Display</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-double spindleRPM(double cuttingSpeed, double diameter) <span class="code-comment">// Definition</span>
-{
-    return (1000.0 * cuttingSpeed) / (3.1415926535 * diameter); <span class="code-comment">// RPM</span>
-}</code></pre>
-  
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Tolerance Decision (Slide 36)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-int withinTolerance(double measured, double nominal, double tol); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    int accepted = withinTolerance(25.08, 25.0, 0.10); <span class="code-comment">// Check part</span>
-    printf(&quot;Accepted = %d\n&quot;, accepted); <span class="code-comment">// 1 means pass</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-int withinTolerance(double measured, double nominal, double tol)
-{
-    double deviation = measured - nominal; <span class="code-comment">// Signed error</span>
-    return deviation &gt;= -tol &amp;&amp; deviation &lt;= tol; <span class="code-comment">// Result</span>
-}</code></pre>
-  
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Electrical Power (Slide 37)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-double dcPower(double voltage, double current); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    double power = dcPower(24.0, 1.8); <span class="code-comment">// Example operating point</span>
-    printf(&quot;Power = %.2f W\n&quot;, power); <span class="code-comment">// Display watts</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-double dcPower(double voltage, double current)
-{
-    return voltage * current; <span class="code-comment">// P = V x I</span>
-}</code></pre>
-  
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Void Report Function (Slide 38)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-void printReading(double value); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    printReading(23.75); <span class="code-comment">// Call action function</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-void printReading(double value) <span class="code-comment">// Definition</span>
-{
-    printf(&quot;Reading = %.2f units\n&quot;, value); <span class="code-comment">// Display</span>
-}</code></pre>
-  <div class="code-caption">Concept check: <code>printf</code> displays; <code>return</code> sends a value to the caller.</div>
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Array Processing Function: Average (Slide 53)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-double average(const double data[], int size); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    double readings[4] = {10.0, 12.0, 11.0, 15.0}; <span class="code-comment">// Data</span>
-    double mean = average(readings, 4); <span class="code-comment">// Call processor</span>
-    printf(&quot;Mean = %.2f\n&quot;, mean); <span class="code-comment">// Display</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-double average(const double data[], int size)
-{
-    int i; <span class="code-comment">// Index</span>
-    double sum = 0.0; <span class="code-comment">// Running total</span>
-    for (i = 0; i &lt; size; i++) <span class="code-comment">// Visit elements</span>
-        sum += data[i]; <span class="code-comment">// Add value</span>
-    return sum / size; <span class="code-comment">// Return mean</span>
-}</code></pre>
-  
-</div>
       
   </div>
 </section>
 
-<section class="topic-section" id="t4-1-5">
+<section class="topic-section" id="t3-3">
   <div class="section-header">
-    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t4-1-5-body">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t3-3-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>4.1.5 Call by Value vs. Call by Reference (Pass by Pointer)</span>
+      <span>4.3 Single-Dimensional Array Data Structure (4.3.1 – 4.3.2)</span>
     </button>
     <label class="section-done-label">
-      <input type="checkbox" class="section-done-checkbox" data-section-id="t4-1-5">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t3-3">
       <span>Mark as done</span>
     </label>
   </div>
-  <div class="section-body" id="t4-1-5-body">
+  <div class="section-body" id="t3-3-body">
     
-        <p><strong>In C, function arguments are passed by value.</strong> Argument values initialise local parameter copies when the function starts, so changing a parameter does not change the caller's variable.</p>
+        <h3>3.3.1 Concept &amp; 3.3.2 Single-Dimensional Arrays</h3>
+        <ul>
+          <li>An array stores a fixed number of elements of the same type in contiguous memory, indexed starting from <code>0</code> up to <code>size - 1</code>.</li>
+          <li>Declaration form: <code>type name[size];</code></li>
+          <li><strong>Key Array Terminology (Kochan Ch. 6; Dey &amp; Ghosh Ch. 7):</strong>
+            <ul>
+              <li><strong>Element:</strong> Each individual data item stored inside the array (e.g. in <code>int temp_c[5] = {61, 64, 70, 68, 66};</code>, the first element is <code>temp_c[0]</code> with value <code>61</code>, and the fifth element is <code>temp_c[4]</code> with value <code>66</code>).</li>
+              <li><strong>Index / Subscript:</strong> The zero-based integer position inside square brackets <code>[ ]</code> used to locate a specific element (valid range: <code>0</code> to <code>size - 1</code>).</li>
+              <li><strong>Array Size &amp; Memory Footprint:</strong> Total bytes reserved = <code>number_of_elements &times; sizeof(element_type)</code> in adjacent RAM addresses.</li>
+            </ul>
+          </li>
+        </ul>
         
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Call by Value: Demonstration (Slide 41)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-void changeValue(int value); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    int x = 10; <span class="code-comment">// Caller variable</span>
-    changeValue(x); <span class="code-comment">// Pass value copy</span>
-    printf(&quot;x = %d\n&quot;, x); <span class="code-comment">// Still 10</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-void changeValue(int value)
-{
-    value = 99; (void)value; <span class="code-comment">// Change local copy only</span>
-}</code></pre>
-  
-</div>
-        
-<div class="predict-widget">
-  <div class="predict-title">Predict the Output: Call by Value (Slide 41)</div>
-  <p>After <code>changeValue(x)</code> sets <code>value = 99</code>, what does <code>printf("x = %d\n", x);</code> print?</p>
-  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
-  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
-  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
-  <div class="predict-reveal-box">
-    <strong>Expected output (from deck):</strong>
-    <pre>x = 10</pre>
-    <p style="margin-top:0.45rem;font-size:0.9rem;color:#C4D6EA;">Caller variable is not changed by parameter assignment.</p>
-  </div>
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Why a Swap Function May Fail (Slide 43)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-void swapValues(int a, int b); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    int x = 3, y = 8; <span class="code-comment">// Caller values</span>
-    swapValues(x, y); <span class="code-comment">// Pass copies</span>
-    printf(&quot;%d %d\n&quot;, x, y); <span class="code-comment">// Still 3 8</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-void swapValues(int a, int b)
-{
-    int temp = a; <span class="code-comment">// Local temporary</span>
-    a = b; <span class="code-comment">// Swap local copies</span>
-    b = temp; <span class="code-comment">// Caller is unchanged</span>
-}</code></pre>
-  <div class="code-caption">Swapping local copies does not swap the caller variables: output is still <code>3 8</code>.</div>
-</div>
-        <h3>Achieving Reference-Like Behaviour via Pointer Parameters (Slides 46–47)</h3>
-        <p>To modify a caller variable, the caller passes its address with <code>&amp;</code>, the function receives a pointer parameter (e.g. <code>int *p</code>), and the function dereferences it (<code>*p</code>) to update the object at that address.</p>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Pointer Parameter: Modify Caller Variable (Slide 46)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-void setValue(int *p); <span class="code-comment">// Pointer prototype</span>
-int main(void)
-{
-    int x = 10; <span class="code-comment">// Caller variable</span>
-    setValue(&amp;x); <span class="code-comment">// Pass its address</span>
-    printf(&quot;x = %d\n&quot;, x); <span class="code-comment">// Now 99</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-void setValue(int *p)
-{
-    *p = 99; <span class="code-comment">// Update object at address</span>
-}</code></pre>
-  <div class="code-caption">Caller address &rarr; pointer parameter &rarr; dereference &rarr; update (<code>x = 99</code>).</div>
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Pointer Parameter: Swap Two Variables (Slide 47)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt; <span class="code-comment">// Output</span>
-void swap(int *a, int *b); <span class="code-comment">// Prototype</span>
-int main(void)
-{
-    int x = 3, y = 8; <span class="code-comment">// Caller values</span>
-    swap(&amp;x, &amp;y); <span class="code-comment">// Pass addresses</span>
-    printf(&quot;%d %d\n&quot;, x, y); <span class="code-comment">// 8 3</span>
-    return 0; <span class="code-comment">// Success</span>
-}
-void swap(int *a, int *b)
-{
-    int temp = *a; <span class="code-comment">// Save value of x</span>
-    *a = *b; <span class="code-comment">// Copy y into x</span>
-    *b = temp; <span class="code-comment">// Copy saved x into y</span>
-}</code></pre>
-  <div class="code-caption">Swap through addresses, not copies: prints <code>8 3</code>.</div>
-</div>
-        
-<aside class="card card-spotlight">
-  <div class="card-label">Application Spotlight</div> <span class="badge-board">Board-specific, not ISO C</span>
-  <h4>Callbacks: Functions Driving Hardware (Slide 50)</h4>
+<aside class="card card-current-note">
+  <div class="card-label">Current Note 2026</div>
+  <h4>Array Bounds Are Your Job (Slide 64)</h4>
   
             
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Function Pointers as Callbacks — Extension Content (Slide 50)</div>
+    <div class="code-block-title">Bounds Check Before Reading an Array (Slide 64)</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
   <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-typedef void (*event_cb)(void);
-static int part_count = 0;
-void on_part_detected(void) { part_count++; }
-void sensor_event(event_cb cb) { cb(); }
 int main(void)
 {
-    sensor_event(on_part_detected);
-    sensor_event(on_part_detected);
-    printf(&quot;Parts: %d\n&quot;, part_count);
+    int temp_c[5] = { 61, 64, 70, 68, 66 };
+    int count = sizeof temp_c / sizeof temp_c[0];
+    int index = 5;                    <span class="code-comment">// try 2, then 5</span>
+    if (index &gt;= 0 &amp;&amp; index &lt; count)
+        printf(&quot;temp_c[%d] = %d\n&quot;, index, temp_c[index]);
+    else
+        printf(&quot;Index %d is out of range 0..%d\n&quot;,
+               index, count - 1);
     return 0;
 }</code></pre>
-  <div class="code-caption">The callback pattern shown above is plain C (extension content beyond the syllabus).</div>
+  <div class="code-caption">Compile with <code>-fsanitize=address,undefined</code> while testing. Without the check, the deck authors saw it report index 5 out of bounds.</div>
 </div>
-            <ul>
-              <li>A callback is a function whose name is passed to another function, to be called when an event happens.</li>
-              <li><span class="badge-board">Board-specific, not ISO C</span> Arduino <code>attachInterrupt()</code>, STM32 <code>HAL_GPIO_EXTI_Callback()</code>, and ESP-IDF event handlers are board-specific APIs, <strong>not ISO C</strong>.</li>
-              <li>Keep interrupt handlers short and set a <code>volatile</code> flag.</li>
-            </ul>
             
 <div class="predict-widget">
-  <div class="predict-title">Predict the Output: Callback Counter (Slide 50)</div>
-  <p><code>sensor_event(on_part_detected)</code> is called twice. Predict the output.</p>
+  <div class="predict-title">Predict the Output: Array Bounds Check (Slide 64)</div>
+  <p>With <code>count = 5</code> and <code>index = 5</code>, predict the output.</p>
   <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
   <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
   <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
   <div class="predict-reveal-box">
     <strong>Expected output (from deck):</strong>
-    <pre>Parts: 2</pre>
+    <pre>Index 5 is out of range 0..4</pre>
     
   </div>
 </div>
             
 <div class="card-task">
-  <div class="card-task-title">Your Task (Slide 50)</div>
-  <p>Add a function <code>on_part_rejected</code> with its own counter. Call it once and print both counts.</p>
+  <div class="card-task-title">Your Task (Slide 64)</div>
+  <p>Set <code>index</code> to <code>2</code> and then <code>-1</code>. Predict both outputs before running.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
-  <div class="task-hint-content">Follow the exact signature <code>void on_part_rejected(void)</code> so it matches <code>typedef void (*event_cb)(void);</code>.</div>
+  <div class="task-hint-content">Check whether each value satisfies <code>index &gt;= 0 &amp;&amp; index &lt; count</code>.</div>
 </div>
           
 </aside>
         
-<aside class="card card-current-note">
-  <div class="card-label">Current Note 2026</div>
-  <h4>Testing Functions Automatically (Slide 56)</h4>
-  
-            
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Unit Testing a Function with assert() (Slide 56)</div>
+    <div class="code-block-title">Single-Dimensional Array: Code Example (Slide 66)</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
     </div>
   </div>
-  <pre class="code-pre"><code>#include &lt;assert.h&gt;
-#include &lt;stdio.h&gt;
-double rpm_from_period_ms(double period_ms)
-{
-    return 60000.0 / period_ms;
-}
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
 int main(void)
 {
-    assert(rpm_from_period_ms(20.0) == 3000.0);
-    assert(rpm_from_period_ms(60.0) == 1000.0);
-    puts(&quot;All tests passed&quot;);
+    int i; <span class="code-comment">// Array index</span>
+    double reading[5] = {2.1, 2.4, 2.0, 2.8, 2.5}; <span class="code-comment">// Five values</span>
+    for (i = 0; i &lt; 5; i++) <span class="code-comment">// Visit valid indices</span>
+    {
+        printf(&quot;Reading %d = %.1f\n&quot;, i, reading[i]); <span class="code-comment">// Display</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Five elements are printed; the final index is 4.</div>
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Array Calculation: Total and Average (Slide 67)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Index</span>
+    double values[4] = {10.0, 12.0, 11.0, 15.0}; <span class="code-comment">// Data</span>
+    double sum = 0.0; <span class="code-comment">// Running total</span>
+    double average; <span class="code-comment">// Mean value</span>
+    for (i = 0; i &lt; 4; i++) <span class="code-comment">// Visit all elements</span>
+        sum += values[i]; <span class="code-comment">// Accumulate value</span>
+    average = sum / 4.0; <span class="code-comment">// Calculate mean</span>
+    printf(&quot;Average = %.2f\n&quot;, average); <span class="code-comment">// Display</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Array Search: Locate a Value (Slide 69)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int i; <span class="code-comment">// Index</span>
+    int target = 8; <span class="code-comment">// Value to locate</span>
+    int position = -1; <span class="code-comment">// Not found sentinel</span>
+    int data[5] = {3, 8, 4, 8, 1}; <span class="code-comment">// Search data</span>
+    for (i = 0; i &lt; 5; i++) <span class="code-comment">// Scan array</span>
+    {
+        if (data[i] == target) <span class="code-comment">// Check current element</span>
+        {
+            position = i; <span class="code-comment">// Save first match</span>
+            break; <span class="code-comment">// Stop searching</span>
+        }
+    }
+    printf(&quot;Position = %d\n&quot;, position); <span class="code-comment">// Display index</span>
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  
+</div>
+        <h3>3.3.3 Multidimensional Arrays (2D, 3D &amp; Multi-Dimensional)</h3>
+        <p>A <strong>multidimensional array</strong> is an "array of arrays" using two or more subscripts (stored in <strong>row-major order</strong> in contiguous RAM). Choosing the right dimension matches the physical geometry of your engineering data (Slides 70–74; Kochan Ch. 6; Dey &amp; Ghosh Ch. 7):</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Array Dimension</th><th>Declaration Example</th><th>Total Elements</th><th>Element Access</th><th>Engineering Application</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1-Dimensional (1D)</strong></td><td><code>double s[5];</code></td><td><code>5</code></td><td><code>s[i]</code></td><td>Time-series readings from 1 sensor, list of test scores.</td></tr>
+              <tr><td><strong>2-Dimensional (2D)</strong></td><td><code>int mat[2][3];</code></td><td><code>2 &times; 3 = 6</code></td><td><code>mat[row][col]</code></td><td>Rows &amp; columns table: CNC inspection matrix, shift vs. machine logs.</td></tr>
+              <tr><td><strong>3-Dimensional (3D)</strong></td><td><code>double t[2][2][3];</code></td><td><code>2 &times; 2 &times; 3 = 12</code></td><td><code>t[layer][row][col]</code></td><td>3D thermal grid in a furnace, RGB image pixels, multi-floor sensor racks.</td></tr>
+              <tr><td><strong>Multi-Dimensional (N-D)</strong></td><td><code>float g[d1][d2]...[dn];</code></td><td><code>d1 &times; d2 &times; ... &times; dn</code></td><td><code>g[i1][i2]...[in]</code></td><td>Finite-element simulation grids (X, Y, Z, time) — requires N nested loops.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Strings as Null-Terminated <code>char</code> Arrays (Kochan Ch. 9; Dey &amp; Ghosh Ch. 7):</strong> Standard C has no built-in <code>string</code> keyword — text is stored in a <code>char</code> array ending with the null character <code>'\0'</code> (for example, <code>char unit[4] = "rpm";</code> occupies 4 bytes: <code>'r'</code>, <code>'p'</code>, <code>'m'</code>, <code>'\0'</code>). Always reserve <code>length + 1</code> bytes for the null terminator.</p>
+        
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">Reading and Displaying a 2D Array (Slide 72)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Output</span>
+int main(void)
+{
+    int row, col; <span class="code-comment">// Matrix indices</span>
+    int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}}; <span class="code-comment">// 2 rows x 3 columns</span>
+    for (row = 0; row &lt; 2; row++) <span class="code-comment">// Visit each row</span>
+    {
+        for (col = 0; col &lt; 3; col++) <span class="code-comment">// Visit columns</span>
+            printf(&quot;%d &quot;, matrix[row][col]); <span class="code-comment">// Display element</span>
+        printf(&quot;\n&quot;); <span class="code-comment">// New line after row</span>
+    }
+    return 0; <span class="code-comment">// Success</span>
+}</code></pre>
+  <div class="code-caption">Nested-loop pattern: rows loop outside; columns loop inside.</div>
+</div>
+
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">3-Dimensional (3D) Array Example — Furnace Thermal Grid (2 &times; 2 &times; 3)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+int main(void)
+{
+    <span class="code-comment">// 2 layers x 2 rows x 3 columns = 12 elements</span>
+    int temp[2][2][3] = {
+        { {60, 62, 65}, {61, 63, 66} },  <span class="code-comment">// Layer 0</span>
+        { {70, 72, 74}, {71, 73, 75} }   <span class="code-comment">// Layer 1</span>
+    };
+    for (int layer = 0; layer &lt; 2; layer++) {
+        printf(&quot;Layer %d:\n&quot;, layer);
+        for (int r = 0; r &lt; 2; r++) {
+            for (int c = 0; c &lt; 3; c++)
+                printf(&quot;%d &quot;, temp[layer][r][c]);
+            printf(&quot;\n&quot;);
+        }
+    }
     return 0;
 }</code></pre>
-  <div class="code-caption"><code>assert</code> is switched off when <code>NDEBUG</code> is defined, so do not rely on it in release builds. Compare floating-point results with a tolerance when values are not exact. C test frameworks such as Unity and Ceedling, and static analysers such as cppcheck and clang-tidy, also help.</div>
+  <div class="code-caption">A 3D array uses three subscripts <code>[layer][row][col]</code> and three nested <code>for</code> loops to visit all <code>2 &times; 2 &times; 3 = 12</code> elements.</div>
+</div>
+        
+<aside class="card card-spotlight">
+  <div class="card-label">Application Spotlight</div>
+  <h4>Arrays for Vibration Monitoring (Slide 79)</h4>
+  
+            
+<div class="code-block-wrapper">
+  <div class="code-block-header">
+    <div class="code-block-title">RMS Vibration Calculation (Slide 79)</div>
+    <div class="code-actions">
+      <button type="button" class="btn-copy-code">Copy Code</button>
+      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+    </div>
+  </div>
+  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+#define N 8
+int main(void)
+{
+    double a_g[N] = { 0.02, -0.03, 0.04, -0.02,
+                      0.05, -0.04, 0.03, -0.01 };
+    double sum_sq = 0.0;
+    for (int i = 0; i &lt; N; i++)
+        sum_sq += a_g[i] * a_g[i];
+    double rms = sqrt(sum_sq / N);
+    printf(&quot;RMS = %.4f g\n&quot;, rms);
+    puts(rms &gt; 0.05 ? &quot;ALERT&quot; : &quot;Status: normal&quot;);
+    return 0;
+}</code></pre>
+  <div class="code-caption">Compile with <code>-lm</code>. Data and the 0.05 g limit here are made up; real limits come from machine specifications.</div>
 </div>
             
 <div class="predict-widget">
-  <div class="predict-title">Predict the Output: assert() Unit Test (Slide 56)</div>
-  <p>With <code>60000.0 / 20.0 == 3000.0</code> and <code>60000.0 / 60.0 == 1000.0</code>, predict the output.</p>
+  <div class="predict-title">Predict the Output: Vibration Monitoring RMS (Slide 79)</div>
+  <p>Predict the RMS and status output for the array shown.</p>
   <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
   <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
   <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
   <div class="predict-reveal-box">
     <strong>Expected output (from deck):</strong>
-    <pre>All tests passed</pre>
+    <pre>RMS = 0.0324 g   |   Status: normal</pre>
     
   </div>
 </div>
             
 <div class="card-task">
-  <div class="card-task-title">Your Task (Slide 56)</div>
-  <p>Add a test for period <code>0.0</code>. Decide what the function should do, then change it.</p>
+  <div class="card-task-title">Your Task (Slide 79)</div>
+  <p>In the array, change the <code>0.05</code> on the second row to <code>0.30</code>. Predict <code>ALERT</code> or <code>normal</code>. Compile with <code>-lm</code>.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
-  <div class="task-hint-content">Dividing by <code>0.0</code> is invalid for a physical period; decide on a clear guard condition or error return before dividing.</div>
+  <div class="task-hint-content">Compute how much <code>0.30 * 0.30 / 8</code> adds inside <code>sqrt(...)</code> relative to <code>0.05</code>.</div>
 </div>
           
 </aside>
@@ -613,30 +793,90 @@ int main(void)
   </div>
 </section>
 
-      <section id="topic4-lab" aria-label="Topic 4 Interactive Visual Lab">
-        <div data-djj-lab="t4"></div>
+      
+      <section class="topic-section" id="t4-4">
+        <div class="section-header">
+          <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="body-t4-4">
+            <span class="section-title-group">
+              <span class="section-chevron" aria-hidden="true">&#9654;</span>
+              <span>4.4 Multi-Dimensional Arrays (2D Arrays: 4.4.1 – 4.4.4)</span>
+            </span>
+          </button>
+          <label class="section-done-label">
+            <input type="checkbox" class="section-done-checkbox" data-section-id="t4-4">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body" id="body-t4-4">
+          <h3>4.4.1 Why Multi-Dimensional Arrays Are Needed</h3>
+          <ul class="notes-list">
+            <li>A 1D array stores a single list of values (e.g. temperature readings from one sensor). Many engineering problems require tabular <strong>rows &times; columns</strong> data — such as temperatures across 2 workshops over 3 shifts, 2D matrices, or CNC grid coordinates.</li>
+            <li>A <strong>two-dimensional (2D) array</strong> in C is declared as <code>data_type array_name[ROWS][COLS];</code> and accessed via two zero-based indices: <code>array_name[row][col]</code>.</li>
+          </ul>
+
+          <h3>4.4.2 – 4.4.4 Initializing, Storing &amp; Accessing a 2D Array</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-lang">C (ISO C23 / GCC)</span>
+              <button type="button" class="btn-copy-code">Copy Code</button>
+            </div>
+<pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    // 2 rows (workshops) x 3 columns (shifts)
+    int temp[2][3] = {
+        {30, 32, 31},
+        {28, 29, 30}
+    };
+
+    for (int r = 0; r &lt; 2; r++) {
+        int sum = 0;
+        for (int c = 0; c &lt; 3; c++) {
+            sum += temp[r][c];
+            printf("%3d ", temp[r][c]);
+        }
+        printf(" | Avg = %.1f C\n", sum / 3.0);
+    }
+    return 0;
+}</code></pre>
+            <div class="code-caption">Nested <code>for</code> loops traverse every row <code>r</code> (0..ROWS-1) and column <code>c</code> (0..COLS-1) safely within bounds.</div>
+          </div>
+
+          <div class="predict-widget">
+            <div class="predict-title">Predict the Output</div>
+            <p>In the 2D array above, what value is stored at <code>temp[1][2]</code>, and what is the printed average for Row 0?</p>
+            <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
+            <div class="predict-reveal-box">
+              <strong>Expected:</strong> <code>temp[1][2]</code> is <strong>30</strong> (Row index 1 = second row, Column index 2 = third element). Row 0 average is <code>(30 + 32 + 31) / 3.0 = 31.0 C</code>.
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section id="topic4-paper" aria-label="Topic 4 Paper-Work Auto-Checker">
-        <div data-djj-checker="4"></div>
+      <section id="topic3-lab" aria-label="Topic 3 Interactive Visual Lab">
+        <div data-djj-lab="t3"></div>
       </section>
 
-      <section id="topic4-quiz" aria-label="Topic 4 Quiz">
-        <div id="quiz-container-4"></div>
+      <section id="topic3-paper" aria-label="Topic 3 Paper-Work Auto-Checker">
+        <div data-djj-checker="3"></div>
       </section>
 
-      <section id="topic4-sources" aria-label="Topic 4 Sources">
+      <section id="topic3-quiz" aria-label="Topic 4 Quiz">
+        <div id="quiz-container-3"></div>
+      </section>
+
+      <section id="topic3-sources" aria-label="Topic 3 Sources">
         
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 4</div>
   <h4>Sources for Topic 4 Updated Notes</h4>
-  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 4 Official Lecture Deck (V2027-E1, Slides 1–69)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <code>&lt;assert.h&gt;</code>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li></ul>
+  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 3 Official Lecture Deck (V2027-E1, Slides 1–91)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  MISRA C:2025 release information (March 2025)</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>Sanitizer flags:</strong> GCC manual: Instrumentation Options (gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)</li><li><strong>Vibration monitoring example:</strong> MDPI Sensors (2025): low-cost ESP32 and MEMS accelerometer vibration monitoring with RMS and FFT (mdpi.com/journal/sensors)</li></ul>
 </aside>
       </section>
 
       <nav class="topic-pager" aria-label="Topic pagination">
-        <div><a href="topic3.html">&larr; Topic 3: Control Statements</a></div>
-        <div><a href="topic5.html">Topic 5: Microcontroller Fundamentals &rarr;</a></div>
+        <div><a href="topic3.html">&larr; Topic 3: Data Input &amp; Output</a></div>
+        <div><a href="topic5.html">Topic 5: IoT in Industries &amp; Arduino &rarr;</a></div>
       </nav>
     </div>
   </div>
@@ -665,66 +905,66 @@ int main(void)
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
-  const topic4Quiz = [
+  const topic3Quiz = [
   {
-    "question": "What is the role of a function prototype placed before main()?",
+    "question": "Which condition accepts a value x from 5 to 12 inclusive (Exit Ticket, Slide 88)?",
     "options": [
-      "It executes the function before main() begins",
-      "It declares the function name, return type and parameter types so the compiler can check calls",
-      "It automatically prints the function output",
-      "It replaces the need to write a function definition"
+      "x > 5 && x < 12",
+      "x >= 5 && x <= 12",
+      "x >= 5 || x <= 12",
+      "5 <= x <= 12"
     ],
     "correct": 1,
-    "explanation": "Slides 21–22: A prototype declares the function name, return type and parameter types so the compiler checks calls."
+    "explanation": "Use logical AND with inclusive comparisons: x >= 5 && x <= 12."
   },
   {
-    "question": "In rectangleArea(4.0, 2.5), what are 4.0 and 2.5 called?",
+    "question": "What is the key difference between a while loop and a do-while loop?",
     "options": [
-      "Parameters",
-      "Arguments",
-      "Prototypes",
-      "Headers"
+      "while always runs at least once; do-while may run zero times",
+      "while tests its condition before the body (0 or more passes); do-while tests after the body (1 or more passes)",
+      "do-while cannot use break or continue",
+      "while can only count upwards"
     ],
     "correct": 1,
-    "explanation": "Slide 26: Parameters are local variables in the function header; arguments are the actual values supplied by the caller."
+    "explanation": "Slide 38: while runs 0 or more passes; do-while executes its body once before testing, giving 1 or more passes."
   },
   {
-    "question": "In C, what happens to the caller variable x after calling changeValue(x) where value is passed by value?",
+    "question": "What is the difference between break and continue inside a loop?",
     "options": [
-      "x is updated to the new value assigned inside changeValue()",
-      "x stays unchanged because only a copy of its value was passed",
-      "x is reset to 0 automatically",
-      "The program fails to compile"
-    ],
-    "correct": 1,
-    "explanation": "Slides 40–41: C passes arguments by value; modifying a parameter only modifies the local copy."
-  },
-  {
-    "question": "How does C allow a function such as swap(int *a, int *b) to modify caller variables?",
-    "options": [
-      "By passing variable addresses (&x, &y) to pointer parameters and dereferencing (*a, *b)",
-      "By declaring the function return type as int",
-      "By adding a goto label inside main()",
-      "By using #include <math.h>"
+      "break exits the loop immediately; continue skips the rest of the current iteration and moves to the next",
+      "continue exits the program; break skips one line",
+      "break and continue behave identically",
+      "continue is only valid inside switch statements"
     ],
     "correct": 0,
-    "explanation": "Slides 46–47: Caller address -> pointer parameter -> dereference -> update."
+    "explanation": "Slides 45–48: break exits the nearest enclosing loop or switch; continue skips the remaining statements in the current iteration."
   },
   {
-    "question": "Which statement about Arduino attachInterrupt(), STM32 HAL_GPIO_EXTI_Callback(), and ESP-IDF event handlers is true (Slide 50)?",
+    "question": "What is the valid index range for the array double readings[7]; (Exit Ticket, Slide 88)?",
     "options": [
-      "They are part of ISO C23 <stdio.h>",
-      "They are board-specific APIs, not ISO C",
-      "They are replaced by assert() in release builds",
-      "They only work with gets()"
+      "1 to 7",
+      "0 to 7",
+      "0 to 6",
+      "1 to 6"
+    ],
+    "correct": 2,
+    "explanation": "C arrays are zero-indexed: an array of 7 elements has valid indices 0 through 6."
+  },
+  {
+    "question": "When accessing a 2D array matrix[row][col] with nested loops, which pattern is shown in Topic 3?",
+    "options": [
+      "Columns loop outside; rows loop inside",
+      "Rows loop outside; columns loop inside",
+      "A single loop without indices",
+      "Only goto labels can access 2D arrays"
     ],
     "correct": 1,
-    "explanation": "Slides 50 & 69: Arduino, STM32 HAL and ESP-IDF callback names are board-specific, not ISO C."
+    "explanation": "Slide 72: Nested-loop pattern — rows loop outside; columns loop inside."
   }
 ];
   document.addEventListener('DOMContentLoaded', () => {
     DJMTracker.initTopicPage(4);
-    DJMQuiz.init(4, topic4Quiz);
+    DJMQuiz.init(3, topic3Quiz);
   });
 </script>
 </body>

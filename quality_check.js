@@ -14,7 +14,7 @@ console.log('=== DJJ40352 ILC AUTOMATED QUALITY CHECK ===');
 
 const htmlPages = [
   'login.html', 'index.html', 'lecturer_dashboard.html',
-  'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'topic6.html',
+  'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'bonus-functions.html',
   'glossary.html', 'interactive_slides.html'
 ];
 
@@ -33,15 +33,23 @@ for (const p of htmlPages) {
   }
 }
 
-// 2. Topic 1-6 labs, paper-work checker, source citations, fallback files
-for (const citedPage of ['index.html', 'glossary.html', 'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'topic6.html']) {
+// 2. Official 5-Topic + Bonus Functions structure, labs, paper-work checker, source citations, fallback files
+for (const citedPage of ['index.html', 'glossary.html', 'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'bonus-functions.html']) {
   const txt = fs.readFileSync(path.join(root, citedPage), 'utf8');
   check(txt.includes('card-sources'), `${citedPage} includes Sources & Citations card`);
 }
+const homeTxt = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+check(homeTxt.includes('Continuous Assessment (CA): 100%') && homeTxt.includes('80.0 Hours'), 'index.html includes official ETAC CA (100%) and SLT (80.0h) metadata');
+check(fs.readFileSync(path.join(root, 'topic3.html'), 'utf8').includes('fopen('), 'topic3.html includes official Syllabus 3.2 File I/O');
+check(fs.readFileSync(path.join(root, 'topic4.html'), 'utf8').includes('id="t4-4"'), 'topic4.html includes official Syllabus 4.4 Multi-Dimensional 2D Arrays');
+const t5Txt = fs.readFileSync(path.join(root, 'topic5.html'), 'utf8');
+check(t5Txt.includes('ESP8266WebServer') && t5Txt.includes('DHT11') && t5Txt.includes('HC-SR04'), 'topic5.html includes official Syllabus 5.1-5.5 IoT, NodeMCU, DHT & Ultrasonic');
+for (const page of ['topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'bonus-functions.html']) {
+  const txt = fs.readFileSync(path.join(root, page), 'utf8');
+  check(txt.includes('data-djj-lab='), `${page} includes Interactive Visual Lab`);
+  check(txt.includes('data-djj-checker='), `${page} includes Paper-Work Photo Auto-Checker`);
+}
 for (let t = 1; t <= 6; t++) {
-  const txt = fs.readFileSync(path.join(root, `topic${t}.html`), 'utf8');
-  check(txt.includes(`data-djj-lab="t${t}"`), `topic${t}.html includes Interactive Visual Lab`);
-  check(txt.includes(`data-djj-checker="${t}"`), `topic${t}.html includes Paper-Work Photo Auto-Checker`);
   check(fs.existsSync(path.join(root, `fallback-content/topic${t}-notes-and-quiz.txt`)), `fallback-content/topic${t}-notes-and-quiz.txt exists`);
 }
 

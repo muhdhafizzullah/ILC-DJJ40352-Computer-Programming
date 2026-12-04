@@ -36,7 +36,7 @@
         <li><a href="topic3.html">Topic 3</a></li>
         <li><a href="topic4.html">Topic 4</a></li>
         <li><a href="topic5.html">Topic 5</a></li>
-        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="bonus-functions.html">Bonus: Functions</a></li>
         <li><a href="glossary.html">Glossary</a></li>
         <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
@@ -68,7 +68,6 @@
           <li><a href="#t2-orientation"><span class="toc-status-dot" aria-hidden="true"></span><span>Orientation: C Fundamentals in Engineering</span></a></li>
           <li><a href="#t2-1-structure"><span class="toc-status-dot" aria-hidden="true"></span><span>2.1 Structure of C (2.1.1, 2.1.3, 2.1.4, 2.1.5)</span></a></li>
           <li><a href="#t2-1-debugging"><span class="toc-status-dot" aria-hidden="true"></span><span>2.1.2 Debugging: Definition, Purpose and Workflow</span></a></li>
-          <li><a href="#t2-2-io"><span class="toc-status-dot" aria-hidden="true"></span><span>2.2 Input and Output (2.2.1 – 2.2.3)</span></a></li>
           <li><a href="#topic2-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
           <li><a href="#topic2-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
           <li><a href="#topic2-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 2 Quiz (5 MCQs)</span></a></li>
@@ -269,236 +268,7 @@ int main(void)
   </div>
 </section>
 
-<section class="topic-section" id="t2-2-io">
-  <div class="section-header">
-    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t2-2-io-body">
-      <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>2.2 Input and Output (2.2.1 – 2.2.3)</span>
-    </button>
-    <label class="section-done-label">
-      <input type="checkbox" class="section-done-checkbox" data-section-id="t2-2-io">
-      <span>Mark as done</span>
-    </label>
-  </div>
-  <div class="section-body" id="t2-2-io-body">
-    
-        <h3>2.2.1 Standard Output: <code>printf()</code> and <code>puts()</code></h3>
-        <ul>
-          <li><code>printf("format", value1, value2, ...);</code> writes formatted output using conversion specifiers: <code>%d</code> (<code>int</code>), <code>%c</code> (character), <code>%f</code> (floating-point in <code>printf</code>), <code>%lf</code> (accepted for <code>double</code> in <code>printf</code>), <code>%s</code> (null-terminated string).</li>
-          <li>Precision example: <code>%.2f</code> displays two digits after the decimal point. Field width sets minimum character positions without truncating larger values.</li>
-          <li><code>puts()</code> writes a plain string and appends a newline automatically (no format conversion).</li>
-        </ul>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Complete Output Example: Machining Data (Slide 45)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Enables printf()</span>
-int main(void)
-{
-    double diameter = 50.0; <span class="code-comment">// Workpiece diameter in mm</span>
-    int rpm = 1200;         <span class="code-comment">// Spindle speed in rpm</span>
-    printf(&quot;Machining data\n&quot;); <span class="code-comment">// Print heading</span>
-    printf(&quot;Diameter: %.1f mm\n&quot;, diameter); <span class="code-comment">// Show diameter</span>
-    printf(&quot;Speed: %d rpm\n&quot;, rpm); <span class="code-comment">// Show spindle speed</span>
-    return 0; <span class="code-comment">// Successful completion</span>
-}</code></pre>
-  <div class="code-caption">Readable formatting (label + value + unit + suitable precision) communicates calculations clearly.</div>
-</div>
-        
-<aside class="card card-current-note">
-  <div class="card-label">Current Note 2026</div>
-  <h4>Printing Binary with %b (C23) (Slide 47)</h4>
-  
-            
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Binary Output with %b and 0b Literal (Slide 47)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-int main(void)
-{
-    unsigned int status = 0b00000101;
-    printf(&quot;status = %b\n&quot;, status);
-    printf(&quot;status = %08b\n&quot;, status);
-    return 0;
-}</code></pre>
-  <div class="code-caption">Requires C23 library support (e.g. GCC 13+/14+ with glibc 2.38+ and <code>-std=c23</code> / <code>-std=c2x</code>). On OnlineGDB's default C17 environment or older C libraries, <code>%b</code> may not format as binary — use a bit-mask loop (<code>(status &gt;&gt; i) &amp; 1</code>) as a portable C11/C17 fallback.</div>
-</div>
-            
-<div class="predict-widget">
-  <div class="predict-title">Predict the Output: Binary Status Bits (Slide 47)</div>
-  <p>Predict both lines printed for <code>status = 0b00000101</code>.</p>
-  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
-  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
-  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
-  <div class="predict-reveal-box">
-    <strong>Expected output (from deck):</strong>
-    <pre>status = 101
-status = 00000101</pre>
-    
-  </div>
-</div>
-            
-<div class="card-task">
-  <div class="card-task-title">Your Task (Slide 47)</div>
-  <p>Bit 0 = motor on, bit 2 = door closed. Set <code>status</code> so only the door bit is 1 and predict the output.</p>
-  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
-  <div class="task-hint-content">Bit 2 corresponds to binary position 2 (counting from bit 0 on the right).</div>
-</div>
-          
-</aside>
-        <h3>2.2.1 Standard Input: <code>scanf()</code>, <code>gets()</code> and <code>fgets()</code></h3>
-        <div class="table-wrap">
-          <table class="notes-table">
-            <thead>
-              <tr><th>Format Specifier (Slides 40–42; Kochan Ch. 15)</th><th>Matching Data Type</th><th>Common Escape Sequences</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>%d</code> / <code>%i</code></td><td>Signed decimal <code>int</code></td><td><code>\n</code> — Newline</td></tr>
-              <tr><td><code>%u</code> / <code>%ld</code></td><td><code>unsigned int</code> / <code>long int</code></td><td><code>\t</code> — Horizontal tab</td></tr>
-              <tr><td><code>%f</code> (<code>printf</code>) / <code>%lf</code> (<code>scanf</code>)</td><td><code>float</code> / <code>double</code> (use <code>%.2f</code> for 2 decimals)</td><td><code>\\</code> — Literal backslash</td></tr>
-              <tr><td><code>%c</code> / <code>%s</code> / <code>%%</code></td><td>Single <code>char</code> / string / literal <code>%</code> sign</td><td><code>\"</code> &amp; <code>\'</code> — Double / single quote</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ul>
-          <li><code>scanf()</code> reads formatted input; for most scalar variables pass the address using <code>&amp;</code> (e.g. <code>scanf("%d", &amp;count);</code>) and check the return value (number of successfully assigned items or <code>EOF</code>). <strong>Classic Buffer Tip (Kochan / Dey &amp; Ghosh):</strong> When reading a <code>char</code> after a number, add a leading space (<code>scanf(" %c", &amp;ch);</code>) so <code>scanf()</code> skips any leftover newline (<code>\n</code>) in the input buffer.</li>
-          <li><strong><code>gets()</code> — syllabus note and safety (Slide 54):</strong> <code>gets()</code> was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. <strong><code>gets()</code> was removed from the C standard in C11 and must not be used in new code.</strong></li>
-          <li><strong><code>fgets()</code> — safer line input (Slide 55):</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
-        </ul>
-        
-<aside class="card card-current-note">
-  <div class="card-label">Current Note 2026</div>
-  <h4>Safer Input and Free Bug-Finding Tools (Slide 58)</h4>
-  
-            
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Bounded Line Input with fgets() and strtol() (Slide 58)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-#include &lt;stdlib.h&gt;
-int main(void)
-{
-    char line[32], *end;
-    printf(&quot;Enter part count: &quot;);
-    if (fgets(line, sizeof line, stdin) == NULL)
-        return 1;
-    long count = strtol(line, &amp;end, 10);
-    if (end == line) {
-        puts(&quot;Not a number.&quot;);
-        return 1;
-    }
-    printf(&quot;Count = %ld\n&quot;, count);
-    return 0;
-}</code></pre>
-  <div class="code-caption">Compile with <code>-Wall -Wextra</code> to see warnings. Add <code>-fsanitize=address,undefined</code> while testing to catch memory errors (slows the program).</div>
-</div>
-            
-<div class="predict-widget">
-  <div class="predict-title">Predict the Output: fgets() + strtol() Validation (Slide 58)</div>
-  <p>Predict the output when the user enters <code>42</code>, and when the user enters <code>abc</code>.</p>
-  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
-  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
-  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
-  <div class="predict-reveal-box">
-    <strong>Expected output (from deck):</strong>
-    <pre>Input 42  -&gt;  Count = 42      Input abc  -&gt;  Not a number.</pre>
-    
-  </div>
-</div>
-            
-<div class="card-task">
-  <div class="card-task-title">Your Task (Slide 58)</div>
-  <p>Input <code>42abc</code> is still accepted by this check. Extend the check so <code>42abc</code> is rejected.</p>
-  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
-  <div class="task-hint-content">Hint from Slide 58: look at what <code>*end</code> points to.</div>
-</div>
-          
-</aside>
-        <h3>2.2.2 Formatting Conventions &amp; 2.2.3 Input–Output Sequence</h3>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Complete Program: Dimensional Deviation (Slide 62)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Standard I/O functions</span>
-int main(void)
-{
-    double nominal_mm;   <span class="code-comment">// Required nominal dimension</span>
-    double measured_mm; <span class="code-comment">// Actual measured dimension</span>
-    double deviation;   <span class="code-comment">// Difference in millimetres</span>
-    printf(&quot;Nominal (mm): &quot;); <span class="code-comment">// Prompt user</span>
-    scanf(&quot;%lf&quot;, &amp;nominal_mm); <span class="code-comment">// Read nominal dimension</span>
-    printf(&quot;Measured (mm): &quot;); <span class="code-comment">// Prompt user</span>
-    scanf(&quot;%lf&quot;, &amp;measured_mm); <span class="code-comment">// Read measured dimension</span>
-    deviation = measured_mm - nominal_mm; <span class="code-comment">// Calculate deviation</span>
-    printf(&quot;Deviation: %.3f mm\n&quot;, deviation); <span class="code-comment">// Display result</span>
-    return 0; <span class="code-comment">// Successful completion</span>
-}</code></pre>
-  <div class="code-caption">Plan with IPO first: nominal (mm) and measured (mm) &rarr; <code>deviation = measured - nominal</code>.</div>
-</div>
-        
-<div class="predict-widget">
-  <div class="predict-title">Predict the Output: Dimensional Deviation (Slide 62)</div>
-  <p>Predict the session output for nominal <code>25.0</code> and measured <code>25.12</code>.</p>
-  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
-  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
-  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
-  <div class="predict-reveal-box">
-    <strong>Expected output (from deck):</strong>
-    <pre>Nominal (mm): 25.0
-Measured (mm): 25.12
-Deviation: 0.120 mm</pre>
-    
-  </div>
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Challenge 3: Engineering Utility — Cutting Speed (Slide 72)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt;  <span class="code-comment">// Standard I/O</span>
-int main(void)
-{
-    double diameter_mm; <span class="code-comment">// Workpiece diameter in mm</span>
-    double rpm; <span class="code-comment">// Spindle speed in rpm</span>
-    double pi = 3.141592653589793; <span class="code-comment">// Approximation of pi</span>
-    double cutting_speed; <span class="code-comment">// Result in m/min</span>
-    printf(&quot;Diameter (mm): &quot;); <span class="code-comment">// Request diameter</span>
-    scanf(&quot;%lf&quot;, &amp;diameter_mm); <span class="code-comment">// Read diameter</span>
-    printf(&quot;Spindle speed (rpm): &quot;); <span class="code-comment">// Request speed</span>
-    scanf(&quot;%lf&quot;, &amp;rpm); <span class="code-comment">// Read spindle speed</span>
-    cutting_speed = pi * diameter_mm * rpm / 1000.0;
-    printf(&quot;Cutting speed: %.2f m/min\n&quot;, cutting_speed);
-    return 0; <span class="code-comment">// Successful completion</span>
-}</code></pre>
-  <div class="code-caption">Independent challenge: one calculation and one result (no selection or looping required).</div>
-</div>
-      
-  </div>
-</section>
+
 
       <section id="topic2-lab" aria-label="Topic 2 Interactive Visual Lab">
         <div data-djj-lab="t2"></div>
@@ -523,7 +293,7 @@ int main(void)
 
       <nav class="topic-pager" aria-label="Topic pagination">
         <div><a href="topic1.html">&larr; Topic 1: Introduction</a></div>
-        <div><a href="topic3.html">Topic 3: Control Statements &rarr;</a></div>
+        <div><a href="topic3.html">Topic 3: Data Input &amp; Output &rarr;</a></div>
       </nav>
     </div>
   </div>

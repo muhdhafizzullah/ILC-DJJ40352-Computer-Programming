@@ -14,7 +14,7 @@ const DJMTracker = (function () {
 
   let memoryStore = {};
   let storageAvailable = true;
-  const topicTotalsCache = { 1: 6, 2: 5, 3: 5, 4: 3, 5: 2, 6: 4 };
+  const topicTotalsCache = { 1: 6, 2: 3, 3: 2, 4: 4, 5: 5, 6: 3 };
 
   function getUserStorageKey() {
     try {

@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topic 5: Microcontroller Fundamentals | DJJ40352 – Computer Programming</title>
+  <title>Topic 5: IoT in Industries &amp; Arduino | DJJ40352 – Computer Programming</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <script src="assets/js/auth-config.js"></script>
   <script src="assets/js/auth.js"></script>
 </head>
 <body>
-
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="site-header">
   <div class="header-container">
@@ -36,13 +35,14 @@
         <li><a href="topic3.html">Topic 3</a></li>
         <li><a href="topic4.html">Topic 4</a></li>
         <li><a href="topic5.html" class="active" aria-current="page">Topic 5</a></li>
-        <li><a href="topic6.html">Topic 6</a></li>
+        <li><a href="bonus-functions.html">Bonus: Functions</a></li>
         <li><a href="glossary.html">Glossary</a></li>
         <li><a href="interactive_slides.html">📡 Live Slides</a></li>
       </ul>
     </div>
   </nav>
 </header>
+
 <main id="main-content" class="page-shell">
   <div class="topic-layout">
     <aside class="toc-sidebar" aria-label="Topic table of contents">
@@ -59,15 +59,18 @@
           <div class="progress-track">
             <div id="topic-progress-fill" class="progress-fill"></div>
           </div>
-          <div id="topic-progress-note" class="progress-note">Tick "Mark as done" on each section.</div>
+          <div id="topic-progress-note" class="progress-note">Tick "Mark as done" on each section in order.</div>
         </div>
         <div class="toc-header-row">
           <span class="toc-title">On This Page</span>
         </div>
         <ul class="toc-list">
-          <li><a href="#t5-1-1"><span class="toc-status-dot" aria-hidden="true"></span><span>5.1.1 Microcontroller Concept Overview</span></a></li>
-          <li><a href="#t5-1-2"><span class="toc-status-dot" aria-hidden="true"></span><span>5.1.2 Microcontroller Coding Structure</span></a></li>
-          <li><a href="#topic5-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
+          <li><a href="#t5-1"><span class="toc-status-dot" aria-hidden="true"></span><span>5.1 Introduction to Internet of Things (5.1.1 – 5.1.6)</span></a></li>
+          <li><a href="#t5-2"><span class="toc-status-dot" aria-hidden="true"></span><span>5.2 IoT Web Application &amp; Database (5.2.1 – 5.2.3)</span></a></li>
+          <li><a href="#t5-3"><span class="toc-status-dot" aria-hidden="true"></span><span>5.3 Arduino Platform &amp; Development Boards (5.3.1 – 5.3.2)</span></a></li>
+          <li><a href="#t5-4"><span class="toc-status-dot" aria-hidden="true"></span><span>5.4 Arduino C Project: NodeMCU, DHT &amp; Ultrasonic (5.4.1 – 5.4.4)</span></a></li>
+          <li><a href="#t5-5"><span class="toc-status-dot" aria-hidden="true"></span><span>5.5 Technical Standard Presentation (CLO3)</span></a></li>
+          <li><a href="#topic5-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Labs (ADC/PWM &amp; Hysteresis)</span></a></li>
           <li><a href="#topic5-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
           <li><a href="#topic5-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 5 Quiz (5 MCQs)</span></a></li>
           <li><a href="#topic5-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
@@ -77,28 +80,132 @@
 
     <div class="topic-main">
       <div class="topic-hero">
-        <span class="topic-kicker">Topic 5.0 • MCU Architecture, Peripherals &amp; Embedded C Structure</span>
-        <h2>Microcontroller Fundamentals</h2>
-        <p>Where C code meets the physical world: MCU architecture, memory, GPIO/ADC/PWM, interrupts and polling, firmware structure, volatile, fixed-width types and lab safety.</p>
-      </div>
-
-      <div class="topic-toolbar">
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <span class="topic-kicker">Topic 5.0 • CLO1, CLO2 &amp; CLO3 • 17.5h SLT</span>
+        <h2>IoT in Industries &amp; Arduino</h2>
+        <p>Explore the industrial IoT ecosystem, build a NodeMCU web server connected to a sensor database, compare MCU/MPU/SBC prototyping boards, program Arduino C projects with DHT temperature/humidity &amp; ultrasonic sensors, and deliver a technical project presentation.</p>
+        <div class="hero-actions">
           <button type="button" id="btn-expand-all" class="btn-outline">Expand All Sections</button>
-          <button type="button" id="btn-collapse-all" class="btn-outline">Collapse All Sections</button>
+          <button type="button" id="btn-collapse-all" class="btn-outline">Collapse All</button>
         </div>
-        <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
       </div>
 
-      
-<section class="topic-section open" id="t5-1-1">
+      <!-- 5.1 INTRODUCTION TO IOT -->
+      <section class="topic-section open" id="t5-1">
+        <div class="section-header">
+          <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="body-t5-1">
+            <span class="section-title-group">
+              <span class="section-chevron" aria-hidden="true">&#9654;</span>
+              <span>5.1 Introduction to Internet of Things (5.1.1 – 5.1.6)</span>
+            </span>
+          </button>
+          <label class="section-done-label">
+            <input type="checkbox" class="section-done-checkbox" data-section-id="t5-1">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body" id="body-t5-1">
+          <h3>5.1.1 – 5.1.4 The IoT Ecosystem</h3>
+          <ul class="notes-list">
+            <li><strong>Internet of Things (IoT):</strong> A network of physical devices embedded with sensors, microcontrollers, software, and connectivity that exchange real-time data over the internet for monitoring and automation (Industry 4.0 / Smart Manufacturing).</li>
+            <li><strong>Sensors &amp; Actuators (5.1.2):</strong> <em>Sensors</em> convert physical phenomena (temperature, humidity, distance, vibration) into electrical signals; <em>Actuators</em> (relays, cooling fans, servo motors, solenoid valves) perform physical actions in response to control commands.</li>
+            <li><strong>Connectivity (5.1.3):</strong> Links edge nodes to gateways or the cloud — Wi-Fi (high throughput, short range), Bluetooth Low Energy / BLE (low power, personal area), LoRaWAN (long range, low power for agriculture/factories), Ethernet, and 4G/5G cellular.</li>
+            <li><strong>People &amp; Process (5.1.4):</strong> Data only creates engineering value when engineers, technicians, and automated workflows act on dashboards, threshold alerts, and predictive maintenance schedules.</li>
+          </ul>
+
+          <h3>5.1.5 – 5.1.6 IoT Computing Platforms &amp; Protocols</h3>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead><tr><th>Layer</th><th>Common Examples</th><th>Primary Role in Industrial IoT</th></tr></thead>
+              <tbody>
+                <tr><td><strong>IoT Computing Platforms</strong></td><td>ThingSpeak, Blynk, Node-RED, Firebase, AWS IoT, Google Sheets API</td><td>Data ingestion, real-time dashboards, rule-based alerts, and historical storage.</td></tr>
+                <tr><td><strong>Messaging Protocols</strong></td><td><strong>MQTT</strong> (publish/subscribe), <strong>HTTP/HTTPS</strong> (REST API), <strong>CoAP</strong> (lightweight UDP)</td><td>MQTT is lightweight and ideal for low-bandwidth microcontrollers; HTTP is universal for web servers &amp; APIs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.2 IOT WEB APPLICATION & DATABASE -->
+      <section class="topic-section" id="t5-2">
+        <div class="section-header">
+          <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="body-t5-2">
+            <span class="section-title-group">
+              <span class="section-chevron" aria-hidden="true">&#9654;</span>
+              <span>5.2 IoT Web Application: NodeMCU Web Server &amp; Database (5.2.1 – 5.2.3)</span>
+            </span>
+          </button>
+          <label class="section-done-label">
+            <input type="checkbox" class="section-done-checkbox" data-section-id="t5-2">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body" id="body-t5-2">
+          <h3>5.2.1 Creating a NodeMCU (ESP8266 / ESP32) Web Server</h3>
+          <p><span class="badge-board">Board-specific, not ISO C</span> A NodeMCU connects to local Wi-Fi and serves a live HTML dashboard on port <code>80</code> so technicians can inspect sensor data or toggle relays from any phone browser.</p>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-lang">Arduino C/C++ (NodeMCU ESP8266)</span>
+              <button type="button" class="btn-copy-code">Copy Code</button>
+            </div>
+<pre><code>#include &lt;ESP8266WiFi.h&gt;
+#include &lt;ESP8266WebServer.h&gt;
+
+const char* SSID = "PMM_LAB_WIFI";
+const char* PASS = "lab_password";
+ESP8266WebServer server(80);
+
+void handleRoot() {
+  String html = "&lt;h2&gt;DJJ40352 NodeMCU Monitor&lt;/h2&gt;&lt;p&gt;Status: ONLINE&lt;/p&gt;";
+  server.send(200, "text/html", html);
+}
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(SSID, PASS);
+  while (WiFi.status() != WL_CONNECTED) { delay(500); }
+  server.on("/", handleRoot);
+  server.begin();
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {
+  server.handleClient();
+}</code></pre>
+            <div class="code-caption">Open the printed IP address (e.g. <code>http://192.168.1.45</code>) in a browser to view the live NodeMCU web page.</div>
+          </div>
+
+          <h3>5.2.2 – 5.2.3 Types of Databases &amp; Constructing a Sensor Database</h3>
+          <ul class="notes-list">
+            <li><strong>Relational Database (SQL — e.g. MySQL, PostgreSQL, SQLite):</strong> Stores structured rows and columns with strict schemas and primary keys — ideal for student records, machine asset tables, and structured logs.</li>
+            <li><strong>NoSQL / Document &amp; Time-Series Databases (e.g. Firebase Realtime DB, MongoDB, InfluxDB):</strong> Flexible JSON documents or timestamp-optimized series — ideal for high-frequency IoT telemetry.</li>
+          </ul>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-lang">SQL (Constructing a Sensor Log Table)</span>
+              <button type="button" class="btn-copy-code">Copy Code</button>
+            </div>
+<pre><code>CREATE TABLE sensor_readings (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  device_id   VARCHAR(32) NOT NULL,
+  temp_c      FLOAT NOT NULL,
+  humidity    FLOAT NOT NULL,
+  distance_cm FLOAT,
+  recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);</code></pre>
+            <div class="code-caption">Standard relational schema for logging NodeMCU DHT + Ultrasonic telemetry over HTTP POST.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.3 ARDUINO PROTOTYPING PLATFORM & DEVELOPMENT BOARDS (PRESERVES EXISTING MCU OVERVIEW) -->
+      <section class="topic-section" id="t5-3">
   <div class="section-header">
-    <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t5-1-1-body">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t5-1-1-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>5.1.1 Microcontroller Concept Overview</span>
+      <span>5.3 Arduino Prototyping Platform &amp; Development Boards (5.3.1 – 5.3.2)</span>
     </button>
     <label class="section-done-label">
-      <input type="checkbox" class="section-done-checkbox" data-section-id="t5-1-1">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t5-3">
       <span>Mark as done</span>
     </label>
   </div>
@@ -203,202 +310,139 @@ int main(void)
   </div>
 </section>
 
-<section class="topic-section" id="t5-1-2">
+      <!-- 5.4 ARDUINO C PROJECT: DIGITAL I/O, NODEMCU, DHT & ULTRASONIC -->
+      <section class="topic-section" id="t5-4">
+        <div class="section-header">
+          <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="body-t5-4">
+            <span class="section-title-group">
+              <span class="section-chevron" aria-hidden="true">&#9654;</span>
+              <span>5.4 Building an Arduino C Project: Digital I/O, NodeMCU, DHT &amp; Ultrasonic (5.4.1 – 5.4.4)</span>
+            </span>
+          </button>
+          <label class="section-done-label">
+            <input type="checkbox" class="section-done-checkbox" data-section-id="t5-4">
+            <span>Mark as done</span>
+          </label>
+        </div>
+        <div class="section-body" id="body-t5-4">
+          <h3>5.4.1 – 5.4.2 Digital Input/Output Capability &amp; Connecting NodeMCU</h3>
+          <ul class="notes-list">
+            <li><span class="badge-board">Board-specific, not ISO C</span> Configure pins with <code>pinMode(pin, INPUT | INPUT_PULLUP | OUTPUT)</code>, read logic levels with <code>digitalRead(pin)</code>, and drive LEDs/relays with <code>digitalWrite(pin, HIGH | LOW)</code>.</li>
+            <li><strong>GPIO Electrical Safety:</strong> Arduino UNO pins operate at <strong>5 V</strong> (max 20 mA safe continuous); NodeMCU / ESP32 pins operate at <strong>3.3 V</strong> (max 12 mA — never feed 5 V directly into a 3.3 V GPIO pin!). Always drive motors, fans, or relays through a transistor/MOSFET or opto-isolated relay module with a flyback diode.</li>
+          </ul>
+
+          <h3>5.4.3 Digital Humidity &amp; Temperature Sensor (DHT11 / DHT22)</h3>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-lang">Arduino C/C++ (DHT Sensor + Hysteresis Fan Control)</span>
+              <button type="button" class="btn-copy-code">Copy Code</button>
+            </div>
+<pre><code>#include &lt;DHT.h&gt;
+
+#define DHTPIN  D4       // NodeMCU GPIO2 (or pin 2 on Arduino UNO)
+#define DHTTYPE DHT11    // Or DHT22 for higher accuracy
+#define FAN_PIN D1
+
+DHT dht(DHTPIN, DHTTYPE);
+bool fanOn = false;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(FAN_PIN, OUTPUT);
+  dht.begin();
+}
+
+void loop() {
+  float humidity = dht.readHumidity();
+  float tempC    = dht.readTemperature();
+
+  if (isnan(humidity) || isnan(tempC)) {
+    Serial.println("DHT read error — check wiring!");
+    delay(2000);
+    return;
+  }
+
+  // Hysteresis control prevents relay chatter (ON >= 32 C, OFF <= 29 C)
+  if (!fanOn &amp;&amp; tempC &gt;= 32.0f) { fanOn = true; }
+  else if (fanOn &amp;&amp; tempC &lt;= 29.0f) { fanOn = false; }
+  digitalWrite(FAN_PIN, fanOn ? HIGH : LOW);
+
+  Serial.printf("Temp: %.1f C | Humidity: %.1f %% | Fan: %s\n",
+                tempC, humidity, fanOn ? "ON" : "OFF");
+  delay(2000);
+}</code></pre>
+            <div class="code-caption">Always validate <code>isnan()</code> before acting on DHT readings, and use hysteresis deadband to protect mechanical relays.</div>
+          </div>
+
+          <h3>5.4.4 Ultrasonic Range Sensor (HC-SR04)</h3>
+          <ul class="notes-list">
+            <li>The HC-SR04 emits a 10 &mu;s trigger pulse on <code>TRIG</code> and measures the round-trip echo pulse width (<code>duration</code> in &mu;s) on <code>ECHO</code>.</li>
+            <li>Speed of sound in air at ~20 &deg;C is <code>343 m/s = 0.0343 cm/&mu;s</code>. Because the pulse travels to the target and back, divide by 2: <strong><code>distance_cm = (duration * 0.0343) / 2.0</code></strong>.</li>
+          </ul>
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <span class="code-lang">Arduino C/C++ (HC-SR04 Ultrasonic Rangefinder)</span>
+              <button type="button" class="btn-copy-code">Copy Code</button>
+            </div>
+<pre><code>#define TRIG_PIN 9
+#define ECHO_PIN 10
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+}
+
+void loop() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH, 30000); // 30 ms timeout (~5 m)
+  float distanceCm = (duration * 0.0343f) / 2.0f;
+
+  Serial.print("Distance: ");
+  Serial.print(distanceCm, 1);
+  Serial.println(" cm");
+  delay(500);
+}</code></pre>
+            <div class="code-caption">Adding a timeout (<code>30000</code> &mu;s) to <code>pulseIn()</code> prevents the microcontroller from hanging if no echo returns.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5.5 TECHNICAL STANDARD PRESENTATION (PRESERVED FROM OLD T6 6.3) -->
+      <section class="topic-section" id="t5-5">
   <div class="section-header">
-    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t5-1-2-body">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t6-3-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>5.1.2 Microcontroller Coding Structure</span>
+      <span>5.5 Technical Standard Communication &amp; Presentation (CLO3)</span>
     </button>
     <label class="section-done-label">
-      <input type="checkbox" class="section-done-checkbox" data-section-id="t5-1-2">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t5-5">
       <span>Mark as done</span>
     </label>
   </div>
-  <div class="section-body" id="t5-1-2-body">
+  <div class="section-body" id="t6-3-body">
     
-        <h3>Firmware, Build Pipeline &amp; Embedded C Skeleton</h3>
         <ul>
-          <li><strong>Firmware</strong> is software stored in non-volatile memory to operate an embedded device.</li>
-          <li><strong>Build pipeline:</strong> Source (<code>*.c</code> / <code>*.h</code>) &rarr; preprocess &rarr; compile &rarr; assemble &rarr; link &rarr; firmware image &rarr; flash/program target &rarr; run &amp; debug.</li>
-          <li><strong>Typical execution flow:</strong> Reset &rarr; startup &rarr; initialise hardware once &rarr; infinite main loop (read inputs, process logic, update outputs).</li>
+          <li><strong>6.3.1 Presentation Objectives:</strong> Introduce the engineering problem, show system architecture and C logic, demonstrate behaviour and defend test evidence.</li>
+          <li><strong>6.3.2 Recommended Structure:</strong> 1. Title &amp; team &rarr; 2. Problem, objectives &amp; requirements &rarr; 3. System block diagram &amp; hardware &rarr; 4. Algorithm &amp; C firmware structure &rarr; 5. Live demo &amp; test results &rarr; 6. Limitations &amp; improvements.</li>
+          <li><strong>6.3.3 Explain Code Without Reading It:</strong> Identify entry structure (<code>main()</code> or framework entry), explain modular functions and key decision logic rather than reading code line-by-line.</li>
+          <li><strong>6.3.4 Demonstration Planning:</strong> Check hardware, cables, power, sensor and software beforehand; prepare normal and boundary tests; keep a backup video/simulation only as contingency (state clearly if live demo is unavailable).</li>
+          <li><strong>6.3.5 Present Test Results Clearly:</strong> Avoid reporting only "it works". Use a table: <code>Test ID | Input | Expected | Observed | Pass/Fail | Note</code>.</li>
+          <li><strong>6.3.6 Visual Design &amp; 6.3.7 Handling Questions:</strong> One main idea per slide, high contrast, listen fully before answering, and acknowledge limitations honestly — never claim a student prototype is industrially safe or production-ready without validation.</li>
+          <li><strong>6.3.8 Suggested Presentation Rubric &amp; Submission Checklist (Slides 43–49):</strong> Assessed on problem/requirements, technical design, code explanation, test evidence, demonstration, and Q&amp;A. Verify any AI-assisted code against exact board documentation and record AI disclosure if required by the lecturer.</li>
         </ul>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Embedded C Template: Application Skeleton (Slide 32) <span class="badge-board">Board-specific, not ISO C</span></div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &quot;board.h&quot;          <span class="code-comment">// Board/HAL declarations</span>
-static void initialise(void); <span class="code-comment">// Private setup function</span>
-static void task_once(void);  <span class="code-comment">// One application cycle</span>
-int main(void)
-{
-    board_init();             <span class="code-comment">// Configure low-level platform</span>
-    initialise();             <span class="code-comment">// Configure application resources</span>
-    while (1)                 <span class="code-comment">// Embedded main loop</span>
-    {
-        task_once();          <span class="code-comment">// Perform one cycle</span>
-    }
-}</code></pre>
-  <div class="code-caption"><code>board.h</code>, <code>board_init()</code> and hardware functions are supplied by the selected board support package (BSP) or HAL. This is a structural template, not a standalone universal program.</div>
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Constants, Pin Definitions and Naming (Slide 34) <span class="badge-board">Board-specific, not ISO C</span></div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &quot;board.h&quot;
-#define STATUS_LED_PIN  5U
-#define SAMPLE_PERIOD_MS 100U
-static void initialise(void)
-{
-    gpio_config_output(STATUS_LED_PIN);
-    timer_config_periodic(SAMPLE_PERIOD_MS);
-}</code></pre>
-  <div class="code-caption">Symbolic names communicate intent. Numeric pin and timer values are examples only; use definitions for your actual board.</div>
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">GPIO Example: Read Input, Set Output (Slide 36) <span class="badge-board">Board-specific, not ISO C</span></div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &quot;board.h&quot;
-#define BUTTON_PIN  2U
-#define LED_PIN     5U
-int main(void)
-{
-    board_init();
-    gpio_config_input_pullup(BUTTON_PIN);
-    gpio_config_output(LED_PIN);
-    while (1)
-    {
-        int pressed = (gpio_read(BUTTON_PIN) == 0);
-        gpio_write(LED_PIN, pressed);
-    }
-}</code></pre>
-  <div class="code-caption">Assumes an active-low button and compatible board/HAL GPIO functions.</div>
-</div>
-        
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Sensor-to-Output Logic: C Structure (Slide 38) <span class="badge-board">Board-specific, not ISO C</span></div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &quot;board.h&quot;
-#define LIMIT_VALUE 700U
-static void initialise(void) {
-    adc_config_channel(SENSOR_CHANNEL);
-    gpio_config_output(ALARM_PIN);
-}
-static void monitor_once(void) {
-    unsigned int reading = adc_read(SENSOR_CHANNEL);
-    if (reading &gt;= LIMIT_VALUE)
-        gpio_write(ALARM_PIN, 1);
-    else
-        gpio_write(ALARM_PIN, 0);
-}
-int main(void) {
-    board_init();
-    initialise();
-    while (1) monitor_once();
-}</code></pre>
-  <div class="code-caption">Board/HAL template: ADC channel, threshold, pin and API must be selected and calibrated for the actual sensor and MCU.</div>
-</div>
-        <h3>Variables, Fixed-Width Types &amp; <code>volatile</code> (Slides 40–41)</h3>
-        <ul>
-          <li><code>volatile</code> tells the compiler an object may change outside ordinary program flow (such as memory-mapped hardware registers or ISR-updated flags). It does <strong>not</strong> make an operation atomic or replace proper synchronisation.</li>
-        </ul>
-        
-<aside class="card card-current-note">
-  <div class="card-label">Current Note 2026</div>
-  <h4>Fixed-Width Types and ADC Scaling (Slide 41)</h4>
-  
-            
-<div class="code-block-wrapper">
-  <div class="code-block-header">
-    <div class="code-block-title">Fixed-Width Integer Types &amp; 12-Bit ADC Scaling (Slide 41)</div>
-    <div class="code-actions">
-      <button type="button" class="btn-copy-code">Copy Code</button>
-      <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
-    </div>
-  </div>
-  <pre class="code-pre"><code>#include &lt;stdio.h&gt;
-#include &lt;stdint.h&gt;
-int main(void)
-{
-    uint16_t raw = 2048;          <span class="code-comment">// 12-bit ADC: 0..4095</span>
-    uint32_t mv  = (uint32_t)raw * 3300u / 4095u;
-    printf(&quot;sizeof: %zu %zu %zu\n&quot;,
-           sizeof(uint8_t), sizeof(uint16_t),
-           sizeof(uint32_t));
-    printf(&quot;raw = %u -&gt; %u mV\n&quot;,
-           (unsigned)raw, (unsigned)mv);
-    return 0;
-}</code></pre>
-  <div class="code-caption"><code>uint8_t</code>, <code>uint16_t</code> and <code>uint32_t</code> have exact sizes (unlike <code>int</code>, which may be 16 bits on small MCUs). Casting to <code>uint32_t</code> prevents <code>raw * 3300</code> from overflowing a 16-bit <code>int</code>.</div>
-</div>
-            
-<div class="predict-widget">
-  <div class="predict-title">Predict the Output: Fixed-Width Types &amp; ADC Scaling (Slide 41)</div>
-  <p>Predict the sizes of <code>uint8_t</code>, <code>uint16_t</code>, <code>uint32_t</code> and the millivolt output for <code>raw = 2048</code>.</p>
-  <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
-  <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
-  <button type="button" class="btn-predict-reveal" aria-expanded="false">Reveal Expected Output</button>
-  <div class="predict-reveal-box">
-    <strong>Expected output (from deck):</strong>
-    <pre>sizeof: 1 2 4   |   raw = 2048 -&gt; 1650 mV</pre>
-    
-  </div>
-</div>
-            
-<div class="card-task">
-  <div class="card-task-title">Your Task (Slide 41)</div>
-  <p>Set <code>raw</code> to <code>4095</code>, then <code>1000</code>. Predict both mV values, then run.</p>
-  <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
-  <div class="task-hint-content">Integer division drops the fractional part: compute <code>(raw * 3300) / 4095</code>.</div>
-</div>
-          
-</aside>
-        <h3>HAL vs. C vs. Arduino Sketch (Slides 42–43)</h3>
-        <ul>
-          <li><strong>Hardware Abstraction Layer (HAL):</strong> Vendor/framework-specific functions representing hardware operations (GPIO, ADC, PWM, serial). Function names and behaviour are not universal ISO C standards.</li>
-          <li><strong>C vs. Arduino Sketch:</strong> <span class="badge-board">Board-specific, not ISO C</span> Standard C uses <code>main()</code>; Arduino sketches use <code>setup()</code> and <code>loop()</code>, are generally compiled as C++, and functions like <code>pinMode()</code>, <code>digitalRead()</code> and <code>digitalWrite()</code> belong to the Arduino framework, <strong>not</strong> the ISO C standard library.</li>
-        </ul>
-        
-<aside class="card card-current-note">
-  <div class="card-label">Current Note 2026</div> <span class="badge-board">Board-specific, not ISO C</span>
-  <h4>Embedded Toolchains in 2026 (Slide 45)</h4>
-  
-            <ul>
-              <li><strong>Arduino:</strong> Arduino IDE and Arduino CLI work with VS Code workflows; UNO Q adds Arduino App Lab (Python + Arduino C).</li>
-              <li><strong>STM32:</strong> ST offers STM32CubeIDE for VS Code and STM32CubeMX2 (generated code often uses a HAL).</li>
-              <li><strong>ESP32:</strong> Espressif uses ESP-IDF (C framework with FreeRTOS; ESP-IDF v6.0 released — check the version your board needs).</li>
-            </ul>
-            <p>Tools change faster than the C language; the workflow stays the same: write, compile, flash, test and fix.</p>
-          
-</aside>
-        <h3>Faults, Safety &amp; Lecturer-Selected Practicals (Slides 46–50)</h3>
-        <p>Distinguish compile-time errors, link errors, runtime faults and hardware faults (wiring, voltage, missing common ground). Only the practicals approved and set by your lecturer are required (never more than three compulsory practicals across the course).</p>
       
   </div>
 </section>
 
-      <section id="topic5-lab" aria-label="Topic 5 Interactive Visual Lab">
+      <section id="topic5-lab" aria-label="Topic 5 Interactive Visual Labs">
         <div data-djj-lab="t5"></div>
+        <div style="margin-top:1.25rem;" data-djj-lab="t6"></div>
       </section>
 
       <section id="topic5-paper" aria-label="Topic 5 Paper-Work Auto-Checker">
@@ -410,17 +454,20 @@ int main(void)
       </section>
 
       <section id="topic5-sources" aria-label="Topic 5 Sources">
-        
-<aside class="card card-sources">
-  <div class="card-label">Sources • Topic 5</div>
-  <h4>Sources for Topic 5 Updated Notes</h4>
-  <p>Checked on 3 December 2026. Code compiled and run on a PC (GCC 13.3, -std=c2x), not on a board.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 5 Official Lecture Deck (V2027-E1)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed., Ch. 11 Bit Operations)</em>; Jens Gustedt, <em>Modern C</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em></li><li><strong>Arduino UNO Q:</strong> docs.arduino.cc/hardware/uno-q and arduino.cc/product-uno-q (QRB2210 MPU + STM32U585 MCU)</li><li><strong>UNO R4 vs UNO Q:</strong> heise.de report on UNO Q: STM32U585 Cortex-M33 160 MHz, UNO R4 RA4M1 Cortex-M4 48 MHz</li><li><strong>ESP8266 status:</strong> Espressif ESP8266EX datasheet v7.1 (Nov 2025, NRND) and espressif.com/products/longevity-commitment</li><li><strong>Toolchains:</strong> ST (STM32CubeIDE for VS Code, STM32CubeMX2), Espressif (ESP-IDF) and Arduino official documentation</li></ul>
-</aside>
+        <aside class="card card-sources">
+          <div class="card-label">Sources • Topic 5</div>
+          <h4>Sources for Topic 5 (IoT in Industries &amp; Arduino)</h4>
+          <ul>
+            <li><strong>Official Syllabus:</strong> JPPKK / Politeknik Merlimau Melaka, <em>DJJ40352 – Computer Programming</em> Topic 5.0 (5.1–5.5, CLO1–CLO3, 17.5h SLT).</li>
+            <li><strong>Arduino &amp; NodeMCU Documentation:</strong> <a href="https://docs.arduino.cc" target="_blank" rel="noopener noreferrer">docs.arduino.cc</a> &bull; Espressif ESP8266/ESP32 Technical Reference (<a href="https://docs.espressif.com" target="_blank" rel="noopener noreferrer">docs.espressif.com</a>).</li>
+            <li><strong>Sensors &amp; Protocols:</strong> Aosong DHT11/DHT22 Datasheet, HC-SR04 Ultrasonic Module Datasheet, OASIS MQTT v5.0 Standard (<a href="https://mqtt.org" target="_blank" rel="noopener noreferrer">mqtt.org</a>).</li>
+          </ul>
+        </aside>
       </section>
 
       <nav class="topic-pager" aria-label="Topic pagination">
-        <div><a href="topic4.html">&larr; Topic 4: Functions</a></div>
-        <div><a href="topic6.html">Topic 6: Practical Work &rarr;</a></div>
+        <div><a href="topic4.html">&larr; Topic 4: Control Statements &amp; Arrays</a></div>
+        <div><a href="bonus-functions.html">Bonus Reference: Functions &amp; Pointers &rarr;</a></div>
       </nav>
     </div>
   </div>
@@ -436,7 +483,7 @@ int main(void)
   <div class="search-modal-box">
     <div class="search-modal-top">
       <label id="search-modal-label" for="modal-search-input" style="position:absolute;left:-9999px;">Search DJJ40352 notes</label>
-      <input type="search" id="modal-search-input" class="search-modal-input" placeholder="Search across all 6 topics and glossary...">
+      <input type="search" id="modal-search-input" class="search-modal-input" placeholder="Search across all 5 topics, bonus reference, and glossary...">
       <button type="button" id="modal-search-close" class="search-modal-close" aria-label="Close search">&times;</button>
     </div>
     <ul id="modal-search-results" class="search-results-list"></ul>
@@ -445,70 +492,44 @@ int main(void)
 <script src="assets/js/search-data.js"></script>
 <script src="assets/js/tracker.js"></script>
 <script src="assets/js/quiz.js"></script>
+<script src="assets/js/app.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
 <script src="assets/js/calc-checker.js"></script>
-<script src="assets/js/app.js"></script>
 <script>
-  const topic5Quiz = [
-  {
-    "question": "Which three integrated resources are typically combined inside a microcontroller (MCU) (Knowledge Check, Slide 53)?",
-    "options": [
-      "Keyboard, monitor and hard disk",
-      "Processor core (CPU), memory and peripheral interfaces",
-      "Operating system, browser and compiler",
-      "Only RAM and a graphics card"
-    ],
-    "correct": 1,
-    "explanation": "Slide 8 & 53: An MCU integrates a processor core, memory and peripheral interfaces on one chip."
-  },
-  {
-    "question": "Where is microcontroller firmware normally stored so it remains available after power is removed?",
-    "options": [
-      "RAM",
-      "CPU temporary registers",
-      "Flash or other non-volatile memory",
-      "GPIO pins"
-    ],
-    "correct": 2,
-    "explanation": "Slide 15: Flash or other non-volatile memory stores firmware; RAM contents are generally lost when power is removed."
-  },
-  {
-    "question": "Why should a microcontroller GPIO pin NOT drive a high-current motor directly (Knowledge Check, Slide 53)?",
-    "options": [
-      "GPIO pins are designed for logic-level signals within strict current/voltage limits; a rated driver circuit is required",
-      "GPIO pins can only be used for ADC inputs",
-      "Motors require Flash memory to spin",
-      "C does not support digital output"
-    ],
-    "correct": 0,
-    "explanation": "Slides 25, 47 & 53: GPIO pins handle logic-level signals; high-current loads require a properly rated driver/interface."
-  },
-  {
-    "question": "What does the volatile qualifier tell the C compiler (Slide 40)?",
-    "options": [
-      "It makes multi-threaded code completely atomic and thread-safe",
-      "An object may change outside ordinary program flow (e.g. hardware register or ISR flag)",
-      "The variable is stored permanently in Flash memory",
-      "The variable can only store floating-point numbers"
-    ],
-    "correct": 1,
-    "explanation": "Slide 40: volatile tells the compiler the object may change outside normal flow; it does not make operations atomic."
-  },
-  {
-    "question": "Which of the following belong to the Arduino framework (board-specific, not ISO C) (Slide 43)?",
-    "options": [
-      "printf() and main()",
-      "uint16_t and sizeof",
-      "setup(), loop() and digitalWrite()",
-      "return and while"
-    ],
-    "correct": 2,
-    "explanation": "Slide 43: setup(), loop(), pinMode(), digitalRead() and digitalWrite() belong to the Arduino framework, not ISO C."
-  }
-];
   document.addEventListener('DOMContentLoaded', () => {
     DJMTracker.initTopicPage(5);
-    DJMQuiz.init(5, topic5Quiz);
+    DJMQuiz.init(5, [
+      {
+        question: "Which lightweight publish/subscribe protocol is widely used for low-bandwidth IoT microcontroller telemetry?",
+        options: ["FTP", "MQTT", "SMTP", "POP3"],
+        correct: 1,
+        explanation: "MQTT uses a lightweight broker-based publish/subscribe model ideal for constrained IoT devices."
+      },
+      {
+        question: "What is the safe logic voltage level of NodeMCU (ESP8266 / ESP32) GPIO pins?",
+        options: ["12 V", "9 V", "5 V", "3.3 V"],
+        correct: 3,
+        explanation: "NodeMCU / ESP8266 / ESP32 GPIO pins are 3.3 V logic; feeding 5 V directly can damage the chip."
+      },
+      {
+        question: "In an HC-SR04 ultrasonic sensor calculation, why is (duration * 0.0343) divided by 2?",
+        options: ["Because the sensor has 2 pins", "Because the sound wave travels to the object AND echoes back", "To convert metres to millimetres", "To reduce voltage by half"],
+        correct: 1,
+        explanation: "The measured pulse duration is the round-trip time (to the target and back), so dividing by 2 gives one-way distance."
+      },
+      {
+        question: "Why should a cooling-fan relay controller use hysteresis (e.g., ON at 32 C, OFF at 29 C) instead of a single threshold?",
+        options: ["To make the code longer", "To prevent rapid ON/OFF relay chatter around the setpoint", "To increase power consumption", "To disable the DHT sensor"],
+        correct: 1,
+        explanation: "A deadband between ON and OFF thresholds prevents rapid switching (chatter) caused by minor sensor noise."
+      },
+      {
+        question: "Which database type uses structured tables with rows, columns, and SQL queries like CREATE TABLE?",
+        options: ["Relational Database (SQL)", "Plain text file only", "GPIO register", "HTML web server"],
+        correct: 0,
+        explanation: "Relational databases (MySQL, PostgreSQL, SQLite) store structured records in tables queried with SQL."
+      }
+    ]);
   });
 </script>
 </body>

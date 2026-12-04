@@ -1,6 +1,6 @@
 # HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
 > **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
-> **Kemas Kini Terakhir:** 3 Disember 2026
+> **Kemas Kini Terakhir:** 4 Disember 2026
 
 ---
 
@@ -62,6 +62,7 @@
 - [x] Bar kemajuan berturutan (*sequential section lock*) + rekod automatik bukti pembelajaran & ulangkaji kendiri (termasuk tempoh masa aktif) terus ke Google Sheets `Rekod_Kemajuan_Kuiz` (`assets/js/tracker.js`).
 - [x] Ikon **◀ Hide / ▶ Expand** ditambah pada panel kiri *Topic Contents* di semua Topik 1–6 (`assets/css/style.css` + `assets/js/app.js`) dengan memori pilihan `localStorage`.
 - [x] Pengurusan Pengguna Penuh khusus **Admin** (**Add, Edit, Assign Role/Level, Status Active/Suspended, & Remove**) ditambah pada `lecturer_dashboard.html` & `google-sheets/Code.gs`, dan deployment Apps Script `/exec` telah diuji secara langsung.
+- [x] Struktur ILC diselaraskan 100% mengikut **Silibus Rasmi ETAC DJJ40352 (5 Topik + Bonus Reference)**: `index.html` memaparkan Sinopsis, CLO1–CLO3 (PLO1/C3, PLO3/P4, PLO11/A3), Pentaksiran Berterusan **100% CA / 0% FE**, dan **80.0 jam SLT**; Topik 3.0 ditambah **File I/O**, Topik 4.0 ditambah **2D Arrays**, Topik 5.0 diperluas dengan **IoT Ecosystem, NodeMCU Web Server, Database, DHT11/DHT22 & HC-SR04 Ultrasonic**, dan nota asal Functions & Pointers dikekalkan sepenuhnya di `bonus-functions.html`.
 - [x] Semakan menyeluruh kandungan ILC selesai: betulkan `\\n` Topik 1, `<assert.h>` Topik 4, panduan flag `-std=c23` / versi C17 OnlineGDB (Topik 2 & 4), buang butang OnlineGDB pada Makefile/Git (Topik 6), dan tambah kotak **🎯 Activity Instructions** pada semua 6 Makmal Visual (`assets/js/labs-canvas.js` + `assets/css/components.css`).
 - [x] 3 Aktiviti Interaktif Topik 1.2 dibina & diintegrasikan dalam `topic1.html` (`assets/js/topic1-builders.js` + `assets/css/components.css`, 100% Bahasa Inggeris, Zero Removal): **1.2A IPO Chart Builder**, **1.2B Flowchart Builder (ANSI Shapes + Flowline Arrows + Parameter Builder + Live SVG, mesra desktop & telefon)**, dan **1.2C Pseudocode Builder**, lengkap dengan bank 6 soalan rawak kejuruteraan, kotak arahan, maklum balas segera, dan log automatik ke `DJMTracker`.
 - [x] Nota **Topik 1–6** (`topic1.html`–`topic6.html`) diperkaya secara menyeluruh berpandukan sumber eBook kursus (*Kochan 4th Ed.*, *Dey & Ghosh*, *Modern C*) & slaid rasmi V2027-E1:
