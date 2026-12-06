@@ -7,6 +7,7 @@
  * - Idle auto-logout: signs the user out after N minutes of inactivity (default 30,
  *   admin-adjustable 5-1440 via Code.gs get_settings / admin_set_idle_timeout).
  *   last_active lives in localStorage, so activity in any open tab counts.
+ * - Closing the browser logs the user out (session-cookie marker, shared across open tabs).
  */
 (function () {
   const STORAGE_KEY = 'djj40352_auth_session_v1';
@@ -93,13 +94,50 @@
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
+  // Browser-session marker: a cookie with no Expires/Max-Age is shared by all open tabs
+  // and deleted by the browser when it is closed, so reopening the browser forces a new login.
+  const BROWSER_SESSION_COOKIE = 'djj40352_browser_session';
+  const cookieSupported = /^https?:$/.test(window.location.protocol);
+
+  // If cookies are blocked (e.g. third-party iframe in Google Sites), fall back to the
+  // 12-hour session + idle auto-logout so embedded pages keep working.
+  const COOKIE_BLOCKED_KEY = 'djj40352_session_cookie_blocked';
+  const cookieAttrs = window.location.protocol === 'https:' ? '; path=/; SameSite=None; Secure' : '; path=/; SameSite=Lax';
+
+  function readBrowserSessionMarker() {
+    return document.cookie.split(';').some(c => c.trim() === BROWSER_SESSION_COOKIE + '=1');
+  }
+
+  function setBrowserSessionMarker() {
+    if (!cookieSupported) return;
+    try {
+      document.cookie = BROWSER_SESSION_COOKIE + '=1' + cookieAttrs;
+      if (readBrowserSessionMarker()) window.localStorage.removeItem(COOKIE_BLOCKED_KEY);
+      else window.localStorage.setItem(COOKIE_BLOCKED_KEY, '1');
+    } catch (e) {}
+  }
+
+  function clearBrowserSessionMarker() {
+    if (!cookieSupported) return;
+    try { document.cookie = BROWSER_SESSION_COOKIE + '=; Max-Age=0' + cookieAttrs; } catch (e) {}
+  }
+
+  function hasBrowserSessionMarker() {
+    if (!cookieSupported) return true;
+    try {
+      if (window.localStorage.getItem(COOKIE_BLOCKED_KEY) === '1') return true;
+      return readBrowserSessionMarker();
+    } catch (e) { return true; }
+  }
+
   function loadSession() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       const obj = JSON.parse(raw);
-      if (!obj || !obj.user || !obj.expiresAt || Date.now() > obj.expiresAt) {
+      if (!obj || !obj.user || !obj.expiresAt || Date.now() > obj.expiresAt || !hasBrowserSessionMarker()) {
         window.localStorage.removeItem(STORAGE_KEY);
+        window.localStorage.removeItem(LAST_ACTIVE_KEY);
         return null;
       }
       return obj;
@@ -112,6 +150,7 @@
     const obj = { user, token, expiresAt: Date.now() + SESSION_MS };
     window.DJJ_AUTH_USER = user;
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+    setBrowserSessionMarker();
     touchActivity();
     return obj;
   }
@@ -122,6 +161,7 @@
       window.localStorage.removeItem(STORAGE_KEY);
       window.localStorage.removeItem(LAST_ACTIVE_KEY);
     } catch (e) {}
+    clearBrowserSessionMarker();
   }
 
   // Fetch the admin-configured idle period (public GET ?action=get_settings), at most every 10 min
