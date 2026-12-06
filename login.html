@@ -197,16 +197,16 @@
           <label for="regEmail">Active Email Address (6-digit TAC will be sent here)</label>
           <input type="email" id="regEmail" placeholder="Enter your email address" required>
         </div>
-        <div class="field">
-          <label for="regPass">Create Password (min 6 characters)</label>
-          <input type="password" id="regPass" minlength="6" placeholder="Create a new password" required>
-        </div>
-        <button type="button" class="btn-full btn-gold" id="btnSendTac">📧 Step 1: Send 6-Digit TAC to Email</button>
+        <button type="button" class="btn-full btn-gold" id="btnSendTac">📧 Step 1: Send 6-Digit Email TAC</button>
 
         <div id="regStep2" style="display:none;margin-top:0.85rem;padding-top:0.85rem;border-top:1px dashed #C9DCEB;">
           <div class="field">
             <label for="regTac">Enter 6-Digit TAC from Email</label>
             <input type="text" id="regTac" maxlength="6" inputmode="numeric" placeholder="e.g. 482910" style="letter-spacing:4px;font-weight:700;text-align:center;">
+          </div>
+          <div class="field">
+            <label for="regPass">Create Password (min 6 characters)</label>
+            <input type="password" id="regPass" minlength="6" placeholder="Create a new password" autocomplete="new-password">
           </div>
           <button type="submit" class="btn-full btn-primary">✅ Step 2: Verify TAC &amp; Complete Registration</button>
         </div>
@@ -250,8 +250,12 @@
         : 'index.html';
 
       if (window.DJJAuth && window.DJJAuth.loadSession()) {
-        window.location.replace(safeNext);
-        return;
+        if (window.DJJAuth.isIdleExpired && window.DJJAuth.isIdleExpired()) {
+          window.DJJAuth.clearSession();
+        } else {
+          window.location.replace(safeNext);
+          return;
+        }
       }
 
       const roleDropdown = document.getElementById('roleDropdown');
@@ -293,11 +297,6 @@
         }, 1000);
       }
 
-      // Show confirmation when opened via lecturer invite link (?api=...)
-      if (params.get('api')) {
-        showMsg(loginMsg, 'ok', '✅ Course API link synced automatically. You may now log in or register.');
-      }
-
       function showPanel(name) {
         [tabLogin, tabRegister, tabReset].forEach(t => t.classList.remove('active'));
         panelLogin.style.display = 'none';
@@ -335,6 +334,17 @@
       tabRegister.addEventListener('click', () => showPanel('register'));
       tabReset.addEventListener('click', () => showPanel('reset'));
       syncRoleUI();
+
+      // Idle auto-logout notice (?timeout=1)
+      if (params.get('timeout') === '1') {
+        const idleMin = window.DJJAuth && window.DJJAuth.getIdleMinutes ? window.DJJAuth.getIdleMinutes() : 30;
+        showMsg(loginMsg, 'info', `You were logged out automatically after ${idleMin} minutes of inactivity. Please log in again.`);
+      }
+
+      // Show confirmation when opened via lecturer invite link (?api=...)
+      if (params.get('api')) {
+        showMsg(loginMsg, 'ok', '✅ Course API link synced automatically. You may now log in or register.');
+      }
 
       panelLogin.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -381,7 +391,7 @@
         }
         document.getElementById('regStep2').style.display = 'block';
         showMsg(regMsg, 'ok', resp.message || '6-digit TAC sent to your email.');
-        startCooldown(btnSendTac, '📧 Step 1: Send 6-Digit TAC to Email', 60);
+        startCooldown(btnSendTac, '📧 Step 1: Send 6-Digit Email TAC', 60);
       });
 
       panelRegister.addEventListener('submit', async (e) => {
@@ -396,6 +406,8 @@
           password: document.getElementById('regPass').value,
           tac: document.getElementById('regTac').value.trim()
         };
+        if (!/^\d{6}$/.test(payload.tac)) { showMsg(regMsg, 'error', 'Enter the 6-digit TAC from your email.'); return; }
+        if (payload.password.length < 6) { showMsg(regMsg, 'error', 'Password must be at least 6 characters.'); return; }
         showMsg(regMsg, 'info', 'Layer 3: Verifying TAC and creating account...');
         const resp = await window.DJJAuth.apiCall(payload);
         if (!resp.ok) {

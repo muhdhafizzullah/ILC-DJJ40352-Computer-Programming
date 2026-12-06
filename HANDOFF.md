@@ -1,6 +1,6 @@
 # HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
 > **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
-> **Kemas Kini Terakhir:** 4 Disember 2026
+> **Kemas Kini Terakhir:** 6 Disember 2026
 
 ---
 
@@ -76,7 +76,13 @@
   - **Topik 6:** Seni bina berbilang fail `.h`/`.c` & bendera GCC profesional (`-Wall -Wextra -Wpedantic`, `-g`, `-fsanitize=address,undefined`, `-O2`).
 - [x] Semua 6 dek slaid baharu (`Materials/01-slide/DJJ40352_Topic1..6_UPDATED_V2027-E1.pptx` & `.pdf`) telah diganti dengan versi yang dinaik taraf (selaras dengan nota eBook ILC), disahkan oleh `quality_check.js` (`.pptx` kekal diabaikan oleh `.gitignore`), dan 6 fail `.pdf` terkini telah di-push ke GitHub untuk paparan terus **Live Slides**.
 - [x] `node quality_check.js` lulus **100% (`Total failures: 0`)** dan semua perubahan telah di-push ke GitHub.
-- [ ] **Menunggu Slaid V2027-E2 (5 Topik ETAC):** Selepas Claude siap jana `.pptx` 5 Topik & dieksport ke `.pdf` dalam `Materials/01-slide/`, kemas kini laluan PDF dalam `interactive_slides.html`.
+- [x] **Auto-Logout Tidak Aktif (Idle Auto-Logout):** `assets/js/auth.js` log keluar pengguna secara automatik selepas **30 minit** tanpa aktiviti (lalai), boleh dilaraskan oleh **Admin sahaja** (5–1440 minit) melalui kad **1C. Auto-Logout After Inactivity** dalam `lecturer_dashboard.html`. Kunci `localStorage`: `djj40352_last_active` & `djj40352_idle_logout_min` (aktiviti dalam mana-mana tab dikira). Halaman terbuka disemak setiap 30s; tetapan pelayan diambil melalui `GET ?action=get_settings` setiap 10 minit. `login.html?timeout=1` memaparkan notis log keluar automatik. Backend: `getIdleMin_()`, Script Property `IDLE_LOGOUT_MIN`, `POST admin_set_idle_timeout` (Admin aktif sahaja).
+- [x] **Pendaftaran Pelajar dengan TAC E-mel 6-Digit (dikemas kini):** Langkah 1 `📧 Send 6-Digit Email TAC` (`request_tac`, semak matrik, kod akses, format e-mel, pendua e-mel **dan** matrik, cooldown 60s), kemudian medan TAC + kata laluan dipaparkan; Langkah 2 `verify_register` (TAC 6 digit sekali guna, tamat 10 minit, hash SHA-256 bergaram). Subjek e-mel: `[COURSE_TITLE] 6-Digit Registration TAC: ######`.
+- [ ] **⚠️ Tindakan Pemilik Selepas Tampal `Code.gs` Baharu (WAJIB):**
+  1. **Beri kebenaran e-mel:** Fungsi berakhir `_` tersembunyi daripada senarai Run, jadi pilih `testMail` (atau `doGet`) → **Run** → terima *"Send email as you"* (tandakan *Select all* pada skrin kebenaran Google). Jika tiada prompt, tambah dalam `appsscript.json`: `"oauthScopes": ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/script.send_mail", "https://www.googleapis.com/auth/userinfo.email"]` dan Run semula.
+  2. **Deploy → Manage deployments →** pilih Web app → ikon pensel (Edit) → Version: **New version** → **Deploy** (Execute as: Me, Who has access: Anyone). Pastikan nombor versi naik; URL `/exec` kekal sama.
+  3. **Apps Script → Executions:** larian dari laman web mesti menunjukkan nombor versi baharu.
+ (5 Topik ETAC):** Selepas Claude siap jana `.pptx` 5 Topik & dieksport ke `.pdf` dalam `Materials/01-slide/`, kemas kini laluan PDF dalam `interactive_slides.html`.
 
 ---
 

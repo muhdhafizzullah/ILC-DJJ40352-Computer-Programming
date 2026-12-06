@@ -93,8 +93,17 @@ for (const gsRel of ['google-sheets/Code.gs']) {
     check(gs.includes(`'${tab}'`), `${gsRel} auto-creates ${tab} tab`);
   }
   check(gs.includes("act === 'verify_code'") && gs.includes("act === 'list'"), `${gsRel} supports GET verify_code and list`);
+  check(gs.includes("act === 'get_settings'") && gs.includes("act === 'admin_set_idle_timeout'") && gs.includes('IDLE_LOGOUT_PROP'), `${gsRel} supports idle auto-logout settings (get_settings, admin_set_idle_timeout)`);
+  check(gs.includes("act === 'request_tac'") && gs.includes("act === 'verify_register'") && gs.includes('checkTac_('), `${gsRel} supports 6-digit email TAC registration`);
   check(gs.includes("act === 'admin_add_user'") && gs.includes("act === 'admin_edit_user'") && gs.includes("act === 'admin_remove_user'"), `${gsRel} supports Admin user CRUD (add, edit/role, remove)`);
 }
+
+// 4B. Idle auto-logout client gate, login notice & admin card
+const authTxt = fs.readFileSync(path.join(root, 'assets/js/auth.js'), 'utf8');
+check(authTxt.includes('djj40352_last_active') && authTxt.includes('djj40352_idle_logout_min') && authTxt.includes('timeout=1'), 'auth.js enforces idle auto-logout (last_active + idle period + timeout redirect)');
+const loginTxt = fs.readFileSync(path.join(root, 'login.html'), 'utf8');
+check(loginTxt.includes("params.get('timeout')") && loginTxt.includes('minutes of inactivity'), 'login.html shows idle auto-logout notice');
+check(loginTxt.includes("action: 'request_tac'") && loginTxt.includes("action: 'verify_register'"), 'login.html registers students with 6-digit email TAC');
 
 // 5. Lecturer Dashboard strict separation: Students table vs Admin/Staff table + 4 KPI cards
 const dashTxt = fs.readFileSync(path.join(root, 'lecturer_dashboard.html'), 'utf8');
@@ -102,6 +111,7 @@ check(dashTxt.includes('id="studentsTbody"') && dashTxt.includes('id="staffTbody
 check(dashTxt.includes('isStudentRole') && dashTxt.includes('isStaffOrAdminRole'), 'lecturer_dashboard.html strictly filters student vs admin/staff roles');
 check(dashTxt.includes('id="kpiStudents"') && dashTxt.includes('id="kpiRecords"') && dashTxt.includes('id="kpiClasses"') && dashTxt.includes('id="kpiCodes"'), 'lecturer_dashboard.html includes all 4 KPI cards');
 check(dashTxt.includes('btnCopyInvite') && dashTxt.includes('codeGsPre'), 'lecturer_dashboard.html includes Invite Link and Code.gs copy panel');
+check(dashTxt.includes('id="sec-idle-logout"') && dashTxt.includes('admin_set_idle_timeout'), 'lecturer_dashboard.html includes admin-only Auto-Logout After Inactivity card');
 check(dashTxt.includes('id="userModal"') && dashTxt.includes('admin_add_user') && dashTxt.includes('admin_edit_user') && dashTxt.includes('admin_remove_user'), 'lecturer_dashboard.html includes Admin User CRUD modal');
 
 // 6. Live Slides MQTT course isolation, zero-blur at 100%, PDF paths & .gitignore protection

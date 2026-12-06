@@ -4,12 +4,61 @@
  * - Redirects unauthenticated visitors to login.html?next=<current_page_and_query>
  * - Enforces admin/staff role strictly on lecturer_dashboard.html
  * - Renders authenticated user status bar with role badge & Staff Dashboard link
+ * - Idle auto-logout: signs the user out after N minutes of inactivity (default 30,
+ *   admin-adjustable 5-1440 via Code.gs get_settings / admin_set_idle_timeout).
+ *   last_active lives in localStorage, so activity in any open tab counts.
  */
 (function () {
   const STORAGE_KEY = 'djj40352_auth_session_v1';
   const API_URL_KEY = 'djj40352_api_url_v1';
   const cfg = window.DJJ_AUTH_CONFIG || {};
   const SESSION_MS = (cfg.SESSION_HOURS || 12) * 60 * 60 * 1000;
+  const LAST_ACTIVE_KEY = 'djj40352_last_active';
+  const IDLE_MIN_KEY = 'djj40352_idle_logout_min';
+  const IDLE_FETCHED_KEY = 'djj40352_idle_logout_fetched_at';
+  const IDLE_DEFAULT_MIN = 30;
+  const IDLE_MIN_LIMIT = 5;
+  const IDLE_MAX_LIMIT = 1440;
+  const ACTIVITY_THROTTLE_MS = 15 * 1000;
+  const IDLE_CHECK_MS = 30 * 1000;
+  const SETTINGS_REFRESH_MS = 10 * 60 * 1000;
+
+  function clampIdleMinutes(v) {
+    const n = Math.round(Number(v));
+    if (!isFinite(n) || n < IDLE_MIN_LIMIT || n > IDLE_MAX_LIMIT) return null;
+    return n;
+  }
+
+  function getIdleMinutes() {
+    try {
+      const n = clampIdleMinutes(window.localStorage.getItem(IDLE_MIN_KEY));
+      if (n) return n;
+    } catch (e) {}
+    return IDLE_DEFAULT_MIN;
+  }
+
+  function setIdleMinutes(min) {
+    const n = clampIdleMinutes(min);
+    if (!n) return getIdleMinutes();
+    try { window.localStorage.setItem(IDLE_MIN_KEY, String(n)); } catch (e) {}
+    return n;
+  }
+
+  function getLastActive() {
+    try {
+      const v = Number(window.localStorage.getItem(LAST_ACTIVE_KEY));
+      return isFinite(v) && v > 0 ? v : 0;
+    } catch (e) { return 0; }
+  }
+
+  function touchActivity() {
+    try { window.localStorage.setItem(LAST_ACTIVE_KEY, String(Date.now())); } catch (e) {}
+  }
+
+  function isIdleExpired() {
+    const last = getLastActive();
+    return last > 0 && (Date.now() - last) > getIdleMinutes() * 60 * 1000;
+  }
 
   function getApiUrl() {
     try {
@@ -63,12 +112,30 @@
     const obj = { user, token, expiresAt: Date.now() + SESSION_MS };
     window.DJJ_AUTH_USER = user;
     try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+    touchActivity();
     return obj;
   }
 
   function clearSession() {
     window.DJJ_AUTH_USER = null;
-    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(LAST_ACTIVE_KEY);
+    } catch (e) {}
+  }
+
+  // Fetch the admin-configured idle period (public GET ?action=get_settings), at most every 10 min
+  async function refreshIdleSettings(force) {
+    try {
+      const last = Number(window.localStorage.getItem(IDLE_FETCHED_KEY)) || 0;
+      if (!force && Date.now() - last < SETTINGS_REFRESH_MS) return getIdleMinutes();
+      window.localStorage.setItem(IDLE_FETCHED_KEY, String(Date.now()));
+    } catch (e) {}
+    try {
+      const r = await apiGet({ action: 'get_settings' });
+      if (r && r.ok && clampIdleMinutes(r.idle_logout_min)) return setIdleMinutes(r.idle_logout_min);
+    } catch (e) {}
+    return getIdleMinutes();
   }
 
   function hasStaffAccess(user) {
@@ -143,7 +210,12 @@
     setApiUrl,
     apiGet,
     apiCall,
-    sha256Hex
+    sha256Hex,
+    getIdleMinutes,
+    setIdleMinutes,
+    touchActivity,
+    isIdleExpired,
+    refreshIdleSettings
   };
 
   // Skip auto-lock on login.html itself or inside Streamlit srcdoc iframe
@@ -182,13 +254,51 @@
   `;
   document.head.appendChild(lockStyle);
 
+  const nextUrl = fileName + window.location.search + window.location.hash;
   const session = loadSession();
   if (!session) {
     document.documentElement.classList.add('djj-locked');
-    const nextUrl = fileName + window.location.search + window.location.hash;
     window.location.replace('login.html?next=' + encodeURIComponent(nextUrl));
     return;
   }
+
+  // Idle auto-logout check before paint
+  function idleLogout() {
+    clearSession();
+    document.documentElement.classList.add('djj-locked');
+    window.location.replace('login.html?timeout=1&next=' + encodeURIComponent(nextUrl));
+  }
+  if (!getLastActive()) {
+    touchActivity();
+  } else if (isIdleExpired()) {
+    idleLogout();
+    return;
+  }
+
+  // While the page is open: record activity (throttled) and check expiry every 30 s
+  let lastTouch = 0;
+  function onActivity() {
+    const now = Date.now();
+    if (now - lastTouch < ACTIVITY_THROTTLE_MS) return;
+    if (isIdleExpired()) { idleLogout(); return; }
+    lastTouch = now;
+    touchActivity();
+  }
+  ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(evt => {
+    window.addEventListener(evt, onActivity, { passive: true, capture: true });
+  });
+  const idleTimer = setInterval(() => {
+    if (!loadSession()) {
+      // Logged out in another tab
+      clearInterval(idleTimer);
+      document.documentElement.classList.add('djj-locked');
+      window.location.replace('login.html?next=' + encodeURIComponent(nextUrl));
+      return;
+    }
+    if (isIdleExpired()) { clearInterval(idleTimer); idleLogout(); return; }
+    refreshIdleSettings(false);
+  }, IDLE_CHECK_MS);
+  refreshIdleSettings(false);
 
   // Strictly block students from lecturer_dashboard.html before paint
   if (fileName === 'lecturer_dashboard.html' && !hasStaffAccess(session.user)) {
