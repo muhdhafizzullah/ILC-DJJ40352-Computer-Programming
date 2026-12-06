@@ -216,6 +216,11 @@ function doGet(e) {
       return out_({ ok: true, idle_logout_min: getIdleMin_() });
     }
     if (act === 'list') {
+      // Admin/Staff only: this returns every user's email and all progress records.
+      var authL = verifyToken_(p.token);
+      if (!authL || (authL.role.indexOf('admin') === -1 && authL.role.indexOf('staff') === -1)) {
+        return out_({ ok: false, error: 'Administrator or Staff access required.' });
+      }
       var s2 = getSheets_();
       var allUsers = listAllUsers_(s2.u);
       return out_({
