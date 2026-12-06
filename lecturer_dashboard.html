@@ -224,6 +224,22 @@
       </div>
     </section>
 
+    <!-- SECTION 1C: ADMIN-ONLY IDLE AUTO-LOGOUT SETTING -->
+    <section class="dash-section admin-only-ctrl" id="sec-idle-logout" style="display:none;">
+      <div class="dash-section-head">
+        <h3>1C. ⏱️ Auto-Logout After Inactivity (Admin Only)</h3>
+      </div>
+      <p style="font-size:0.88rem;color:#46586C;margin-bottom:0.75rem;">Users are logged out automatically after this many minutes with no mouse, keyboard, scroll, or touch activity in any open ILC tab. Default is 30 minutes. Allowed range: 5 to 1440 minutes (24 hours). Open pages pick up a new value within about 10 minutes.</p>
+      <form id="formIdleLogout" style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:flex-end;">
+        <div class="dash-field" style="max-width:240px;">
+          <label for="inpIdleMin">Minutes of inactivity (5 - 1440)</label>
+          <input type="number" id="inpIdleMin" min="5" max="1440" step="1" value="30" required>
+        </div>
+        <button type="submit" class="dash-btn" id="btnSaveIdle">💾 Save</button>
+      </form>
+      <div id="idleStatus" class="dash-status" role="status"></div>
+    </section>
+
     <!-- SECTION 2: REGISTERED STUDENTS ONLY -->
     <section class="dash-section" id="sec-students">
       <div class="dash-section-head">
@@ -835,6 +851,41 @@
         document.getElementById('inpCode').value = '';
         loadAllData();
       });
+
+      // Section 1C: Admin-only idle auto-logout period
+      if (isCurrentUserAdmin) {
+        const inpIdleMin = document.getElementById('inpIdleMin');
+        inpIdleMin.value = window.DJJAuth.getIdleMinutes();
+        (async () => {
+          const r = await window.DJJAuth.apiGet({ action: 'get_settings' });
+          if (r && r.ok && r.idle_logout_min) {
+            inpIdleMin.value = r.idle_logout_min;
+            window.DJJAuth.setIdleMinutes(r.idle_logout_min);
+            showSt('idleStatus', 'info', `Current auto-logout period: ${r.idle_logout_min} minutes.`);
+          } else {
+            showSt('idleStatus', 'error', (r && r.error) || 'Could not load the current setting. Update Code.gs and deploy a new version.');
+          }
+        })();
+        document.getElementById('formIdleLogout').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const minutes = Number(inpIdleMin.value);
+          if (!Number.isInteger(minutes) || minutes < 5 || minutes > 1440) {
+            showSt('idleStatus', 'error', 'Enter a whole number of minutes between 5 and 1440.');
+            return;
+          }
+          showSt('idleStatus', 'info', `Saving auto-logout period (${minutes} minutes)...`);
+          const r = await window.DJJAuth.apiCall({
+            action: 'admin_set_idle_timeout',
+            token,
+            actor_email: currentUserEmail,
+            actor_matric: String((sess.user && sess.user.matric) || ''),
+            minutes
+          });
+          if (!r.ok) { showSt('idleStatus', 'error', r.error || 'Failed to save the auto-logout period.'); return; }
+          window.DJJAuth.setIdleMinutes(r.idle_logout_min || minutes);
+          showSt('idleStatus', 'ok', r.message || `Auto-logout period set to ${minutes} minutes.`);
+        });
+      }
 
       // Live search & CSV export
       document.getElementById('studentSearch').addEventListener('input', e => renderStudents(e.target.value));

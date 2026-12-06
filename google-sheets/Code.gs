@@ -6,6 +6,24 @@ var ADMIN_SALT = 'djj40352pmm1';
 var ADMIN_SALTED_HASH = 'a1a6f117fe4fe93d961dc44706d77a08841f027e5e3437d104a9abcf20aac0e4';
 var TAC_EXPIRY_MIN = 10;
 var COURSE_TITLE = 'DJJ40352 - Computer Programming ILC (PMM)';
+var IDLE_LOGOUT_DEFAULT_MIN = 30;
+var IDLE_LOGOUT_PROP = 'IDLE_LOGOUT_MIN';
+
+function getIdleMin_() {
+  var v = Number(PropertiesService.getScriptProperties().getProperty(IDLE_LOGOUT_PROP));
+  if (!v || isNaN(v) || v < 5 || v > 1440) return IDLE_LOGOUT_DEFAULT_MIN;
+  return Math.round(v);
+}
+
+function testMail() {
+  MailApp.sendEmail({ to: ADMIN_EMAIL, subject: '[' + COURSE_TITLE + '] Test email', body: 'Email permission for the ILC Web App is working.' });
+}
+
+function isActiveAdmin_(u, identifier) {
+  var f = findUser_(u, identifier);
+  if (!f) return false;
+  return String(f.row[3]).toLowerCase().indexOf('admin') !== -1 && String(f.row[8]).toLowerCase() === 'active';
+}
 
 function getSheets_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -194,6 +212,9 @@ function doGet(e) {
       var s1 = getSheets_();
       return out_(checkCode_(s1.c, p.code || p.access_code));
     }
+    if (act === 'get_settings') {
+      return out_({ ok: true, idle_logout_min: getIdleMin_() });
+    }
     if (act === 'list') {
       var s2 = getSheets_();
       var allUsers = listAllUsers_(s2.u);
@@ -207,7 +228,7 @@ function doGet(e) {
     }
     return out_({ ok: true, service: 'DJJ40352 Auth, Email TAC & Progress API' });
   } catch (err) {
-    return out_({ ok: false, error: 'Server error: ' + err.message });
+    return out_({ ok: false, error: 'Server error: ' + String(err) });
   }
 }
 
@@ -240,11 +261,12 @@ function doPost(e) {
       var cc = checkCode_(s.c, b.access_code);
       if (!cc.ok) return out_(cc);
       if (findUser_(s.u, email)) return out_({ ok: false, error: 'Email already registered. Please log in.' });
+      if (findUser_(s.u, matric)) return out_({ ok: false, error: 'Student Registration No. already registered. Please log in.' });
       var tac = String(Math.floor(100000 + Math.random() * 900000));
       var now = new Date();
       s.t.appendRow([email, tac, 'register', new Date(now.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', now.toISOString()]);
-      MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] Registration TAC: ' + tac, body: 'Your 6-digit registration TAC is: ' + tac + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
-      return out_({ ok: true, message: '6-digit TAC sent to ' + email + ' (valid ' + TAC_EXPIRY_MIN + ' min).' });
+      MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] 6-Digit Registration TAC: ' + tac, body: 'Your 6-digit registration TAC code is: ' + tac + '\nValid for ' + TAC_EXPIRY_MIN + ' minutes (single-use).' });
+      return out_({ ok: true, message: '6-digit TAC sent to ' + email });
     }
 
     if (act === 'register' || act === 'verify_register') {
@@ -256,9 +278,13 @@ function doPost(e) {
       var cls2 = String(b.student_class || '').trim().toUpperCase();
       var code2 = String(b.access_code || '').trim().toUpperCase();
       if (!email2 || !tac2 || !name2 || !matric2 || !cls2 || !code2 || pw2.length < 6) return out_({ ok: false, error: 'All fields are required (password min 6 characters).' });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email2)) return out_({ ok: false, error: 'Invalid email address.' });
+      if (matric2.length < 5) return out_({ ok: false, error: 'Enter a valid Student Registration No.' });
+      if (!/^\d{6}$/.test(tac2)) return out_({ ok: false, error: 'TAC must be exactly 6 digits.' });
       var cc2 = checkCode_(s.c, code2);
       if (!cc2.ok) return out_(cc2);
       if (findUser_(s.u, email2)) return out_({ ok: false, error: 'Email already registered.' });
+      if (findUser_(s.u, matric2)) return out_({ ok: false, error: 'Student Registration No. already registered.' });
       var tc2 = checkTac_(s.t, email2, tac2, 'register');
       if (!tc2.ok) return out_(tc2);
       s.t.getRange(tc2.rowIndex, 5).setValue('TRUE');
@@ -331,6 +357,15 @@ function doPost(e) {
     var auth = verifyToken_(b.token);
     if (!auth || (auth.role.indexOf('admin') === -1 && auth.role.indexOf('staff') === -1)) {
       return out_({ ok: false, error: 'Administrator or Staff access required.' });
+    }
+
+    if (act === 'admin_set_idle_timeout') {
+      var actorId = auth.email;
+      if (!isActiveAdmin_(s.u, actorId)) return out_({ ok: false, error: 'Only an active Admin can change the auto-logout period.' });
+      var minsIn = Number(b.minutes);
+      if (isNaN(minsIn) || Math.round(minsIn) !== minsIn || minsIn < 5 || minsIn > 1440) return out_({ ok: false, error: 'Minutes must be a whole number between 5 and 1440.' });
+      PropertiesService.getScriptProperties().setProperty(IDLE_LOGOUT_PROP, String(minsIn));
+      return out_({ ok: true, idle_logout_min: minsIn, message: 'Auto-logout period set to ' + minsIn + ' minutes.' });
     }
 
     if (act === 'admin_list_users') {
@@ -453,6 +488,6 @@ function doPost(e) {
 
     return out_({ ok: false, error: 'Unknown action.' });
   } catch (err) {
-    return out_({ ok: false, error: 'Server error: ' + err.message });
+    return out_({ ok: false, error: 'Server error: ' + String(err) });
   }
 }
