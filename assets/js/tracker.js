@@ -4,6 +4,8 @@
  * - Scopes localStorage progress per authenticated student (safe for shared lab PCs)
  * - Tracks active study/revision time on page (pauses when tab is hidden)
  * - Automatically logs self-directed learning progress & quiz/paper-work scores to Google Sheets (Rekod_Kemajuan_Kuiz)
+ * - Saves tick-box progress to the server (Code.gs Progress_State) and restores it after login,
+ *   so progress resumes on any PC/browser. Older progress is rebuilt from the Self-Study log.
  */
 
 const DJMTracker = (function () {
@@ -63,7 +65,9 @@ const DJMTracker = (function () {
     const key = 't' + topicId;
     if (!all[key] || typeof all[key] !== 'object') all[key] = {};
     all[key][sectionId] = !!done;
+    if (!done && all._c && all._c[topicId]) delete all._c[topicId];
     saveAll(all);
+    schedulePush();
   }
 
   function getTopicPercent(topicId, totalSections) {
@@ -75,6 +79,8 @@ const DJMTracker = (function () {
     Object.keys(map).forEach((k) => {
       if (map[k]) count++;
     });
+    const restored = (all._c && Number(all._c[topicId])) || 0;
+    count = Math.max(count, restored);
     return Math.min(100, Math.round((count / total) * 100));
   }
 
@@ -120,6 +126,100 @@ const DJMTracker = (function () {
     } catch (e) {
       return { ok: false, error: e.message };
     }
+  }
+
+  // ---- Server-side progress (resume after login on any device) ----
+  let pushTimer = null;
+  let pendingPush = false;
+  let serverSyncPromise = null;
+
+  function progressOnly(all) {
+    const out = {};
+    Object.keys(all || {}).forEach((k) => {
+      if (!/^t\d{1,2}$/.test(k) || !all[k] || typeof all[k] !== 'object') return;
+      out[k] = {};
+      Object.keys(all[k]).forEach((sec) => {
+        if (all[k][sec] === true) out[k][sec] = true;
+      });
+    });
+    return out;
+  }
+
+  function sameProgress(a, b) {
+    const norm = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, Object.keys(o[k]).sort()]));
+    return norm(a) === norm(b);
+  }
+
+  function pushProgressNow(useKeepalive) {
+    pendingPush = false;
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    try {
+      const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
+      const endpoint = getEndpoint();
+      if (!sess || !sess.token || !endpoint) return Promise.resolve({ ok: false });
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        keepalive: !!useKeepalive,
+        body: JSON.stringify({ action: 'save_progress', token: sess.token, state: progressOnly(loadAll()) })
+      }).then((r) => r.json()).catch(() => ({ ok: false }));
+    } catch (e) {
+      return Promise.resolve({ ok: false });
+    }
+  }
+
+  function schedulePush() {
+    pendingPush = true;
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => pushProgressNow(false), 800);
+  }
+
+  if (typeof window !== 'undefined') {
+    window.addEventListener('pagehide', () => { if (pendingPush) pushProgressNow(true); });
+  }
+
+  // Pulls the student's saved progress from the server and merges it into this browser
+  // (a ticked section on either side stays ticked). Resolves to true if anything changed here.
+  function syncFromServer() {
+    if (serverSyncPromise) return serverSyncPromise;
+    serverSyncPromise = (async () => {
+      try {
+        const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
+        const endpoint = getEndpoint();
+        if (!sess || !sess.token || !endpoint) return false;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          body: JSON.stringify({ action: 'get_progress', token: sess.token })
+        });
+        const r = await res.json();
+        if (!r || !r.ok) return false;
+        const server = progressOnly(r.state || {});
+        const counts = r.counts || {};
+        const all = loadAll();
+        const before = JSON.stringify(all);
+        Object.keys(server).forEach((k) => {
+          if (!all[k] || typeof all[k] !== 'object') all[k] = {};
+          Object.keys(server[k]).forEach((sec) => { all[k][sec] = true; });
+        });
+        // Older progress only exists in the Self-Study log as "N sections done":
+        // use it for topics the server has never stored tick-box state for.
+        Object.keys(counts).forEach((tid) => {
+          if (server['t' + tid]) return;
+          const n = Number(counts[tid]) || 0;
+          if (n <= 0) return;
+          if (!all._c || typeof all._c !== 'object') all._c = {};
+          all._c[tid] = Math.max(Number(all._c[tid]) || 0, n);
+        });
+        const changed = JSON.stringify(all) !== before;
+        if (changed) saveAll(all);
+        if (!sameProgress(progressOnly(all), server)) schedulePush();
+        return changed;
+      } catch (e) {
+        return false;
+      }
+    })();
+    return serverSyncPromise;
   }
 
   function initTopicPage(topicId) {
@@ -243,18 +343,33 @@ const DJMTracker = (function () {
     }
 
     // Load saved state while guaranteeing sequential consistency
-    let chainIntact = true;
-    checkboxes.forEach((cb) => {
-      const secId = cb.getAttribute('data-section-id');
-      const saved = isSectionDone(topicId, secId);
-      if (chainIntact && saved) {
-        cb.checked = true;
-      } else {
-        cb.checked = false;
-        chainIntact = false;
-        if (saved) setSectionDone(topicId, secId, false);
+    function applySavedState() {
+      const all = loadAll();
+      const restoredCount = (all._c && Number(all._c[topicId])) || 0;
+      if (restoredCount > 0) {
+        // Turn a restored "N sections done" count into real ticks for the first N sections
+        if (!all['t' + topicId] || typeof all['t' + topicId] !== 'object') all['t' + topicId] = {};
+        checkboxes.slice(0, restoredCount).forEach((cb) => {
+          all['t' + topicId][cb.getAttribute('data-section-id')] = true;
+        });
+        delete all._c[topicId];
+        saveAll(all);
+        schedulePush();
       }
-    });
+      let chainIntact = true;
+      checkboxes.forEach((cb) => {
+        const secId = cb.getAttribute('data-section-id');
+        const saved = isSectionDone(topicId, secId);
+        if (chainIntact && saved) {
+          cb.checked = true;
+        } else {
+          cb.checked = false;
+          chainIntact = false;
+          if (saved) setSectionDone(topicId, secId, false);
+        }
+      });
+    }
+    applySavedState();
 
     checkboxes.forEach((cb, idx) => {
       const secId = cb.getAttribute('data-section-id');
@@ -283,10 +398,22 @@ const DJMTracker = (function () {
     });
 
     refreshUI(false);
+
+    // Restore progress saved on the server (other PC, cleared browser, new login)
+    syncFromServer().then((changed) => {
+      if (!changed) return;
+      applySavedState();
+      refreshUI(false);
+    });
   }
 
   function initHomePage(topicTotals) {
     if (!topicTotals || typeof topicTotals !== 'object') return;
+    renderHome(topicTotals);
+    syncFromServer().then((changed) => { if (changed) renderHome(topicTotals); });
+  }
+
+  function renderHome(topicTotals) {
     let totalDonePct = 0;
     const ids = Object.keys(topicTotals);
     ids.forEach((tid) => {
@@ -310,6 +437,7 @@ const DJMTracker = (function () {
     initTopicPage,
     initHomePage,
     getTopicPercent,
-    logRecord
+    logRecord,
+    syncFromServer
   };
 })();
