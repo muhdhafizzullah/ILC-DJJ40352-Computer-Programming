@@ -2,6 +2,7 @@
  * Quiz Engine for DJJ40352 – Computer Programming
  * 5 multiple-choice questions per topic built strictly from deck content.
  * Instant feedback with one-line explanation and retry capability.
+ * Chosen answers and checked results are saved (via DJMTracker) and restored when the topic is reopened.
  */
 
 const DJMQuiz = (function () {
@@ -73,11 +74,24 @@ const DJMQuiz = (function () {
         if (!quizStartTs) quizStartTs = Date.now();
       });
 
-      submitBtn.addEventListener('click', () => {
-        let score = 0;
-        const elapsedSec = quizStartTs ? Math.max(1, Math.round((Date.now() - quizStartTs) / 1000)) : 0;
-        const elapsedTxt = `${Math.floor(elapsedSec / 60)}m ${String(elapsedSec % 60).padStart(2, '0')}s`;
+      const hasStore = typeof DJMTracker !== 'undefined' && typeof DJMTracker.getQuizState === 'function';
 
+      function collectAnswers() {
+        const answers = {};
+        quizData.forEach((q, idx) => {
+          const sel = container.querySelector(`input[name="q_${topicId}_${idx + 1}"]:checked`);
+          if (sel) answers[String(idx + 1)] = parseInt(sel.value, 10);
+        });
+        return answers;
+      }
+
+      function saveState(submitted) {
+        if (hasStore) DJMTracker.setQuizState(topicId, { answers: collectAnswers(), submitted: !!submitted });
+      }
+
+      // Grades the current answers and shows feedback. restoring = true when reopening the page.
+      function showResults(restoring) {
+        let score = 0;
         quizData.forEach((q, idx) => {
           const qNum = idx + 1;
           const selected = container.querySelector(`input[name="q_${topicId}_${qNum}"]:checked`);
@@ -117,9 +131,38 @@ const DJMQuiz = (function () {
           scoreBanner.style.borderColor = '#E1AB37';
           scoreBanner.innerHTML = `<strong>Score: ${score} / ${quizData.length}.</strong> Review the explanations below and click <em>Retry Quiz</em> to try again.`;
         }
+        if (restoring) scoreBanner.innerHTML += ' <em>(Your saved answers from an earlier visit.)</em>';
 
         submitBtn.style.display = 'none';
         retryBtn.style.display = 'inline-block';
+        return score;
+      }
+
+      let restoredOnce = false;
+      function restoreSaved() {
+        if (!hasStore) return;
+        const st = DJMTracker.getQuizState(topicId);
+        if (!st) return;
+        restoredOnce = true;
+        quizData.forEach((q, idx) => {
+          const v = st.answers[String(idx + 1)];
+          if (typeof v !== 'number') return;
+          const r = container.querySelector(`input[name="q_${topicId}_${idx + 1}"][value="${v}"]`);
+          if (r) r.checked = true;
+        });
+        if (st.submitted) showResults(true);
+      }
+
+      container.addEventListener('change', () => {
+        if (!quizStartTs) quizStartTs = Date.now();
+        saveState(false);
+      });
+
+      submitBtn.addEventListener('click', () => {
+        const elapsedSec = quizStartTs ? Math.max(1, Math.round((Date.now() - quizStartTs) / 1000)) : 0;
+        const elapsedTxt = `${Math.floor(elapsedSec / 60)}m ${String(elapsedSec % 60).padStart(2, '0')}s`;
+        const score = showResults(false);
+        saveState(true);
         scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
         if (typeof DJMTracker !== 'undefined' && DJMTracker.logRecord) {
@@ -139,7 +182,17 @@ const DJMQuiz = (function () {
         scoreBanner.style.display = 'none';
         retryBtn.style.display = 'none';
         submitBtn.style.display = 'inline-block';
+        quizStartTs = null;
+        saveState(false);
       });
+
+      // Restore answers saved in this browser, then any saved on the server (other PC / after login)
+      restoreSaved();
+      if (hasStore && typeof DJMTracker.syncFromServer === 'function') {
+        DJMTracker.syncFromServer().then((changed) => {
+          if (changed && !restoredOnce && !Object.keys(collectAnswers()).length) restoreSaved();
+        });
+      }
     }
   };
 })();

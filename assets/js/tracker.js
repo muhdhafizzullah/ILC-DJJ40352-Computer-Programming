@@ -5,7 +5,7 @@
  * - Tracks active study/revision time on page (pauses when tab is hidden)
  * - Automatically logs self-directed learning progress & quiz/paper-work scores to Google Sheets (Rekod_Kemajuan_Kuiz)
  * - Saves tick-box progress to the server (Code.gs Progress_State) and restores it after login,
- *   so progress resumes on any PC/browser. Older progress is rebuilt from the Self-Study log.
+ *   so progress resumes on any PC/browser. Quiz answers (and whether they were checked) are kept the same way. Older progress is rebuilt from the Self-Study log.
  */
 
 const DJMTracker = (function () {
@@ -133,9 +133,26 @@ const DJMTracker = (function () {
   let pendingPush = false;
   let serverSyncPromise = null;
 
+  const QUIZ_KEY_RE = /^q_[a-z0-9-]{1,40}_\d{1,2}$/;
+
+  function cleanQuiz(q) {
+    if (!q || typeof q !== 'object') return null;
+    const answers = {};
+    Object.keys(q.answers || {}).slice(0, 50).forEach((n) => {
+      const v = Number(q.answers[n]);
+      if (/^\d{1,2}$/.test(n) && Number.isInteger(v) && v >= 0 && v < 20) answers[n] = v;
+    });
+    return { answers, submitted: q.submitted === true };
+  }
+
   function progressOnly(all) {
     const out = {};
     Object.keys(all || {}).forEach((k) => {
+      if (QUIZ_KEY_RE.test(k)) {
+        const q = cleanQuiz(all[k]);
+        if (q) out[k] = q;
+        return;
+      }
       if (!/^t\d{1,2}$/.test(k) || !all[k] || typeof all[k] !== 'object') return;
       out[k] = {};
       Object.keys(all[k]).forEach((sec) => {
@@ -146,8 +163,33 @@ const DJMTracker = (function () {
   }
 
   function sameProgress(a, b) {
-    const norm = (o) => JSON.stringify(Object.keys(o).sort().map((k) => [k, Object.keys(o[k]).sort()]));
+    const norm = (o) => JSON.stringify(Object.keys(o).sort().map((k) =>
+      QUIZ_KEY_RE.test(k) ? [k, JSON.stringify(Object.keys(o[k].answers).sort().map((n) => [n, o[k].answers[n]])), o[k].submitted] : [k, Object.keys(o[k]).sort()]
+    ));
     return norm(a) === norm(b);
+  }
+
+  // ---- Quiz answers (kept per page + quiz, restored when the topic is reopened) ----
+  function quizKey(topicId) {
+    let page = 'page';
+    try {
+      page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase().replace(/\.html?$/, '').replace(/[^a-z0-9-]/g, '-').slice(0, 40) || 'page';
+    } catch (e) {}
+    return 'q_' + page + '_' + String(topicId).replace(/\D/g, '').slice(0, 2);
+  }
+
+  function getQuizState(topicId) {
+    return cleanQuiz(loadAll()[quizKey(topicId)]);
+  }
+
+  function setQuizState(topicId, state) {
+    const all = loadAll();
+    const k = quizKey(topicId);
+    const q = cleanQuiz(state);
+    if (!q || (!Object.keys(q.answers).length && !q.submitted)) delete all[k];
+    else all[k] = q;
+    saveAll(all);
+    schedulePush();
   }
 
   function pushProgressNow(useKeepalive) {
@@ -199,6 +241,11 @@ const DJMTracker = (function () {
         const all = loadAll();
         const before = JSON.stringify(all);
         Object.keys(server).forEach((k) => {
+          if (QUIZ_KEY_RE.test(k)) {
+            // Quiz answers: keep this browser's copy if it has one, otherwise take the server's
+            if (!all[k]) all[k] = server[k];
+            return;
+          }
           if (!all[k] || typeof all[k] !== 'object') all[k] = {};
           Object.keys(server[k]).forEach((sec) => { all[k][sec] = true; });
         });
@@ -438,6 +485,8 @@ const DJMTracker = (function () {
     initHomePage,
     getTopicPercent,
     logRecord,
-    syncFromServer
+    syncFromServer,
+    getQuizState,
+    setQuizState
   };
 })();

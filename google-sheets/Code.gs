@@ -409,6 +409,16 @@ function doPost(e) {
       var stS = b.state && typeof b.state === 'object' ? b.state : {};
       var clean = {};
       Object.keys(stS).forEach(function (k) {
+        if (/^q_[a-z0-9-]{1,40}_\d{1,2}$/.test(k) && stS[k] && typeof stS[k] === 'object') {
+          var ans = {};
+          var srcA = stS[k].answers && typeof stS[k].answers === 'object' ? stS[k].answers : {};
+          Object.keys(srcA).slice(0, 50).forEach(function (n) {
+            var v = Number(srcA[n]);
+            if (/^\d{1,2}$/.test(n) && v === Math.floor(v) && v >= 0 && v < 20) ans[n] = v;
+          });
+          clean[k] = { answers: ans, submitted: stS[k].submitted === true };
+          return;
+        }
         if (!/^t\d{1,2}$/.test(k) || !stS[k] || typeof stS[k] !== 'object') return;
         clean[k] = {};
         Object.keys(stS[k]).slice(0, 50).forEach(function (sec) {
