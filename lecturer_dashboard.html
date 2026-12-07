@@ -144,7 +144,7 @@
 
   <main id="main-content" class="page-shell">
     <section class="topic-hero">
-      <span class="topic-kicker">Administrator &amp; Staff Console • JMHZ</span>
+      <span class="topic-kicker">Administrator &amp; Staff Console</span>
       <h2>📊 DJJ40352 Lecturer &amp; Course Management Dashboard</h2>
       <p>Strictly restricted to Admin &amp; Staff accounts. Monitor registered students, manage timed class access codes, review topic progress &amp; quiz scores, and manage Google Sheets backend integration.</p>
     </section>
@@ -356,11 +356,11 @@
         <div class="dash-form-grid">
           <div class="dash-field">
             <label for="umEmail">Email Address</label>
-            <input type="email" id="umEmail" placeholder="e.g. user@pmm.edu.my" required>
+            <input type="email" id="umEmail" placeholder="Enter the user's email" required>
           </div>
           <div class="dash-field">
             <label for="umMatric">Matric No. / Staff Code</label>
-            <input type="text" id="umMatric" placeholder="e.g. 14DKM24F1001 or JMHZ" style="text-transform:uppercase;" required>
+            <input type="text" id="umMatric" placeholder="Enter registration no. or staff code" style="text-transform:uppercase;" required>
           </div>
         </div>
         <div class="dash-field" style="margin-bottom:0.85rem;">
@@ -423,8 +423,7 @@
       const token = sess.token;
       const isCurrentUserAdmin = String((sess.user && sess.user.role) || '').toLowerCase().includes('admin');
       const currentUserEmail = String((sess.user && sess.user.email) || '').trim().toLowerCase();
-      const primaryAdminEmail = String((window.DJJ_AUTH_CONFIG && window.DJJ_AUTH_CONFIG.ADMIN_EMAIL) || 'muhdhafizzullah@pmm.edu.my').toLowerCase();
-
+      
       if (isCurrentUserAdmin) {
         document.querySelectorAll('.admin-only-ctrl').forEach(el => { el.style.display = ''; });
       }
@@ -639,7 +638,7 @@
 
       function buildUserActionButtons(u) {
         const em = String(u.email || '').trim().toLowerCase();
-        const isProtected = em === primaryAdminEmail || em === currentUserEmail;
+        const isProtected = u.primary === true || String(u.primary).toUpperCase() === 'TRUE' || em === currentUserEmail;
         const btns = [];
         if (isCurrentUserAdmin) {
           btns.push(`<button type="button" class="dash-btn dash-btn-sm" data-edit="${escHtml(u.email)}">✏️ Edit / Role</button>`);

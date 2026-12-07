@@ -127,7 +127,9 @@ check(fs.existsSync(giPath) && fs.readFileSync(giPath, 'utf8').includes('Materia
 
 // 7. Security: ZERO plaintext default passwords & ZERO dummy data
 const scanFiles = [...htmlPages, ...jsFiles, 'google-sheets/Code.gs'];
-const forbidden = ['Pmm2022' + '@hafiz', 'dummy@student', 'test_student@'];
+const forbidden = ['Pmm2022' + '@hafiz', 'dummy@student', 'test_student@',
+  // Privacy: never expose real user IDs/emails in public pages, scripts or Code.gs
+  'muhdhafizzullah' + '@pmm', 'Code (' + 'JMHZ)', 'Staff (' + 'JMHZ)', 'Console • ' + 'JMHZ', '14DKM24' + 'F1001'];
 for (const sf of scanFiles) {
   const full = path.join(root, sf);
   if (!fs.existsSync(full)) continue;

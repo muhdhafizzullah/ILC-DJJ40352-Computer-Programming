@@ -1,6 +1,3 @@
-var ADMIN_EMAIL = 'muhdhafizzullah@pmm.edu.my';
-var ADMIN_CODE = 'JMHZ';
-var ADMIN_NAME = 'Muhammad Hafizzullah bin Zakaria (JMHZ)';
 var ADMIN_DEPT = 'JKM PMM';
 var ADMIN_SALT = 'djj40352pmm1';
 var ADMIN_SALTED_HASH = 'a1a6f117fe4fe93d961dc44706d77a08841f027e5e3437d104a9abcf20aac0e4';
@@ -9,6 +6,23 @@ var COURSE_TITLE = 'DJJ40352 - Computer Programming ILC (PMM)';
 var IDLE_LOGOUT_DEFAULT_MIN = 30;
 var IDLE_LOGOUT_PROP = 'IDLE_LOGOUT_MIN';
 
+// Privacy: no real admin email / lecturer code is written in this public file.
+// The primary admin is the Users row marked 'ADMIN' in column L (access_code_used).
+// Only for a brand-new, empty sheet: set Script Properties ADMIN_EMAIL, ADMIN_CODE and
+// ADMIN_NAME (Apps Script > Project Settings > Script Properties) to seed that row.
+var ADMIN_PROPS_CACHE_ = null;
+function adminProp_(key) {
+  if (!ADMIN_PROPS_CACHE_) ADMIN_PROPS_CACHE_ = PropertiesService.getScriptProperties().getProperties() || {};
+  return String(ADMIN_PROPS_CACHE_[key] || '').trim();
+}
+function isPrimaryAdminRow_(row) {
+  if (!row) return false;
+  var isAdminRole = String(row[3] || '').toLowerCase().indexOf('admin') !== -1;
+  if (isAdminRole && String(row[11] || '').trim().toUpperCase() === 'ADMIN') return true;
+  var propEmail = adminProp_('ADMIN_EMAIL').toLowerCase();
+  return !!propEmail && String(row[0]).trim().toLowerCase() === propEmail;
+}
+
 function getIdleMin_() {
   var v = Number(PropertiesService.getScriptProperties().getProperty(IDLE_LOGOUT_PROP));
   if (!v || isNaN(v) || v < 5 || v > 1440) return IDLE_LOGOUT_DEFAULT_MIN;
@@ -16,7 +30,7 @@ function getIdleMin_() {
 }
 
 function testMail() {
-  MailApp.sendEmail({ to: ADMIN_EMAIL, subject: '[' + COURSE_TITLE + '] Test email', body: 'Email permission for the ILC Web App is working.' });
+  MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: '[' + COURSE_TITLE + '] Test email', body: 'Email permission for the ILC Web App is working.' });
 }
 
 function isActiveAdmin_(u, identifier) {
@@ -57,10 +71,12 @@ function getSheets_() {
 
 function ensureAdmin_(u) {
   var rows = u.getDataRange().getValues();
+  var propEmail = adminProp_('ADMIN_EMAIL').toLowerCase();
   for (var i = 1; i < rows.length; i++) {
-    if (String(rows[i][0]).trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()) return;
+    if (isPrimaryAdminRow_(rows[i])) return;
   }
-  u.appendRow([ADMIN_EMAIL.toLowerCase(), ADMIN_SALTED_HASH, ADMIN_SALT, 'admin,staff', ADMIN_NAME, ADMIN_CODE, ADMIN_DEPT, 'TRUE', 'active', new Date().toISOString(), '', 'ADMIN']);
+  if (!propEmail) return; // Nothing to seed: admin details are kept out of this public file.
+  u.appendRow([propEmail, ADMIN_SALTED_HASH, ADMIN_SALT, 'admin,staff', adminProp_('ADMIN_NAME') || 'Administrator', adminProp_('ADMIN_CODE').toUpperCase(), ADMIN_DEPT, 'TRUE', 'active', new Date().toISOString(), '', 'ADMIN']);
 }
 
 function hashPw_(pw, salt) {
@@ -148,7 +164,8 @@ function listAllUsers_(u) {
       status: String(rowsU[iU][8] || 'active'),
       created_at: String(rowsU[iU][9] || ''),
       last_login: String(rowsU[iU][10] || ''),
-      access_code_used: String(rowsU[iU][11] || '')
+      access_code_used: String(rowsU[iU][11] || ''),
+      primary: isPrimaryAdminRow_(rowsU[iU])
     });
   }
   return users;
@@ -299,13 +316,12 @@ function doPost(e) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out_({ ok: false, error: 'Invalid email address.' });
       if (purpose === 'reset') {
         var fReset = findUser_(s.u, email);
-        if (!fReset) return out_({ ok: false, error: 'Email not found.' });
-        if (String(fReset.row[8]).toLowerCase() !== 'active') return out_({ ok: false, error: 'Account suspended.' });
+        if (!fReset || String(fReset.row[8]).toLowerCase() !== 'active') return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
         var tacReset = String(Math.floor(100000 + Math.random() * 900000));
         var nowReset = new Date();
         s.t.appendRow([email, tacReset, 'reset', new Date(nowReset.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', nowReset.toISOString()]);
         MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] Password Reset TAC: ' + tacReset, body: 'Your 6-digit password reset TAC is: ' + tacReset + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
-        return out_({ ok: true, message: '6-digit Reset TAC sent to ' + email + ' (valid ' + TAC_EXPIRY_MIN + ' min).' });
+        return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
       }
       var matric = String(b.matric || '').trim().toUpperCase();
       if (matric.length < 5) return out_({ ok: false, error: 'Enter a valid Student Registration No.' });
@@ -349,9 +365,10 @@ function doPost(e) {
       var idIn = String(b.email || b.identifier || '').trim();
       var pwIn = String(b.password || '');
       var f = findUser_(s.u, idIn);
-      if (!f) return out_({ ok: false, error: 'Account not found. Please register first.' });
+      var badLogin = 'Incorrect ID/email or password. New students must register first.';
+      if (!f) return out_({ ok: false, error: badLogin });
       if (String(f.row[8]).toLowerCase() !== 'active') return out_({ ok: false, error: 'Account suspended. Contact your lecturer.' });
-      if (hashPw_(pwIn, String(f.row[2])) !== String(f.row[1])) return out_({ ok: false, error: 'Incorrect password.' });
+      if (hashPw_(pwIn, String(f.row[2])) !== String(f.row[1])) return out_({ ok: false, error: badLogin });
       var emFound = String(f.row[0]).trim().toLowerCase();
       var roleFound = String(f.row[3]);
       var reqRole = String(b.requested_role || '').toLowerCase();
@@ -365,13 +382,12 @@ function doPost(e) {
     if (act === 'request_reset_tac') {
       var emailR = String(b.email || '').trim().toLowerCase();
       var fR = findUser_(s.u, emailR);
-      if (!fR) return out_({ ok: false, error: 'Email not found.' });
-      if (String(fR.row[8]).toLowerCase() !== 'active') return out_({ ok: false, error: 'Account suspended.' });
+      if (!fR || String(fR.row[8]).toLowerCase() !== 'active') return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
       var tacR = String(Math.floor(100000 + Math.random() * 900000));
       var nowR = new Date();
       s.t.appendRow([emailR, tacR, 'reset', new Date(nowR.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', nowR.toISOString()]);
       MailApp.sendEmail({ to: emailR, subject: '[' + COURSE_TITLE + '] Password Reset TAC: ' + tacR, body: 'Your 6-digit password reset TAC is: ' + tacR + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
-      return out_({ ok: true, message: '6-digit Reset TAC sent to ' + emailR + '.' });
+      return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
     }
 
     if (act === 'reset_password' || act === 'verify_reset_password') {
@@ -379,7 +395,7 @@ function doPost(e) {
       var pwV = String(b.new_password || b.password || '');
       if (pwV.length < 6) return out_({ ok: false, error: 'New password must be at least 6 characters.' });
       var fV = findUser_(s.u, emailV);
-      if (!fV) return out_({ ok: false, error: 'Account not found.' });
+      if (!fV) return out_({ ok: false, error: 'Invalid TAC code.' });
       var tcV = checkTac_(s.t, emailV, String(b.tac || '').trim(), 'reset');
       if (!tcV.ok) return out_(tcV);
       s.t.getRange(tcV.rowIndex, 5).setValue('TRUE');
@@ -527,7 +543,7 @@ function doPost(e) {
       var updStatus = String(b.status || fEdit.row[8]).trim().toLowerCase();
       if (updRole !== 'student' && updRole !== 'staff' && updRole !== 'admin,staff') return out_({ ok: false, error: 'Invalid role selected.' });
       if (updStatus !== 'active' && updStatus !== 'suspended') updStatus = 'active';
-      if (editEmail === ADMIN_EMAIL.toLowerCase()) {
+      if (isPrimaryAdminRow_(fEdit.row)) {
         if (updRole.indexOf('admin') === -1) return out_({ ok: false, error: 'Primary Admin role cannot be removed.' });
         if (updStatus !== 'active') return out_({ ok: false, error: 'Primary Admin account cannot be suspended.' });
       }
@@ -543,11 +559,11 @@ function doPost(e) {
       if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
       var delEmail = String(b.target_email || b.email || '').trim().toLowerCase();
       if (!delEmail) return out_({ ok: false, error: 'Target email is required.' });
-      if (delEmail === ADMIN_EMAIL.toLowerCase() || delEmail === auth.email.toLowerCase()) {
-        return out_({ ok: false, error: 'Primary Admin or currently signed-in Admin cannot be removed.' });
-      }
       var fDel = findUser_(s.u, delEmail);
       if (!fDel) return out_({ ok: false, error: 'User not found.' });
+      if (isPrimaryAdminRow_(fDel.row) || String(fDel.row[0]).trim().toLowerCase() === auth.email.toLowerCase()) {
+        return out_({ ok: false, error: 'Primary Admin or currently signed-in Admin cannot be removed.' });
+      }
       s.u.deleteRow(fDel.rowIndex);
       return out_({ ok: true, message: 'User ' + delEmail + ' removed permanently.' });
     }

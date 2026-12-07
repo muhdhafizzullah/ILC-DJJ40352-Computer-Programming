@@ -163,7 +163,7 @@
       <form id="panelLogin">
         <div class="field">
           <label for="loginId" id="loginIdLabel">Registered Email or Student Registration No.</label>
-          <input type="text" id="loginId" placeholder="e.g. student@gmail.com or 14DKM24F1001" autocomplete="username" required>
+          <input type="text" id="loginId" placeholder="Enter your registered email or registration no." autocomplete="username" required>
         </div>
         <div class="field">
           <label for="loginPass">Password</label>
@@ -182,7 +182,7 @@
         <div class="row-2">
           <div class="field">
             <label for="regMatric">Student Registration No. (Matric)</label>
-            <input type="text" id="regMatric" placeholder="e.g. 14DKM24F1001" style="text-transform:uppercase;" required>
+            <input type="text" id="regMatric" placeholder="Enter your registration no." style="text-transform:uppercase;" required>
           </div>
           <div class="field">
             <label for="regClass">Class</label>
@@ -319,12 +319,12 @@
         if (r === 'student') {
           studentSubTabs.style.display = 'flex';
           loginIdLabel.textContent = 'Registered Email or Student Registration No.';
-          loginIdInput.placeholder = 'e.g. student@gmail.com or 14DKM24F1001';
+          loginIdInput.placeholder = 'Enter your registered email or registration no.';
         } else {
           studentSubTabs.style.display = 'none';
           showPanel('login');
-          loginIdLabel.textContent = 'Lecturer Code (JMHZ) or Official PMM Email';
-          loginIdInput.placeholder = 'JMHZ or muhdhafizzullah@pmm.edu.my';
+          loginIdLabel.textContent = 'Staff Code or Official Email';
+          loginIdInput.placeholder = 'Enter your staff code or official email';
         }
         loginMsg.className = 'status-msg';
       }
