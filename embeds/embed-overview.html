@@ -1900,7 +1900,7 @@ const DJMTracker = (function() {
       bar.innerHTML = `
         <div class="student-info">
           <span>👤 Pelajar:</span>
-          <span class="student-badge-logged">${profile.name} (${profile.matric})</span>
+          <span class="student-badge-logged">${profile.name}</span>
           <span style="color:#A0B8D0;">• Kelas: <strong>${profile.studentClass}</strong></span>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem;">
@@ -1995,7 +1995,7 @@ const DJMTracker = (function() {
               </div>
               <div class="form-group">
                 <label for="reg-matric">No. Pendaftaran (Matrik):</label>
-                <input type="text" id="reg-matric" class="form-input" placeholder="Contoh: 14DKM24F1001" style="text-transform:uppercase;" required>
+                <input type="text" id="reg-matric" class="form-input" placeholder="Masukkan No. Pendaftaran anda" style="text-transform:uppercase;" required>
               </div>
               <div class="form-group">
                 <label for="reg-class">Kelas / Seksyen:</label>
@@ -2013,7 +2013,7 @@ const DJMTracker = (function() {
             <form id="form-login-student">
               <div class="form-group">
                 <label for="login-matric">No. Pendaftaran (Matrik):</label>
-                <input type="text" id="login-matric" class="form-input" placeholder="Contoh: 14DKM24F1001" style="text-transform:uppercase;" required>
+                <input type="text" id="login-matric" class="form-input" placeholder="Masukkan No. Pendaftaran anda" style="text-transform:uppercase;" required>
               </div>
               <div class="form-group">
                 <label for="login-name">Nama Penuh (Pilihan):</label>
@@ -2145,7 +2145,7 @@ const DJMTracker = (function() {
       };
 
       if (!scriptUrl) {
-        const newUrl = prompt('Sila masukkan Web App URL Google Apps Script pensyarah (muhdhafizzullah@pmm.edu.my):\n(Tuan/pelajar boleh masukkan sekali sahaja, ia akan diingati)', '');
+        const newUrl = prompt('Sila masukkan Web App URL Google Apps Script pensyarah:\n(Tuan/pelajar boleh masukkan sekali sahaja, ia akan diingati)', '');
         if (newUrl && newUrl.startsWith('http')) {
           setScriptUrl(newUrl);
           return this.sendProgressToCloud(topicId, scoreString);

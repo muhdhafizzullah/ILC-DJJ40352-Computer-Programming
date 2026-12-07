@@ -199,13 +199,8 @@
   async function apiCall(payload) {
     const url = getApiUrl();
     if (!url) return { ok: false, error: 'Auth API URL not configured.' };
-    // Map Lecturer Code (JMHZ) to official PMM admin email so JMHZ works immediately
-    if (payload && payload.action === 'login') {
-      const rawId = String(payload.email || payload.identifier || '').trim();
-      if (rawId.toUpperCase() === String(cfg.ADMIN_CODE || 'JMHZ').toUpperCase()) {
-        payload = Object.assign({}, payload, { email: cfg.ADMIN_EMAIL, identifier: cfg.ADMIN_EMAIL });
-      }
-    }
+    // Lecturer/staff codes are resolved by the server (Users sheet, matric column), so no
+    // ID-to-email mapping is kept in this public file.
     try {
       const res = await fetch(url, {
         method: 'POST',
@@ -218,8 +213,9 @@
       // Offline / network fallback ONLY for Admin/Staff verified via precomputed SHA-256 hash
       if (payload.action === 'login') {
         const id = String(payload.email || payload.identifier || '').trim().toLowerCase();
-        const isAdminId = id === String(cfg.ADMIN_EMAIL || '').toLowerCase() || id === String(cfg.ADMIN_CODE || '').toLowerCase();
-        if (isAdminId && cfg.ADMIN_SHA256 && window.crypto && crypto.subtle) {
+        const idHashes = Array.isArray(cfg.ADMIN_ID_SHA256) ? cfg.ADMIN_ID_SHA256 : [];
+        const isAdminId = !!id && window.crypto && crypto.subtle && idHashes.includes(await sha256Hex(id));
+        if (isAdminId && cfg.ADMIN_SHA256) {
           const hashed = await sha256Hex(payload.password || '');
           if (hashed === cfg.ADMIN_SHA256) {
             const reqRole = String(payload.requested_role || 'admin,staff').toLowerCase();
@@ -227,10 +223,10 @@
               ok: true,
               token: 'offline_sha256_admin',
               user: {
-                email: cfg.ADMIN_EMAIL,
+                email: id.includes('@') ? id : '',
                 role: reqRole === 'staff' ? 'staff' : 'admin,staff',
-                name: cfg.ADMIN_NAME || 'Muhammad Hafizzullah bin Zakaria (JMHZ)',
-                matric: cfg.ADMIN_CODE || 'JMHZ',
+                name: 'Administrator (offline)',
+                matric: id.includes('@') ? '' : id.toUpperCase(),
                 student_class: 'JKM PMM'
               }
             };
@@ -357,16 +353,15 @@
     const isStaff = r.includes('staff');
     const badgeCls = isAdmin ? 'djj-role-admin' : (isStaff ? 'djj-role-staff' : 'djj-role-student');
     const badgeTxt = isAdmin ? 'ADMIN' : (isStaff ? 'STAFF' : 'STUDENT');
-    const displayName = (isAdmin || isStaff) && !String(u.name || '').includes('JMHZ')
-      ? (cfg.ADMIN_NAME || u.name)
-      : u.name;
+    const escapeHtml = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    const displayName = escapeHtml(u.name || (isAdmin ? 'Administrator' : (isStaff ? 'Staff' : 'Student')));
 
     const bar = document.createElement('div');
     bar.id = 'djj-user-bar';
     bar.className = 'djj-user-bar';
     bar.innerHTML = `
       <div>
-        <span>👤 <strong>${displayName}</strong> (${u.matric || u.email})</span>
+        <span>👤 <strong>${displayName}</strong></span>
         <span class="djj-role-pill ${badgeCls}">${badgeTxt}</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">

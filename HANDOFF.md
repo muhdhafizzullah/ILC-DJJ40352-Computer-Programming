@@ -90,6 +90,15 @@
 
 ---
 
+## 4A. Peraturan Privasi: Jangan Dedahkan ID / E-mel Pengguna (Dis 2026)
+- **Jangan tulis** e-mel atau ID sebenar mana-mana pengguna (Admin, Staff, Pelajar) dalam placeholder, label, mesej ralat, tooltip, contoh, komen, `auth-config.js`, atau `Code.gs`. Guna teks umum seperti *"Enter your staff code or official email"*. `quality_check.js` kini gagal jika token sedemikian muncul.
+- **Kod staf (cth. kod pensyarah) diselesaikan oleh pelayan:** `findUser_` dalam `Code.gs` padankan e-mel ATAU lajur `matric`, jadi tiada pemetaan kod → e-mel dalam fail awam.
+- **Admin utama** dikenal pasti oleh baris `Users` yang berperanan admin dan bertanda `ADMIN` pada lajur L. Untuk sheet baharu yang kosong sahaja, set *Script Properties* `ADMIN_EMAIL`, `ADMIN_CODE`, `ADMIN_NAME` (Apps Script → Project Settings) untuk mencipta baris itu. `testMail` kini menghantar ke akaun pemilik skrip.
+- Log masuk gagal memaparkan mesej umum (*"Incorrect ID/email or password"*) dan permintaan Reset TAC tidak lagi mendedahkan sama ada e-mel wujud.
+- Kod dokumen rasmi `PMM/DJJ40352/.../V2027-E1` dikekalkan kerana ia cap versi dokumen (GEMINI.md peraturan 12).
+
+---
+
 ## 4B. Pelan Fasa 2 (Simpanan Masa Hadapan — Selepas Perbincangan Team)
 - **Portal Pentaksiran Berterusan 100% CA (`assessments.html`) + Semakan PDF Berasaskan Rubrik:**
   - Merangkumi penghantaran wajib pelajar bagi **Theoretical Test (20% — CLO1/C3)**, **Practical Work 1 & 2 (40% — CLO2/P4)**, **Practical Test (30% — CLO2/P4)**, dan **Presentation Report (10% — CLO3/A3)**.

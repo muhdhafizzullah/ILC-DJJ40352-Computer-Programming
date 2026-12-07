@@ -465,7 +465,7 @@
       </div>
 
       <div class="form-field hidden" id="pinField">
-        <p id="lecturerAuthHint" style="font-size:0.84rem;color:#FFE4A3;margin:0;">🔒 Lecturer Broadcast is strictly restricted to logged-in <strong>Admin / Staff (JMHZ)</strong> accounts.</p>
+        <p id="lecturerAuthHint" style="font-size:0.84rem;color:#FFE4A3;margin:0;">🔒 Lecturer Broadcast is strictly restricted to logged-in <strong>Admin / Staff</strong> accounts.</p>
       </div>
 
       <div id="modalError" style="color:#FCA5A5;font-size:0.84rem;margin-bottom:8px;"></div>
@@ -1367,7 +1367,7 @@
       const code = roomCodeInput.value.trim();
       if (!code) { modalError.textContent = 'Please enter a room code.'; return; }
       if (selectedModalRole === 'lecturer' && !isAuthenticatedLecturer()) {
-        modalError.textContent = 'Access denied: Only logged-in Admin / Staff (JMHZ) accounts can broadcast.';
+        modalError.textContent = 'Access denied: Only logged-in Admin / Staff accounts can broadcast.';
         return;
       }
       liveModal.classList.remove('open');
