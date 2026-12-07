@@ -1,6 +1,6 @@
 # HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
 > **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
-> **Kemas Kini Terakhir:** 6 Disember 2026
+> **Kemas Kini Terakhir:** 7 Disember 2026
 
 ---
 
@@ -22,6 +22,7 @@
 1. **Zero Removal Rule:** Jangan buang mana-mana nota asal, contoh kod C, kuiz, makmal visual HTML5 Canvas, *Paper-Work Auto-Checker*, glosari, atau `fallback-content/topic1..6-notes-and-quiz.txt`.
 2. **Zero Dummy Data Rule:** Jangan masukkan sebarang akaun pelajar palsu, rekod kuiz palsu, atau kod akses palsu dalam repo atau Google Sheet.
 3. **Zero Plaintext Passwords:** Jangan tulis kata laluan teks biasa dalam mana-mana fail repo. Hanya simpan hash **SHA-256** (`ADMIN_SHA256` dalam `assets/js/auth-config.js` & `ADMIN_SALT` + `ADMIN_SALTED_HASH` dalam `google-sheets/Code.gs`).
+7. **Zero Real User ID / E-mel:** Jangan tulis e-mel atau ID sebenar mana-mana pengguna (Admin, Staff, Pelajar) dalam mana-mana fail repo, termasuk dokumen `.md` ini (lihat Bahagian 4A). `quality_check.js` gagal jika token sedemikian ditambah.
 4. **100% Bahasa Inggeris dalam Laman ILC:** Semua teks antaramuka, makmal, *Paper-Work Auto-Checker*, portal log masuk, dashboard staf, dan e-mel `Code.gs` mesti dalam Bahasa Inggeris (nama rasmi *Politeknik Merlimau Melaka* & nama tab Sheet `Rekod_Kemajuan_Kuiz` dikekalkan).
 5. **100% Pure-ASCII `Code.gs`:** Fail `google-sheets/Code.gs` mesti bermula terus dengan `var` di baris 1 (tiada komen `/**` di baris 1) dan tiada aksara non-ASCII.
 6. **Fokus GitHub Pages Sahaja:** 100% statik HTML5 + CSS3 + Vanilla JS (tanpa build framework, tanpa Vercel/Streamlit untuk hosting utama).
@@ -35,17 +36,17 @@
 | `login.html` | Portal log masuk tunggal (dropdown `Student` / `Staff` / `Admin`), daftar 3-lapisan Email TAC + cooldown 60s, reset password layan diri, dan auto-sync `?api=...`. |
 | `lecturer_dashboard.html` | Dashboard khusus `admin`/`staff` sahaja (Zero-Flash Role Guard): 4 Kad KPI, sambungan Google Sheet + pautan jemputan pelajar, Pengurusan Kod Akses (`+24h` default), Jadual Pelajar & Jadual Admin/Staf terasing, **Pengurusan Pengguna Penuh khusus Admin (Tambah, Edit, Tetapkan Peranan/Role & Buang)**, Rekod Kuiz/Ulangkaji, dan salin 1-klik `Code.gs`. |
 | `interactive_slides.html` | Live Slides 8K PDF.js (`transform: none` pada 100%), zoom 100%–500%, responsif 4" telefon ke 48" TV (`100dvh`), Immersive Fullscreen, & MQTT Sync (`pmm/djj40352/live/...`). |
-| `assets/js/auth-config.js` & `assets/js/auth.js` | Konfigurasi API, SHA-256 admin hash, Zero-Flash Gate, status bar pengguna, `getApiUrl`/`setApiUrl`, `apiGet`, & `apiCall`. |
-| `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |
+| `assets/js/auth-config.js` & `assets/js/auth.js` | Konfigurasi API, SHA-256 admin hash (tiada e-mel/kod admin), Zero-Flash Gate, status bar pengguna, `getApiUrl`/`setApiUrl`, `apiGet`, & `apiCall`. |
+| `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, simpanan progres ke tab `Progress_State` (dipulihkan selepas log masuk di mana-mana peranti), masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
 | `assets/js/topic1-builders.js` | 3 Pembina Interaktif Topik 1.2 (*IPO Chart Builder*, *ANSI Flowchart Drag-and-Drop + Arrows + Parameter Builder + Live SVG*, & *Pseudocode Builder*) dengan bank 6 soalan kejuruteraan rawak & log `DJMTracker`. |
 | `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* (dengan pemasa aktiviti) untuk Topik 1–5 & Bonus Reference. |
 | `assets/js/task-telemetry.js` | Editor kod `Consolas` pada setiap kad `.card-task`, pemasa aktif setiap tugasan, dan analisis ketulenan penaipan (`✅ HUMAN-TYPED` / `⚠️ MIXED PASTE` / `🚨 POSSIBLE AI / HIGH PASTE`) terus ke `Rekod_Kemajuan_Kuiz`. |
-| `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 5 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`, `Progress_State` (keadaan tanda selesai setiap pelajar). |
+| `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 5 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`, `Progress_State` (tanda selesai seksyen & jawapan kuiz setiap pelajar). Admin utama = baris `Users` bertanda `ADMIN` pada lajur L. |
 | `Materials/01-slide/` | 6 fail `.pdf` slaid (digunakan oleh `interactive_slides.html` di GitHub Pages) & 6 fail induk `.pptx` (diabaikan oleh `.gitignore`, simpanan OneDrive). |
 | `Materials/02-ebook/` | Rujukan eBook tempatan (diabaikan oleh `.gitignore` — **tidak** di-push ke GitHub). |
 | `.gitignore` | Menyekat `Materials/02-ebook/` dan `*.pptx` daripada ditolak ke GitHub. |
-| `quality_check.js` | Skrip semakan QA automatik (`node quality_check.js` → wajib `Total failures: 0`). |
+| `quality_check.js` | Skrip semakan QA automatik (`node quality_check.js` → wajib `Total failures: 0`); turut gagal jika e-mel/ID sebenar pengguna ditambah. |
 | `GEMINI.md` | Peraturan projek (*project rule*) yang auto-dimuatkan oleh Antigravity dalam repositori ini. |
 | `HANDOFF.md` | Panduan serah-tugas merentas PC (dikemas kini selepas setiap pencapaian utama). |
 
@@ -78,23 +79,25 @@
 - [x] `node quality_check.js` lulus **100% (`Total failures: 0`)** dan semua perubahan telah di-push ke GitHub.
 - [x] **Auto-Logout Tidak Aktif (Idle Auto-Logout):** `assets/js/auth.js` log keluar pengguna secara automatik selepas **30 minit** tanpa aktiviti (lalai), boleh dilaraskan oleh **Admin sahaja** (5–1440 minit) melalui kad **1C. Auto-Logout After Inactivity** dalam `lecturer_dashboard.html`. Kunci `localStorage`: `djj40352_last_active` & `djj40352_idle_logout_min` (aktiviti dalam mana-mana tab dikira). Halaman terbuka disemak setiap 30s; tetapan pelayan diambil melalui `GET ?action=get_settings` setiap 10 minit. `login.html?timeout=1` memaparkan notis log keluar automatik. Backend: `getIdleMin_()`, Script Property `IDLE_LOGOUT_MIN`, `POST admin_set_idle_timeout` (Admin aktif sahaja).
 - [x] **Log Keluar Apabila Browser Ditutup:** `assets/js/auth.js` menyimpan penanda sesi browser (cookie `djj40352_browser_session` tanpa tarikh tamat, dikongsi semua tab yang terbuka). Menutup browser memadam cookie ini, jadi membuka semula laman memerlukan log masuk semula. Had sesi 12 jam & idle auto-logout kekal. Jika cookie disekat (contoh iframe pihak ketiga dalam Google Sites), sistem kembali kepada had 12 jam + idle auto-logout (`djj40352_session_cookie_blocked`). Nota: Chrome/Edge dengan tetapan *"Continue where you left off"* boleh memulihkan cookie sesi, jadi di PC makmal kongsi, pastikan tetapan itu dimatikan atau tekan **🚪 Logout**. Perubahan ini di bahagian klien sahaja (tiada perubahan `Code.gs`).
-- [ ] **Jawapan kuiz dikekalkan (perlu deploy `Code.gs` New version untuk sync antara PC):** `quiz.js` menyimpan jawapan yang dipilih dan keputusan *Check Answers* bagi setiap kuiz (kunci `q_<halaman>_<id>`), dan memulihkannya bila topik dibuka semula. Simpanan dalam browser terus berfungsi; simpanan ke `Progress_State` memerlukan `Code.gs` baharu. *Retry Quiz* mengosongkan jawapan yang disimpan.
-- [ ] **Progres disambung semula selepas log masuk (perlu deploy `Code.gs` New version):** dahulu progres hanya disimpan dalam `localStorage` browser, jadi PC makmal lain, browser yang dibersihkan atau mod incognito menunjukkan 0%. Kini `tracker.js` menyimpan tanda selesai ke tab `Progress_State` (`save_progress`) dan memuat semula selepas log masuk (`get_progress`). Progres lama dipulihkan daripada log *Self-Study Progress* dalam `Rekod_Kemajuan_Kuiz` (contoh `3/6 sections`).
+- [x] **Jawapan kuiz dikekalkan (`Code.gs` di-deploy sebagai New version, 7 Dis 2026):** `quiz.js` menyimpan jawapan yang dipilih dan keputusan *Check Answers* bagi setiap kuiz mengikut topik (kunci `q_<halaman>_<id>`), dan memulihkannya bila topik dibuka semula. Jawapan disimpan dalam browser dan di-sync ke tab `Progress_State`, jadi ia dipulihkan pada PC lain selepas log masuk. *Retry Quiz* mengosongkan jawapan yang disimpan (tempatan & pelayan).
+- [x] **Progres disambung semula selepas log masuk (`Code.gs` di-deploy sebagai New version, 7 Dis 2026):** dahulu progres hanya disimpan dalam `localStorage` browser, jadi PC makmal lain, browser yang dibersihkan atau mod incognito menunjukkan 0%. Kini `tracker.js` menyimpan tanda selesai ke tab `Progress_State` (`POST save_progress`) dan memuat semula selepas log masuk (`get_progress`). Progres lama dipulihkan daripada log *Self-Study Progress* dalam `Rekod_Kemajuan_Kuiz` (contoh `3/6 sections` → 3 seksyen pertama ditanda).
+- [x] **Privasi ID / E-mel Pengguna (`Code.gs` di-deploy sebagai New version, 7 Dis 2026):** tiada e-mel atau ID sebenar pengguna dipaparkan di mana-mana halaman, placeholder, mesej ralat, `auth-config.js` atau `Code.gs`. Butiran penuh di Bahagian 4A.
 - [x] **`GET ?action=list` kini Admin/Staf sahaja (`Code.gs` ditampal & di-deploy sebagai New version, 6 Dis 2026):** laluan ini dahulu terbuka kepada umum dan mendedahkan e-mel semua pengguna & semua rekod kemajuan. Kini memerlukan `&token=` Admin/Staf yang sah (tiada halaman laman web yang menggunakannya).
 - [x] **Pendaftaran Pelajar dengan TAC E-mel 6-Digit (dikemas kini):** Langkah 1 `📧 Send 6-Digit Email TAC` (`request_tac`, semak matrik, kod akses, format e-mel, pendua e-mel **dan** matrik, cooldown 60s), kemudian medan TAC + kata laluan dipaparkan; Langkah 2 `verify_register` (TAC 6 digit sekali guna, tamat 10 minit, hash SHA-256 bergaram). Subjek e-mel: `[COURSE_TITLE] 6-Digit Registration TAC: ######`.
-- [x] **`Code.gs` baharu telah ditampal, kebenaran e-mel diberi, dan Web App di-deploy sebagai New version (6 Dis 2026). Idle auto-logout & pendaftaran TAC e-mel disahkan berfungsi secara langsung.** Ulang langkah di bawah setiap kali `Code.gs` dikemas kini:
+- [x] **`Code.gs` baharu telah ditampal, kebenaran e-mel diberi, dan Web App di-deploy sebagai New version (6 Dis 2026). Idle auto-logout & pendaftaran TAC e-mel disahkan berfungsi secara langsung.** **WAJIB:** setiap kali `google-sheets/Code.gs` berubah, perubahan TIDAK aktif sehingga Web App di-deploy sebagai **New version**. Ulang langkah di bawah setiap kali `Code.gs` dikemas kini:
   1. **Beri kebenaran e-mel:** Fungsi berakhir `_` tersembunyi daripada senarai Run, jadi pilih `testMail` (atau `doGet`) → **Run** → terima *"Send email as you"* (tandakan *Select all* pada skrin kebenaran Google). Jika tiada prompt, tambah dalam `appsscript.json`: `"oauthScopes": ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/script.send_mail", "https://www.googleapis.com/auth/userinfo.email"]` dan Run semula.
   2. **Deploy → Manage deployments →** pilih Web app → ikon pensel (Edit) → Version: **New version** → **Deploy** (Execute as: Me, Who has access: Anyone). Pastikan nombor versi naik; URL `/exec` kekal sama.
   3. **Apps Script → Executions:** larian dari laman web mesti menunjukkan nombor versi baharu.
- (5 Topik ETAC):** Selepas Claude siap jana `.pptx` 5 Topik & dieksport ke `.pdf` dalam `Materials/01-slide/`, kemas kini laluan PDF dalam `interactive_slides.html`.
+- [ ] **Slaid 5 Topik ETAC:** Selepas Claude siap jana `.pptx` 5 Topik & dieksport ke `.pdf` dalam `Materials/01-slide/`, kemas kini laluan PDF dalam `interactive_slides.html`.
 
 ---
 
 ## 4A. Peraturan Privasi: Jangan Dedahkan ID / E-mel Pengguna (Dis 2026)
 - **Jangan tulis** e-mel atau ID sebenar mana-mana pengguna (Admin, Staff, Pelajar) dalam placeholder, label, mesej ralat, tooltip, contoh, komen, `auth-config.js`, atau `Code.gs`. Guna teks umum seperti *"Enter your staff code or official email"*. `quality_check.js` kini gagal jika token sedemikian muncul.
 - **Kod staf (cth. kod pensyarah) diselesaikan oleh pelayan:** `findUser_` dalam `Code.gs` padankan e-mel ATAU lajur `matric`, jadi tiada pemetaan kod → e-mel dalam fail awam.
-- **Admin utama** dikenal pasti oleh baris `Users` yang berperanan admin dan bertanda `ADMIN` pada lajur L. Untuk sheet baharu yang kosong sahaja, set *Script Properties* `ADMIN_EMAIL`, `ADMIN_CODE`, `ADMIN_NAME` (Apps Script → Project Settings) untuk mencipta baris itu. `testMail` kini menghantar ke akaun pemilik skrip.
-- Log masuk gagal memaparkan mesej umum (*"Incorrect ID/email or password"*) dan permintaan Reset TAC tidak lagi mendedahkan sama ada e-mel wujud.
+- **`auth-config.js` dan `Code.gs` tidak lagi mengandungi e-mel atau kod admin.** Hanya hash SHA-256 disimpan.
+- **Admin utama** dikenal pasti oleh baris `Users` yang berperanan admin dan bertanda `ADMIN` pada lajur L (tidak boleh dipadam, diturunkan peranan atau digantung). Untuk sheet baharu yang kosong sahaja, set *Script Properties* `ADMIN_EMAIL`, `ADMIN_CODE`, `ADMIN_NAME` (Apps Script → Project Settings) untuk mencipta baris itu. `testMail` kini menghantar ke akaun pemilik skrip.
+- Mesej ralat digabungkan: log masuk gagal memaparkan mesej umum (*"Incorrect ID/email or password"*), dan permintaan Reset TAC tidak lagi mendedahkan sama ada e-mel/akaun berdaftar.
 - Kod dokumen rasmi `PMM/DJJ40352/.../V2027-E1` dikekalkan kerana ia cap versi dokumen (GEMINI.md peraturan 12).
 
 ---
@@ -115,5 +118,5 @@ node quality_check.js
 
 ### Langkah 2: Salin-Tampal Prompt Ini ke Chat Antigravity di PC Baharu
 ```text
-Baca fail HANDOFF.md dalam repositori ILC-DJJ40352-Computer-Programming ini dahulu untuk faham keseluruhan seni bina, pautan live, peraturan wajib (Zero Removal, Zero Dummy Data, Zero Plaintext Passwords, 100% English ILC, GitHub Pages only), dan status terkini projek. Selepas itu, bantu saya dengan tugasan seterusnya: [TULIS TUGASAN ANDA DI SINI]
+Baca fail HANDOFF.md dalam repositori ILC-DJJ40352-Computer-Programming ini dahulu untuk faham keseluruhan seni bina, pautan live, peraturan wajib (Zero Removal, Zero Dummy Data, Zero Plaintext Passwords, Zero Real User ID/E-mel, 100% English ILC, GitHub Pages only, deploy Code.gs sebagai New version selepas setiap perubahan), dan status terkini projek. Selepas itu, bantu saya dengan tugasan seterusnya: [TULIS TUGASAN ANDA DI SINI]
 ```

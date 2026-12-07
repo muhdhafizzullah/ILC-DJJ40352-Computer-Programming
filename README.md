@@ -37,6 +37,9 @@ This repository delivers an interactive, mobile-first **Interactive Learning Cou
 - **Unified Auth Portal (`login.html`) & Staff/Admin Dashboard (`lecturer_dashboard.html`):** 3-layer Email TAC student registration (live `verify_code` + 60s cooldown), 4 KPI cards, separated Student vs. Admin/Staff tables, timed Access Codes, **Admin-only User Management CRUD (Add, Edit, Assign Role/Level, Status, Remove)**, and 1-click Pure-ASCII `google-sheets/Code.gs` copy.
 - **Idle Auto-Logout (`assets/js/auth.js`):** Users are signed out automatically after 30 minutes of inactivity (default). Admins can change the period (5-1440 minutes) in the Staff Dashboard card **Auto-Logout After Inactivity**; the value is stored as the Apps Script Script Property `IDLE_LOGOUT_MIN` and served publicly by `GET ?action=get_settings`.
 - **Log Out on Browser Close:** The login session is tied to a browser-session cookie shared by all open tabs, so closing the browser requires a fresh login. If cookies are blocked (e.g. a third-party Google Sites iframe), the 12-hour session limit and idle auto-logout still apply.
+- **Quiz Answers Persist (`assets/js/quiz.js`):** Selected answers and *Check Answers* results are saved per topic (keys `q_<page>_<id>`), kept in the browser and synced to `Progress_State`, so they reappear when a topic is reopened on any device. *Retry Quiz* clears the saved answers.
+- **Progress Recovery:** Progress recorded before server-side storage is rebuilt from the *Self-Study Progress* rows in `Rekod_Kemajuan_Kuiz` (e.g. `3/6 sections`).
+- **Privacy of User IDs & Emails:** No real user ID or email appears in any page, placeholder, error message, `assets/js/auth-config.js` or `google-sheets/Code.gs`. The primary admin is the admin-role `Users` row marked `ADMIN` in column L (for a brand-new empty sheet, set Script Properties `ADMIN_EMAIL`, `ADMIN_CODE`, `ADMIN_NAME`). Login errors are generic and Reset TAC requests do not reveal whether an account exists. `quality_check.js` fails if real IDs/emails are added.
 - **Restricted `GET ?action=list`:** Requires a valid Admin/Staff `token`; it no longer returns user emails or progress records publicly.
 - **6-Digit Email TAC Registration:** Students request a single-use 6-digit TAC by email (`request_tac`, valid 10 minutes), then set their password and verify (`verify_register`). Passwords are stored only as salted SHA-256 hashes. After updating `Code.gs`, run `testMail` once in Apps Script to grant the email permission, then deploy a **New version** of the Web App.
 - **Automated QA Gate:** Run `node quality_check.js` (must report `Total failures: 0`). `.gitignore` strictly excludes `Materials/02-ebook/` and `*.pptx` from GitHub.
@@ -53,6 +56,9 @@ This repository delivers an interactive, mobile-first **Interactive Learning Cou
    git push origin main
    ```
 2. In GitHub **Settings > Pages**, confirm **Deploy from a branch** (`main` / `/ (root)`).
+
+### Apps Script Backend (`google-sheets/Code.gs`)
+Any change to `Code.gs` only goes live after you paste it into the Apps Script editor and deploy it: **Deploy > Manage deployments > Edit > Version: New version > Deploy** (the `/exec` URL stays the same). Run `testMail` once if Google asks for the email permission.
 
 ### Google Sites Embed
 1. In Google Sites, click **Insert > Embed > By URL**.
