@@ -29,7 +29,7 @@ This repository delivers an interactive, mobile-first **Interactive Learning Cou
 ---
 
 ## Key Features
-- **Collapsible Sidebar (`◀ Hide / ▶ Expand`) & Guided Sequential Progress (`assets/js/tracker.js`):** Enforces section-by-section completion, isolates progress per student, tracks active revision time, and automatically logs self-directed learning evidence to Google Sheets (`Rekod_Kemajuan_Kuiz`).
+- **Collapsible Sidebar (`◀ Hide / ▶ Expand`) & Guided Sequential Progress (`assets/js/tracker.js`):** Enforces section-by-section completion, isolates progress per student, saves it to Google Sheets (`Progress_State`) so it resumes after login on any device, tracks active revision time, and automatically logs self-directed learning evidence to Google Sheets (`Rekod_Kemajuan_Kuiz`).
 - **Per-Task Timer & Behavioral Authorship Telemetry (`assets/js/task-telemetry.js`, `quiz.js`, `calc-checker.js`):** Every `.card-task` includes a Consolas coding workspace with active elapsed timer and objective typing/paste/tab-switch telemetry (`✅ HUMAN-TYPED` / `⚠️ MIXED PASTE` / `🚨 POSSIBLE AI / HIGH PASTE`) logged directly to the Staff Dashboard.
 - **Topic 1.2 Interactive Problem-Solving Studio (`assets/js/topic1-builders.js`):** IPO Chart Builder, Drag-and-Drop ANSI Flowchart Builder (with Flowline Arrows, Parameter Editor & Live SVG), and Pseudocode Builder.
 - **6 Interactive HTML5 Canvas Visual Labs (`assets/js/labs-canvas.js`)** with **Activity Instructions** and fault diagnostics, plus **Paper-Work Photo Auto-Checker** (`assets/js/calc-checker.js`).

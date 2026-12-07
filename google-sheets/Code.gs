@@ -204,6 +204,52 @@ function listAllCodes_(c) {
   return codes;
 }
 
+// ---- Per-student progress (resume on any device) ----
+// Progress_State keeps one row per student: the tick-box state saved by tracker.js.
+function getProgressSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ps = ss.getSheetByName('Progress_State');
+  if (!ps) {
+    ps = ss.insertSheet('Progress_State');
+    ps.appendRow(['email', 'state_json', 'updated_at']);
+    ps.getRange(1, 1, 1, 3).setFontWeight('bold');
+  }
+  return ps;
+}
+
+function findProgressRow_(ps, email) {
+  var rows = ps.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim().toLowerCase() === email) return { rowIndex: i + 1, row: rows[i] };
+  }
+  return null;
+}
+
+// Rebuilds "sections done per topic" from past Self-Study log rows, so progress
+// recorded before Progress_State existed is not lost. Score looks like "3/6 sections (50%)".
+function progressCountsFromLog_(r, email, matric) {
+  var rows = r.getDataRange().getValues();
+  if (rows.length < 2) return {};
+  var headers = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+  var is9 = headers.length >= 9 && headers[1] === 'email';
+  var em = String(email || '').trim().toLowerCase();
+  var mt = String(matric || '').trim().toLowerCase();
+  var counts = {};
+  for (var i = 1; i < rows.length; i++) {
+    var rowId = String(rows[i][1] || '').trim().toLowerCase();
+    var mine = is9 ? (rowId === em || (mt && String(rows[i][3] || '').trim().toLowerCase() === mt)) : (mt && rowId === mt);
+    if (!mine) continue;
+    var topicTxt = String(rows[i][is9 ? 6 : 4] || '');
+    var scoreTxt = String(rows[i][is9 ? 7 : 6] || '');
+    var tm = topicTxt.match(/topic\s*(\d+)/i);
+    var sm = scoreTxt.match(/(\d+)\s*\/\s*(\d+)\s*sections/i);
+    if (!tm || !sm) continue;
+    var n = Number(sm[1]);
+    if (!counts[tm[1]] || n > counts[tm[1]]) counts[tm[1]] = n;
+  }
+  return counts;
+}
+
 function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
@@ -341,6 +387,46 @@ function doPost(e) {
       s.u.getRange(fV.rowIndex, 2).setValue(hashPw_(pwV, saltV));
       s.u.getRange(fV.rowIndex, 3).setValue(saltV);
       return out_({ ok: true, message: 'Password updated! Please log in.' });
+    }
+
+    if (act === 'get_progress') {
+      var uG = verifyToken_(b.token);
+      if (!uG) return out_({ ok: false, error: 'Please log in again.' });
+      var emG = String(uG.email).trim().toLowerCase();
+      var psG = getProgressSheet_();
+      var fG = findProgressRow_(psG, emG);
+      var stateG = {};
+      if (fG) { try { stateG = JSON.parse(String(fG.row[1] || '{}')) || {}; } catch (eG) { stateG = {}; } }
+      var fuG = findUser_(s.u, emG);
+      var countsG = progressCountsFromLog_(s.r, emG, fuG ? fuG.row[5] : '');
+      return out_({ ok: true, state: stateG, counts: countsG, updated_at: fG ? String(fG.row[2] || '') : '' });
+    }
+
+    if (act === 'save_progress') {
+      var uS = verifyToken_(b.token);
+      if (!uS) return out_({ ok: false, error: 'Please log in again.' });
+      var emS = String(uS.email).trim().toLowerCase();
+      var stS = b.state && typeof b.state === 'object' ? b.state : {};
+      var clean = {};
+      Object.keys(stS).forEach(function (k) {
+        if (!/^t\d{1,2}$/.test(k) || !stS[k] || typeof stS[k] !== 'object') return;
+        clean[k] = {};
+        Object.keys(stS[k]).slice(0, 50).forEach(function (sec) {
+          if (/^[\w-]{1,60}$/.test(sec) && stS[k][sec] === true) clean[k][sec] = true;
+        });
+      });
+      var jsonS = JSON.stringify(clean);
+      if (jsonS.length > 20000) return out_({ ok: false, error: 'Progress data too large.' });
+      var psS = getProgressSheet_();
+      var lock = LockService.getScriptLock();
+      lock.waitLock(10000);
+      try {
+        var fS = findProgressRow_(psS, emS);
+        var nowS = new Date().toISOString();
+        if (fS) psS.getRange(fS.rowIndex, 2, 1, 2).setValues([[jsonS, nowS]]);
+        else psS.appendRow([emS, jsonS, nowS]);
+      } finally { lock.releaseLock(); }
+      return out_({ ok: true, message: 'Progress saved.' });
     }
 
     if (act === 'log_progress' || act === 'save_record' || act === '') {
