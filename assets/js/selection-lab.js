@@ -121,25 +121,38 @@
         const cTrue = isTrue ? '#15803D' : '#94A3B8';
         const cFalse = !isTrue ? '#1E69AA' : '#94A3B8';
         stage.querySelector('#sel-if-svg').innerHTML = `
-          <svg viewBox="0 0 320 225" width="100%" style="max-width:320px;height:auto;">
-            <rect x="105" y="6" width="110" height="28" rx="14" fill="#14304E"/>
-            <text x="160" y="24" fill="#FFE4A3" font-size="11" font-weight="700" text-anchor="middle">temp_C = ${t}</text>
-            <line x1="160" y1="34" x2="160" y2="54" stroke="#14304E" stroke-width="2"/>
-            <polygon points="160,54 235,88 160,122 85,88" fill="${isTrue ? '#DCFCE7' : '#FEF3C7'}" stroke="${isTrue ? '#15803D' : '#D97706'}" stroke-width="2.5"/>
-            <text x="160" y="92" fill="#14304E" font-size="11" font-weight="700" text-anchor="middle">temp_C &gt;= 80?</text>
-            <line x1="235" y1="88" x2="275" y2="88" stroke="${cTrue}" stroke-width="${isTrue ? 3 : 1.5}"/>
-            <line x1="275" y1="88" x2="275" y2="145" stroke="${cTrue}" stroke-width="${isTrue ? 3 : 1.5}"/>
-            <text x="256" y="81" fill="${cTrue}" font-size="10" font-weight="700">TRUE</text>
-            <rect x="208" y="145" width="106" height="32" rx="6" fill="${isTrue ? '#DCFCE7' : '#F1F5F9'}" stroke="${cTrue}" stroke-width="${isTrue ? 2.5 : 1.5}"/>
-            <text x="261" y="165" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">Print WARNING</text>
-            <line x1="261" y1="177" x2="261" y2="202" stroke="${cTrue}" stroke-width="${isTrue ? 2.5 : 1.5}"/>
-            <line x1="261" y1="202" x2="215" y2="202" stroke="${cTrue}" stroke-width="${isTrue ? 2.5 : 1.5}"/>
-            <line x1="85" y1="88" x2="45" y2="88" stroke="${cFalse}" stroke-width="${!isTrue ? 3 : 1.5}"/>
-            <line x1="45" y1="88" x2="45" y2="202" stroke="${cFalse}" stroke-width="${!isTrue ? 3 : 1.5}"/>
-            <line x1="45" y1="202" x2="105" y2="202" stroke="${cFalse}" stroke-width="${!isTrue ? 3 : 1.5}"/>
-            <text x="58" y="81" fill="${cFalse}" font-size="10" font-weight="700">FALSE (Skip)</text>
-            <rect x="105" y="188" width="110" height="28" rx="6" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2"/>
-            <text x="160" y="206" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">Continue Program</text>
+          <svg viewBox="0 0 320 290" width="100%" style="max-width:320px;height:auto;">
+            <!-- START Terminator -->
+            <rect x="115" y="4" width="90" height="24" rx="12" fill="#14304E"/>
+            <text x="160" y="20" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">START</text>
+            <line x1="160" y1="28" x2="160" y2="42" stroke="#14304E" stroke-width="2"/>
+            <!-- Input Parallelogram -->
+            <polygon points="108,42 222,42 212,66 98,66" fill="#EFF6FB" stroke="#1E69AA" stroke-width="1.8"/>
+            <text x="160" y="58" fill="#14304E" font-size="10.5" font-weight="700" text-anchor="middle">Input temp_C = ${t}</text>
+            <line x1="160" y1="66" x2="160" y2="80" stroke="#14304E" stroke-width="2"/>
+            <!-- Decision Diamond -->
+            <polygon points="160,80 234,112 160,144 86,112" fill="${isTrue ? '#DCFCE7' : '#FEF3C7'}" stroke="${isTrue ? '#15803D' : '#D97706'}" stroke-width="2.5"/>
+            <text x="160" y="116" fill="#14304E" font-size="10.5" font-weight="700" text-anchor="middle">temp_C &gt;= 80?</text>
+            <!-- TRUE branch -->
+            <line x1="234" y1="112" x2="274" y2="112" stroke="${cTrue}" stroke-width="${isTrue ? 3 : 1.5}"/>
+            <line x1="274" y1="112" x2="274" y2="162" stroke="${cTrue}" stroke-width="${isTrue ? 3 : 1.5}"/>
+            <text x="254" y="105" fill="${cTrue}" font-size="9.5" font-weight="700">TRUE</text>
+            <rect x="208" y="162" width="106" height="30" rx="5" fill="${isTrue ? '#DCFCE7' : '#F1F5F9'}" stroke="${cTrue}" stroke-width="${isTrue ? 2.5 : 1.5}"/>
+            <text x="261" y="181" fill="#14304E" font-size="9.8" font-weight="700" text-anchor="middle">Print WARNING</text>
+            <line x1="261" y1="192" x2="261" y2="218" stroke="${cTrue}" stroke-width="${isTrue ? 2.5 : 1.5}"/>
+            <line x1="261" y1="218" x2="218" y2="218" stroke="${cTrue}" stroke-width="${isTrue ? 2.5 : 1.5}"/>
+            <!-- FALSE branch -->
+            <line x1="86" y1="112" x2="44" y2="112" stroke="${cFalse}" stroke-width="${!isTrue ? 3 : 1.5}"/>
+            <line x1="44" y1="112" x2="44" y2="218" stroke="${cFalse}" stroke-width="${!isTrue ? 3 : 1.5}"/>
+            <line x1="44" y1="218" x2="102" y2="218" stroke="${cFalse}" stroke-width="${!isTrue ? 3 : 1.5}"/>
+            <text x="58" y="105" fill="${cFalse}" font-size="9.5" font-weight="700">FALSE (Skip)</text>
+            <!-- Next Statement -->
+            <rect x="102" y="204" width="116" height="28" rx="5" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2"/>
+            <text x="160" y="222" fill="#14304E" font-size="9.8" font-weight="700" text-anchor="middle">Continue Program</text>
+            <line x1="160" y1="232" x2="160" y2="254" stroke="#14304E" stroke-width="2"/>
+            <!-- END Terminator -->
+            <rect x="115" y="254" width="90" height="24" rx="12" fill="#14304E"/>
+            <text x="160" y="270" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">END</text>
           </svg>
         `;
       }
@@ -190,27 +203,38 @@
         const cT = pass ? '#15803D' : '#94A3B8';
         const cF = !pass ? '#B91C1C' : '#94A3B8';
         stage.querySelector('#sel-ie-svg').innerHTML = `
-          <svg viewBox="0 0 320 225" width="100%" style="max-width:320px;height:auto;">
-            <rect x="110" y="6" width="100" height="28" rx="14" fill="#14304E"/>
-            <text x="160" y="24" fill="#FFE4A3" font-size="11" font-weight="700" text-anchor="middle">mark = ${m}</text>
-            <line x1="160" y1="34" x2="160" y2="54" stroke="#14304E" stroke-width="2"/>
-            <polygon points="160,54 228,88 160,122 92,88" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2.5"/>
-            <text x="160" y="92" fill="#14304E" font-size="11" font-weight="700" text-anchor="middle">mark &gt;= 50?</text>
-            <line x1="228" y1="88" x2="265" y2="88" stroke="${cT}" stroke-width="${pass ? 3 : 1.5}"/>
-            <line x1="265" y1="88" x2="265" y2="142" stroke="${cT}" stroke-width="${pass ? 3 : 1.5}"/>
-            <text x="247" y="81" fill="${cT}" font-size="10" font-weight="700">TRUE</text>
-            <rect x="208" y="142" width="102" height="32" rx="6" fill="${pass ? '#DCFCE7' : '#F1F5F9'}" stroke="${cT}" stroke-width="${pass ? 2.5 : 1.5}"/>
-            <text x="259" y="162" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">Print PASS</text>
-            <line x1="92" y1="88" x2="55" y2="88" stroke="${cF}" stroke-width="${!pass ? 3 : 1.5}"/>
-            <line x1="55" y1="88" x2="55" y2="142" stroke="${cF}" stroke-width="${!pass ? 3 : 1.5}"/>
-            <text x="66" y="81" fill="${cF}" font-size="10" font-weight="700">FALSE</text>
-            <rect x="10" y="142" width="102" height="32" rx="6" fill="${!pass ? '#FEE2E2' : '#F1F5F9'}" stroke="${cF}" stroke-width="${!pass ? 2.5 : 1.5}"/>
-            <text x="61" y="162" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">Print FAIL</text>
-            <line x1="61" y1="174" x2="61" y2="202" stroke="${cF}" stroke-width="1.5"/>
-            <line x1="259" y1="174" x2="259" y2="202" stroke="${cT}" stroke-width="1.5"/>
-            <line x1="61" y1="202" x2="259" y2="202" stroke="#14304E" stroke-width="1.5"/>
-            <rect x="115" y="190" width="90" height="24" rx="12" fill="#14304E"/>
-            <text x="160" y="206" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">End / Next</text>
+          <svg viewBox="0 0 320 275" width="100%" style="max-width:320px;height:auto;">
+            <!-- START Terminator -->
+            <rect x="115" y="4" width="90" height="24" rx="12" fill="#14304E"/>
+            <text x="160" y="20" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">START</text>
+            <line x1="160" y1="28" x2="160" y2="42" stroke="#14304E" stroke-width="2"/>
+            <!-- Input Parallelogram -->
+            <polygon points="112,42 218,42 208,66 102,66" fill="#EFF6FB" stroke="#1E69AA" stroke-width="1.8"/>
+            <text x="160" y="58" fill="#14304E" font-size="10.5" font-weight="700" text-anchor="middle">Input mark = ${m}</text>
+            <line x1="160" y1="66" x2="160" y2="80" stroke="#14304E" stroke-width="2"/>
+            <!-- Decision Diamond -->
+            <polygon points="160,80 228,112 160,144 92,112" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2.5"/>
+            <text x="160" y="116" fill="#14304E" font-size="10.5" font-weight="700" text-anchor="middle">mark &gt;= 50?</text>
+            <!-- TRUE branch -->
+            <line x1="228" y1="112" x2="265" y2="112" stroke="${cT}" stroke-width="${pass ? 3 : 1.5}"/>
+            <line x1="265" y1="112" x2="265" y2="164" stroke="${cT}" stroke-width="${pass ? 3 : 1.5}"/>
+            <text x="247" y="105" fill="${cT}" font-size="9.5" font-weight="700">TRUE</text>
+            <rect x="208" y="164" width="102" height="32" rx="5" fill="${pass ? '#DCFCE7' : '#F1F5F9'}" stroke="${cT}" stroke-width="${pass ? 2.5 : 1.5}"/>
+            <text x="259" y="184" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">Print PASS</text>
+            <!-- FALSE branch -->
+            <line x1="92" y1="112" x2="55" y2="112" stroke="${cF}" stroke-width="${!pass ? 3 : 1.5}"/>
+            <line x1="55" y1="112" x2="55" y2="164" stroke="${cF}" stroke-width="${!pass ? 3 : 1.5}"/>
+            <text x="66" y="105" fill="${cF}" font-size="9.5" font-weight="700">FALSE</text>
+            <rect x="10" y="164" width="102" height="32" rx="5" fill="${!pass ? '#FEE2E2' : '#F1F5F9'}" stroke="${cF}" stroke-width="${!pass ? 2.5 : 1.5}"/>
+            <text x="61" y="184" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">Print FAIL</text>
+            <!-- Merge to END -->
+            <line x1="61" y1="196" x2="61" y2="220" stroke="${cF}" stroke-width="${!pass ? 2.5 : 1.5}"/>
+            <line x1="259" y1="196" x2="259" y2="220" stroke="${cT}" stroke-width="${pass ? 2.5 : 1.5}"/>
+            <line x1="61" y1="220" x2="259" y2="220" stroke="#14304E" stroke-width="1.8"/>
+            <line x1="160" y1="220" x2="160" y2="240" stroke="#14304E" stroke-width="2"/>
+            <!-- END Terminator -->
+            <rect x="115" y="240" width="90" height="24" rx="12" fill="#14304E"/>
+            <text x="160" y="256" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">END</text>
           </svg>
         `;
       }
@@ -266,25 +290,33 @@
         note.innerHTML = `<strong>Top-to-Bottom Ladder:</strong> ${checks} <em>Key rule: always order ranges from highest to lowest (or lowest to highest) so an earlier branch doesn't accidentally catch everything!</em>`;
 
         const steps = [
-          { y: 20, cond: 'temp >= 80?', res: 'CRITICAL', hit: branch === 0, tested: true },
-          { y: 74, cond: 'temp >= 60?', res: 'WARNING', hit: branch === 1, tested: branch >= 1 },
-          { y: 128, cond: 'temp >= 40?', res: 'NORMAL', hit: branch === 2, tested: branch >= 2 }
+          { y: 44, cond: 'temp >= 80?', res: 'CRITICAL', hit: branch === 0, tested: true },
+          { y: 94, cond: 'temp >= 60?', res: 'WARNING', hit: branch === 1, tested: branch >= 1 },
+          { y: 144, cond: 'temp >= 40?', res: 'NORMAL', hit: branch === 2, tested: branch >= 2 }
         ];
         const svgRows = steps.map((s, i) => `
-          <rect x="14" y="${s.y}" width="115" height="34" rx="6" fill="${s.hit ? '#DCFCE7' : (s.tested ? '#FEF3C7' : '#F1F5F9')}" stroke="${s.hit ? '#15803D' : (s.tested ? '#D97706' : '#CBD5E1')}" stroke-width="${s.hit ? 2.5 : 1.5}"/>
-          <text x="71" y="${s.y + 21}" fill="#14304E" font-size="10.5" font-weight="700" text-anchor="middle">${s.cond}</text>
-          <line x1="129" y1="${s.y + 17}" x2="188" y2="${s.y + 17}" stroke="${s.hit ? '#15803D' : '#CBD5E1'}" stroke-width="${s.hit ? 3 : 1.5}"/>
-          <text x="158" y="${s.y + 12}" fill="${s.hit ? '#15803D' : '#94A3B8'}" font-size="9" font-weight="700" text-anchor="middle">TRUE</text>
-          <rect x="188" y="${s.y}" width="116" height="34" rx="6" fill="${s.hit ? '#DCFCE7' : '#F8FAFC'}" stroke="${s.hit ? '#15803D' : '#CBD5E1'}" stroke-width="${s.hit ? 2.5 : 1.2}"/>
-          <text x="246" y="${s.y + 21}" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">${s.res}</text>
-          <line x1="71" y1="${s.y + 34}" x2="71" y2="${s.y + 54}" stroke="${branch > i ? '#D97706' : '#CBD5E1'}" stroke-width="${branch > i ? 2.5 : 1.5}"/>
-          <text x="92" y="${s.y + 47}" fill="${branch > i ? '#D97706' : '#94A3B8'}" font-size="8.5" font-weight="700">FALSE</text>
+          <polygon points="72,${s.y} 130,${s.y + 17} 72,${s.y + 34} 14,${s.y + 17}" fill="${s.hit ? '#DCFCE7' : (s.tested ? '#FEF3C7' : '#F1F5F9')}" stroke="${s.hit ? '#15803D' : (s.tested ? '#D97706' : '#CBD5E1')}" stroke-width="${s.hit ? 2.5 : 1.5}"/>
+          <text x="72" y="${s.y + 20}" fill="#14304E" font-size="9.5" font-weight="700" text-anchor="middle">${s.cond}</text>
+          <line x1="130" y1="${s.y + 17}" x2="186" y2="${s.y + 17}" stroke="${s.hit ? '#15803D' : '#CBD5E1'}" stroke-width="${s.hit ? 3 : 1.5}"/>
+          <text x="158" y="${s.y + 12}" fill="${s.hit ? '#15803D' : '#94A3B8'}" font-size="8.5" font-weight="700" text-anchor="middle">TRUE</text>
+          <rect x="186" y="${s.y + 2}" width="116" height="30" rx="5" fill="${s.hit ? '#DCFCE7' : '#F8FAFC'}" stroke="${s.hit ? '#15803D' : '#CBD5E1'}" stroke-width="${s.hit ? 2.5 : 1.2}"/>
+          <text x="244" y="${s.y + 21}" fill="#14304E" font-size="9.8" font-weight="700" text-anchor="middle">${s.res}</text>
+          <line x1="72" y1="${s.y + 34}" x2="72" y2="${s.y + 50}" stroke="${branch > i ? '#D97706' : '#CBD5E1'}" stroke-width="${branch > i ? 2.5 : 1.5}"/>
+          <text x="92" y="${s.y + 45}" fill="${branch > i ? '#D97706' : '#94A3B8'}" font-size="8" font-weight="700">FALSE</text>
         `).join('');
         stage.querySelector('#sel-ei-svg').innerHTML = `
-          <svg viewBox="0 0 320 228" width="100%" style="max-width:320px;height:auto;">
+          <svg viewBox="0 0 320 282" width="100%" style="max-width:320px;height:auto;">
+            <!-- START Terminator -->
+            <rect x="27" y="4" width="90" height="24" rx="12" fill="#14304E"/>
+            <text x="72" y="20" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">START (${t}C)</text>
+            <line x1="72" y1="28" x2="72" y2="44" stroke="#14304E" stroke-width="2"/>
             ${svgRows}
-            <rect x="14" y="182" width="290" height="32" rx="6" fill="${branch === 3 ? '#DCFCE7' : '#F8FAFC'}" stroke="${branch === 3 ? '#15803D' : '#CBD5E1'}" stroke-width="${branch === 3 ? 2.5 : 1.2}"/>
-            <text x="159" y="202" fill="#14304E" font-size="10.5" font-weight="700" text-anchor="middle">else &rarr; STANDBY (Cool)</text>
+            <rect x="14" y="196" width="288" height="30" rx="5" fill="${branch === 3 ? '#DCFCE7' : '#F8FAFC'}" stroke="${branch === 3 ? '#15803D' : '#CBD5E1'}" stroke-width="${branch === 3 ? 2.5 : 1.2}"/>
+            <text x="158" y="215" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">else &rarr; STANDBY (Cool)</text>
+            <line x1="158" y1="226" x2="158" y2="248" stroke="#14304E" stroke-width="2"/>
+            <!-- END Terminator -->
+            <rect x="113" y="248" width="90" height="24" rx="12" fill="#14304E"/>
+            <text x="158" y="264" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">END</text>
           </svg>
         `;
       }
@@ -373,29 +405,38 @@
         }
 
         const boxes = [
-          { id: 1, y: 18, lbl: 'case 1 -> MANUAL' },
-          { id: 2, y: 66, lbl: 'case 2 -> AUTO' },
-          { id: 3, y: 114, lbl: 'case 3 -> MAINT.' },
-          { id: 9, y: 162, lbl: 'default -> ERROR' }
+          { id: 1, y: 46, lbl: 'case 1 -> MANUAL' },
+          { id: 2, y: 92, lbl: 'case 2 -> AUTO' },
+          { id: 3, y: 138, lbl: 'case 3 -> MAINT.' },
+          { id: 9, y: 184, lbl: 'default -> ERROR' }
         ];
         stage.querySelector('#sel-sw-svg').innerHTML = `
-          <svg viewBox="0 0 320 215" width="100%" style="max-width:320px;height:auto;">
-            <rect x="10" y="84" width="84" height="44" rx="8" fill="#14304E"/>
-            <text x="52" y="103" fill="#FFE4A3" font-size="10.5" font-weight="700" text-anchor="middle">switch</text>
-            <text x="52" y="119" fill="#FFFFFF" font-size="10" text-anchor="middle">(mode=${m})</text>
+          <svg viewBox="0 0 320 278" width="100%" style="max-width:320px;height:auto;">
+            <!-- START Terminator -->
+            <rect x="12" y="4" width="84" height="24" rx="12" fill="#14304E"/>
+            <text x="54" y="20" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">START</text>
+            <line x1="54" y1="28" x2="54" y2="104" stroke="#14304E" stroke-width="2"/>
+            <!-- Switch Decision Diamond -->
+            <polygon points="54,104 102,134 54,164 6,134" fill="#EFF6FB" stroke="#1E69AA" stroke-width="2.2"/>
+            <text x="54" y="131" fill="#14304E" font-size="9.5" font-weight="700" text-anchor="middle">switch</text>
+            <text x="54" y="143" fill="#1E69AA" font-size="9.5" font-weight="700" text-anchor="middle">mode=${m}</text>
             ${boxes.map((b, i) => {
               const isStart = b.id === m;
               const isFall = !isStart && hitCases.includes(b.id);
               const stroke = isStart ? '#15803D' : (isFall ? '#DC2626' : '#CBD5E1');
               const fill = isStart ? '#DCFCE7' : (isFall ? '#FEE2E2' : '#F8FAFC');
-              const fallArrow = (isFall && i > 0) ? `<line x1="215" y1="${boxes[i - 1].y + 34}" x2="215" y2="${b.y}" stroke="#DC2626" stroke-width="3"/>` : '';
+              const fallArrow = (isFall && i > 0) ? `<line x1="216" y1="${boxes[i - 1].y + 32}" x2="216" y2="${b.y}" stroke="#DC2626" stroke-width="3"/>` : '';
               return `
-                ${isStart ? `<line x1="94" y1="106" x2="132" y2="${b.y + 17}" stroke="#15803D" stroke-width="3"/>` : ''}
+                ${isStart ? `<line x1="102" y1="134" x2="132" y2="${b.y + 16}" stroke="#15803D" stroke-width="3"/>` : ''}
                 ${fallArrow}
-                <rect x="132" y="${b.y}" width="172" height="34" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${(isStart || isFall) ? 2.5 : 1.2}"/>
-                <text x="218" y="${b.y + 21}" fill="#14304E" font-size="10.5" font-weight="700" text-anchor="middle">${b.lbl}${isFall ? ' (FALL!)' : ''}</text>
+                <rect x="132" y="${b.y}" width="172" height="32" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${(isStart || isFall) ? 2.5 : 1.2}"/>
+                <text x="218" y="${b.y + 20}" fill="#14304E" font-size="10" font-weight="700" text-anchor="middle">${b.lbl}${isFall ? ' (FALL!)' : ''}</text>
               `;
             }).join('')}
+            <line x1="218" y1="216" x2="218" y2="242" stroke="#14304E" stroke-width="2"/>
+            <!-- END Terminator -->
+            <rect x="173" y="242" width="90" height="24" rx="12" fill="#14304E"/>
+            <text x="218" y="258" fill="#FFE4A3" font-size="10.5" font-weight="800" text-anchor="middle">END</text>
           </svg>
         `;
       }
