@@ -336,8 +336,8 @@
   }, IDLE_CHECK_MS);
   refreshIdleSettings(false);
 
-  // Strictly block students from lecturer_dashboard.html before paint
-  if (fileName === 'lecturer_dashboard.html' && !hasStaffAccess(session.user)) {
+  // Strictly block students from lecturer_dashboard.html and student_analytics.html before paint
+  if ((fileName === 'lecturer_dashboard.html' || fileName === 'student_analytics.html') && !hasStaffAccess(session.user)) {
     document.documentElement.classList.add('djj-locked');
     window.location.replace('index.html');
     return;
@@ -365,7 +365,7 @@
         <span class="djj-role-pill ${badgeCls}">${badgeTxt}</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        ${(isAdmin || isStaff) ? '<a href="lecturer_dashboard.html" class="djj-bar-btn djj-bar-btn-gold">📊 Staff Dashboard</a>' : ''}
+        ${(isAdmin || isStaff) ? '<a href="student_analytics.html" class="djj-bar-btn">📈 Student Analytics</a><a href="lecturer_dashboard.html" class="djj-bar-btn djj-bar-btn-gold">📊 Staff Dashboard</a>' : ''}
         <button type="button" class="djj-bar-btn" id="djj-logout-btn">🚪 Logout</button>
       </div>
     `;

@@ -13,7 +13,7 @@ function check(cond, msg) {
 console.log('=== DJJ40352 ILC AUTOMATED QUALITY CHECK ===');
 
 const htmlPages = [
-  'login.html', 'index.html', 'lecturer_dashboard.html',
+  'login.html', 'index.html', 'lecturer_dashboard.html', 'student_analytics.html',
   'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'bonus-functions.html',
   'glossary.html', 'interactive_slides.html'
 ];
