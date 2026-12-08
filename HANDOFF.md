@@ -41,6 +41,10 @@
 | `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, simpanan progres ke tab `Progress_State` (dipulihkan selepas log masuk di mana-mana peranti), masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
 | `assets/js/topic1-builders.js` | 3 Pembina Interaktif Topik 1.2 (*IPO Chart Builder*, *ANSI Flowchart Drag-and-Drop + Arrows + Parameter Builder + Live SVG*, & *Pseudocode Builder*) dengan bank 6 soalan kejuruteraan rawak & log `DJMTracker`. |
+| `assets/js/functions-lab.js` | Studio Visual & Interaktif **Fungsi C** (Topik 2.1.6: *Live Call/Return* dengan carta alir ANSI `START → END`, `void` vs `return`, kegunaan merentas Topik 2–5, & kuiz latihan). |
+| `assets/js/selection-lab.js` | Studio Visual & Interaktif **Selection Statements** (Topik 4.1: `if`, `if-else`, `else-if`, `switch` + suis perangkap `break;` dengan carta alir ANSI `START → END`). |
+| `assets/js/loops-lab.js` | Studio Visual & Interaktif **Loops, Nested Loops & `++i` vs `i++`** (Topik 4.2: `for`, `while`, `do-while`, grid 2D Nested Loops, & perbandingan memori `++i` vs `i++`). |
+| `assets/js/arrays-lab.js` | Studio Visual & Interaktif **Arrays** (Topik 4.3/4.4: Indeks & alamat RAM, Simpan/Baca + amaran *Out-of-Bounds*, `sizeof` & Loop, 2D *Row-Major RAM*, & aplikasi kejuruteraan sebenar). |
 | `assets/js/calc-checker.js` | *Paper-Work Practice & Photo Upload Auto-Checker* (dengan pemasa aktiviti) untuk Topik 1–5 & Bonus Reference. |
 | `assets/js/task-telemetry.js` | Editor kod `Consolas` pada setiap kad `.card-task`, pemasa aktif setiap tugasan, dan analisis ketulenan penaipan (`✅ HUMAN-TYPED` / `⚠️ MIXED PASTE` / `🚨 POSSIBLE AI / HIGH PASTE`) terus ke `Rekod_Kemajuan_Kuiz`. |
 | `google-sheets/Code.gs` | Backend Google Apps Script (100% pure-ASCII), auto-cipta 5 tab: `Users`, `TAC_Codes`, `Access_Codes`, `Rekod_Kemajuan_Kuiz`, `Progress_State` (tanda selesai seksyen & jawapan kuiz setiap pelajar). Admin utama = baris `Users` bertanda `ADMIN` pada lajur L. |
@@ -90,6 +94,10 @@
   1. **Beri kebenaran e-mel:** Fungsi berakhir `_` tersembunyi daripada senarai Run, jadi pilih `testMail` (atau `doGet`) → **Run** → terima *"Send email as you"* (tandakan *Select all* pada skrin kebenaran Google). Jika tiada prompt, tambah dalam `appsscript.json`: `"oauthScopes": ["https://www.googleapis.com/auth/spreadsheets", "https://www.googleapis.com/auth/script.send_mail", "https://www.googleapis.com/auth/userinfo.email"]` dan Run semula.
   2. **Deploy → Manage deployments →** pilih Web app → ikon pensel (Edit) → Version: **New version** → **Deploy** (Execute as: Me, Who has access: Anyone). Pastikan nombor versi naik; URL `/exec` kekal sama.
   3. **Apps Script → Executions:** larian dari laman web mesti menunjukkan nombor versi baharu.
+- [x] **Kemas Kini 8 Dis 2026 (Analitik Kelas, Auto-HURUF BESAR & 4 Studio Visual Interaktif):**
+  - Halaman khas **`student_analytics.html`** dibina (`admin`/`staff` sahaja, tapis ikut Kelas cth. `DKM4C`, susun ikut No. Pendaftaran/Matrik, 4 KPI Kelas, 2 Carta Pencapaian, Matriks 1-Baris-1-Pelajar, modal garis masa individu, & Export Class CSV).
+  - **Auto-HURUF BESAR** bagi Nama Penuh, No. Matrik & Kelas pada `login.html`, `lecturer_dashboard.html`, `student_analytics.html`, dan `google-sheets/Code.gs`.
+  - Gaya blok kod gelap (`assets/css/components.css`) dibetulkan, semua **118 rujukan nombor slaid `(Slide N)`** dibersihkan, kotak **`⚡ C vs. C++ Quick Spotter`** ditambah di Topik 1–5, dan **4 Studio Visual Interaktif** baharu (`functions-lab.js`, `selection-lab.js`, `loops-lab.js`, `arrays-lab.js` dengan carta alir ANSI `START`/`END`) telah siap & *live* di GitHub Pages.
 - [ ] **Slaid 5 Topik ETAC:** Selepas Claude siap jana `.pptx` 5 Topik & dieksport ke `.pdf` dalam `Materials/01-slide/`, kemas kini laluan PDF dalam `interactive_slides.html`.
 
 ---
