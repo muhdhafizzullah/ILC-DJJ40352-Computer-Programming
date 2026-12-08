@@ -368,7 +368,7 @@
         </div>
         <div class="dash-field" style="margin-bottom:0.85rem;">
           <label for="umName">Full Name</label>
-          <input type="text" id="umName" placeholder="Full Name" required>
+          <input type="text" id="umName" placeholder="FULL NAME" style="text-transform:uppercase;" required>
         </div>
         <div class="dash-form-grid">
           <div class="dash-field">
@@ -558,7 +558,7 @@
               token,
               email: umEmail.value.trim().toLowerCase(),
               matric: umMatric.value.trim().toUpperCase(),
-              name: umName.value.trim(),
+              name: umName.value.trim().toUpperCase(),
               student_class: umClass.value.trim().toUpperCase(),
               role: umRole.value,
               status: umStatus.value,
@@ -570,7 +570,7 @@
               token,
               target_email: umEmail.value.trim().toLowerCase(),
               matric: umMatric.value.trim().toUpperCase(),
-              name: umName.value.trim(),
+              name: umName.value.trim().toUpperCase(),
               student_class: umClass.value.trim().toUpperCase(),
               role: umRole.value,
               status: umStatus.value

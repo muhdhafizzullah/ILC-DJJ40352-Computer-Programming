@@ -340,7 +340,7 @@ function doPost(e) {
       var email2 = String(b.email || '').trim().toLowerCase();
       var tac2 = String(b.tac || '').trim();
       var pw2 = String(b.password || '');
-      var name2 = String(b.name || '').trim();
+      var name2 = String(b.name || '').trim().toUpperCase();
       var matric2 = String(b.matric || '').trim().toUpperCase();
       var cls2 = String(b.student_class || '').trim().toUpperCase();
       var code2 = String(b.access_code || '').trim().toUpperCase();
@@ -511,7 +511,7 @@ function doPost(e) {
     if (act === 'admin_add_user') {
       if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
       var newEmail = String(b.email || '').trim().toLowerCase();
-      var newName = String(b.name || '').trim();
+      var newName = String(b.name || '').trim().toUpperCase();
       var newMatric = String(b.matric || '').trim().toUpperCase();
       var newClass = String(b.student_class || '').trim().toUpperCase();
       var newRole = String(b.role || 'student').trim().toLowerCase();
@@ -537,7 +537,7 @@ function doPost(e) {
       var fEdit = findUser_(s.u, editEmail);
       if (!fEdit) return out_({ ok: false, error: 'User not found.' });
       var updRole = String(b.role || fEdit.row[3]).trim().toLowerCase();
-      var updName = String(b.name || fEdit.row[4]).trim();
+      var updName = String(b.name || fEdit.row[4]).trim().toUpperCase();
       var updMatric = String(b.matric || fEdit.row[5]).trim().toUpperCase();
       var updClass = String(b.student_class || fEdit.row[6]).trim().toUpperCase();
       var updStatus = String(b.status || fEdit.row[8]).trim().toLowerCase();

@@ -210,7 +210,7 @@
       <form id="panelRegister" style="display:none;">
         <div class="field">
           <label for="regName">Full Name</label>
-          <input type="text" id="regName" placeholder="e.g. Ahmad bin Ali" required>
+          <input type="text" id="regName" placeholder="e.g. AHMAD BIN ALI" style="text-transform:uppercase;" required>
         </div>
         <div class="row-2">
           <div class="field">
@@ -446,11 +446,21 @@
         startCooldown(btnSendTac, '📧 Step 1: Send 6-Digit Email TAC', 60);
       });
 
+      // Auto-uppercase Full Name, Matric No., and Class as student types
+      ['regName', 'regMatric', 'regClass', 'regCode'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => {
+          const pos = el.selectionStart;
+          el.value = el.value.toUpperCase();
+          try { el.setSelectionRange(pos, pos); } catch (e) {}
+        });
+      });
+
       panelRegister.addEventListener('submit', async (e) => {
         e.preventDefault();
         const payload = {
           action: 'verify_register',
-          name: document.getElementById('regName').value.trim(),
+          name: document.getElementById('regName').value.trim().toUpperCase(),
           matric: document.getElementById('regMatric').value.trim().toUpperCase(),
           student_class: document.getElementById('regClass').value.trim().toUpperCase(),
           access_code: document.getElementById('regCode').value.trim().toUpperCase(),
