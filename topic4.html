@@ -126,7 +126,48 @@
             </tbody>
           </table>
         </div>
-        <h3>3.1.2 <code>if</code>, <code>if-else</code>, <code>else-if</code> and <code>switch</code></h3>
+        <h3>4.1.2 Visual Guide: <code>if</code>, <code>if-else</code>, <code>else-if</code> and <code>switch</code></h3>
+        <p>Many beginners mix up when to use each selection statement. Use this quick visual comparison table and the interactive path simulator below to see how C chooses which branch to execute:</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th>Statement</th>
+                <th>Branching Pattern</th>
+                <th>When to Use It</th>
+                <th>Common Student Mistake</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>if</code></td>
+                <td><strong>1-Way Gate</strong> (Run or Skip)</td>
+                <td>Do an action <em>only</em> when a condition is TRUE (e.g., trigger an over-temperature alarm).</td>
+                <td>Writing <code>=</code> (assignment) instead of <code>==</code> (comparison), or adding a stray <code>;</code> after <code>if (...)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>if-else</code></td>
+                <td><strong>2-Way Fork</strong> (Always 1 of 2)</td>
+                <td>Choose between exactly two mutually exclusive outcomes (e.g., PASS vs. FAIL, Fan ON vs. OFF).</td>
+                <td>Writing a condition after <code>else</code> — <code>else</code> catches everything not matched by <code>if</code> and takes <em>no</em> condition.</td>
+              </tr>
+              <tr>
+                <td><code>else-if</code> Ladder</td>
+                <td><strong>Multi-Way Range Check</strong> (Top &rarr; Bottom)</td>
+                <td>Test 3+ ranges or complex conditions (e.g., <code>temp &gt;= 80</code>, <code>&gt;= 60</code>, <code>&gt;= 40</code>, or grades). Stops at the <strong>first TRUE</strong> branch!</td>
+                <td>Ordering ranges backwards (putting <code>&gt;= 40</code> before <code>&gt;= 80</code> causes 85 to match <code>&gt;= 40</code> and never reach <code>&gt;= 80</code>).</td>
+              </tr>
+              <tr>
+                <td><code>switch</code></td>
+                <td><strong>Exact Menu Dispatcher</strong> (<code>int</code> / <code>char</code>)</td>
+                <td>Match a single integer or character variable against fixed options (<code>case 1:</code>, <code>case 'A':</code>, <code>default:</code>).</td>
+                <td>Forgetting <code>break;</code> causes <strong>fall-through</strong> (executes every case below it!), or trying to use <code>float</code> / ranges.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div data-djj-selection-lab="4"></div>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -902,6 +943,7 @@ int main(void) {
 <script src="assets/js/tracker.js"></script>
 <script src="assets/js/quiz.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
+<script src="assets/js/selection-lab.js"></script>
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
