@@ -142,6 +142,15 @@
           <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 2 (Headers &amp; Structure)</div>
           <p><strong>How to tell C from C++ at line 1:</strong> Standard <strong>C</strong> starts with <code>#include &lt;stdio.h&gt;</code> (note the <code>.h</code> extension) and NEVER uses <code>using namespace std;</code>. If you see <code>#include &lt;iostream&gt;</code> or <code>using namespace std;</code>, that is <strong>C++</strong> and will fail to compile in a <code>.c</code> compiler.</p>
         </aside>
+
+        <h3>2.1.6 Understanding Functions in C (What, How &amp; Where to Use)</h3>
+        <ul>
+          <li><strong>What is a function?</strong> A named, reusable block of C code that performs one clear task. Think of it as an <em>engineering sub-module</em>: you pass in <strong>Arguments (Inputs)</strong> &rarr; it runs its <strong>Body (Process)</strong> &rarr; and sends back a <strong>Return Value (Output)</strong> (or performs an action if declared <code>void</code>).</li>
+          <li><strong>Two types of functions:</strong> <strong>Predefined (Library) functions</strong> ready to call from headers (e.g. <code>printf()</code>, <code>scanf()</code> in <code>&lt;stdio.h&gt;</code>; <code>sqrt()</code> in <code>&lt;math.h&gt;</code>) and <strong>User-Defined functions</strong> that you write yourself (e.g. <code>calcPower(v, i)</code>) to avoid repeating code.</li>
+          <li><strong>4-Part Anatomy:</strong> <code>return_type function_name(parameter_list) { body; return value; }</code>. Every C program starts inside the special function <code>int main(void)</code>.</li>
+        </ul>
+
+        <div data-djj-functions-lab="2"></div>
         <div class="table-wrap">
           <table class="notes-table">
             <thead>
@@ -323,6 +332,7 @@ int main(void)
 <script src="assets/js/tracker.js"></script>
 <script src="assets/js/quiz.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
+<script src="assets/js/functions-lab.js"></script>
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
