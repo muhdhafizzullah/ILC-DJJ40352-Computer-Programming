@@ -108,7 +108,7 @@
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Complete Output Example: Machining Data (Slide 45)</div>
+    <div class="code-block-title">Complete Output Example: Machining Data</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -129,12 +129,12 @@ int main(void)
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
-  <h4>Printing Binary with %b (C23) (Slide 47)</h4>
+  <h4>Printing Binary with %b (C23)</h4>
   
             
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Binary Output with %b and 0b Literal (Slide 47)</div>
+    <div class="code-block-title">Binary Output with %b and 0b Literal</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -152,7 +152,7 @@ int main(void)
 </div>
             
 <div class="predict-widget">
-  <div class="predict-title">Predict the Output: Binary Status Bits (Slide 47)</div>
+  <div class="predict-title">Predict the Output: Binary Status Bits</div>
   <p>Predict both lines printed for <code>status = 0b00000101</code>.</p>
   <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
   <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
@@ -166,7 +166,7 @@ status = 00000101</pre>
 </div>
             
 <div class="card-task">
-  <div class="card-task-title">Your Task (Slide 47)</div>
+  <div class="card-task-title">Your Task</div>
   <p>Bit 0 = motor on, bit 2 = door closed. Set <code>status</code> so only the door bit is 1 and predict the output.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Bit 2 corresponds to binary position 2 (counting from bit 0 on the right).</div>
@@ -189,18 +189,18 @@ status = 00000101</pre>
         </div>
         <ul>
           <li><code>scanf()</code> reads formatted input; for most scalar variables pass the address using <code>&amp;</code> (e.g. <code>scanf("%d", &amp;count);</code>) and check the return value (number of successfully assigned items or <code>EOF</code>). <strong>Classic Buffer Tip (Kochan / Dey &amp; Ghosh):</strong> When reading a <code>char</code> after a number, add a leading space (<code>scanf(" %c", &amp;ch);</code>) so <code>scanf()</code> skips any leftover newline (<code>\n</code>) in the input buffer.</li>
-          <li><strong><code>gets()</code> — syllabus note and safety (Slide 54):</strong> <code>gets()</code> was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. <strong><code>gets()</code> was removed from the C standard in C11 and must not be used in new code.</strong></li>
-          <li><strong><code>fgets()</code> — safer line input (Slide 55):</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
+          <li><strong><code>gets()</code> — syllabus note and safety:</strong> <code>gets()</code> was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. <strong><code>gets()</code> was removed from the C standard in C11 and must not be used in new code.</strong></li>
+          <li><strong><code>fgets()</code> — safer line input:</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
         </ul>
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
-  <h4>Safer Input and Free Bug-Finding Tools (Slide 58)</h4>
+  <h4>Safer Input and Free Bug-Finding Tools</h4>
   
             
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Bounded Line Input with fgets() and strtol() (Slide 58)</div>
+    <div class="code-block-title">Bounded Line Input with fgets() and strtol()</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -226,7 +226,7 @@ int main(void)
 </div>
             
 <div class="predict-widget">
-  <div class="predict-title">Predict the Output: fgets() + strtol() Validation (Slide 58)</div>
+  <div class="predict-title">Predict the Output: fgets() + strtol() Validation</div>
   <p>Predict the output when the user enters <code>42</code>, and when the user enters <code>abc</code>.</p>
   <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
   <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
@@ -239,7 +239,7 @@ int main(void)
 </div>
             
 <div class="card-task">
-  <div class="card-task-title">Your Task (Slide 58)</div>
+  <div class="card-task-title">Your Task</div>
   <p>Input <code>42abc</code> is still accepted by this check. Extend the check so <code>42abc</code> is rejected.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Hint from Slide 58: look at what <code>*end</code> points to.</div>
@@ -250,7 +250,7 @@ int main(void)
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Complete Program: Dimensional Deviation (Slide 62)</div>
+    <div class="code-block-title">Complete Program: Dimensional Deviation</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -274,7 +274,7 @@ int main(void)
 </div>
         
 <div class="predict-widget">
-  <div class="predict-title">Predict the Output: Dimensional Deviation (Slide 62)</div>
+  <div class="predict-title">Predict the Output: Dimensional Deviation</div>
   <p>Predict the session output for nominal <code>25.0</code> and measured <code>25.12</code>.</p>
   <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
   <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
@@ -290,7 +290,7 @@ Deviation: 0.120 mm</pre>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Challenge 3: Engineering Utility — Cutting Speed (Slide 72)</div>
+    <div class="code-block-title">Challenge 3: Engineering Utility — Cutting Speed</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>

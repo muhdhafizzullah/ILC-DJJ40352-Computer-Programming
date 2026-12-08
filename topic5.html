@@ -217,7 +217,7 @@ void loop() {
           <li><strong>MCU vs. Microprocessor (MPU):</strong> An MCU typically integrates CPU, memory and common peripherals on one chip for embedded control, whereas an MPU focuses on higher computing power with external memory/OS.</li>
           <li><strong>Memory:</strong> <strong>Flash</strong> (non-volatile) commonly stores firmware across power cycles; <strong>RAM</strong> stores runtime variables, buffers and stack (lost when power is removed); <strong>EEPROM</strong>/non-volatile data storage may store calibration settings.</li>
           <li><strong>Core Peripherals &amp; Interfaces:</strong> <strong>GPIO</strong> (digital I/O), <strong>Clock</strong> (timing reference in Hz/MHz), <strong>Reset</strong> (defined startup via reset vector), <strong>ADC</strong> (analogue voltage to digital number), <strong>PWM</strong> (periodic digital waveform with controllable duty cycle), <strong>Timers / Interrupts / Polling</strong>, and digital communication (<strong>UART</strong>, SPI, I2C).</li>
-          <li><strong>I/O Signal vs. Power Signal (Slide 25 &amp; 47):</strong> MCU GPIO pins are designed for logic-level signals within datasheet limits. <strong>Never connect a motor, solenoid or heater directly to a GPIO pin</strong>; use a properly rated driver/interface circuit and check the datasheet and pinout first.</li>
+          <li><strong>I/O Signal vs. Power Signal:</strong> MCU GPIO pins are designed for logic-level signals within datasheet limits. <strong>Never connect a motor, solenoid or heater directly to a GPIO pin</strong>; use a properly rated driver/interface circuit and check the datasheet and pinout first.</li>
         </ul>
         <h4>Bitwise Operators in Embedded C (Kochan Ch. 11; Modern C)</h4>
         <p>Microcontroller peripheral registers pack multiple control flags into a single 8-bit or 32-bit unsigned integer. Embedded C programmers use <strong>bitwise operators</strong> to read or modify individual bits without disturbing neighbouring flags:</p>
@@ -237,7 +237,7 @@ void loop() {
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
-  <h4>Microcontroller Boards You May Meet Today (Slide 12)</h4>
+  <h4>Microcontroller Boards You May Meet Today</h4>
   
             <ul>
               <li><strong>Arduino UNO R4:</strong> Pure microcontroller board — Renesas RA4M1 MCU (Arm Cortex-M4 at 48 MHz). Good for learning GPIO, ADC and PWM with simple firmware.</li>
@@ -250,12 +250,12 @@ void loop() {
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div> <span class="badge-board">Board-specific, not ISO C</span>
-  <h4>The Interrupt Flag Pattern (Simulated) (Slide 23)</h4>
+  <h4>The Interrupt Flag Pattern (Simulated)</h4>
   
             
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Simulated Interrupt Flag Pattern — Runs on a PC (Slide 23)</div>
+    <div class="code-block-title">Simulated Interrupt Flag Pattern — Runs on a PC</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -286,7 +286,7 @@ int main(void)
             </ul>
             
 <div class="predict-widget">
-  <div class="predict-title">Predict the Output: Simulated Interrupt Flag Pattern (Slide 23)</div>
+  <div class="predict-title">Predict the Output: Simulated Interrupt Flag Pattern</div>
   <p>With <code>ms = 1..30</code> and trigger at <code>ms % 10 == 0</code>, predict the output.</p>
   <label class="sr-only" style="position:absolute;left:-9999px;">Your prediction</label>
   <textarea class="predict-input" placeholder="Type what you expect this program to print..."></textarea>
@@ -299,7 +299,7 @@ int main(void)
 </div>
             
 <div class="card-task">
-  <div class="card-task-title">Your Task (Slide 23)</div>
+  <div class="card-task-title">Your Task</div>
   <p>Change <code>10</code> to <code>15</code>. Predict the output, then run it.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Check which values of <code>ms</code> from 1 to 30 satisfy <code>ms % 15 == 0</code>.</div>
@@ -434,7 +434,7 @@ void loop() {
           <li><strong>6.3.4 Demonstration Planning:</strong> Check hardware, cables, power, sensor and software beforehand; prepare normal and boundary tests; keep a backup video/simulation only as contingency (state clearly if live demo is unavailable).</li>
           <li><strong>6.3.5 Present Test Results Clearly:</strong> Avoid reporting only "it works". Use a table: <code>Test ID | Input | Expected | Observed | Pass/Fail | Note</code>.</li>
           <li><strong>6.3.6 Visual Design &amp; 6.3.7 Handling Questions:</strong> One main idea per slide, high contrast, listen fully before answering, and acknowledge limitations honestly — never claim a student prototype is industrially safe or production-ready without validation.</li>
-          <li><strong>6.3.8 Suggested Presentation Rubric &amp; Submission Checklist (Slides 43–49):</strong> Assessed on problem/requirements, technical design, code explanation, test evidence, demonstration, and Q&amp;A. Verify any AI-assisted code against exact board documentation and record AI disclosure if required by the lecturer.</li>
+          <li><strong>6.3.8 Suggested Presentation Rubric &amp; Submission Checklist:</strong> Assessed on problem/requirements, technical design, code explanation, test evidence, demonstration, and Q&amp;A. Verify any AI-assisted code against exact board documentation and record AI disclosure if required by the lecturer.</li>
         </ul>
       
   </div>
