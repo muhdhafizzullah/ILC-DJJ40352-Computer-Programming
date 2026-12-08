@@ -597,10 +597,13 @@ again: <span class="code-comment">// Destination label</span>
             <ul>
               <li><strong>Element:</strong> Each individual data item stored inside the array (e.g. in <code>int temp_c[5] = {61, 64, 70, 68, 66};</code>, the first element is <code>temp_c[0]</code> with value <code>61</code>, and the fifth element is <code>temp_c[4]</code> with value <code>66</code>).</li>
               <li><strong>Index / Subscript:</strong> The zero-based integer position inside square brackets <code>[ ]</code> used to locate a specific element (valid range: <code>0</code> to <code>size - 1</code>).</li>
-              <li><strong>Array Size &amp; Memory Footprint:</strong> Total bytes reserved = <code>number_of_elements &times; sizeof(element_type)</code> in adjacent RAM addresses.</li>
+              <li><strong>Array Size &amp; Memory Footprint:</strong> Total bytes reserved = <code>number_of_elements &times; sizeof(element_type)</code> in adjacent RAM addresses. Compute the number of elements safely with <code>int n = sizeof(arr) / sizeof(arr[0]);</code>.</li>
+              <li><strong>Storing &amp; Retrieving Elements:</strong> Store a value with <code>temp_c[2] = 75;</code> (overwrites index 2) and retrieve/print it with <code>printf("%d", temp_c[2]);</code>. Always use a <code>for (int i = 0; i &lt; n; i++)</code> loop to process all elements safely without going out-of-bounds!</li>
             </ul>
           </li>
         </ul>
+
+        <div data-djj-arrays-lab="4"></div>
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
@@ -964,6 +967,7 @@ int main(void) {
 <script src="assets/js/labs-canvas.js"></script>
 <script src="assets/js/selection-lab.js"></script>
 <script src="assets/js/loops-lab.js"></script>
+<script src="assets/js/arrays-lab.js"></script>
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
