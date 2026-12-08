@@ -178,7 +178,8 @@ code {
   border-bottom: 1px solid var(--code-border);
 }
 
-.code-block-title {
+.code-block-title,
+.code-lang {
   font-family: var(--font-code);
   font-size: 0.875rem;
   font-weight: 700;
@@ -229,7 +230,8 @@ code {
   color: var(--color-navy);
 }
 
-.code-pre {
+.code-pre,
+.code-block-wrapper pre {
   margin: 0;
   padding: 1rem 1.1rem;
   overflow-x: auto;
@@ -242,10 +244,12 @@ code {
   tab-size: 4;
 }
 
-.code-pre code {
-  background: transparent;
-  color: inherit;
-  padding: 0;
+.code-pre code,
+.code-block-wrapper pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  border-radius: 0;
   font-family: inherit;
   font-size: inherit;
   white-space: pre;
@@ -262,6 +266,13 @@ code {
   font-size: 0.85rem;
   padding: 0.5rem 0.9rem;
   border-top: 1px solid var(--code-border);
+}
+
+.code-caption code {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFE4A3 !important;
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 
 /* Badges */
