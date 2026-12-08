@@ -138,6 +138,10 @@
           <li><strong>Block Scope Rule (Kochan Ch. 3):</strong> A variable declared inside braces <code>{ ... }</code> exists only within that block and cannot be accessed outside it.</li>
           <li><strong>Compilation pipeline:</strong> Source (<code>.c</code>) &rarr; preprocess/compile &rarr; object &rarr; link &rarr; executable &rarr; run. Terminal command example: <code>gcc program.c -o program</code>.</li>
         </ul>
+        <aside class="card card-notice" style="margin:0.85rem 0;">
+          <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 2 (Headers &amp; Structure)</div>
+          <p><strong>How to tell C from C++ at line 1:</strong> Standard <strong>C</strong> starts with <code>#include &lt;stdio.h&gt;</code> (note the <code>.h</code> extension) and NEVER uses <code>using namespace std;</code>. If you see <code>#include &lt;iostream&gt;</code> or <code>using namespace std;</code>, that is <strong>C++</strong> and will fail to compile in a <code>.c</code> compiler.</p>
+        </aside>
         <div class="table-wrap">
           <table class="notes-table">
             <thead>

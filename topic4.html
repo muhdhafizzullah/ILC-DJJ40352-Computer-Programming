@@ -355,6 +355,25 @@ int main(void)
             </tbody>
           </table>
         </div>
+
+        <h4>Pre-Increment (<code>++i</code>) vs. Post-Increment (<code>i++</code>)</h4>
+        <ul>
+          <li>When written alone as a standalone statement (e.g. <code>i++;</code> or <code>++i;</code> in a <code>for</code> loop update), both simply add <code>1</code> to <code>i</code>.</li>
+          <li>When used <strong>inside an expression or assignment</strong>, the order matters:
+            <ul>
+              <li><strong>Pre-Increment (<code>y = ++i;</code>):</strong> Increments <code>i</code> <em>first</em>, then assigns the <strong>new</strong> value to <code>y</code>. (If <code>i = 5</code> &rarr; <code>i = 6</code>, <code>y = 6</code>).</li>
+              <li><strong>Post-Increment (<code>y = i++;</code>):</strong> Uses/assigns the <strong>old</strong> value of <code>i</code> to <code>y</code> <em>first</em>, then increments <code>i</code> afterward. (If <code>i = 5</code> &rarr; <code>y = 5</code>, <code>i = 6</code>).</li>
+            </ul>
+          </li>
+          <li>The same rule applies to pre-decrement (<code>--i</code>) and post-decrement (<code>i--</code>).</li>
+        </ul>
+
+        <div data-djj-loops-lab="4"></div>
+
+        <aside class="card card-notice" style="margin:1rem 0;">
+          <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 4 (Control Statements &amp; Arrays)</div>
+          <p><strong>Good news:</strong> <code>if</code>, <code>else-if</code>, <code>switch</code>, <code>for</code>, <code>while</code>, <code>do-while</code>, <code>++i</code>, and <code>i++</code> have <strong>identical syntax</strong> in both C and C++. The main difference appears in arrays: <strong>C</strong> uses fixed-size raw arrays (<code>int a[5];</code>) and <code>char[]</code> strings, whereas <strong>C++</strong> adds dynamic containers like <code>std::vector&lt;int&gt;</code> and <code>std::string</code> (which do NOT compile in a <code>.c</code> file).</p>
+        </aside>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -944,6 +963,7 @@ int main(void) {
 <script src="assets/js/quiz.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
 <script src="assets/js/selection-lab.js"></script>
+<script src="assets/js/loops-lab.js"></script>
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>

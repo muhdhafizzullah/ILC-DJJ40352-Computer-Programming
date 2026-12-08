@@ -212,6 +212,10 @@ void loop() {
   <div class="section-body" id="t5-1-1-body">
     
         <h3>What Is a Microcontroller (MCU)?</h3>
+        <aside class="card card-notice" style="margin:0.75rem 0 1rem;">
+          <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 5 (Why Arduino Sketches Look Like C++)</div>
+          <p><strong>Important bridge for Topic 5:</strong> While Topics 1–4 use pure <strong>ISO C</strong> (<code>printf</code>, <code>main()</code>), Arduino IDE compiles <code>.ino</code> sketches using a <strong>C++ compiler</strong>! That is why Arduino/NodeMCU code uses C++ objects with dot-notation such as <code>Serial.begin(115200);</code>, <code>dht.readTemperature();</code>, <code>server.send(...);</code>, and <code>String</code> — while still using the exact same C logic (<code>if</code>, <code>for</code>, <code>while</code>, variables, arrays, and bitwise operators) you mastered in Topics 1–4.</p>
+        </aside>
         <ul>
           <li>A <strong>microcontroller (MCU)</strong> is an integrated circuit containing a processor core (CPU), memory and peripheral interfaces on one chip, designed for dedicated tasks inside an embedded system.</li>
           <li><strong>MCU vs. Microprocessor (MPU):</strong> An MCU typically integrates CPU, memory and common peripherals on one chip for embedded control, whereas an MPU focuses on higher computing power with external memory/OS.</li>

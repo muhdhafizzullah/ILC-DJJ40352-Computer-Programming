@@ -105,6 +105,10 @@
           <li>Precision example: <code>%.2f</code> displays two digits after the decimal point. Field width sets minimum character positions without truncating larger values.</li>
           <li><code>puts()</code> writes a plain string and appends a newline automatically (no format conversion).</li>
         </ul>
+        <aside class="card card-notice" style="margin:0.85rem 0;">
+          <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 3 (Console I/O)</div>
+          <p><strong>C uses functions with format specifiers:</strong> <code>printf("Temp = %.1f\n", t);</code> and <code>scanf("%lf", &amp;t);</code> (requires <code>&amp;</code> address operator). <strong>C++</strong> uses stream objects: <code>std::cout &lt;&lt; "Temp = " &lt;&lt; t;</code> and <code>std::cin &gt;&gt; t;</code>. Remember: <code>cout</code> and <code>cin</code> do <strong>not</strong> exist in C!</p>
+        </aside>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
