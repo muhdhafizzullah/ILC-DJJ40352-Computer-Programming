@@ -104,6 +104,12 @@
   - **12 Kad Video Pembelajaran Terpilih (21 tutorial YouTube oEmbed-disahkan)** dengan pemain privasi `youtube-nocookie.com` klik-untuk-main, senarai semak pemerhatian, & pautan terus YouTube.
   - **5 Studio Visual Konsep Interaktif Baharu:** *Topik 1 RAM `sizeof` & Pokok Keutamaan/Pembahagian*, *Topik 2 Talian Paip Binaan GCC 4-Peringkat & Penyahkod Ralat*, *Topik 3 Penimbal Papan Kekunci `stdin` & Strim Fail `FILE *`*, *Topik 5 Simulator Litar IoT NodeMCU + DHT11 + HC-SR04 + Web/MQTT/SQL + pelancar Wokwi*, dan *Bonus Bingkai Stack RAM Call-by-Value vs Pass-by-Pointer*.
   - **21 Meja Kerja Tugasan Hands-On (`task-telemetry.js`):** membaiki pepijat *race* `DOMContentLoaded` semasa muatan dinamik, membaiki petikan kuiz sebaris `topic3.html`, serta menambah *Load Starter Template*, *Auto-Checker* kod & pratonton output, pelancar **OnlineGDB / Wokwi**, dan telemetri penaipan adil. Tiada perubahan pada `google-sheets/Code.gs`.
+- [x] **Kemas Kini 9 Dis 2026 — 12 Slaid Baharu "ILC 4-Stage Upgrade" dalam dek PDF V2027-E1 (nama fail kekal sama):**
+  - Dek 1 (+2): kotak bait RAM `sizeof` (selepas hlm 54) & pemotongan integer `7/2 = 3` vs `7.0/2 = 3.5` (selepas hlm 57).
+  - Dek 2 (+5): fail dalam talian paip GCC `.c → .i → .s → .o → app` (selepas hlm 17); Klinik Penyahkod Ralat 3-pepijat + kunci jawapan (selepas hlm 38); penimbal `stdin` & `scanf(" %c")` (selepas hlm 55); tugasan logger `FILE *` mod `"a"` 4-langkah (selepas hlm 68). Kandungan Topik 3 ILC (I/O) berada dalam bahagian 2.2 dek 2.
+  - Dek 3 (+2): tugasan `continue;` tapis bacaan rosak (selepas hlm 51) & nilai maksimum matriks suhu 2D (selepas hlm 76). Kandungan Topik 4 ILC berada dalam dek 3.
+  - Dek 5 (+3, selepas hlm 51): seni bina NodeMCU 3.3V + DHT11 + HC-SR04 + relay histeresis + HTTP/MQTT/SQL (*Board-specific, not ISO C*), logik histeresis, & tugasan simulasi Wokwi (ESP32 + DHT22 kerana Wokwi tiada ESP8266/DHT11).
+  - Nombor kaki halaman slaid asal yang beranjak telah dinomborkan semula; `slides_img/topic1,2,3,5` dijana semula & `data-total` dalam `interactive_slides.html` dikemas kini (86/85/97/59). Fail `.pptx` slaid baharu (boleh disunting) disimpan di luar repo untuk ditampal ke dalam `.pptx` induk OneDrive.
 - [ ] **Slaid 5 Topik ETAC:** Selepas Claude siap jana `.pptx` 5 Topik & dieksport ke `.pdf` dalam `Materials/01-slide/`, kemas kini laluan PDF dalam `interactive_slides.html`.
 
 ---
