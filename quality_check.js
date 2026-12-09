@@ -132,8 +132,9 @@ check(dashTxt.includes('id="userModal"') && dashTxt.includes('admin_add_user') &
 const slidesTxt = fs.readFileSync(path.join(root, 'interactive_slides.html'), 'utf8');
 check(slidesTxt.includes('pmm/djj40352/'), 'interactive_slides.html uses isolated pmm/djj40352/ MQTT topic');
 check(slidesTxt.includes("transform = 'none'"), 'interactive_slides.html enforces zero-blur transform: none at 100%');
-for (let t = 1; t <= 6; t++) {
-  const pdfRel = `Materials/01-slide/DJJ40352_Topic${t}_UPDATED_V2027-E1.pdf`;
+const slidePdfs = [1, 2, 3, 4, 5].map(t => `Materials/01-slide/DJJ40352_Topic${t}_UPDATED_V2027-E2.pdf`)
+  .concat(['Materials/01-slide/DJJ40352_Bonus_Functions_V2027-E2.pdf', 'Materials/01-slide/DJJ40352_Topic6_UPDATED_V2027-E1.pdf']);
+for (const pdfRel of slidePdfs) {
   check(slidesTxt.includes(pdfRel) && fs.existsSync(path.join(root, pdfRel)), `Live Slides PDF exists & linked: ${pdfRel}`);
 }
 const giPath = path.join(root, '.gitignore');
