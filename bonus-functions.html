@@ -91,6 +91,19 @@
         <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
       </div>
 
+      <div class="learning-roadmap-bar" aria-label="Bonus module learning progression">
+        <div class="learning-roadmap-title">
+          <span>🚀 Bonus Reference Learning Progression</span>
+          <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Stack RAM Simulator &rarr; Hands-On Task</span>
+        </div>
+        <div class="learning-roadmap-steps">
+          <div class="learning-step-chip"><strong>1. Modular C &amp; Pointers</strong>Prototypes, parameters vs arguments, <code>&amp;x</code> &amp; <code>*p</code>.</div>
+          <div class="learning-step-chip"><strong>2. Watch Video</strong>2 guided tutorials on Pass-by-Pointer &amp; C Pointers.</div>
+          <div class="learning-step-chip"><strong>3. Stack RAM Studio</strong>Step-by-step Call by Value vs Pass by Pointer RAM frames.</div>
+          <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>3 tasks covering return values, callbacks &amp; <code>assert()</code> guards.</div>
+        </div>
+      </div>
+
       
 <section class="topic-section open" id="t4-1-1">
   <div class="section-header">
@@ -216,7 +229,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="bonus-nodiscard">
   <div class="card-task-title">Your Task</div>
   <p>Delete the first call, then the <code>[[nodiscard]]</code>. Predict the warnings, then compile with <code>-Wall -Wextra</code>.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -388,6 +401,9 @@ double average(const double data[], int size)
   <div class="section-body" id="t4-1-5-body">
     
         <p><strong>In C, function arguments are passed by value.</strong> Argument values initialise local parameter copies when the function starts, so changing a parameter does not change the caller's variable.</p>
+
+        <div data-djj-video="bonus-pointers"></div>
+        <div data-djj-visual="bonus-pointers"></div>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -550,7 +566,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="bonus-callback-reject">
   <div class="card-task-title">Your Task</div>
   <p>Add a function <code>on_part_rejected</code> with its own counter. Call it once and print both counts.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -601,7 +617,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="bonus-assert-zero">
   <div class="card-task-title">Your Task</div>
   <p>Add a test for period <code>0.0</code>. Decide what the function should do, then change it.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -628,9 +644,9 @@ int main(void)
       <section id="topic4-sources" aria-label="Topic 4 Sources">
         
 <aside class="card card-sources">
-  <div class="card-label">Sources • Topic 4</div>
-  <h4>Sources for Topic 4 Updated Notes</h4>
-  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 4 Official Lecture Deck (V2027-E1, Slides 1–69)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <code>&lt;assert.h&gt;</code>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li></ul>
+  <div class="card-label">Sources • Bonus Reference</div>
+  <h4>Sources for Functions &amp; Pointers Notes</h4>
+  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 4 Official Lecture Deck (V2027-E1, Slides 1–69)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>C23 standard:</strong> ISO/IEC 9899:2024 (C23) and the C23 features in the GCC manual (gcc.gnu.org/onlinedocs/gcc/Standards.html)</li><li><strong>Attributes:</strong> cppreference.com  •  C attribute specifiers: nodiscard (C23)</li><li><strong>assert and NDEBUG:</strong> cppreference.com  •  assert (C standard library, <code>&lt;assert.h&gt;</code>)</li><li><strong>Board-specific callbacks:</strong> Arduino, STM32 HAL and ESP-IDF official documentation. Names are board-specific, not ISO C.</li><li><strong>Supplemental Video &amp; Hands-On Sandbox Resources:</strong> Portfolio Courses (<em>Pass By Reference / Pointer</em> &amp; <em>Introduction to Pointers in C</em>) and OnlineGDB C Compiler (<code>onlinegdb.com/online_c_compiler</code>).</li></ul>
 </aside>
       </section>
 
@@ -662,6 +678,8 @@ int main(void)
 <script src="assets/js/tracker.js"></script>
 <script src="assets/js/quiz.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
+<script src="assets/js/learning-progression.js"></script>
+<script src="assets/js/task-telemetry.js"></script>
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>

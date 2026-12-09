@@ -89,6 +89,19 @@
         </div>
       </div>
 
+      <div class="learning-roadmap-bar" aria-label="Topic 5 learning progression">
+        <div class="learning-roadmap-title">
+          <span>🚀 Topic 5 Learning Progression</span>
+          <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Virtual IoT Circuit &rarr; Wokwi Hands-On Task</span>
+        </div>
+        <div class="learning-roadmap-steps">
+          <div class="learning-step-chip"><strong>1. IoT &amp; MCU Architecture</strong>MQTT/HTTP, SQL/NoSQL, 3.3V GPIO safety &amp; bitwise masks.</div>
+          <div class="learning-step-chip"><strong>2. Watch Video</strong>4 guided lessons on MQTT, NodeMCU Web Server, DHT &amp; HC-SR04.</div>
+          <div class="learning-step-chip"><strong>3. Simulate IoT Node</strong>Live NodeMCU + DHT11 + HC-SR04 + Hysteresis + SQL Lab.</div>
+          <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>SQL telemetry, ISR timer &amp; Wokwi Ultrasonic Safety Guard.</div>
+        </div>
+      </div>
+
       <!-- 5.1 INTRODUCTION TO IOT -->
       <section class="topic-section open" id="t5-1">
         <div class="section-header">
@@ -174,6 +187,8 @@ void loop() {
             <div class="code-caption">Open the printed IP address (e.g. <code>http://192.168.1.45</code>) in a browser to view the live NodeMCU web page.</div>
           </div>
 
+          <div data-djj-video="t5-iot-web"></div>
+
           <h3>5.2.2 – 5.2.3 Types of Databases &amp; Constructing a Sensor Database</h3>
           <ul class="notes-list">
             <li><strong>Relational Database (SQL — e.g. MySQL, PostgreSQL, SQLite):</strong> Stores structured rows and columns with strict schemas and primary keys — ideal for student records, machine asset tables, and structured logs.</li>
@@ -193,6 +208,13 @@ void loop() {
   recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );</code></pre>
             <div class="code-caption">Standard relational schema for logging NodeMCU DHT + Ultrasonic telemetry over HTTP POST.</div>
+          </div>
+
+          <div class="card-task" data-task-id="t5-sql-webserver">
+            <div class="card-task-title">Hands-On Task 5.2 • Logging NodeMCU Sensor Data into SQL</div>
+            <p>Based on the <code>sensor_readings</code> table schema above, write an SQL <code>INSERT INTO</code> query to store a telemetry record from device <code>'NODEMCU_LAB1'</code> with temperature <code>33.4</code> &deg;C, humidity <code>70.5</code> %, and ultrasonic distance <code>14.2</code> cm.</p>
+            <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+            <div class="task-hint-content">Click <strong>Load Starter Template</strong> below: <code>INSERT INTO sensor_readings (device_id, temp_c, humidity, distance_cm) VALUES ('NODEMCU_LAB1', 33.4, 70.5, 14.2);</code></div>
           </div>
         </div>
       </section>
@@ -302,7 +324,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="t5-isr-15ms">
   <div class="card-task-title">Your Task</div>
   <p>Change <code>10</code> to <code>15</code>. Predict the output, then run it.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -334,6 +356,9 @@ int main(void)
             <li><span class="badge-board">Board-specific, not ISO C</span> Configure pins with <code>pinMode(pin, INPUT | INPUT_PULLUP | OUTPUT)</code>, read logic levels with <code>digitalRead(pin)</code>, and drive LEDs/relays with <code>digitalWrite(pin, HIGH | LOW)</code>.</li>
             <li><strong>GPIO Electrical Safety:</strong> Arduino UNO pins operate at <strong>5 V</strong> (max 20 mA safe continuous); NodeMCU / ESP32 pins operate at <strong>3.3 V</strong> (max 12 mA — never feed 5 V directly into a 3.3 V GPIO pin!). Always drive motors, fans, or relays through a transistor/MOSFET or opto-isolated relay module with a flyback diode.</li>
           </ul>
+
+          <div data-djj-video="t5-sensors"></div>
+          <div data-djj-visual="t5-iot-sim"></div>
 
           <h3>5.4.3 Digital Humidity &amp; Temperature Sensor (DHT11 / DHT22)</h3>
           <div class="code-block-wrapper">
@@ -414,6 +439,13 @@ void loop() {
 }</code></pre>
             <div class="code-caption">Adding a timeout (<code>30000</code> &mu;s) to <code>pulseIn()</code> prevents the microcontroller from hanging if no echo returns.</div>
           </div>
+
+          <div class="card-task" data-task-id="t5-ultrasonic-alarm">
+            <div class="card-task-title">Hands-On Task 5.4 • Ultrasonic Machine Proximity Safety Guard <span class="badge-board">Board-specific, not ISO C</span></div>
+            <p>Extend the HC-SR04 ultrasonic sketch so that whenever an operator's hand comes closer than <strong>15.0 cm</strong> (<code>distanceCm &gt; 0 &amp;&amp; distanceCm &lt; 15.0f</code>), the safety indicator pin <code>ALARM_PIN</code> is driven <code>HIGH</code> and <code>"SAFETY STOP!"</code> is printed; otherwise <code>ALARM_PIN</code> is driven <code>LOW</code>. Test your finished sketch in the free <strong>Wokwi ESP32 Simulator</strong>!</p>
+            <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+            <div class="task-hint-content">Click <strong>Load Starter Template</strong> below, add an <code>if (distanceCm &gt; 0 &amp;&amp; distanceCm &lt; 15.0f) { digitalWrite(ALARM_PIN, HIGH); ... } else { digitalWrite(ALARM_PIN, LOW); ... }</code> block, verify with <strong>Check Solution</strong>, and click <strong>Copy &amp; Simulate in Wokwi</strong>.</div>
+          </div>
         </div>
       </section>
 
@@ -465,6 +497,7 @@ void loop() {
             <li><strong>Official Syllabus:</strong> JPPKK / Politeknik Merlimau Melaka, <em>DJJ40352 – Computer Programming</em> Topic 5.0 (5.1–5.5, CLO1–CLO3, 17.5h SLT).</li>
             <li><strong>Arduino &amp; NodeMCU Documentation:</strong> <a href="https://docs.arduino.cc" target="_blank" rel="noopener noreferrer">docs.arduino.cc</a> &bull; Espressif ESP8266/ESP32 Technical Reference (<a href="https://docs.espressif.com" target="_blank" rel="noopener noreferrer">docs.espressif.com</a>).</li>
             <li><strong>Sensors &amp; Protocols:</strong> Aosong DHT11/DHT22 Datasheet, HC-SR04 Ultrasonic Module Datasheet, OASIS MQTT v5.0 Standard (<a href="https://mqtt.org" target="_blank" rel="noopener noreferrer">mqtt.org</a>).</li>
+            <li><strong>Supplemental Video &amp; Virtual Circuit Simulators:</strong> Rui Santos / Random Nerd Tutorials (<em>ESP8266 &amp; ESP32 Web Server with Arduino IDE</em>, <a href="https://randomnerdtutorials.com" target="_blank" rel="noopener noreferrer">randomnerdtutorials.com</a>), Circuit Magic (<em>HC-SR04 Ultrasonic Tutorial</em>), and <a href="https://wokwi.com" target="_blank" rel="noopener noreferrer">Wokwi Online ESP32/Arduino Simulator</a>.</li>
           </ul>
         </aside>
       </section>
@@ -496,9 +529,11 @@ void loop() {
 <script src="assets/js/search-data.js"></script>
 <script src="assets/js/tracker.js"></script>
 <script src="assets/js/quiz.js"></script>
-<script src="assets/js/app.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
+<script src="assets/js/learning-progression.js"></script>
+<script src="assets/js/task-telemetry.js"></script>
 <script src="assets/js/calc-checker.js"></script>
+<script src="assets/js/app.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     DJMTracker.initTopicPage(5);

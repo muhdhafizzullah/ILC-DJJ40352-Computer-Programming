@@ -86,6 +86,19 @@
         </div>
       </div>
 
+      <div class="learning-roadmap-bar" aria-label="Topic 3 learning progression">
+        <div class="learning-roadmap-title">
+          <span>🚀 Topic 3 Learning Progression</span>
+          <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Visual Simulator &rarr; Hands-On Task</span>
+        </div>
+        <div class="learning-roadmap-steps">
+          <div class="learning-step-chip"><strong>1. Console &amp; Disk I/O</strong>Format specifiers, <code>&amp;</code> address rule, <code>fgets</code> &amp; <code>FILE *</code> modes.</div>
+          <div class="learning-step-chip"><strong>2. Watch Video</strong>4 guided tutorials on <code>printf</code>, <code>scanf</code>, <code>%lf</code> &amp; File I/O.</div>
+          <div class="learning-step-chip"><strong>3. Visualize Streams</strong>Interactive <code>stdin</code> buffer &amp; virtual disk <code>sensor_log.txt</code>.</div>
+          <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>4 coding tasks from binary status to persistent file logging.</div>
+        </div>
+      </div>
+
       <section class="topic-section open" id="t3-1-io">
   <div class="section-header">
     <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="t2-2-io-body">
@@ -169,7 +182,7 @@ status = 00000101</pre>
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="t3-binary-door">
   <div class="card-task-title">Your Task</div>
   <p>Bit 0 = motor on, bit 2 = door closed. Set <code>status</code> so only the door bit is 1 and predict the output.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -196,6 +209,8 @@ status = 00000101</pre>
           <li><strong><code>gets()</code> — syllabus note and safety:</strong> <code>gets()</code> was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. <strong><code>gets()</code> was removed from the C standard in C11 and must not be used in new code.</strong></li>
           <li><strong><code>fgets()</code> — safer line input:</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
         </ul>
+
+        <div data-djj-video="t3-console-io"></div>
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
@@ -242,7 +257,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="t3-strtol-strict">
   <div class="card-task-title">Your Task</div>
   <p>Input <code>42abc</code> is still accepted by this check. Extend the check so <code>42abc</code> is rejected.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -317,6 +332,13 @@ int main(void)
 }</code></pre>
   <div class="code-caption">Independent challenge: one calculation and one result (no selection or looping required).</div>
 </div>
+
+        <div class="card-task" data-task-id="t3-cutting-io">
+          <div class="card-task-title">Hands-On Task 3.1 • Tensile Stress Console Input &amp; Formatted Output</div>
+          <p>Write a complete C program that prompts the user for applied <strong>Force (N)</strong> and cross-sectional <strong>Area (mm&sup2;)</strong> as <code>double</code> variables using <code>scanf("%lf", &amp;...)</code>, calculates <code>stress = force / area</code> (in MPa), and prints the result rounded to <strong>2 decimal places</strong> (<code>%.2f</code>).</p>
+          <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+          <div class="task-hint-content">Click <strong>Load Starter Template</strong> below. Remember the address operator <code>&amp;force_n</code> and <code>&amp;area_mm2</code> inside <code>scanf()</code>!</div>
+        </div>
       
   </div>
 </section>
@@ -351,6 +373,9 @@ int main(void)
               </tbody>
             </table>
           </div>
+
+          <div data-djj-video="t3-file-io"></div>
+          <div data-djj-visual="t3-streams"></div>
 
           <h3>Writing &amp; Reading a Sensor Log File in C</h3>
           <div class="code-block-wrapper">
@@ -392,6 +417,13 @@ int main(void) {
               <strong>Expected:</strong> Use mode <code>"a"</code> (append). Mode <code>"w"</code> would erase yesterday's measurements!
             </div>
           </div>
+
+          <div class="card-task" data-task-id="t3-file-append">
+            <div class="card-task-title">Hands-On Task 3.2 • Persistent Shift Temperature File Logger</div>
+            <p>Write a C program that opens <code>"sensor_log.txt"</code> in <strong>append mode (<code>"a"</code>)</strong>, checks <code>if (fp == NULL)</code>, appends a formatted temperature log line using <code>fprintf(fp, ...)</code>, and closes the stream cleanly with <code>fclose(fp)</code>.</p>
+            <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+            <div class="task-hint-content">Follow the 4-step file pattern: <code>FILE *fp = fopen("sensor_log.txt", "a");</code> &rarr; <code>if (fp == NULL) return 1;</code> &rarr; <code>fprintf(fp, ...);</code> &rarr; <code>fclose(fp);</code>.</div>
+          </div>
         </div>
       </section>
 
@@ -415,6 +447,7 @@ int main(void) {
             <li><strong>Official Syllabus:</strong> JPPKK / Politeknik Merlimau Melaka, <em>DJJ40352 – Computer Programming</em> Topic 3.0 (3.1.1–3.1.5) &amp; Lecture Deck V2027-E1.</li>
             <li><strong>C Standard I/O &amp; File Streams:</strong> ISO/IEC 9899:2024 (C23) &lt;stdio.h&gt; &bull; <a href="https://en.cppreference.com/w/c/io" target="_blank" rel="noopener noreferrer">cppreference.com/w/c/io</a>.</li>
             <li><strong>Safe String Input:</strong> Removal of <code>gets()</code> since C11 (ISO/IEC 9899:2011) in favour of bounded <code>fgets()</code>.</li>
+            <li><strong>Supplemental Video &amp; Hands-On Sandbox Resources:</strong> Portfolio Courses (<em>printf Basics</em>, <em>scanf Basics</em>, <em>%f vs %lf</em>, &amp; <em>File Access Basics in C</em>) and OnlineGDB C Compiler (<code>onlinegdb.com/online_c_compiler</code>).</li>
           </ul>
         </aside>
       </section>
@@ -446,9 +479,11 @@ int main(void) {
 <script src="assets/js/search-data.js"></script>
 <script src="assets/js/tracker.js"></script>
 <script src="assets/js/quiz.js"></script>
-<script src="assets/js/app.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
+<script src="assets/js/learning-progression.js"></script>
+<script src="assets/js/task-telemetry.js"></script>
 <script src="assets/js/calc-checker.js"></script>
+<script src="assets/js/app.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     DJMTracker.initTopicPage(3);
@@ -467,12 +502,12 @@ int main(void) {
       },
       {
         question: "Which fopen() mode adds new records to the end of an existing log file without erasing previous data?",
-        options: [""r"", ""w"", ""a"", ""x""],
+        options: ['"r"', '"w"', '"a"', '"x"'],
         correct: 2,
-        explanation: "Mode "a" (append) preserves existing file contents and writes new data at the end."
+        explanation: 'Mode "a" (append) preserves existing file contents and writes new data at the end.'
       },
       {
-        question: "What does fopen() return if it fails to open a file (e.g., file not found in "r" mode)?",
+        question: 'What does fopen() return if it fails to open a file (e.g., file not found in "r" mode)?',
         options: ["0 (as an int)", "EOF", "NULL", "-1"],
         correct: 2,
         explanation: "fopen() returns a NULL pointer on failure, which must always be checked before reading or writing."

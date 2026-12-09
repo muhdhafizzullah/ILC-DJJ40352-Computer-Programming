@@ -20,11 +20,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('in-iframe');
   }
 
-  // 0B. Dynamically load Task Time & Authorship Telemetry on topic pages with .card-task
+  // 0B. Dynamically load Task Time & Authorship Telemetry and Learning Progression Studios if needed
   if (document.querySelector('.card-task') && !document.querySelector('script[src*="task-telemetry.js"]')) {
     const sc = document.createElement('script');
     sc.src = 'assets/js/task-telemetry.js';
     document.body.appendChild(sc);
+  }
+  if ((document.querySelector('[data-djj-video]') || document.querySelector('[data-djj-visual]')) && !document.querySelector('script[src*="learning-progression.js"]')) {
+    const lp = document.createElement('script');
+    lp.src = 'assets/js/learning-progression.js';
+    document.body.appendChild(lp);
   }
 
   // 1. Collapsible sections

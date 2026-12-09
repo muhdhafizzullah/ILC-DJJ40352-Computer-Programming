@@ -48,6 +48,20 @@ for (const page of ['topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 
   const txt = fs.readFileSync(path.join(root, page), 'utf8');
   check(txt.includes('data-djj-lab='), `${page} includes Interactive Visual Lab`);
   check(txt.includes('data-djj-checker='), `${page} includes Paper-Work Photo Auto-Checker`);
+  check(txt.includes('learning-roadmap-bar') && txt.includes('data-djj-video=') && txt.includes('data-task-id='), `${page} includes 4-Stage Learning Progression, Guided Video, and Hands-On Task Workbench`);
+}
+for (const p of htmlPages) {
+  const txt = fs.readFileSync(path.join(root, p), 'utf8');
+  let inlineIdx = 0;
+  for (const m of txt.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+    inlineIdx++;
+    try {
+      new vm.Script(m[1], { filename: `${p}#inline${inlineIdx}` });
+      check(true, `${p} inline script #${inlineIdx} valid JS syntax`);
+    } catch (e) {
+      check(false, `${p} inline script #${inlineIdx} syntax error: ${e.message}`);
+    }
+  }
 }
 for (let t = 1; t <= 6; t++) {
   check(fs.existsSync(path.join(root, `fallback-content/topic${t}-notes-and-quiz.txt`)), `fallback-content/topic${t}-notes-and-quiz.txt exists`);
@@ -57,7 +71,7 @@ for (let t = 1; t <= 6; t++) {
 const jsFiles = [
   'assets/js/auth-config.js', 'assets/js/auth.js', 'assets/js/tracker.js',
   'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js',
-  'assets/js/topic1-builders.js', 'assets/js/functions-lab.js', 'assets/js/selection-lab.js', 'assets/js/loops-lab.js', 'assets/js/arrays-lab.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js',
+  'assets/js/topic1-builders.js', 'assets/js/functions-lab.js', 'assets/js/selection-lab.js', 'assets/js/loops-lab.js', 'assets/js/arrays-lab.js', 'assets/js/learning-progression.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js',
   'assets/js/task-telemetry.js'
 ];
 check(fs.readFileSync(path.join(root, 'topic1.html'), 'utf8').includes('data-djj-t12-builders'), 'topic1.html includes Topic 1.2 Interactive Builders (IPO, Flowchart, Pseudocode)');

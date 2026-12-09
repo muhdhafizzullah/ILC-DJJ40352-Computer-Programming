@@ -92,6 +92,19 @@
         <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
       </div>
 
+      <div class="learning-roadmap-bar" aria-label="Topic 4 learning progression">
+        <div class="learning-roadmap-title">
+          <span>🚀 Topic 4 Learning Progression</span>
+          <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Visual Simulator &rarr; Hands-On Task</span>
+        </div>
+        <div class="learning-roadmap-steps">
+          <div class="learning-step-chip"><strong>1. Control &amp; Arrays</strong><code>if/switch</code>, Pre/Post-Test loops, 1D &amp; 2D row-major RAM.</div>
+          <div class="learning-step-chip"><strong>2. Watch Video</strong>6 guided tutorials covering selection, loops, 1D &amp; 2D arrays.</div>
+          <div class="learning-step-chip"><strong>3. Step Simulators</strong>Selection, Loops/<code>++i</code> &amp; Arrays ANSI Flowchart Studios.</div>
+          <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>5 engineering tasks across state machines, loops &amp; matrices.</div>
+        </div>
+      </div>
+
       
 <section class="topic-section open" id="t3-1">
   <div class="section-header">
@@ -168,6 +181,7 @@
         </div>
 
         <div data-djj-selection-lab="4"></div>
+        <div data-djj-video="t4-selection"></div>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -307,7 +321,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="t4-state-80">
   <div class="card-task-title">Your Task</div>
   <p>Change <code>temp_c</code> to <code>80</code>. Predict the three lines, then run and check.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -369,6 +383,7 @@ int main(void)
         </ul>
 
         <div data-djj-loops-lab="4"></div>
+        <div data-djj-video="t4-loops"></div>
 
         <aside class="card card-notice" style="margin:1rem 0;">
           <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 4 (Control Statements &amp; Arrays)</div>
@@ -572,6 +587,13 @@ again: <span class="code-comment">// Destination label</span>
             </ul>
           
 </aside>
+
+        <div class="card-task" data-task-id="t4-loop-batch">
+          <div class="card-task-title">Hands-On Task 4.2 • Sensor Batch Filter Loop with continue;</div>
+          <p>An array holds 5 temperature readings where disconnected sensors report <code>-999.0</code>. Complete the <code>for</code> loop so negative readings (<code>&lt; 0</code>) are skipped with <code>continue;</code>, while valid readings are summed and counted to print the clean average.</p>
+          <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+          <div class="task-hint-content">Click <strong>Load Starter Template</strong> below: write <code>if (samples[i] &lt; 0) continue;</code>, then <code>sum += samples[i]; validCount++;</code>.</div>
+        </div>
       
   </div>
 </section>
@@ -604,6 +626,7 @@ again: <span class="code-comment">// Destination label</span>
         </ul>
 
         <div data-djj-arrays-lab="4"></div>
+        <div data-djj-video="t4-arrays"></div>
         
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div>
@@ -647,7 +670,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="t4-bounds-check">
   <div class="card-task-title">Your Task</div>
   <p>Set <code>index</code> to <code>2</code> and then <code>-1</code>. Predict both outputs before running.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -844,7 +867,7 @@ int main(void)
   </div>
 </div>
             
-<div class="card-task">
+<div class="card-task" data-task-id="t4-vib-rms">
   <div class="card-task-title">Your Task</div>
   <p>In the array, change the <code>0.05</code> on the second row to <code>0.30</code>. Predict <code>ALERT</code> or <code>normal</code>. Compile with <code>-lm</code>.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -913,6 +936,13 @@ int main(void) {
               <strong>Expected:</strong> <code>temp[1][2]</code> is <strong>30</strong> (Row index 1 = second row, Column index 2 = third element). Row 0 average is <code>(30 + 32 + 31) / 3.0 = 31.0 C</code>.
             </div>
           </div>
+
+          <div class="card-task" data-task-id="t4-2d-max">
+            <div class="card-task-title">Hands-On Task 4.4 • Finding Peak Workshop Temperature in a 2D Matrix</div>
+            <p>Given a 2&times;3 workshop temperature matrix <code>int temp[2][3] = {{30, 35, 31}, {28, 37, 30}};</code>, write nested <code>for</code> loops (rows outside, columns inside) to scan every cell and print the <strong>highest temperature</strong> (<code>maxTemp</code>).</p>
+            <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+            <div class="task-hint-content">Initialise <code>int maxTemp = temp[0][0];</code>, then inside the inner loop check <code>if (temp[r][c] &gt; maxTemp) maxTemp = temp[r][c];</code>.</div>
+          </div>
         </div>
       </section>
 
@@ -933,7 +963,7 @@ int main(void) {
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 4</div>
   <h4>Sources for Topic 4 Updated Notes</h4>
-  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 3 Official Lecture Deck (V2027-E1, Slides 1–91)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  MISRA C:2025 release information (March 2025)</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>Sanitizer flags:</strong> GCC manual: Instrumentation Options (gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)</li><li><strong>Vibration monitoring example:</strong> MDPI Sensors (2025): low-cost ESP32 and MEMS accelerometer vibration monitoring with RMS and FFT (mdpi.com/journal/sensors)</li></ul>
+  <p>Checked on 3 December 2026. Code on slides was compiled and run by us on GCC 13.3 (-std=c2x) before inclusion.</p><ul><li><strong>Course Textbooks &amp; Official Deck:</strong> Politeknik Merlimau Melaka, <em>DJJ40352 Topic 3 Official Lecture Deck (V2027-E1, Slides 1–91)</em>; Stephen G. Kochan, <em>Programming in C (4th Ed.)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Jens Gustedt, <em>Modern C</em></li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  MISRA C:2025 release information (March 2025)</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>Sanitizer flags:</strong> GCC manual: Instrumentation Options (gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html)</li><li><strong>Vibration monitoring example:</strong> MDPI Sensors (2025): low-cost ESP32 and MEMS accelerometer vibration monitoring with RMS and FFT (mdpi.com/journal/sensors)</li><li><strong>Supplemental Video &amp; Hands-On Sandbox Resources:</strong> Portfolio Courses (<em>if Statements</em>, <em>for Loops</em>, <em>Array Basics</em>), Bro Code (<em>switch Statements</em> &amp; <em>2D Arrays in C</em>), and OnlineGDB C Compiler (<code>onlinegdb.com/online_c_compiler</code>).</li></ul>
 </aside>
       </section>
 
@@ -968,6 +998,8 @@ int main(void) {
 <script src="assets/js/selection-lab.js"></script>
 <script src="assets/js/loops-lab.js"></script>
 <script src="assets/js/arrays-lab.js"></script>
+<script src="assets/js/learning-progression.js"></script>
+<script src="assets/js/task-telemetry.js"></script>
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>

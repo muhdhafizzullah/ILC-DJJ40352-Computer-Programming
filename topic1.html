@@ -94,6 +94,19 @@
         <a href="glossary.html" class="btn-outline" style="text-decoration:none;">Open Course Glossary</a>
       </div>
 
+      <div class="learning-roadmap-bar" aria-label="Topic 1 learning progression">
+        <div class="learning-roadmap-title">
+          <span>🚀 Topic 1 Learning Progression</span>
+          <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Visual Simulator &rarr; Hands-On Task</span>
+        </div>
+        <div class="learning-roadmap-steps">
+          <div class="learning-step-chip"><strong>1. Read &amp; Compare</strong>Terminology, C history, language levels &amp; data types.</div>
+          <div class="learning-step-chip"><strong>2. Watch Video</strong>3 guided tutorials on C basics, flowcharts &amp; variables.</div>
+          <div class="learning-step-chip"><strong>3. Build &amp; Visualize</strong>IPO/Flowchart/Pseudocode Studio + RAM &amp; Division Tree.</div>
+          <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>4 scaffolded tasks with starter templates &amp; Auto-Checker.</div>
+        </div>
+      </div>
+
       
 <section class="topic-section open" id="t1-orientation">
   <div class="section-header">
@@ -272,6 +285,7 @@ int main(void)
     
   </div>
 </div>
+        <div data-djj-video="t1-intro"></div>
         <h3>Compiler vs. Interpreter</h3>
         <ul>
           <li><strong>Compiler:</strong> Translates source code into target code or an executable before execution (C is commonly compiled with GCC or Clang).</li>
@@ -411,8 +425,9 @@ int total = 5;
 printf(&quot;%d&quot;, totl);</code></pre>
   <div class="code-caption">Correct identifier: <code>total</code> (not <code>totl</code>).</div>
 </div>
+        <div data-djj-video="t1-flowchart"></div>
         
-<div class="card-task">
+<div class="card-task" data-task-id="t1-ipo-temp">
   <div class="card-task-title">Activity 1 • Design It Before Coding</div>
   <p>A laboratory sensor reports temperature in Celsius. Create an IPO chart, write 4–6 pseudocode steps using <code>F = (C &times; 9 / 5) + 32</code>, and manually check one test value before writing C code.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -456,7 +471,7 @@ printf(&quot;%d&quot;, totl);</code></pre>
           </table>
         </div>
         
-<div class="card-task">
+<div class="card-task" data-task-id="t1-id-clinic">
   <div class="card-task-title">Activity 3 • Variable, Constant and Identifier Clinic</div>
   <p>Check which of these are valid C identifiers: <code>student_mark</code>, <code>2ndValue</code>, <code>total-value</code>, <code>_sensor</code>, <code>float</code>, <code>roomTemp</code>. Then write a short snippet using at least one variable and one <code>const</code>.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -494,6 +509,16 @@ printf(&quot;%d&quot;, totl);</code></pre>
           </table>
         </div>
         <p><strong>Implementation &amp; Precision Note:</strong> Exact memory size and numeric range depend on the compiler and target processor — use the <code>sizeof</code> operator to inspect object size on your system. Floating-point values (<code>float</code> / <code>double</code>) are approximate representations.</p>
+
+        <div data-djj-video="t1-variables"></div>
+        <div data-djj-visual="t1-types-ops"></div>
+
+        <div class="card-task" data-task-id="t1-types-sizeof">
+          <div class="card-task-title">Hands-On Task 1.4 • Data Types &amp; sizeof Memory Inspector</div>
+          <p>Declare engineering variables using <code>int</code> (sample count), <code>double</code> (voltage in V), and <code>char</code> (inspection grade), then display their values alongside <code>sizeof(double)</code> using <code>printf()</code>.</p>
+          <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+          <div class="task-hint-content">Click <strong>Load Starter Template</strong> below. Use <code>%.2f</code> for <code>double</code>, <code>%c</code> for <code>char</code>, and <code>%zu</code> (or <code>%lu</code>) to print <code>sizeof(double)</code>.</div>
+        </div>
       
   </div>
 </section>
@@ -600,7 +625,7 @@ int main(void)
   <div class="code-caption">Complete the three TODO sections using <code>scanf()</code> and <code>printf()</code>.</div>
 </div>
         
-<div class="card-task">
+<div class="card-task" data-task-id="t1-temp-energy">
   <div class="card-task-title">Activity 2 &amp; Mini Lab</div>
   <p>1) Complete the three <code>TODO</code> sections in the temperature conversion starter code and test with 0, 25 and 100 °C. 2) Mini Lab: Calculate electrical energy in Wh (<code>E = P &times; t</code>) for 60 W for 2 h (120 Wh) and 100 W for 0.5 h (50 Wh), then extend to convert Wh to kWh.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
@@ -627,7 +652,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 1</div>
   <h4>Sources for Topic 1 Updated Notes</h4>
-  <p>Checked on 3 December 2026. Figures and tool versions change, so re-check before each semester.</p><ul><li><strong>Official Course Deck &amp; Curriculum:</strong> Politeknik Merlimau Melaka (JPPKK/PMM), <em>DJJ40352 Computer Programming — Topic 1 Official Lecture Deck (V2027-E1, Slides 1–80)</em></li><li><strong>History, Pioneers &amp; Fundamentals of C:</strong> Stephen G. Kochan, <em>Programming in C (4th Edition)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Brian W. Kernighan &amp; Dennis M. Ritchie, <em>The C Programming Language (1978)</em></li><li><strong>C23 and GCC 15:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>TIOBE index (via TechRepublic):</strong> techrepublic.com/article/news-tiobe-commentary-jan-2026  •  TIOBE Index, May 2026 ranking</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  Frequently asked questions (version history)</li><li><strong>Malaysia: NIMP 2030 and NSS:</strong> mida.gov.my  •  National Semiconductor Strategy to guide industry up value chain (June 2024)</li><li><strong>AI tools survey:</strong> stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li></ul>
+  <p>Checked on 3 December 2026. Figures and tool versions change, so re-check before each semester.</p><ul><li><strong>Official Course Deck &amp; Curriculum:</strong> Politeknik Merlimau Melaka (JPPKK/PMM), <em>DJJ40352 Computer Programming — Topic 1 Official Lecture Deck (V2027-E1, Slides 1–80)</em></li><li><strong>History, Pioneers &amp; Fundamentals of C:</strong> Stephen G. Kochan, <em>Programming in C (4th Edition)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Brian W. Kernighan &amp; Dennis M. Ritchie, <em>The C Programming Language (1978)</em></li><li><strong>C23 and GCC 15:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>TIOBE index (via TechRepublic):</strong> techrepublic.com/article/news-tiobe-commentary-jan-2026  •  TIOBE Index, May 2026 ranking</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  Frequently asked questions (version history)</li><li><strong>Malaysia: NIMP 2030 and NSS:</strong> mida.gov.my  •  National Semiconductor Strategy to guide industry up value chain (June 2024)</li><li><strong>AI tools survey:</strong> stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li><li><strong>Supplemental Video &amp; Hands-On Sandbox Resources:</strong> Neso Academy (<em>Features &amp; First C Program</em>), Portfolio Courses (<em>Variables and Data Types in C</em>), and OnlineGDB C Compiler (<code>onlinegdb.com/online_c_compiler</code>).</li></ul>
 </aside>
       </section>
 
@@ -660,6 +685,8 @@ int main(void)
 <script src="assets/js/quiz.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
 <script src="assets/js/topic1-builders.js"></script>
+<script src="assets/js/learning-progression.js"></script>
+<script src="assets/js/task-telemetry.js"></script>
 <script src="assets/js/calc-checker.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
