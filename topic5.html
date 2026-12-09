@@ -391,9 +391,9 @@ void loop() {
     return;
   }
 
-  // Hysteresis control prevents relay chatter (ON >= 32 C, OFF <= 29 C)
-  if (!fanOn &amp;&amp; tempC &gt;= 32.0f) { fanOn = true; }
-  else if (fanOn &amp;&amp; tempC &lt;= 29.0f) { fanOn = false; }
+  // Hysteresis control prevents relay chatter (ON >= 30 C, OFF <= 27 C)
+  if (!fanOn &amp;&amp; tempC &gt;= 30.0f) { fanOn = true; }
+  else if (fanOn &amp;&amp; tempC &lt;= 27.0f) { fanOn = false; }
   digitalWrite(FAN_PIN, fanOn ? HIGH : LOW);
 
   Serial.printf("Temp: %.1f C | Humidity: %.1f %% | Fan: %s\n",
@@ -557,7 +557,7 @@ void loop() {
         explanation: "The measured pulse duration is the round-trip time (to the target and back), so dividing by 2 gives one-way distance."
       },
       {
-        question: "Why should a cooling-fan relay controller use hysteresis (e.g., ON at 32 C, OFF at 29 C) instead of a single threshold?",
+        question: "Why should a cooling-fan relay controller use hysteresis (e.g., ON at 30 C, OFF at 27 C) instead of a single threshold?",
         options: ["To make the code longer", "To prevent rapid ON/OFF relay chatter around the setpoint", "To increase power consumption", "To disable the DHT sensor"],
         correct: 1,
         explanation: "A deadband between ON and OFF thresholds prevents rapid switching (chatter) caused by minor sensor noise."
