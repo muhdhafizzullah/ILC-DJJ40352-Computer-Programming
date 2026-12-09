@@ -717,8 +717,8 @@
     let fanOn = true;
 
     function updateHysteresis() {
-      if (!fanOn && tempC >= 32.0) fanOn = true;
-      else if (fanOn && tempC <= 29.0) fanOn = false;
+      if (!fanOn && tempC >= 30.0) fanOn = true;
+      else if (fanOn && tempC <= 27.0) fanOn = false;
     }
 
     function render() {
@@ -736,7 +736,7 @@
             <a href="https://wokwi.com/projects/new/esp32" target="_blank" rel="noopener noreferrer" class="video-ext-link">Launch Free Wokwi ESP32 Lab &#8599;</a>
           </div>
           <div style="background:#EFF6FC;border-left:4px solid #1E69AA;padding:0.55rem 0.75rem;border-radius:4px;font-size:0.84rem;margin-bottom:0.75rem;">
-            <strong>🎯 Activity Instructions:</strong> Drag the <strong>Temperature</strong>, <strong>Humidity</strong>, and <strong>Ultrasonic Obstacle Distance</strong> sliders below. Observe how the C firmware computes echo pulse width (<code>&mu;s</code>), switches the hysteresis cooling relay (ON &ge; 32 &deg;C, OFF &le; 29 &deg;C), serves live HTTP HTML, and logs to SQL!
+            <strong>🎯 Activity Instructions:</strong> Drag the <strong>Temperature</strong>, <strong>Humidity</strong>, and <strong>Ultrasonic Obstacle Distance</strong> sliders below. Observe how the C firmware computes echo pulse width (<code>&mu;s</code>), switches the hysteresis cooling relay (ON &ge; 30 &deg;C, OFF &le; 27 &deg;C), serves live HTTP HTML, and logs to SQL!
           </div>
 
           <div class="vs-stage-panel">
@@ -775,7 +775,7 @@
               <text x="340" y="47" fill="#FDE68A" font-size="13" font-weight="bold" text-anchor="middle">NodeMCU / ESP32</text>
               <text x="340" y="67" fill="#E2E8F0" font-size="11" text-anchor="middle">3.3V Logic • Wi-Fi Connected</text>
               <text x="340" y="87" fill="#93C5FD" font-size="11" text-anchor="middle">HTTP Web Server :80</text>
-              <text x="340" y="106" fill="#C4B5FD" font-size="10" text-anchor="middle">Hysteresis: 29..32 C</text>
+              <text x="340" y="106" fill="#C4B5FD" font-size="10" text-anchor="middle">Hysteresis: 27..30 C</text>
               <text x="340" y="124" fill="${proximityAlert ? '#FCA5A5' : '#86EFAC'}" font-size="10" font-weight="bold" text-anchor="middle">${proximityAlert ? 'PROXIMITY < 15cm ALERT!' : 'Clearance Safe'}</text>
 
               <!-- Relay + Fan -->
