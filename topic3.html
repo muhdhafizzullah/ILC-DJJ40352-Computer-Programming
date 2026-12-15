@@ -66,7 +66,7 @@
         </div>
         <ul class="toc-list">
           <li><a href="#t3-1-io"><span class="toc-status-dot" aria-hidden="true"></span><span>3.1 Console Input &amp; Output Statements (3.1.1 – 3.1.3)</span></a></li>
-          <li><a href="#t3-2-fileio"><span class="toc-status-dot" aria-hidden="true"></span><span>3.2 File Input &amp; Output Operations (3.1.4 – 3.1.5)</span></a></li>
+          <li><a href="#t3-2-fileio"><span class="toc-status-dot" aria-hidden="true"></span><span>3.2 File Input &amp; Output Operations (3.2.1 – 3.2.2)</span></a></li>
           <li><a href="#topic3-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
           <li><a href="#topic3-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
           <li><a href="#topic3-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 3 Quiz (5 MCQs)</span></a></li>
@@ -112,7 +112,7 @@
   </div>
   <div class="section-body" id="t2-2-io-body">
     
-        <h3>2.2.1 Standard Output: <code>printf()</code> and <code>puts()</code></h3>
+        <h3>3.1.1 Standard Output: <code>printf()</code> and <code>puts()</code></h3>
         <ul>
           <li><code>printf("format", value1, value2, ...);</code> writes formatted output using conversion specifiers: <code>%d</code> (<code>int</code>), <code>%c</code> (character), <code>%f</code> (floating-point in <code>printf</code>), <code>%lf</code> (accepted for <code>double</code> in <code>printf</code>), <code>%s</code> (null-terminated string).</li>
           <li>Precision example: <code>%.2f</code> displays two digits after the decimal point. Field width sets minimum character positions without truncating larger values.</li>
@@ -190,7 +190,7 @@ status = 00000101</pre>
 </div>
           
 </aside>
-        <h3>2.2.1 Standard Input: <code>scanf()</code>, <code>gets()</code> and <code>fgets()</code></h3>
+        <h3>3.1.2 Standard Input: <code>scanf()</code>, <code>gets()</code> and <code>fgets()</code></h3>
         <div class="table-wrap">
           <table class="notes-table">
             <thead>
@@ -265,7 +265,7 @@ int main(void)
 </div>
           
 </aside>
-        <h3>2.2.2 Formatting Conventions &amp; 2.2.3 Input–Output Sequence</h3>
+        <h3>3.1.3 Formatting Conventions &amp; Input–Output Sequence</h3>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -348,7 +348,7 @@ int main(void)
           <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="body-t3-2-fileio">
             <span class="section-title-group">
               <span class="section-chevron" aria-hidden="true">&#9654;</span>
-              <span>3.2 File Input &amp; Output Operations (3.1.4 – 3.1.5)</span>
+              <span>3.2 File Input &amp; Output Operations (3.2.1 – 3.2.2)</span>
             </span>
           </button>
           <label class="section-done-label">
@@ -357,7 +357,7 @@ int main(void)
           </label>
         </div>
         <div class="section-body" id="body-t3-2-fileio">
-          <h3>Why File I/O Matters in Engineering</h3>
+          <h3>3.2.1 Why File I/O Matters in Engineering</h3>
           <ul class="notes-list">
             <li>Variables in RAM disappear when a program ends. <strong>File I/O</strong> lets C programs save sensor measurements, test reports, and calibration logs permanently to disk, and read them back later.</li>
             <li>Every file operation uses a <code>FILE *</code> pointer from <code>&lt;stdio.h&gt;</code> and follows four steps: <strong>Open</strong> (<code>fopen</code>) &rarr; <strong>Check for NULL</strong> &rarr; <strong>Read/Write</strong> (<code>fprintf</code>, <code>fscanf</code>, <code>fgets</code>) &rarr; <strong>Close</strong> (<code>fclose</code>).</li>
@@ -377,7 +377,7 @@ int main(void)
           <div data-djj-video="t3-file-io"></div>
           <div data-djj-visual="t3-streams"></div>
 
-          <h3>Writing &amp; Reading a Sensor Log File in C</h3>
+          <h3>3.2.2 Writing &amp; Reading a Sensor Log File in C</h3>
           <div class="code-block-wrapper">
             <div class="code-block-header">
               <span class="code-lang">C (ISO C23 / GCC)</span>

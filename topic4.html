@@ -67,7 +67,7 @@
         <ul class="toc-list">
           <li><a href="#t3-1"><span class="toc-status-dot" aria-hidden="true"></span><span>4.1 Selection Statements (4.1.1 – 4.1.6)</span></a></li>
           <li><a href="#t3-2"><span class="toc-status-dot" aria-hidden="true"></span><span>4.2 Looping Statements (4.2.1 – 4.2.4)</span></a></li>
-          <li><a href="#t3-3"><span class="toc-status-dot" aria-hidden="true"></span><span>4.3 Single-Dimensional Array Data Structure (4.3.1 – 4.3.2)</span></a></li>
+          <li><a href="#t3-3"><span class="toc-status-dot" aria-hidden="true"></span><span>4.3 Single-Dimensional &amp; Multidimensional Arrays (4.3.1 – 4.3.3)</span></a></li>
           <li><a href="#t4-4"><span class="toc-status-dot" aria-hidden="true"></span><span>4.4 Multi-Dimensional Arrays (4.4.1 – 4.4.4)</span></a></li>
           <li><a href="#topic3-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
           <li><a href="#topic3-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
@@ -79,8 +79,8 @@
 
     <div class="topic-main">
       <div class="topic-hero">
-        <span class="topic-kicker">Topic 4.0 • Selection, Loops &amp; Array Data Structures</span>
-        <h2>Control Statements</h2>
+        <span class="topic-kicker">Topic 4.0 • CLO1 &amp; CLO2 • 8h SLT</span>
+        <h2>Control Statements &amp; Arrays</h2>
         <p>Make programs decide, repeat and store: if/if-else/switch selection, for/while/do-while loops, break/continue/goto, and 1D/2D arrays with bounds safety.</p>
       </div>
 
@@ -119,7 +119,7 @@
   </div>
   <div class="section-body" id="t3-1-body">
     
-        <h3>3.1.1 Control Statements &amp; Conditions</h3>
+        <h3>4.1.1 Control Statements &amp; Conditions</h3>
         <ul>
           <li>Control statements change the normal sequential execution order based on conditions or repetition rules.</li>
           <li>In C, <code>0</code> represents false and any non-zero value represents true.</li>
@@ -346,7 +346,7 @@ int main(void)
   </div>
   <div class="section-body" id="t3-2-body">
     
-        <h3>3.2.1 <code>for</code>, <code>while</code>, <code>do-while</code> and Nested Loops</h3>
+        <h3>4.2.1 <code>for</code>, <code>while</code>, <code>do-while</code> and Nested Loops</h3>
         <ul>
           <li><strong>Loop anatomy:</strong> Initialise &rarr; test &rarr; body &rarr; update &rarr; test again.</li>
           <li><code>for</code> suits known counter patterns; <code>while</code> tests before the body (0 or more passes); <code>do-while</code> tests after the body (1 or more passes).</li>
@@ -501,7 +501,7 @@ int main(void)
 }</code></pre>
   <div class="code-caption">3 rows &times; 4 columns = 12 printed positions.</div>
 </div>
-        <h3>3.2.2 <code>break</code>, <code>continue</code> and <code>goto</code></h3>
+        <h3>4.2.2 <code>break</code>, <code>continue</code> and <code>goto</code></h3>
         <ul>
           <li><code>break</code> immediately exits the nearest enclosing loop or <code>switch</code>.</li>
           <li><code>continue</code> skips the remaining statements in the current iteration and starts the next iteration (careful in <code>while</code> loops if the update is skipped).</li>
@@ -602,7 +602,7 @@ again: <span class="code-comment">// Destination label</span>
   <div class="section-header">
     <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t3-3-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>4.3 Single-Dimensional Array Data Structure (4.3.1 – 4.3.2)</span>
+      <span>4.3 Single-Dimensional &amp; Multidimensional Arrays (4.3.1 – 4.3.3)</span>
     </button>
     <label class="section-done-label">
       <input type="checkbox" class="section-done-checkbox" data-section-id="t3-3">
@@ -611,7 +611,7 @@ again: <span class="code-comment">// Destination label</span>
   </div>
   <div class="section-body" id="t3-3-body">
     
-        <h3>3.3.1 Concept &amp; 3.3.2 Single-Dimensional Arrays</h3>
+        <h3>4.3.1 Concept &amp; 4.3.2 Single-Dimensional Arrays</h3>
         <ul>
           <li>An array stores a fixed number of elements of the same type in contiguous memory, indexed starting from <code>0</code> up to <code>size - 1</code>.</li>
           <li>Declaration form: <code>type name[size];</code></li>
@@ -753,7 +753,7 @@ int main(void)
 }</code></pre>
   
 </div>
-        <h3>3.3.3 Multidimensional Arrays (2D, 3D &amp; Multi-Dimensional)</h3>
+        <h3>4.3.3 Multidimensional Arrays (2D, 3D &amp; Multi-Dimensional)</h3>
         <p>A <strong>multidimensional array</strong> is an "array of arrays" using two or more subscripts (stored in <strong>row-major order</strong> in contiguous RAM). Choosing the right dimension matches the physical geometry of your engineering data (Kochan Ch. 6; Dey &amp; Ghosh Ch. 7):</p>
         <div class="table-wrap">
           <table class="notes-table">

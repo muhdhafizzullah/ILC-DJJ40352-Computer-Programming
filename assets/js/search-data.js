@@ -51,108 +51,115 @@ const DJJ_SEARCH_INDEX = [
   },
   {
     "topic": "Topic 2",
-    "title": "2.1 Structure of C (2.1.1, 2.1.3, 2.1.4, 2.1.5)",
+    "title": "2.1 Structure of C Program (2.1.1 – 2.1.5)",
     "url": "topic2.html#t2-1-structure",
     "snippet": "2.1.1 General Form of a C Program - Preprocessor directive: Begins with # (for example #include <stdio.h>), processed before compilation proper, and d...",
-    "keywords": "C Fundamentals 2.1 Structure of C (2.1.1, 2.1.3, 2.1.4, 2.1.5) 2.1.1 General Form of a C Program - Preprocessor directive: Begins with # (for example #include <stdio.h>), processed before compilation proper, and does not end with a semicolon. - 2.1.3 Block in main(): A pair of braces { ... } encloses a compound statement (block). - 2.1.4 Return statement: return 0; ends main() and conventionally reports succes"
+    "keywords": "C Fundamentals 2.1 Structure of C Program (2.1.1 – 2.1.5) 2.1.1 General Form of a C Program - Preprocessor directive: Begins with # (for example #include <stdio.h>), processed before compilation proper, and does not end with a semicolon. - 2.1.2 Block in main(): A pair of braces { ... } encloses a compound statement (block). - 2.1.3 Return statement: return 0; ends main() and conventionally reports successful completion. - 2.1.4 Comments - 2.1.5 Understanding Functions in C"
   },
   {
     "topic": "Topic 2",
-    "title": "2.1.2 Debugging: Definition, Purpose and Workflow",
+    "title": "2.2 Debugging: Definition, Purpose and Workflow",
     "url": "topic2.html#t2-1-debugging",
     "snippet": "Debugging is the systematic, evidence-based process of locating, understanding and correcting defects in software. - Debugging cycle: Observe -> repro...",
-    "keywords": "C Fundamentals 2.1.2 Debugging: Definition, Purpose and Workflow Debugging is the systematic, evidence-based process of locating, understanding and correcting defects in software. - Debugging cycle: Observe -> reproduce -> locate -> explain -> correct -> retest. - Workflow: Save source -> compile and read diagnostics -> fix the earliest relevant error -> inspect surrounding code and types -> change one cause at "
+    "keywords": "C Fundamentals 2.2 Debugging: Definition, Purpose and Workflow Debugging is the systematic, evidence-based process of locating, understanding and correcting defects in software. - Debugging cycle: Observe -> reproduce -> locate -> explain -> correct -> retest. - Workflow: Save source -> compile and read diagnostics -> fix the earliest relevant error -> inspect surrounding code and types -> change one cause at "
   },
   {
-    "topic": "Topic 2",
-    "title": "2.2 Input and Output (2.2.1 – 2.2.3)",
+    "topic": "Topic 3",
+    "title": "3.1 Console Input & Output Statements (3.1.1 – 3.1.3)",
     "url": "topic3.html#t3-1-io",
-    "snippet": "2.2.1 Standard Output: printf() and puts() - printf(\"format\", value1, value2, ...); writes formatted output using conversion specifiers: %d (int), %c ...",
-    "keywords": "C Fundamentals 2.2 Input and Output (2.2.1 – 2.2.3) 2.2.1 Standard Output: printf() and puts() - printf(\"format\", value1, value2, ...); writes formatted output using conversion specifiers: %d (int), %c (character), %f (floating-point in printf), %lf (accepted for double in printf), %s (null-terminated string). - Precision example: %.2f displays two digits after the decimal point. Field width sets mi"
+    "snippet": "3.1.1 Standard Output: printf() and puts() - 3.1.2 Standard Input: scanf(), gets() and fgets() - 3.1.3 Formatting Conventions & Input-Output Sequence.",
+    "keywords": "Data Input and Output 3.1 Console Input & Output Statements (3.1.1 – 3.1.3) 3.1.1 Standard Output: printf() and puts() 3.1.2 Standard Input: scanf(), gets() and fgets() 3.1.3 Formatting Conventions & Input-Output Sequence printf format specifiers %d %c %f %lf %s precision %.2f"
   },
   {
     "topic": "Topic 3",
-    "title": "3.1 Selection Statement (3.1.1 – 3.1.2)",
+    "title": "3.2 File Input & Output Operations (3.2.1 – 3.2.2)",
+    "url": "topic3.html#t3-2-fileio",
+    "snippet": "3.2.1 Why File I/O Matters in Engineering - 3.2.2 Writing & Reading a Sensor Log File in C using FILE *, fopen, fprintf, fscanf, fgets, and fclose.",
+    "keywords": "Data Input and Output 3.2 File Input & Output Operations (3.2.1 – 3.2.2) 3.2.1 Why File I/O Matters in Engineering 3.2.2 Writing & Reading a Sensor Log File in C FILE fopen fprintf fscanf fgets fclose r w a"
+  },
+  {
+    "topic": "Topic 4",
+    "title": "4.1 Selection Statements (4.1.1 – 4.1.6)",
     "url": "topic4.html#t3-1",
-    "snippet": "3.1.1 Control Statements & Conditions - Control statements change the normal sequential execution order based on conditions or repetition rules. - In ...",
-    "keywords": "Control Statements 3.1 Selection Statement (3.1.1 – 3.1.2) 3.1.1 Control Statements & Conditions - Control statements change the normal sequential execution order based on conditions or repetition rules. - In C, 0 represents false and any non-zero value represents true. - Use relational operators (<, <=, >, >=, ==, !=) and logical operators (&&, ||, !), with parentheses for clarity. 3.1.2 if, if-else, else"
+    "snippet": "4.1.1 Control Statements & Conditions - 4.1.2 Visual Guide: if, if-else, else-if and switch. Control statements change sequential execution order...",
+    "keywords": "Control Statements & Arrays 4.1 Selection Statements (4.1.1 – 4.1.6) 4.1.1 Control Statements & Conditions 4.1.2 Visual Guide: if, if-else, else-if and switch relational operators logical operators && || !"
   },
   {
-    "topic": "Topic 3",
-    "title": "3.2 Looping Statement (3.2.1 – 3.2.2)",
+    "topic": "Topic 4",
+    "title": "4.2 Looping Statements (4.2.1 – 4.2.4)",
     "url": "topic4.html#t3-2",
-    "snippet": "3.2.1 for, while, do-while and Nested Loops - Loop anatomy: Initialise -> test -> body -> update -> test again. - for suits known counter patterns; wh...",
-    "keywords": "Control Statements 3.2 Looping Statement (3.2.1 – 3.2.2) 3.2.1 for, while, do-while and Nested Loops - Loop anatomy: Initialise -> test -> body -> update -> test again. - for suits known counter patterns; while tests before the body (0 or more passes); do-while tests after the body (1 or more passes). for Loop: Print a Sequence (Slide 32) Copy Code Open in an online C compiler #include <stdio.h> // Outpu"
+    "snippet": "4.2.1 for, while, do-while and Nested Loops - 4.2.2 break, continue and goto. Pre-test vs post-test loops and safety-critical guidelines.",
+    "keywords": "Control Statements & Arrays 4.2 Looping Statements (4.2.1 – 4.2.4) 4.2.1 for, while, do-while and Nested Loops 4.2.2 break, continue and goto pre-test post-test"
   },
   {
-    "topic": "Topic 3",
-    "title": "3.3 Array Data Structure (3.3.1 – 3.3.3)",
+    "topic": "Topic 4",
+    "title": "4.3 Single-Dimensional & Multidimensional Arrays (4.3.1 – 4.3.3)",
     "url": "topic4.html#t3-3",
-    "snippet": "3.3.1 Concept & 3.3.2 Single-Dimensional Arrays - An array stores a fixed number of elements of the same type in contiguous memory, indexed starting f...",
-    "keywords": "Control Statements 3.3 Array Data Structure (3.3.1 – 3.3.3) 3.3.1 Concept & 3.3.2 Single-Dimensional Arrays - An array stores a fixed number of elements of the same type in contiguous memory, indexed starting from 0 up to size - 1. - Declaration form: type name[size]; Current Note 2026 Array Bounds Are Your Job (Slide 64) Bounds Check Before Reading an Array (Slide 64) Copy Code Open in an online C compiler"
+    "snippet": "4.3.1 Concept & 4.3.2 Single-Dimensional Arrays - 4.3.3 Multidimensional Arrays (2D, 3D & Multi-Dimensional) with array bounds safety.",
+    "keywords": "Control Statements & Arrays 4.3 Single-Dimensional & Multidimensional Arrays (4.3.1 – 4.3.3) 4.3.1 Concept 4.3.2 Single-Dimensional Arrays 4.3.3 Multidimensional Arrays 1D 2D 3D array bounds"
   },
   {
     "topic": "Topic 4",
-    "title": "4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined",
+    "title": "4.4 Multi-Dimensional Arrays (2D Arrays: 4.4.1 – 4.4.4)",
+    "url": "topic4.html#t4-4",
+    "snippet": "4.4.1 Why Multi-Dimensional Arrays Are Needed - 4.4.2 – 4.4.4 Initializing, Storing & Accessing a 2D Array with nested loops.",
+    "keywords": "Control Statements & Arrays 4.4 Multi-Dimensional Arrays 2D Arrays 4.4.1 4.4.2 4.4.3 4.4.4 rows columns matrix"
+  },
+  {
+    "topic": "Bonus Reference",
+    "title": "B.1 Functions: Predefined vs. User-Defined (B.1.1 – B.1.3)",
     "url": "bonus-functions.html#t4-1-1",
-    "snippet": "4.1.1 What Is a Function? A function is a named block of C statements designed to perform one clear task. Like workshop stations on a production line ...",
-    "keywords": "Functions 4.1.1 – 4.1.3 Functions: Predefined vs. User-Defined 4.1.1 What Is a Function? A function is a named block of C statements designed to perform one clear task. Like workshop stations on a production line (input -> operation -> output), functions reduce duplicated code and make testing, debugging and maintenance easier. 4.1.2 Predefined & User-Defined Functions • 4.1.3 Comparison - Predefined functions"
+    "snippet": "B.1.1 What Is a Function? B.1.2 Predefined & User-Defined Functions • B.1.3 Comparison. A function is a named block of C statements...",
+    "keywords": "Bonus Reference Functions B.1 Functions: Predefined vs. User-Defined B.1.1 What Is a Function B.1.2 Predefined User-Defined B.1.3 Comparison"
   },
   {
-    "topic": "Topic 4",
-    "title": "4.1.4 Function Prototype, Definition, Parameters & Arguments",
+    "topic": "Bonus Reference",
+    "title": "B.2 Function Prototype, Definition, Parameters & Arguments",
     "url": "bonus-functions.html#t4-1-4",
-    "snippet": "- Function prototype: Declares the function name, return type and parameter types before main() so the compiler checks calls (declaration first; imple...",
-    "keywords": "Functions 4.1.4 Function Prototype, Definition, Parameters & Arguments - Function prototype: Declares the function name, return type and parameter types before main() so the compiler checks calls (declaration first; implementation later). - Function definition: Contains the function header and body with the statements that execute. - Parameters vs. arguments: Parameters are local variables declared in the function hea"
+    "snippet": "- Function prototype: Declares the function name, return type and parameter types before main() so the compiler checks calls...",
+    "keywords": "Bonus Reference Functions B.2 Function Prototype, Definition, Parameters & Arguments prototype definition parameters arguments"
   },
   {
-    "topic": "Topic 4",
-    "title": "4.1.5 Call by Value vs. Call by Reference (Pass by Pointer)",
+    "topic": "Bonus Reference",
+    "title": "B.3 Call by Value vs. Call by Reference (Pass by Pointer)",
     "url": "bonus-functions.html#t4-1-5",
-    "snippet": "In C, function arguments are passed by value. Argument values initialise local parameter copies when the function starts, so changing a parameter does...",
-    "keywords": "Functions 4.1.5 Call by Value vs. Call by Reference (Pass by Pointer) In C, function arguments are passed by value. Argument values initialise local parameter copies when the function starts, so changing a parameter does not change the caller's variable. Call by Value: Demonstration (Slide 41) Copy Code Open in an online C compiler #include <stdio.h> // Output void changeValue(int value); // Prototype int main(void) "
+    "snippet": "In C, function arguments are passed by value. Pass pointer parameters to achieve reference-like behaviour in C.",
+    "keywords": "Bonus Reference Functions B.3 Call by Value vs. Call by Reference Pass by Pointer pointer parameters callbacks"
   },
   {
     "topic": "Topic 5",
-    "title": "5.1.1 Microcontroller Concept Overview",
+    "title": "5.1 Introduction to Internet of Things (5.1.1 – 5.1.6)",
+    "url": "topic5.html#t5-1",
+    "snippet": "5.1.1 – 5.1.4 The IoT Ecosystem (Sensors & Actuators, Connectivity, People & Process) and 5.1.5 – 5.1.6 IoT Computing Platforms & Protocols.",
+    "keywords": "IoT in Industries & Arduino 5.1 Introduction to Internet of Things 5.1.1 5.1.2 5.1.3 5.1.4 5.1.5 5.1.6 IoT Ecosystem MQTT Wi-Fi BLE"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "5.2 IoT Web Application & Database (5.2.1 – 5.2.3)",
+    "url": "topic5.html#t5-2",
+    "snippet": "5.2.1 Creating a NodeMCU (ESP8266 / ESP32) Web Server - 5.2.2 – 5.2.3 Types of Databases & Constructing a Sensor Database.",
+    "keywords": "IoT in Industries & Arduino 5.2 IoT Web Application & Database 5.2.1 NodeMCU ESP8266 ESP32 Web Server 5.2.2 5.2.3 SQL NoSQL Database"
+  },
+  {
+    "topic": "Topic 5",
+    "title": "5.3 Arduino Platform & Development Boards (5.3.1 – 5.3.2)",
     "url": "topic5.html#t5-3",
-    "snippet": "What Is a Microcontroller (MCU)? - A microcontroller (MCU) is an integrated circuit containing a processor core (CPU), memory and peripheral interface...",
-    "keywords": "Microcontroller Fundamentals 5.1.1 Microcontroller Concept Overview What Is a Microcontroller (MCU)? - A microcontroller (MCU) is an integrated circuit containing a processor core (CPU), memory and peripheral interfaces on one chip, designed for dedicated tasks inside an embedded system. - MCU vs. Microprocessor (MPU): An MCU typically integrates CPU, memory and common peripherals on one chip for embedded control, "
+    "snippet": "What Is a Microcontroller (MCU)? Bitwise operators in Embedded C, Arduino & microcontroller boards, and the interrupt flag pattern.",
+    "keywords": "IoT in Industries & Arduino 5.3 Arduino Platform & Development Boards 5.3.1 5.3.2 Microcontroller MCU Bitwise Embedded C"
   },
   {
     "topic": "Topic 5",
-    "title": "5.1.2 Microcontroller Coding Structure",
+    "title": "5.4 Arduino C Project: NodeMCU, DHT & Ultrasonic (5.4.1 – 5.4.4)",
     "url": "topic5.html#t5-4",
-    "snippet": "Firmware, Build Pipeline & Embedded C Skeleton - Firmware is software stored in non-volatile memory to operate an embedded device. - Build pipeline: S...",
-    "keywords": "Microcontroller Fundamentals 5.1.2 Microcontroller Coding Structure Firmware, Build Pipeline & Embedded C Skeleton - Firmware is software stored in non-volatile memory to operate an embedded device. - Build pipeline: Source (*.c / *.h) -> preprocess -> compile -> assemble -> link -> firmware image -> flash/program target -> run & debug. - Typical execution flow: Reset -> startup -> initialise hardware once -> infin"
+    "snippet": "5.4.1 – 5.4.2 Digital I/O & Connecting NodeMCU - 5.4.3 DHT11 / DHT22 Sensor - 5.4.4 Ultrasonic Range Sensor (HC-SR04).",
+    "keywords": "IoT in Industries & Arduino 5.4 Arduino C Project 5.4.1 5.4.2 Digital I/O NodeMCU 5.4.3 DHT11 DHT22 5.4.4 HC-SR04 Ultrasonic"
   },
   {
-    "topic": "Topic 6",
-    "title": "Orientation: Practical Work Selection & Engineering Cycle",
+    "topic": "Topic 5",
+    "title": "5.5 Technical Standard Communication & Presentation (5.5.1 – 5.5.8)",
     "url": "topic5.html#t5-5",
-    "snippet": "Important • Course Syllabus Alignment (Slide 3) How Practical Work Is Selected - Only the practicals set by your lecturer are required. The course syl...",
-    "keywords": "Practical Work Orientation: Practical Work Selection & Engineering Cycle Important • Course Syllabus Alignment (Slide 3) How Practical Work Is Selected - Only the practicals set by your lecturer are required. The course syllabus states that only three practical works are to be carried out from Topics 1.0–6.0. - Selection depends on the laboratory apparatus and facilities available at each polytechnic. - Topic 6 provides"
-  },
-  {
-    "topic": "Topic 6",
-    "title": "6.1 Construct Programming Using Programming Software (6.1.1 – 6.1.8)",
-    "url": "topic5.html#t5-5",
-    "snippet": "- 6.1.1 Prepare Environment & 6.1.2 Organise Files: Confirm IDE/editor, C compiler version, dedicated project folder, clear filenames and backups. - 6...",
-    "keywords": "Practical Work 6.1 Construct Programming Using Programming Software (6.1.1 – 6.1.8) - 6.1.1 Prepare Environment & 6.1.2 Organise Files: Confirm IDE/editor, C compiler version, dedicated project folder, clear filenames and backups. - 6.1.3 First Test Program: Start with a small hosted C program with known input/output to verify the toolchain before adding complexity. - 6.1.4 Build Process & 6.1.5 Compile, Run and Verify: C source -"
-  },
-  {
-    "topic": "Topic 6",
-    "title": "6.2 Construct Programming for an Applied Problem Using a Microcontroller (6.2.1 – 6.2.9)",
-    "url": "topic5.html#t5-5",
-    "snippet": "- 6.2.1 Choose Problem & 6.2.2 Requirements: Define measurable functional, input, output, performance requirements and hardware/safety constraints. - ...",
-    "keywords": "Practical Work 6.2 Construct Programming for an Applied Problem Using a Microcontroller (6.2.1 – 6.2.9) - 6.2.1 Choose Problem & 6.2.2 Requirements: Define measurable functional, input, output, performance requirements and hardware/safety constraints. - 6.2.3 Block Diagram & 6.2.4 Plan Algorithm: Show sensor -> MCU -> actuator/indicator signal paths and write IPO/pseudocode/flowchart before coding. - 6.2.5 Hardware Interface & Electrical Safety: Chec"
-  },
-  {
-    "topic": "Topic 6",
-    "title": "6.3 Perform a Technical Presentation (6.3.1 – 6.3.8)",
-    "url": "topic5.html#t5-5",
-    "snippet": "- 6.3.1 Presentation Objectives: Introduce the engineering problem, show system architecture and C logic, demonstrate behaviour and defend test eviden...",
-    "keywords": "Practical Work 6.3 Perform a Technical Presentation (6.3.1 – 6.3.8) - 6.3.1 Presentation Objectives: Introduce the engineering problem, show system architecture and C logic, demonstrate behaviour and defend test evidence. - 6.3.2 Recommended Structure: 1. Title & team -> 2. Problem, objectives & requirements -> 3. System block diagram & hardware -> 4. Algorithm & C firmware structure -> 5. Live demo & test results "
+    "snippet": "5.5.1 Presentation Objectives - 5.5.2 Recommended Structure - 5.5.3 Explain Code - 5.5.4 Demo Planning - 5.5.5 Test Results - 5.5.6–5.5.8 Rubric.",
+    "keywords": "IoT in Industries & Arduino 5.5 Technical Standard Communication & Presentation CLO3 5.5.1 5.5.2 5.5.3 5.5.4 5.5.5 5.5.6 5.5.7 5.5.8 presentation rubric"
   },
   {
     "topic": "Glossary",
