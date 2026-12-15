@@ -79,14 +79,14 @@ const DJJ_SEARCH_INDEX = [
   },
   {
     "topic": "Topic 4",
-    "title": "4.1 Selection Statements (4.1.1 – 4.1.6)",
+    "title": "4.1 Selection Statements (4.1.1 – 4.1.2)",
     "url": "topic4.html#t3-1",
     "snippet": "4.1.1 Control Statements & Conditions - 4.1.2 Visual Guide: if, if-else, else-if and switch. Control statements change sequential execution order...",
     "keywords": "Control Statements & Arrays 4.1 Selection Statements (4.1.1 – 4.1.6) 4.1.1 Control Statements & Conditions 4.1.2 Visual Guide: if, if-else, else-if and switch relational operators logical operators && || !"
   },
   {
     "topic": "Topic 4",
-    "title": "4.2 Looping Statements (4.2.1 – 4.2.4)",
+    "title": "4.2 Looping Statements (4.2.1 – 4.2.2)",
     "url": "topic4.html#t3-2",
     "snippet": "4.2.1 for, while, do-while and Nested Loops - 4.2.2 break, continue and goto. Pre-test vs post-test loops and safety-critical guidelines.",
     "keywords": "Control Statements & Arrays 4.2 Looping Statements (4.2.1 – 4.2.4) 4.2.1 for, while, do-while and Nested Loops 4.2.2 break, continue and goto pre-test post-test"

@@ -3,11 +3,21 @@
  * Includes real-time "Why Doesn't This Work?" engineering & safety fault diagnostics.
  */
 (function () {
+  function labTopicBadge(fallback) {
+    try {
+      const p = (window.location.pathname.split('/').pop() || '').toLowerCase();
+      if (p === 'bonus-functions.html') return 'Bonus Reference';
+      const m = p.match(/^topic(\d)\.html$/);
+      if (m) return 'Topic ' + m[1];
+    } catch (e) {}
+    return fallback;
+  }
+
   function initLabT1(el) {
     el.innerHTML = `
       <div class="lab-card">
         <div class="lab-header">
-          <span class="lab-badge">🧪 Interactive Lab • Topic 1</span>
+          <span class="lab-badge">🧪 Interactive Lab • ${labTopicBadge('Topic 1')}</span>
           <h3>Operator Precedence &amp; Integer vs. Float Division Evaluator</h3>
         </div>
         <div class="lab-instructions">
@@ -123,7 +133,7 @@
     el.innerHTML = `
       <div class="lab-card">
         <div class="lab-header">
-          <span class="lab-badge">🧪 Interactive Lab • Topic 2</span>
+          <span class="lab-badge">🧪 Interactive Lab • ${labTopicBadge('Topic 2')}</span>
           <h3><code>printf()</code> Format Specifier &amp; C23 <code>%b</code> Binary Visualizer</h3>
         </div>
         <div class="lab-instructions">
@@ -222,7 +232,7 @@
     el.innerHTML = `
       <div class="lab-card">
         <div class="lab-header">
-          <span class="lab-badge">🧪 Interactive Lab • Topic 3</span>
+          <span class="lab-badge">🧪 Interactive Lab • ${labTopicBadge('Topic 3')}</span>
           <h3>Loop Step-Tracer &amp; 1D Array Bounds Safety Visualizer</h3>
         </div>
         <div class="lab-instructions">
@@ -338,7 +348,7 @@
     el.innerHTML = `
       <div class="lab-card">
         <div class="lab-header">
-          <span class="lab-badge">🧪 Interactive Lab • Topic 4</span>
+          <span class="lab-badge">🧪 Interactive Lab • ${labTopicBadge('Topic 4')}</span>
           <h3>Call-by-Value vs. Call-by-Reference (Pass by Pointer <code>&amp;</code> / <code>*</code>)</h3>
         </div>
         <div class="lab-instructions">
@@ -449,7 +459,7 @@
     el.innerHTML = `
       <div class="lab-card">
         <div class="lab-header">
-          <span class="lab-badge">🧪 Interactive Lab • Topic 5</span>
+          <span class="lab-badge">🧪 Interactive Lab • ${labTopicBadge('Topic 5')}</span>
           <h3>ADC Voltage Scaling &amp; PWM Oscilloscope + GPIO Safety Check</h3>
         </div>
         <div class="lab-instructions">
@@ -567,7 +577,7 @@
     el.innerHTML = `
       <div class="lab-card">
         <div class="lab-header">
-          <span class="lab-badge">🧪 Interactive Lab • Topic 6</span>
+          <span class="lab-badge">🧪 Interactive Lab • ${labTopicBadge('Topic 5')}</span>
           <h3>Hysteresis Cooling-Fan Controller Simulator (Deadband Anti-Chatter)</h3>
         </div>
         <div class="lab-instructions">

@@ -561,7 +561,7 @@
         <div class="visual-studio-card">
           <div class="visual-studio-header">
             <strong style="color:#14304E;font-size:1.02rem;">⚙️ Interactive Build Pipeline &amp; GCC Error Decoder</strong>
-            <span class="visual-studio-badge">Topic 2.1 &amp; 2.1.2 Visual Studio</span>
+            <span class="visual-studio-badge">Topic 2.1 &amp; 2.2 Visual Studio</span>
           </div>
           <div style="background:#EFF6FC;border-left:4px solid #1E69AA;padding:0.55rem 0.75rem;border-radius:4px;font-size:0.84rem;margin-bottom:0.75rem;">
             <strong>🎯 Activity Instructions:</strong> Step through each stage from <code>main.c</code> to execution to see what happens inside GCC, then switch to <strong>GCC Error Decoder</strong> to practice reading real compiler diagnostics.

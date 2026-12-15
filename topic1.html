@@ -179,7 +179,7 @@
   </div>
   <div class="section-body" id="t1-1-body">
     
-        <h3>1.1.0 Fundamental Programming Terminology</h3>
+        <h3>1.1.1 Fundamental Programming Terminology</h3>
         <aside class="card card-notice" style="margin:0.75rem 0 1rem;">
           <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 1 (Language &amp; File Extension)</div>
           <p><strong>Don't mix up C and C++!</strong> In this course (Topics 1–4), we write <strong>Standard C</strong> saved as <strong><code>.c</code></strong> files and compiled with <code>gcc</code> (procedural/structured programming). <strong>C++</strong> is a separate language saved as <strong><code>.cpp</code></strong> files (compiled with <code>g++</code>) that adds Object-Oriented Programming (<code>class</code>) and stream I/O (<code>cout</code>/<code>cin</code>). Always select <strong>C</strong> — not C++ — in OnlineGDB or your IDE for Topics 1–4.</p>
@@ -235,7 +235,7 @@
           <li><strong>Strong Engineering Foundation:</strong> Mastering C reveals how memory, data types, expressions and compilation truly work beneath the surface — making it much easier to learn C++, Java, Python or Rust later.</li>
         </ul>
 
-        <h3>1.1.1 Types of Programming Language</h3>
+        <h3>1.1.2 Types of Programming Language</h3>
         <ul>
           <li><strong>Machine Language:</strong> Processor-specific binary instructions understood directly by the CPU.</li>
           <li><strong>Assembly Language:</strong> Uses mnemonic instructions and symbolic operands for a specific processor architecture.</li>
@@ -256,7 +256,7 @@
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">1.1.1 Complete C Program — Add 2 and 3</div>
+    <div class="code-block-title">1.1.2 Complete C Program — Add 2 and 3</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -306,7 +306,7 @@ int main(void)
             <p><strong>Compiler Note:</strong> GCC 15 (April 2025) changed its default C dialect to <code>-std=gnu23</code>. Older code may need <code>-std=gnu17</code> or small fixes. Confirm the compiler version and <code>-std</code> setting in your lab before assuming C23 features.</p>
           
 </aside>
-        <h3>1.1.2 Programming Paradigms</h3>
+        <h3>1.1.3 Programming Paradigms</h3>
         <ul>
           <li><strong>Structured Programming:</strong> Organises logic using three control structures: <strong>Sequence</strong> (execute statements one after another), <strong>Selection</strong> (choose a path using conditions such as <code>if/else</code>), and <strong>Iteration</strong> (repeat steps using loops such as <code>for/while</code>) — Slide 22.</li>
           <li><strong>Modular Programming (Divide &amp; Conquer):</strong> Breaks a large program into smaller functions or modules with defined responsibilities (e.g. <code>Main Program &rarr; Read Input | Calculate | Display</code>; benefits: reuse, testing, maintenance, collaboration) — Slide 23.</li>
@@ -452,6 +452,7 @@ printf(&quot;%d&quot;, totl);</code></pre>
   </div>
   <div class="section-body" id="t1-3-body">
     
+        <h3>1.3.1 Identifiers, Variables &amp; Naming Rules</h3>
         <ul>
           <li><strong>Identifier:</strong> A programmer-defined name for a variable, function or other object (e.g. <code>sensorValue</code>). Must follow C naming rules: starts with a letter or underscore, no spaces, no reserved keyword, case-sensitive (<code>total</code>, <code>Total</code> and <code>TOTAL</code> are three different names).</li>
           <li><strong>Variable:</strong> A named storage location whose stored value can change during execution (e.g. <code>int count = 0; count = count + 1;</code>).</li>
@@ -510,7 +511,7 @@ int main(void)
         </div>
         
 <div class="card-task" data-task-id="t1-id-clinic">
-  <div class="card-task-title">Activity 3 • Variable, Constant and Identifier Clinic</div>
+  <div class="card-task-title">Activity 2 • Variable, Constant and Identifier Clinic</div>
   <p>Check which of these are valid C identifiers: <code>student_mark</code>, <code>2ndValue</code>, <code>total-value</code>, <code>_sensor</code>, <code>float</code>, <code>roomTemp</code>. Then write a short snippet using at least one variable and one <code>const</code>.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Peer-review checklist from Slide 46: starts correctly (letter or underscore), no spaces or hyphens, no reserved keyword, case-sensitive.</div>
@@ -718,7 +719,7 @@ int main(void)
     
   </div>
 </div>
-        <h3>Activity 2 • First C Program: Make It Work</h3>
+        <h3>Activity 3 • First C Program: Make It Work</h3>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -742,7 +743,7 @@ int main(void)
 </div>
         
 <div class="card-task" data-task-id="t1-temp-energy">
-  <div class="card-task-title">Activity 2 &amp; Mini Lab</div>
+  <div class="card-task-title">Activity 3 &amp; Mini Lab</div>
   <p>1) Complete the three <code>TODO</code> sections in the temperature conversion starter code and test with 0, 25 and 100 °C. 2) Mini Lab: Calculate electrical energy in Wh (<code>E = P &times; t</code>) for 60 W for 2 h (120 Wh) and 100 W for 0.5 h (50 Wh), then extend to convert Wh to kWh.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Lecturer demonstration note: <code>scanf("%f", &amp;celsius)</code> requires the address operator <code>&amp;</code>. Use a suitable format specifier for <code>float</code> and display to one decimal place for the challenge.</div>

@@ -111,15 +111,26 @@
     };
   }
 
+  function detectDisplayTopicLabel(fallbackNum) {
+    try {
+      const p = (window.location.pathname.split('/').pop() || '').toLowerCase();
+      if (p === 'bonus-functions.html') return 'Bonus Reference';
+      const m = p.match(/^topic(\d)\.html$/);
+      if (m) return 'Topic ' + m[1];
+    } catch (e) {}
+    return 'Topic ' + fallbackNum;
+  }
+
   function initChecker(el) {
     const topicNum = parseInt(el.getAttribute('data-djj-checker'), 10) || 1;
+    const displayLabel = detectDisplayTopicLabel(topicNum);
     let currentQ = generateQuestion(topicNum);
     let uploadedDataUrl = '';
 
     el.innerHTML = `
       <div class="paper-card">
         <div class="paper-header">
-          <span class="paper-badge">✍️ Paper-Work Practice &amp; Auto-Checker • Topic ${topicNum}</span>
+          <span class="paper-badge">✍️ Paper-Work Practice &amp; Auto-Checker • ${displayLabel}</span>
           <h3>Trace Table / Calculation on Paper &amp; Photo Upload</h3>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
