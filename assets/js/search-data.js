@@ -25,22 +25,22 @@ const DJJ_SEARCH_INDEX = [
     "topic": "Topic 1",
     "title": "1.3 Constants, Variables and Identifiers",
     "url": "topic1.html#t1-3",
-    "snippet": "- Identifier: A programmer-defined name for a variable, function or other object (e.g. sensorValue). Must follow C naming rules: starts with a letter ...",
-    "keywords": "Introduction to Programming Concepts 1.3 Constants, Variables and Identifiers - Identifier: A programmer-defined name for a variable, function or other object (e.g. sensorValue). Must follow C naming rules: starts with a letter or underscore, no spaces, no reserved keyword, case-sensitive. - Variable: A named object whose stored value can change during execution (e.g. int count = 0;). - Constant: A value or object intended n"
+    "snippet": "Identifiers, variables, 1.3.2 Keywords, and 1.3.3 Constants in C (const, #define macros, and literal constants with UPPER_SNAKE_CASE).",
+    "keywords": "Introduction to Programming Concepts 1.3 Constants Variables Identifiers 1.3.2 Keywords 1.3.3 const #define macro literal constant read-only"
   },
   {
     "topic": "Topic 1",
-    "title": "1.4 Basic Data Types in C",
+    "title": "1.4 Basic Data Types, Booleans & Type Conversion",
     "url": "topic1.html#t1-4",
-    "snippet": "Choosing the right data type ensures values are stored accurately and formatted properly in C: Data TypeTypical UseExample intWhole numbers (counters,...",
-    "keywords": "Introduction to Programming Concepts 1.4 Basic Data Types in C Choosing the right data type ensures values are stored accurately and formatted properly in C: Data TypeTypical UseExample intWhole numbers (counters, quantities)int count = 5; floatSingle-precision floating-point valuesfloat celsius = 25.0f; doubleDouble-precision floating-point engineering calculationsdouble power = 1000.0; charSingle character v"
+    "snippet": "int, float, double, char, bool (<stdbool.h> / C23), 1.4.1 Booleans in C, and 1.4.2 Implicit vs. Explicit Type Conversion (Type Casting).",
+    "keywords": "Introduction to Programming Concepts 1.4 Basic Data Types int float double char bool boolean true false stdbool.h 1.4.1 1.4.2 type conversion type casting implicit promotion explicit narrowing truncation"
   },
   {
     "topic": "Topic 1",
     "title": "1.5 Operators and Expressions",
     "url": "topic1.html#t1-5",
-    "snippet": "1.5.1 Operator Categories & 1.5.2 Operator Precedence - Arithmetic operators: +, -, *, /, % (remainder). - Precedence: Determines which operation is e...",
-    "keywords": "Introduction to Programming Concepts 1.5 Operators and Expressions 1.5.1 Operator Categories & 1.5.2 Operator Precedence - Arithmetic operators: +, -, *, /, % (remainder). - Precedence: Determines which operation is evaluated first. Use parentheses to make intended grouping clear and less error-prone. - Integer vs. floating-point division: Dividing two integers truncates the fractional part (e.g. 7 / 2 gives 3, wh"
+    "snippet": "1.5.1 Operator Categories (Arithmetic, ++/--, Relational, Logical, Assignment/Compound, sizeof, ternary), = vs == trap, and 1.5.2 Operator Precedence.",
+    "keywords": "Introduction to Programming Concepts 1.5 Operators and Expressions 1.5.1 1.5.2 arithmetic increment decrement relational logical assignment compound sizeof ternary precedence = vs =="
   },
   {
     "topic": "Topic 2",

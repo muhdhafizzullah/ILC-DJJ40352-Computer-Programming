@@ -470,6 +470,44 @@ printf(&quot;%d&quot;, totl);</code></pre>
             </tbody>
           </table>
         </div>
+
+        <h3>1.3.3 Constants in C: <code>const</code>, <code>#define</code> &amp; Literal Constants</h3>
+        <p>A <strong>constant</strong> represents a fixed value that must not change while the program runs (such as <code>PI</code>, gravity <code>9.81</code>, or a machine's maximum RPM limit). Using named constants prevents accidental edits and eliminates confusing "magic numbers" in engineering formulas (Kochan Ch. 2; Dey &amp; Ghosh Ch. 3).</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Constant Form</th><th>Syntax Example</th><th>Key Characteristics</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Literal Constant</strong></td><td><code>100</code>, <code>3.14159</code>, <code>'A'</code>, <code>"PMM"</code></td><td>Raw fixed value written directly in source code (integer, floating-point, single character in <code>' '</code>, or string in <code>" "</code>).</td></tr>
+              <tr><td><strong><code>const</code> Variable</strong> <em>(Recommended)</em></td><td><code>const double GRAVITY = 9.81;</code></td><td>Type-checked by the compiler, respects block scope, and triggers a <strong>compile-time error</strong> if code tries to overwrite it.</td></tr>
+              <tr><td><strong><code>#define</code> Macro</strong></td><td><code>#define MAX_RPM 3000</code></td><td>Preprocessor text substitution before compilation. Uses <strong>no <code>=</code></strong> and <strong>no trailing semicolon <code>;</code></strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <div class="code-block-title">1.3.3 Using #define and const in an Engineering Calculation</div>
+            <div class="code-actions">
+              <button type="button" class="btn-copy-code">Copy Code</button>
+              <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+            </div>
+          </div>
+          <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+#define MAX_TEMP_C 85.0  <span class="code-comment">// Preprocessor macro constant (no =, no ;)</span>
+
+int main(void)
+{
+    const double GRAVITY = 9.81; <span class="code-comment">// Type-safe read-only constant (m/s^2)</span>
+    double mass_kg = 12.5;
+    double weight_N = mass_kg * GRAVITY;
+
+    <span class="code-comment">// GRAVITY = 10.0;  // Uncommenting this causes a compile error!</span>
+    printf(&quot;Weight = %.2f N (Limit: %.1f C)\n&quot;, weight_N, MAX_TEMP_C);
+    return 0;
+}</code></pre>
+          <div class="code-caption">Convention: Write named constants in <code>UPPER_SNAKE_CASE</code> (e.g. <code>GRAVITY</code>, <code>MAX_TEMP_C</code>) so engineers immediately recognise read-only values.</div>
+        </div>
         
 <div class="card-task" data-task-id="t1-id-clinic">
   <div class="card-task-title">Activity 3 • Variable, Constant and Identifier Clinic</div>
@@ -505,10 +543,82 @@ printf(&quot;%d&quot;, totl);</code></pre>
               <tr><td><code>float</code></td><td>Single-precision floating-point values (approximate fractional measurements)</td><td><code>float celsius = 25.0f;</code></td></tr>
               <tr><td><code>double</code></td><td>Double-precision floating-point engineering calculations (higher precision)</td><td><code>double power = 1000.0;</code></td></tr>
               <tr><td><code>char</code></td><td>Single character value or small integer character code</td><td><code>char grade = 'A';</code></td></tr>
+              <tr><td><code>bool</code></td><td>Boolean logic state: <code>true</code> (<code>1</code>) or <code>false</code> (<code>0</code>)</td><td><code>bool motorOn = true;</code></td></tr>
             </tbody>
           </table>
         </div>
         <p><strong>Implementation &amp; Precision Note:</strong> Exact memory size and numeric range depend on the compiler and target processor — use the <code>sizeof</code> operator to inspect object size on your system. Floating-point values (<code>float</code> / <code>double</code>) are approximate representations.</p>
+
+        <h3>1.4.1 Booleans in C (<code>bool</code>, <code>true</code> and <code>false</code>)</h3>
+        <ul>
+          <li><strong>How C represents truth:</strong> In C, <code>0</code> means <strong>false</strong> and <strong>any non-zero value</strong> (typically <code>1</code>) means <strong>true</strong>.</li>
+          <li><strong>Portable <code>bool</code> usage:</strong> Include <code>#include &lt;stdbool.h&gt;</code> (works in C99, C11, C17, and OnlineGDB) to declare readable Boolean flags such as <code>bool isSafe = true;</code>. In <strong>C23 (ISO/IEC 9899:2024)</strong>, <code>bool</code>, <code>true</code>, and <code>false</code> are built-in keywords even without the header.</li>
+          <li><strong>Printing a Boolean:</strong> There is no separate <code>%b</code> format specifier for Booleans — print them as integers using <code>%d</code> (prints <code>1</code> or <code>0</code>) or convert to text with the ternary operator (<code>isSafe ? "TRUE" : "FALSE"</code>).</li>
+        </ul>
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <div class="code-block-title">1.4.1 Boolean Flags: Motor Safety Interlock Check</div>
+            <div class="code-actions">
+              <button type="button" class="btn-copy-code">Copy Code</button>
+              <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+            </div>
+          </div>
+          <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt; <span class="code-comment">// Portable bool, true, false (C99-C23 &amp; OnlineGDB)</span>
+
+int main(void)
+{
+    bool doorClosed = true;
+    bool overheat = false;
+    bool motorCanStart = doorClosed &amp;&amp; !overheat;
+
+    printf(&quot;doorClosed = %d, overheat = %d\n&quot;, doorClosed, overheat);
+    printf(&quot;Motor allowed to start? %s\n&quot;, motorCanStart ? &quot;YES&quot; : &quot;NO&quot;);
+    return 0;
+}</code></pre>
+          <div class="code-caption">Expected output: <code>doorClosed = 1, overheat = 0</code> and <code>Motor allowed to start? YES</code>.</div>
+        </div>
+
+        <h3>1.4.2 Type Conversion &amp; Type Casting (Implicit vs. Explicit)</h3>
+        <p>When an expression mixes different data types (for example, an <code>int</code> and a <code>double</code>), C converts values so they share a common type before computing (Kochan Ch. 3; Dey &amp; Ghosh Ch. 4).</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Conversion Type</th><th>How It Works</th><th>Example &amp; Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Implicit Conversion</strong><br><em>(Automatic Promotion)</em></td><td>Performed automatically by the compiler when mixing types: narrower types promote toward wider types (<code>char</code> &rarr; <code>int</code> &rarr; <code>long</code> &rarr; <code>float</code> &rarr; <code>double</code>).</td><td><code>int a = 5; double b = 2.5;</code><br><code>a + b</code> &rarr; <code>5.0 + 2.5 = 7.5</code> (<code>double</code>)</td></tr>
+              <tr><td><strong>Implicit Narrowing</strong><br><em>(Truncation Trap)</em></td><td>Assigning a floating-point value to an <code>int</code> automatically <strong>truncates</strong> (drops) the decimal part — it does <em>not</em> round!</td><td><code>int n = 3.9;</code><br><code>n</code> becomes <code>3</code> (not <code>4</code>)</td></tr>
+              <tr><td><strong>Explicit Conversion</strong><br><em>(Type Casting)</em></td><td>Programmer forces a conversion using the cast operator <code>(target_type)expr</code> — essential to prevent integer division loss.</td><td><code>int sum = 7, cnt = 2;</code><br><code>(double)sum / cnt</code> &rarr; <code>3.50</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-block-wrapper">
+          <div class="code-block-header">
+            <div class="code-block-title">1.4.2 Implicit vs. Explicit Type Casting (Sensor Average)</div>
+            <div class="code-actions">
+              <button type="button" class="btn-copy-code">Copy Code</button>
+              <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+            </div>
+          </div>
+          <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+
+int main(void)
+{
+    int totalReadings = 7;
+    int samples = 2;
+
+    double wrongAvg = totalReadings / samples;          <span class="code-comment">// Integer division: 7 / 2 = 3 -&gt; 3.00</span>
+    double exactAvg = (double)totalReadings / samples;  <span class="code-comment">// Explicit cast: 7.0 / 2 = 3.50</span>
+    int truncated = (int)3.9;                           <span class="code-comment">// Explicit cast truncates to 3</span>
+
+    printf(&quot;Without cast: %.2f\n&quot;, wrongAvg);
+    printf(&quot;With (double) cast: %.2f\n&quot;, exactAvg);
+    printf(&quot;Truncated (int)3.9 = %d\n&quot;, truncated);
+    return 0;
+}</code></pre>
+          <div class="code-caption">Key rule: Cast at least one operand <em>before</em> dividing — <code>(double)(totalReadings / samples)</code> is too late because <code>7 / 2</code> already truncated to <code>3</code>!</div>
+        </div>
 
         <div data-djj-video="t1-variables"></div>
         <div data-djj-visual="t1-types-ops"></div>
@@ -537,23 +647,29 @@ printf(&quot;%d&quot;, totl);</code></pre>
   <div class="section-body" id="t1-5-body">
     
         <h3>1.5.1 Operator Categories &amp; 1.5.2 Operator Precedence</h3>
-        <p>An <strong>operator</strong> (e.g. <code>+</code>, <code>*</code>) performs an action on one or more <strong>operands</strong> (values or variables such as <code>12</code> and <code>8</code>) to form an <strong>expression</strong> (e.g. <code>12 + 8</code> evaluates to <code>20</code>) — Slides 51 &amp; 58.</p>
+        <p>An <strong>operator</strong> (e.g. <code>+</code>, <code>*</code>) performs an action on one or more <strong>operands</strong> (values or variables such as <code>12</code> and <code>8</code>) to form an <strong>expression</strong> (e.g. <code>12 + 8</code> evaluates to <code>20</code>).</p>
         <div class="table-wrap">
           <table class="notes-table">
             <thead>
-              <tr><th>Category</th><th>Operators</th><th>Purpose</th></tr>
+              <tr><th>Category</th><th>Operators</th><th>Purpose &amp; Example</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Arithmetic</strong></td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td><td>Mathematical calculations (<code>%</code> gives integer remainder).</td></tr>
+              <tr><td><strong>Arithmetic</strong></td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></td><td>Mathematical calculations (<code>%</code> gives integer remainder, e.g. <code>10 % 3 == 1</code>).</td></tr>
+              <tr><td><strong>Increment / Decrement</strong></td><td><code>++</code>, <code>--</code></td><td>Increase or decrease an integer variable by 1 (e.g. <code>count++</code>, <code>--retries</code>).</td></tr>
               <tr><td><strong>Relational</strong></td><td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code></td><td>Compare two values (evaluates to <code>1</code> for true or <code>0</code> for false in C).</td></tr>
               <tr><td><strong>Logical</strong></td><td><code>&amp;&amp;</code> (AND), <code>||</code> (OR), <code>!</code> (NOT)</td><td>Combine or invert Boolean conditions (evaluates to <code>1</code> or <code>0</code>).</td></tr>
-              <tr><td><strong>Assignment</strong></td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code></td><td>Store or update a variable's value in memory.</td></tr>
+              <tr><td><strong>Assignment &amp; Compound</strong></td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></td><td>Store or update a variable in memory (e.g. <code>total += 5;</code> means <code>total = total + 5;</code>).</td></tr>
+              <tr><td><strong>Special / Conditional</strong></td><td><code>sizeof</code>, <code>(type)</code>, <code>?:</code></td><td>Inspect byte size (<code>sizeof(double)</code>), cast type (<code>(double)x</code>), or select a value (<code>t &gt; 30 ? 1 : 0</code>).</td></tr>
             </tbody>
           </table>
         </div>
+        <aside class="card card-notice" style="margin:0.85rem 0;">
+          <div class="card-label">⚠️ Classic C Trap • Assignment (<code>=</code>) vs. Equality (<code>==</code>)</div>
+          <p>A single <code>=</code> <strong>assigns</strong> a value (<code>speed = 100;</code> stores 100 into <code>speed</code>). A double <code>==</code> <strong>compares</strong> two values (<code>speed == 100</code> checks whether <code>speed</code> equals 100 and returns <code>1</code> or <code>0</code>). Accidentally writing <code>if (speed = 100)</code> overwrites <code>speed</code> instead of testing it!</p>
+        </aside>
         <ul>
-          <li><strong>Precedence:</strong> Determines which operation is evaluated first. Use parentheses to make intended grouping clear and less error-prone.</li>
-          <li><strong>Integer vs. floating-point division:</strong> Dividing two integers truncates the fractional part (e.g. <code>7 / 2</code> gives <code>3</code>, whereas <code>7.0 / 2</code> gives <code>3.5</code>).</li>
+          <li><strong>Precedence (Highest &rarr; Lowest):</strong> <code>()</code> Parentheses &rarr; Unary (<code>++</code>, <code>--</code>, <code>!</code>, <code>(type)</code>, <code>sizeof</code>) &rarr; Multiplicative (<code>*</code>, <code>/</code>, <code>%</code>) &rarr; Additive (<code>+</code>, <code>-</code>) &rarr; Relational (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) &rarr; Equality (<code>==</code>, <code>!=</code>) &rarr; Logical AND (<code>&amp;&amp;</code>) &rarr; Logical OR (<code>||</code>) &rarr; Assignment (<code>=</code>, <code>+=</code>, etc.). Always use parentheses when in doubt!</li>
+          <li><strong>Integer vs. floating-point division:</strong> Dividing two integers truncates the fractional part (e.g. <code>7 / 2</code> gives <code>3</code>, whereas <code>7.0 / 2</code> or <code>(double)7 / 2</code> gives <code>3.5</code>).</li>
         </ul>
         
 <div class="code-block-wrapper">
