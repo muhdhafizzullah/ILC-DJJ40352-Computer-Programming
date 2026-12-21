@@ -373,6 +373,8 @@ const DJJ_SEARCH_INDEX = [
   }
 ,
   {"title":"3.2 File Input & Output Operations (fopen, fprintf, fscanf, fclose)","topic":"Topic 3","url":"topic3.html#t3-2-fileio","keywords":"file io fopen fprintf fscanf fgets fclose FILE NULL sensor log text file"},
+  {"title":"2.1 C Program Anatomy, Standard Headers, 6 Tokens & Scope","topic":"Topic 2","url":"topic2.html#t2-headers-tokens","snippet":"Visual 6-zone C anatomy, stdio.h/math.h/stdbool.h/stdlib.h/string.h headers, 6 C tokens, semicolon rules, comments, and local/block/global scope.","keywords":"c anatomy header files stdio math stdbool stdlib string tokens keywords identifiers punctuators semicolon comment local global block scope return 0"},
+  {"title":"2.2 Debugging: 4 Error Categories & Essential GCC Flags","topic":"Topic 2","url":"topic2.html#t2-error-types","snippet":"Compare Syntax, Linker, Runtime, and Logic errors; use GCC -Wall -Wextra -Wpedantic, -g, -fsanitize=address,undefined, -lm, and printf trace debugging.","keywords":"debugging syntax linker runtime logic error gcc flags wall wextra wpedantic fsanitize address undefined lm trace printing boundary testing"},
   {"title":"4.4 Multi-Dimensional Arrays (2D Arrays)","topic":"Topic 4","url":"topic4.html#t4-4","keywords":"2d array multi-dimensional matrix rows columns nested for loop"},
   {"title":"5.1 Introduction to Internet of Things (IoT Ecosystem & Protocols)","topic":"Topic 5","url":"topic5.html#t5-1","keywords":"iot ecosystem sensors actuators connectivity wifi ble lorawan mqtt http coap"},
   {"title":"5.2 IoT Web Application: NodeMCU Web Server & Database","topic":"Topic 5","url":"topic5.html#t5-2","keywords":"nodemcu esp8266 esp32 web server sql nosql mysql firebase database sensor_readings"},

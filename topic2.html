@@ -70,7 +70,7 @@
           <li><a href="#t2-1-debugging"><span class="toc-status-dot" aria-hidden="true"></span><span>2.2 Debugging: Definition, Purpose and Workflow</span></a></li>
           <li><a href="#topic2-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
           <li><a href="#topic2-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
-          <li><a href="#topic2-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 2 Quiz (5 MCQs)</span></a></li>
+          <li><a href="#topic2-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 2 Quiz (7 MCQs)</span></a></li>
           <li><a href="#topic2-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
         </ul>
       </div>
@@ -80,7 +80,7 @@
       <div class="topic-hero">
         <span class="topic-kicker">Topic 2.0 • CLO1 &amp; CLO2 • 5h SLT</span>
         <h2>C Fundamentals</h2>
-        <p>From source code to a working program: general C structure, blocks, return status, comments, functions overview, and systematic debugging.</p>
+        <p>From source code to a working program: general C anatomy, header files, tokens, scope, return status, comments, functions overview, error categories, GCC flags, and systematic debugging.</p>
       </div>
 
       <div class="topic-toolbar">
@@ -97,10 +97,10 @@
           <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Visual Simulator &rarr; Hands-On Task</span>
         </div>
         <div class="learning-roadmap-steps">
-          <div class="learning-step-chip"><strong>1. Program Anatomy</strong>Headers, <code>main()</code> block, <code>return 0;</code> &amp; comments.</div>
+          <div class="learning-step-chip"><strong>1. Program Anatomy</strong>Headers, 6 C tokens, scope, <code>main()</code>, <code>return 0;</code> &amp; comments.</div>
           <div class="learning-step-chip"><strong>2. Watch Video</strong>2 guided tutorials on C structure &amp; GCC compilation.</div>
           <div class="learning-step-chip"><strong>3. Explore Pipeline</strong>Functions Lab + 4-Stage GCC Build &amp; Error Decoder.</div>
-          <div class="learning-step-chip"><strong>4. Debug &amp; Code</strong>Overheat threshold task + 3-Bug Hydraulic Pressure Clinic.</div>
+          <div class="learning-step-chip"><strong>4. Code &amp; Debug</strong>Overheat C23 task, Multi-Header Math task &amp; 3-Bug Clinic.</div>
         </div>
       </div>
 
@@ -118,13 +118,80 @@
   </div>
   <div class="section-body" id="t2-orientation-body">
     
-        <p>A program transforms instructions and data into operations that machines and engineers can rely on. C is used close to hardware, where timing, memory and predictable behaviour matter.</p>
+        <p>A program transforms instructions and data into operations that machines and engineers can rely on. C is used close to hardware, where timing, memory, and predictable behaviour matter.</p>
         <ul>
-          <li>Read the program structure before writing code.</li>
-          <li>Use comments and blocks to organise statements.</li>
-          <li>Compile and debug systematically.</li>
-          <li>Accept input and display output with correct formats.</li>
+          <li>Read the complete program structure before writing code.</li>
+          <li>Select the right standard headers, tokens, blocks, and variable scopes.</li>
+          <li>Write meaningful comments and clean indentation so any engineer can maintain your code.</li>
+          <li>Distinguish syntax, linker, runtime, and logic errors, then debug systematically with GCC flags.</li>
         </ul>
+
+        <h3 id="t2-anatomy" style="margin-top:1.1rem;">Visual Guide: Anatomy of a Complete C Program</h3>
+        <p style="font-size:0.88rem;color:#475569;margin-bottom:0.55rem;">Every well-structured C program follows six predictable zones from top to bottom. Click <strong>⛶ Fullscreen</strong> to inspect each structural zone and its exact syntax rules.</p>
+        <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.85rem;margin:0.65rem 0 0.5rem;">
+          <svg viewBox="0 0 960 330" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Visual Anatomy of a Complete C Program showing Preprocessor Directives, Function Prototype, main Entry Point, Declarations, Statements, and Return Status">
+            <rect x="8" y="8" width="944" height="34" rx="7" fill="#14304E"/>
+            <text x="480" y="30" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">ANATOMY OF A COMPLETE C PROGRAM (6 STRUCTURAL ZONES)</text>
+
+            <!-- Left Code Editor Panel -->
+            <rect x="14" y="54" width="490" height="264" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+            <text x="28" y="75" fill="#94A3B8" font-size="10" font-family="Consolas,monospace">/* thermal_check.c : Engineering C Structure */</text>
+            <!-- Zone 1 -->
+            <rect x="24" y="84" width="470" height="36" rx="4" fill="#1E3A8A" fill-opacity="0.45" stroke="#60A5FA" stroke-width="1"/>
+            <text x="32" y="99" fill="#93C5FD" font-size="11.5" font-family="Consolas,monospace">#include &lt;stdio.h&gt;</text>
+            <text x="32" y="114" fill="#93C5FD" font-size="11.5" font-family="Consolas,monospace">#define LIMIT_C 90.0</text>
+            <!-- Zone 2 -->
+            <rect x="24" y="126" width="470" height="22" rx="4" fill="#065F46" fill-opacity="0.45" stroke="#34D399" stroke-width="1"/>
+            <text x="32" y="141" fill="#A7F3D0" font-size="11.5" font-family="Consolas,monospace">double toKelvin(double c);</text>
+            <!-- Zone 3 -->
+            <rect x="24" y="154" width="470" height="22" rx="4" fill="#92400E" fill-opacity="0.5" stroke="#FBBF24" stroke-width="1"/>
+            <text x="32" y="169" fill="#FDE68A" font-size="11.5" font-family="Consolas,monospace">int main(void) {</text>
+            <!-- Zone 4 -->
+            <rect x="24" y="182" width="470" height="36" rx="4" fill="#312E81" fill-opacity="0.5" stroke="#A78BFA" stroke-width="1"/>
+            <text x="48" y="197" fill="#E2E8F0" font-size="11.5" font-family="Consolas,monospace">double tempC = 75.5;  // Local variable</text>
+            <text x="48" y="212" fill="#E2E8F0" font-size="11.5" font-family="Consolas,monospace">double tempK = toKelvin(tempC);</text>
+            <!-- Zone 5 -->
+            <rect x="24" y="224" width="470" height="24" rx="4" fill="#155E75" fill-opacity="0.5" stroke="#22D3EE" stroke-width="1"/>
+            <text x="48" y="240" fill="#CFFAFE" font-size="11.5" font-family="Consolas,monospace">printf("Temp: %.1f K\n", tempK);</text>
+            <!-- Zone 6 -->
+            <rect x="24" y="254" width="470" height="36" rx="4" fill="#7F1D1D" fill-opacity="0.5" stroke="#F87171" stroke-width="1"/>
+            <text x="48" y="269" fill="#FECACA" font-size="11.5" font-family="Consolas,monospace">return 0;  // 0 = Success to OS</text>
+            <text x="32" y="284" fill="#FDE68A" font-size="11.5" font-family="Consolas,monospace">}</text>
+            <text x="28" y="308" fill="#64748B" font-size="10" font-family="Consolas,monospace">double toKelvin(double c) { return c + 273.15; }</text>
+
+            <!-- Right Callout Boxes -->
+            <line x1="494" y1="102" x2="526" y2="75" stroke="#60A5FA" stroke-width="2"/>
+            <rect x="526" y="54" width="420" height="38" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+            <text x="536" y="70" fill="#1E3A8A" font-size="10.5" font-weight="800">1. Preprocessor Directives (#include, #define)</text>
+            <text x="536" y="85" fill="#334155" font-size="9.6">Start with # and NEVER end with a semicolon (;). Run before compilation.</text>
+
+            <line x1="494" y1="137" x2="526" y2="117" stroke="#34D399" stroke-width="2"/>
+            <rect x="526" y="98" width="420" height="38" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+            <text x="536" y="114" fill="#065F46" font-size="10.5" font-weight="800">2. Function Prototype (Optional Forward Declaration)</text>
+            <text x="536" y="129" fill="#334155" font-size="9.6">Tells the compiler a helper function's name, parameter types, and return type.</text>
+
+            <line x1="494" y1="165" x2="526" y2="161" stroke="#FBBF24" stroke-width="2"/>
+            <rect x="526" y="142" width="420" height="38" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+            <text x="536" y="158" fill="#92400E" font-size="10.5" font-weight="800">3. Program Entry Point: int main(void) { ... }</text>
+            <text x="536" y="173" fill="#334155" font-size="9.6">Execution ALWAYS begins here. Every opening brace { needs a matching }.</text>
+
+            <line x1="494" y1="200" x2="526" y2="205" stroke="#A78BFA" stroke-width="2"/>
+            <rect x="526" y="186" width="420" height="38" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
+            <text x="536" y="202" fill="#5B21B6" font-size="10.5" font-weight="800">4. Variable Declarations &amp; Comments (// or /* */)</text>
+            <text x="536" y="217" fill="#334155" font-size="9.6">Declare local variables inside the block; comments are stripped by cpp.</text>
+
+            <line x1="494" y1="236" x2="526" y2="249" stroke="#22D3EE" stroke-width="2"/>
+            <rect x="526" y="230" width="420" height="38" rx="6" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
+            <text x="536" y="246" fill="#155E75" font-size="10.5" font-weight="800">5. Executable Statements (Ended with Semicolon ;)</text>
+            <text x="536" y="261" fill="#334155" font-size="9.6">Perform calculations, function calls, and I/O. Every statement ends with ;.</text>
+
+            <line x1="494" y1="272" x2="526" y2="293" stroke="#F87171" stroke-width="2"/>
+            <rect x="526" y="274" width="420" height="44" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+            <text x="536" y="290" fill="#991B1B" font-size="10.5" font-weight="800">6. Return Statement (return 0; / Non-Zero Error Code)</text>
+            <text x="536" y="305" fill="#334155" font-size="9.6">Reports 0 (success) or non-zero (error) to the OS; does not print 0.</text>
+          </svg>
+          <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.5rem;text-align:center;"><strong>Figure 2.1:</strong> Visual anatomy of a complete C program showing how preprocessor directives, prototypes, <code>main()</code>, statements, comments, and exit codes fit together.</figcaption>
+        </figure>
       
   </div>
 </section>
@@ -155,6 +222,62 @@
           <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 2 (Headers &amp; Structure)</div>
           <p><strong>How to tell C from C++ at line 1:</strong> Standard <strong>C</strong> starts with <code>#include &lt;stdio.h&gt;</code> (note the <code>.h</code> extension) and NEVER uses <code>using namespace std;</code>. If you see <code>#include &lt;iostream&gt;</code> or <code>using namespace std;</code>, that is <strong>C++</strong> and will fail to compile in a <code>.c</code> compiler.</p>
         </aside>
+
+        <h4 id="t2-headers-tokens">Essential C Standard Library Header Files (<code>#include</code>)</h4>
+        <p>Before you call any standard library function, you must include its header file so the compiler knows the function's exact parameter types and return type. Use angle brackets <code>#include &lt;header.h&gt;</code> for standard system headers, and double quotes <code>#include "myheader.h"</code> for your own local project headers.</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Header File</th><th>Key Functions / Macros</th><th>Typical Mechanical Engineering Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>&lt;stdio.h&gt;</code></td><td><code>printf()</code>, <code>scanf()</code>, <code>puts()</code>, <code>fgets()</code>, <code>fopen()</code></td><td>Console output, keyboard input, and logging sensor readings to text files.</td></tr>
+              <tr><td><code>&lt;math.h&gt;</code></td><td><code>sqrt()</code>, <code>pow()</code>, <code>sin()</code>, <code>cos()</code>, <code>fabs()</code></td><td>Trigonometry, RMS vibration, plate diagonals, and stress formulas (link with <code>-lm</code> on Linux GCC).</td></tr>
+              <tr><td><code>&lt;stdbool.h&gt;</code></td><td><code>bool</code>, <code>true</code>, <code>false</code></td><td>Safety flags such as <code>bool fanOn = false;</code> in C99/C11/C17 (built-in keywords in C23).</td></tr>
+              <tr><td><code>&lt;stdlib.h&gt;</code></td><td><code>abs()</code>, <code>strtol()</code>, <code>exit()</code>, <code>EXIT_SUCCESS</code></td><td>Safe string-to-number conversion, absolute integer differences, and clean program exit codes.</td></tr>
+              <tr><td><code>&lt;string.h&gt;</code></td><td><code>strlen()</code>, <code>strcmp()</code>, <code>strcpy()</code></td><td>Comparing sensor IDs, checking command strings, and measuring text buffer lengths.</td></tr>
+              <tr><td><code>&lt;limits.h&gt;</code> / <code>&lt;float.h&gt;</code></td><td><code>INT_MAX</code>, <code>INT_MIN</code>, <code>DBL_MAX</code></td><td>Inspecting exact numeric limits of integer and floating-point types on your target CPU.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>The 6 Building Blocks (C Tokens), Semicolons &amp; Comment Style</h4>
+        <p>When the C compiler reads your source file, it splits your text into atomic units called <strong>tokens</strong> (Kochan Ch. 2; Dey &amp; Ghosh Ch. 2). Every valid C program is built from six token categories:</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Token Category</th><th>Examples</th><th>Rule to Remember</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Keywords</strong></td><td><code>int</code>, <code>double</code>, <code>if</code>, <code>for</code>, <code>return</code>, <code>void</code></td><td>Reserved by ISO C (all lowercase); cannot be reused as variable names.</td></tr>
+              <tr><td><strong>2. Identifiers</strong></td><td><code>tempC</code>, <code>motor_rpm</code>, <code>calcPower</code></td><td>Programmer-defined names; strictly <strong>case-sensitive</strong> (<code>Temp</code> &ne; <code>temp</code>).</td></tr>
+              <tr><td><strong>3. Numeric &amp; Char Constants</strong></td><td><code>90</code>, <code>3.14159</code>, <code>'A'</code>, <code>0b0100</code></td><td>Fixed values written directly in source code.</td></tr>
+              <tr><td><strong>4. String Literals</strong></td><td><code>"System OK\n"</code>, <code>"%.2f bar"</code></td><td>Text enclosed in double quotes (stored with an automatic trailing <code>'\0'</code>).</td></tr>
+              <tr><td><strong>5. Operators</strong></td><td><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>=</code>, <code>==</code>, <code>&amp;&amp;</code></td><td>Perform arithmetic, assignment, comparison, logical, or bitwise work.</td></tr>
+              <tr><td><strong>6. Punctuators</strong></td><td><code>;</code>, <code>{ }</code>, <code>( )</code>, <code>[ ]</code>, <code>,</code></td><td>Structure statements and blocks. Every executable statement MUST end with <code>;</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>The Golden Semicolon Rule:</strong> Place a semicolon <code>;</code> at the end of every declaration and executable statement (e.g. <code>int rpm = 1500;</code>). <strong>NEVER</strong> place a semicolon after <code>#include &lt;stdio.h&gt;</code>, <code>#define LIMIT 90</code>, or a function header <code>int main(void)</code>!</li>
+          <li><strong>Whitespace &amp; Readability:</strong> The compiler ignores extra spaces, blank lines, and indentation, but human engineers rely on consistent 4-space indentation inside every <code>{ ... }</code> block to spot mismatched braces immediately.</li>
+          <li><strong>Good vs. Bad Comments:</strong> Avoid useless comments that merely restate syntax (e.g. <code>x = x + 1; // add 1 to x</code>). Instead, explain <em>engineering intent, units, and safety limits</em> (e.g. <code>// Cut power above 90 C per ISO thermal limit</code>). Never nest <code>/* ... /* ... */ ... */</code> block comments, as the first <code>*/</code> prematurely closes the comment and causes a syntax error.</li>
+        </ul>
+
+        <h4>Variable Scope, Lifetime &amp; Exit Status (<code>return 0;</code> vs. Non-Zero)</h4>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Scope Level</th><th>Where Declared</th><th>Visibility &amp; Engineering Guidance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Local Scope</strong></td><td>Inside <code>main()</code> or another function</td><td>Accessible only inside that function; destroyed when the function returns. <strong>Preferred default</strong> for clean, bug-free code.</td></tr>
+              <tr><td><strong>Block Scope</strong></td><td>Inside an inner <code>{ ... }</code> (such as a <code>for</code> or <code>if</code> block)</td><td>Exists only between its enclosing braces. Keeps loop counters like <code>for (int i = 0; ...)</code> isolated.</td></tr>
+              <tr><td><strong>Global Scope</strong></td><td>Outside all functions (top of file)</td><td>Visible to every function in the file. Use sparingly (mostly for read-only <code>const</code> constants), because accidental edits from multiple functions cause hard-to-find bugs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;"><strong>Why <code>return 0;</code> matters in automation:</strong> Returning <code>0</code> (or <code>EXIT_SUCCESS</code>) tells the operating system or test script that your program finished cleanly. Returning a non-zero integer (such as <code>return 1;</code> when a sensor file fails to open) signals an abnormal error so automated scripts know not to trust the output.</p>
 
         <h3>2.1.5 Understanding Functions in C (What, How &amp; Where to Use)</h3>
         <ul>
@@ -269,6 +392,13 @@ int main(void)
 </div>
           
 </aside>
+
+        <div class="card-task" data-task-id="t2-multi-header">
+          <div class="card-task-title">Task 2.2 • Building a Clean Multi-Header C Program (<code>&lt;stdio.h&gt;</code> + <code>&lt;math.h&gt;</code>)</div>
+          <p>Complete a well-structured C program that includes both <code>&lt;stdio.h&gt;</code> and <code>&lt;math.h&gt;</code>, uses <code>sqrt()</code> to compute the diagonal length of a rectangular steel plate (<code>30.0 mm &times; 40.0 mm</code>), prints the result to 2 decimal places, and ends cleanly with <code>return 0;</code>.</p>
+          <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+          <div class="task-hint-content">Click <strong>Load Starter Template</strong> below, add <code>#include &lt;math.h&gt;</code> at the top, compute <code>double diagonal = sqrt(width_mm * width_mm + height_mm * height_mm);</code>, and display it with <code>printf("Plate Diagonal = %.2f mm\n", diagonal);</code>.</div>
+        </div>
       
   </div>
 </section>
@@ -277,7 +407,7 @@ int main(void)
   <div class="section-header">
     <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t2-1-debugging-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>2.2 Debugging: Definition, Purpose and Workflow</span>
+      <span>2.2 Debugging: Error Categories, GCC Flags &amp; Systematic Workflow</span>
     </button>
     <label class="section-done-label">
       <input type="checkbox" class="section-done-checkbox" data-section-id="t2-1-debugging">
@@ -286,17 +416,73 @@ int main(void)
   </div>
   <div class="section-body" id="t2-1-debugging-body">
     
-        <p>Debugging is the systematic, evidence-based process of locating, understanding and correcting defects in software.</p>
+        <p>Debugging is the systematic, evidence-based process of locating, understanding, and correcting defects in software. Before you can fix a bug quickly, you must identify <strong>which of the 4 error categories</strong> occurred.</p>
+
+        <h4 id="t2-error-types">The 4 Categories of Programming Errors in C</h4>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>Error Type</th><th>When Detected</th><th>Typical Example</th><th>How to Diagnose &amp; Fix</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Syntax / Compile-Time Error</strong></td>
+                <td>During Compilation (before an executable is created)</td>
+                <td>Missing semicolon <code>;</code>, unmatched <code>{ }</code>, misspelled variable name, or wrong type</td>
+                <td>Read the <strong>first</strong> GCC line number and check both that line and the line immediately above it.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Linker Error</strong></td>
+                <td>During Linking (<code>ld</code> stage)</td>
+                <td><code>undefined reference to 'sqrt'</code> or writing <code>Main()</code> instead of <code>main()</code></td>
+                <td>Verify exact function spelling (<code>main</code> is lowercase) and link external libraries such as <code>-lm</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Runtime Error</strong></td>
+                <td>While the program is running (causes crash)</td>
+                <td>Integer division by zero (<code>x / 0</code>), out-of-bounds array write, or <code>NULL</code> pointer access</td>
+                <td>Add input/bounds guards and compile with <code>-fsanitize=address,undefined</code> to pinpoint the crashing line.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Logic Error</strong></td>
+                <td>After execution (runs cleanly, but answer is wrong!)</td>
+                <td>Integer division <code>9 / 5</code> giving <code>1</code> instead of <code>1.8</code>, or reversing <code>&gt;</code> and <code>&lt;</code></td>
+                <td>The most dangerous engineering bug! Print intermediate values with <code>printf()</code> and verify against hand calculations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Essential GCC Compiler, Warning &amp; Sanitizer Flags</h4>
+        <p>Professional C engineers never compile with bare <code>gcc main.c</code>. Turning on compiler warnings and sanitizers catches hidden bugs (like using <code>=</code> instead of <code>==</code> or passing a <code>double</code> to <code>%d</code>) before they cause silent failures:</p>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr><th>GCC Flag / Command</th><th>Purpose</th><th>When to Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>-Wall -Wextra -Wpedantic</code></td><td>Enables comprehensive warnings for suspicious code and non-standard extensions.</td><td><strong>Always</strong> during every lab and assignment build.</td></tr>
+              <tr><td><code>-std=c23</code> (or <code>-std=c17</code>)</td><td>Selects the exact ISO C standard version to compile against.</td><td>When testing modern C23 features (<code>constexpr</code>, <code>bool</code>, <code>%b</code>).</td></tr>
+              <tr><td><code>-g</code></td><td>Embeds source line numbers and variable symbols into the binary.</td><td>When stepping through code in GDB or VS Code debugger.</td></tr>
+              <tr><td><code>-fsanitize=address,undefined</code></td><td>Detects out-of-bounds array access, memory leaks, and undefined behaviour at runtime.</td><td>During testing and debugging (remove for final production release).</td></tr>
+              <tr><td><code>-lm</code></td><td>Links the standard C math library (<code>libm</code>) for <code>&lt;math.h&gt;</code> functions.</td><td>Required on Linux GCC whenever calling <code>sqrt()</code>, <code>pow()</code>, or <code>sin()</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Systematic Debugging Workflow &amp; Practical Toolkit</h4>
         <ul>
           <li><strong>Debugging cycle:</strong> Observe &rarr; reproduce &rarr; locate &rarr; explain &rarr; correct &rarr; retest.</li>
-          <li><strong>Workflow:</strong> Save source &rarr; compile and read diagnostics &rarr; fix the earliest relevant error &rarr; inspect surrounding code and types &rarr; change one cause at a time &rarr; rebuild and retest.</li>
-          <li>Do not change many unrelated lines at once; it makes cause and effect unclear.</li>
+          <li><strong>Workflow:</strong> Save source &rarr; compile with <code>-Wall -Wextra</code> &rarr; fix the <strong>earliest</strong> relevant error first (one missing semicolon can trigger 10 cascading errors below it) &rarr; change one cause at a time &rarr; rebuild and retest.</li>
+          <li><strong>How to Read a GCC Message:</strong> Every diagnostic follows <code>file.c:line:col: error: message</code>. Example: <code>main.c:6:5: error: expected ';' before 'return'</code> means check line 5 right before <code>return</code>!</li>
+          <li><strong>Trace Printing (<code>printf</code> Debugging):</strong> Temporarily print intermediate variables (e.g. <code>printf("[DEBUG] raw=%d, scaled=%.2f\n", raw, scaled);</code>) to locate the exact line where a formula goes wrong, then remove debug prints once fixed.</li>
+          <li><strong>Boundary Testing:</strong> Test normal inputs, exact threshold boundaries (e.g. <code>89</code>, <code>90</code>, <code>91</code>), and invalid values (<code>0</code>, negative numbers) before declaring your program verified.</li>
         </ul>
 
         <div data-djj-visual="t2-pipeline"></div>
 
         <div class="card-task" data-task-id="t2-debug-clinic">
-          <div class="card-task-title">Task 2.2 • Hydraulic Pressure Debugging Clinic (Fix 3 Defects)</div>
+          <div class="card-task-title">Task 2.3 • Hydraulic Pressure Debugging Clinic (Fix 3 Defects)</div>
           <p>Click <strong>Load Starter Template</strong> below to load a broken hydraulic pressure monitor containing <strong>3 classic C bugs</strong> (a missing semicolon, an identifier typo, and a wrong <code>printf</code> format specifier for <code>double</code>). Repair one defect at a time until all checks pass!</p>
           <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
           <div class="task-hint-content">1) End the <code>double pressure_bar = 6.45;</code> declaration with <code>;</code>. 2) Spell <code>pressure_bar</code> identically in <code>printf()</code>. 3) Replace <code>%d</code> with <code>%.2f</code>.</div>
@@ -417,6 +603,28 @@ int main(void)
     ],
     "correct": 1,
     "explanation": "Add -fsanitize=address,undefined while testing to catch memory errors (slows the program)."
+  },
+  {
+    "question": "Which error category compiles and runs without crashing, yet produces an incorrect engineering answer (for example, integer division 9 / 5 returning 1)?",
+    "options": [
+      "Syntax Error",
+      "Linker Error",
+      "Runtime Error",
+      "Logic Error"
+    ],
+    "correct": 3,
+    "explanation": "A Logic Error compiles and executes without crashing, but produces the wrong result due to flawed reasoning or formulas. Always verify with printf() trace prints and hand calculations."
+  },
+  {
+    "question": "Which stage of the 4-stage GCC build pipeline expands #include headers, replaces #define macros, and strips comments before syntax checking?",
+    "options": [
+      "Preprocessing (cpp)",
+      "Compilation (cc1)",
+      "Assembly (as)",
+      "Linking (ld)"
+    ],
+    "correct": 0,
+    "explanation": "The C Preprocessor (cpp) runs first to expand #include headers and #define macros and strip comments into a .i file before the compiler checks syntax."
   }
 ];
   document.addEventListener('DOMContentLoaded', () => {

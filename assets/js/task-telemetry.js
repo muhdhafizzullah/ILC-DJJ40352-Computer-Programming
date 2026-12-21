@@ -161,6 +161,27 @@ int main(void) {
       ],
       simOutput: 'gcc -Wall -Wextra main.c -o main  --> 0 errors, 0 warnings!\nOutput: System Pressure = 6.45 bar'
     },
+    't2-multi-header': {
+      sandbox: 'onlinegdb',
+      starter:
+`#include <stdio.h>
+/* TODO 1: Add #include <math.h> so sqrt() is declared */
+
+/* Calculates diagonal length of a rectangular steel plate (mm) */
+int main(void) {
+    double width_mm = 30.0;
+    double height_mm = 40.0;
+    /* TODO 2: Compute double diagonal = sqrt(width_mm * width_mm + height_mm * height_mm); */
+    /* TODO 3: Print "Plate Diagonal = %.2f mm\\n" and end with return 0; */
+    return 0;
+}`,
+      checks: [
+        { label: 'Includes both <stdio.h> and <math.h> preprocessor headers', test: c => /#include\s*<stdio\.h>/.test(c) && /#include\s*<math\.h>/.test(c) },
+        { label: 'Uses sqrt(...) to calculate the plate diagonal', test: c => /\bsqrt\s*\(/.test(c) },
+        { label: 'Prints formatted diagonal with printf() and ends main() with return 0;', test: c => /\bprintf\s*\([^;]*%(\.\d+)?l?f/.test(c) && /\breturn\s+0\s*;/.test(c) && !/\/\*\s*TODO/.test(c) }
+      ],
+      simOutput: 'gcc -Wall -Wextra plate.c -lm -o plate\nPlate Diagonal = 50.00 mm\n(Process exited with status 0)'
+    },
     't3-binary-door': {
       sandbox: 'onlinegdb',
       starter:
