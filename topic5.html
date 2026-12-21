@@ -329,6 +329,157 @@
 
           <div data-djj-video="t5-boards"></div>
 
+          <h3 id="t5-mcu-vs-sbc" style="margin-top:1.35rem;">Visual Infographic: Microcontroller (MCU) vs. Microcomputer (SBC)</h3>
+          <p>Before wiring any project, make sure you can clearly distinguish a <strong>Microcontroller (MCU)</strong> from a <strong>Microcomputer / Single-Board Computer (SBC)</strong>. Click <strong>⛶ Fullscreen</strong> on the infographic below to inspect the internal chip architecture and exact engineering values up close.</p>
+
+          <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.85rem;margin:0.75rem 0 1.1rem;">
+            <svg viewBox="0 0 980 650" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Visual Infographic Comparing Microcontroller (MCU) vs Microcomputer / Single-Board Computer (SBC) Architecture and Specifications">
+              <!-- Header Banner -->
+              <rect x="10" y="8" width="960" height="44" rx="9" fill="#14304E"/>
+              <text x="490" y="29" fill="#FFFFFF" font-size="14.5" font-weight="800" text-anchor="middle">MICROCONTROLLER (MCU) vs. MICROCOMPUTER / SBC (MPU + OS)</text>
+              <text x="490" y="45" fill="#BAE6FD" font-size="10.5" font-weight="600" text-anchor="middle">Internal Architecture, Electrical Specs &amp; Engineering Role Comparison</text>
+
+              <!-- ================= LEFT CARD: MICROCONTROLLER (MCU) ================= -->
+              <rect x="12" y="62" width="466" height="498" rx="10" fill="#F8FAFC" stroke="#1E69AA" stroke-width="2.2"/>
+              <rect x="12" y="62" width="466" height="40" rx="9" fill="#1E69AA"/>
+              <text x="245" y="81" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">MICROCONTROLLER (MCU)</text>
+              <text x="245" y="96" fill="#DBEAFE" font-size="10" font-weight="600" text-anchor="middle">All-in-One Control Chip • e.g. Arduino UNO, ESP32, STM32</text>
+
+              <!-- MCU Architecture Diagram Box -->
+              <rect x="26" y="112" width="438" height="150" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+              <text x="245" y="129" fill="#1E3A8A" font-size="10.5" font-weight="800" text-anchor="middle">SINGLE SILICON CHIP (CPU + Memory + I/O Integrated Inside One IC)</text>
+              <!-- Outer IC Package -->
+              <rect x="44" y="138" width="402" height="112" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5,3"/>
+              <!-- CPU -->
+              <rect x="58" y="150" width="112" height="46" rx="6" fill="#2563EB" stroke="#93C5FD" stroke-width="1.2"/>
+              <text x="114" y="170" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">CPU Core</text>
+              <text x="114" y="186" fill="#DBEAFE" font-size="9.2" text-anchor="middle">16 – 240 MHz</text>
+              <!-- Flash -->
+              <rect x="184" y="150" width="120" height="46" rx="6" fill="#0284C7" stroke="#7DD3FC" stroke-width="1.2"/>
+              <text x="244" y="170" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">On-Chip Flash</text>
+              <text x="244" y="186" fill="#E0F2FE" font-size="9.2" text-anchor="middle">32 KB – 16 MB</text>
+              <!-- SRAM -->
+              <rect x="318" y="150" width="114" height="46" rx="6" fill="#0369A1" stroke="#7DD3FC" stroke-width="1.2"/>
+              <text x="375" y="170" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">On-Chip SRAM</text>
+              <text x="375" y="186" fill="#E0F2FE" font-size="9.2" text-anchor="middle">2 KB – 520 KB</text>
+              <!-- Internal Bus Line -->
+              <line x1="114" y1="196" x2="114" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="244" y1="196" x2="244" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="375" y1="196" x2="375" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="114" y1="207" x2="375" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <!-- Built-in Peripherals Strip -->
+              <rect x="58" y="212" width="374" height="28" rx="5" fill="#0F766E" stroke="#5EEAD4" stroke-width="1.2"/>
+              <text x="245" y="230" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">Built-In Peripherals: GPIO • ADC (10/12-bit) • PWM • Timers • UART / I2C / SPI</text>
+
+              <!-- MCU Spec Rows (8 rows) -->
+              <rect x="26" y="272" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="36" y="292" fill="#14304E" font-size="10.2" font-weight="800">Operating System:</text>
+              <text x="155" y="292" fill="#334155" font-size="10.2">None (Bare-Metal) or lightweight RTOS (FreeRTOS)</text>
+
+              <rect x="26" y="307" width="438" height="31" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+              <text x="36" y="327" fill="#14304E" font-size="10.2" font-weight="800">Startup / Boot Time:</text>
+              <text x="155" y="327" fill="#0F766E" font-size="10.2" font-weight="700">Instant (&lt; 50 ms) • Safe to power-off anytime</text>
+
+              <rect x="26" y="342" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="36" y="362" fill="#14304E" font-size="10.2" font-weight="800">Clock Speed:</text>
+              <text x="155" y="362" fill="#334155" font-size="10.2">16 MHz (UNO) up to 240 MHz (ESP32) / 480 MHz (STM32)</text>
+
+              <rect x="26" y="377" width="438" height="31" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+              <text x="36" y="397" fill="#14304E" font-size="10.2" font-weight="800">Memory (RAM/ROM):</text>
+              <text x="155" y="397" fill="#334155" font-size="10.2">2 KB – 520 KB SRAM • 32 KB – 16 MB Flash</text>
+
+              <rect x="26" y="412" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="36" y="432" fill="#14304E" font-size="10.2" font-weight="800">Analog Input (ADC):</text>
+              <text x="155" y="432" fill="#0F766E" font-size="10.2" font-weight="700">Built-in hardware ADC &amp; precise PWM timers</text>
+
+              <rect x="26" y="447" width="438" height="31" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+              <text x="36" y="467" fill="#14304E" font-size="10.2" font-weight="800">Power &amp; Cost:</text>
+              <text x="155" y="467" fill="#334155" font-size="10.2">Very low (~0.05 – 1.0 W) • RM 15 – RM 120</text>
+
+              <rect x="26" y="482" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="36" y="502" fill="#14304E" font-size="10.2" font-weight="800">Coding Languages:</text>
+              <text x="155" y="502" fill="#334155" font-size="10.2">C / C++ (Arduino IDE, STM32CubeIDE), MicroPython</text>
+
+              <rect x="26" y="517" width="438" height="33" rx="5" fill="#DBEAFE" stroke="#93C5FD"/>
+              <text x="36" y="538" fill="#1E3A8A" font-size="10" font-weight="800">Best Role: Real-time sensor reading, fan/motor PWM, safety interlocks, IoT nodes</text>
+
+              <!-- ================= RIGHT CARD: MICROCOMPUTER / SBC ================= -->
+              <rect x="502" y="62" width="466" height="498" rx="10" fill="#F8FAFC" stroke="#7C3AED" stroke-width="2.2"/>
+              <rect x="502" y="62" width="466" height="40" rx="9" fill="#6D28D9"/>
+              <text x="735" y="81" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">MICROCOMPUTER / SBC (MPU + OS)</text>
+              <text x="735" y="96" fill="#EDE9FE" font-size="10" font-weight="600" text-anchor="middle">Complete Mini Computer • e.g. Raspberry Pi 5, Jetson Orin Nano, IPC</text>
+
+              <!-- SBC Architecture Diagram Box -->
+              <rect x="516" y="112" width="438" height="150" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+              <text x="735" y="129" fill="#5B21B6" font-size="10.5" font-weight="800" text-anchor="middle">MULTI-CHIP SYSTEM BOARD (External RAM, Storage &amp; OS Kernel)</text>
+              <!-- Outer PCB Board -->
+              <rect x="534" y="138" width="402" height="112" rx="8" fill="#1E293B" stroke="#A78BFA" stroke-width="2"/>
+              <!-- MPU/SoC -->
+              <rect x="548" y="150" width="122" height="46" rx="6" fill="#7C3AED" stroke="#DDD6FE" stroke-width="1.2"/>
+              <text x="609" y="168" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">MPU / SoC + GPU</text>
+              <text x="609" y="185" fill="#EDE9FE" font-size="9" text-anchor="middle">1.5 – 2.4+ GHz (64-bit)</text>
+              <!-- External RAM -->
+              <rect x="684" y="150" width="114" height="46" rx="6" fill="#4F46E5" stroke="#C7D2FE" stroke-width="1.2"/>
+              <text x="741" y="168" fill="#FFFFFF" font-size="10.2" font-weight="800" text-anchor="middle">External RAM</text>
+              <text x="741" y="185" fill="#E0E7FF" font-size="9" text-anchor="middle">2 GB – 16 GB DDR</text>
+              <!-- External Storage -->
+              <rect x="812" y="150" width="110" height="46" rx="6" fill="#4338CA" stroke="#C7D2FE" stroke-width="1.2"/>
+              <text x="867" y="168" fill="#FFFFFF" font-size="10.2" font-weight="800" text-anchor="middle">SD / NVMe SSD</text>
+              <text x="867" y="185" fill="#E0E7FF" font-size="9" text-anchor="middle">32 GB – 1 TB + OS</text>
+              <!-- External High-Speed Buses -->
+              <line x1="609" y1="196" x2="609" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="741" y1="196" x2="741" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="867" y1="196" x2="867" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="609" y1="207" x2="867" y2="207" stroke="#FBBF24" stroke-width="2"/>
+              <!-- Rich Ports Strip -->
+              <rect x="548" y="212" width="374" height="28" rx="5" fill="#B45309" stroke="#FDE68A" stroke-width="1.2"/>
+              <text x="735" y="230" fill="#FFFFFF" font-size="9.8" font-weight="700" text-anchor="middle">Ports: HDMI Display • USB 3.0 • Gigabit LAN • CSI Camera • 3.3V Digital GPIO</text>
+
+              <!-- SBC Spec Rows (8 rows) -->
+              <rect x="516" y="272" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="526" y="292" fill="#14304E" font-size="10.2" font-weight="800">Operating System:</text>
+              <text x="645" y="292" fill="#334155" font-size="10.2">Full OS (Raspberry Pi OS, Ubuntu Linux, Windows)</text>
+
+              <rect x="516" y="307" width="438" height="31" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+              <text x="526" y="327" fill="#14304E" font-size="10.2" font-weight="800">Startup / Boot Time:</text>
+              <text x="645" y="327" fill="#B45309" font-size="10.2" font-weight="700">15 – 45 seconds • Requires clean OS shutdown</text>
+
+              <rect x="516" y="342" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="526" y="362" fill="#14304E" font-size="10.2" font-weight="800">Clock Speed:</text>
+              <text x="645" y="362" fill="#334155" font-size="10.2">1.5 GHz – 2.4+ GHz (Multi-core + GPU / AI NPU)</text>
+
+              <rect x="516" y="377" width="438" height="31" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+              <text x="526" y="397" fill="#14304E" font-size="10.2" font-weight="800">Memory (RAM/SSD):</text>
+              <text x="645" y="397" fill="#334155" font-size="10.2">2 GB – 16 GB RAM • 32 GB – 1 TB Storage</text>
+
+              <rect x="516" y="412" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="526" y="432" fill="#14304E" font-size="10.2" font-weight="800">Analog Input (ADC):</text>
+              <text x="645" y="432" fill="#B45309" font-size="10.2" font-weight="700">No native ADC on RPi (needs external ADC module)</text>
+
+              <rect x="516" y="447" width="438" height="31" rx="5" fill="#F1F5F9" stroke="#E2E8F0"/>
+              <text x="526" y="467" fill="#14304E" font-size="10.2" font-weight="800">Power &amp; Cost:</text>
+              <text x="645" y="467" fill="#334155" font-size="10.2">Higher (5 – 25 W, heatsink/fan) • RM 250 – RM 1,500+</text>
+
+              <rect x="516" y="482" width="438" height="31" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+              <text x="526" y="502" fill="#14304E" font-size="10.2" font-weight="800">Coding Languages:</text>
+              <text x="645" y="502" fill="#334155" font-size="10.2">Python, C/C++ (gcc), Node-RED, SQL, OpenCV / AI</text>
+
+              <rect x="516" y="517" width="438" height="33" rx="5" fill="#EDE9FE" stroke="#C4B5FD"/>
+              <text x="526" y="538" fill="#5B21B6" font-size="10" font-weight="800">Best Role: AI vision inspection, SQL/IoT Gateway, HMI touchscreen, robotics</text>
+
+              <!-- Center VS Badge -->
+              <circle cx="490" cy="186" r="21" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+              <text x="490" y="191" fill="#14304E" font-size="13" font-weight="900" text-anchor="middle">VS</text>
+
+              <!-- Bottom Rule-of-Thumb Strip -->
+              <rect x="12" y="572" width="956" height="66" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
+              <text x="26" y="593" fill="#92400E" font-size="11" font-weight="800">🎯 MECHANICAL ENGINEERING RULE OF THUMB — WHICH ONE SHOULD YOU CHOOSE?</text>
+              <text x="26" y="611" fill="#1E293B" font-size="10.2">• Choose a <tspan font-weight="800" fill="#1E69AA">Microcontroller (MCU)</tspan> for fast, deterministic machine control, direct analog sensors (ADC), low power &amp; instant startup.</text>
+              <text x="26" y="628" fill="#1E293B" font-size="10.2">• Choose a <tspan font-weight="800" fill="#6D28D9">Microcomputer (SBC)</tspan> for AI cameras, databases &amp; HMI screens — or combine <tspan font-weight="800">BOTH</tspan> (MCU for control + SBC for AI/Dashboard)!</text>
+            </svg>
+            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.5rem;text-align:center;"><strong>Infographic 5.1:</strong> Side-by-side visual architecture and technical specification comparison between a <strong>Microcontroller (MCU)</strong> and a <strong>Microcomputer / Single-Board Computer (SBC)</strong>.</figcaption>
+          </figure>
+
           <h3 style="margin-top:1.35rem;">Controller Board vs. PC, Where to Code &amp; How It Differs from Standard C</h3>
           <p>Students starting Topic 5 often ask three essential questions: <em>How is a controller board different from my laptop? Where do I type the code? And how is it different from the C programming I learned in Topics 1–4?</em></p>
 
