@@ -2077,3 +2077,74 @@ body.djj-laser-on a, body.djj-laser-on button, body.djj-laser-on input, body.djj
 @media print {
   .djj-ann-fab, .djj-ann-dock, .djj-laser-canvas, .fig-fs-btn, .fig-lightbox { display: none !important; }
 }
+
+/* ============================================================
+   ON-BOARD CONTROLLER GALLERY (TOPIC 5 INTRO)
+   ============================================================ */
+.board-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+}
+.board-card {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-top: 4px solid var(--color-blue);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.board-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.board-card-img-wrap {
+  background: #FFFFFF;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #E2E8F0;
+  aspect-ratio: 16 / 10;
+}
+.board-card-img-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.board-card figcaption {
+  padding: 0.85rem 0.95rem 1rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #334155;
+  flex: 1;
+}
+.board-card-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--color-navy);
+  margin-bottom: 0.25rem;
+}
+.board-card-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #EFF6FC;
+  color: #1E69AA;
+  border: 1px solid #BFDBFE;
+  margin-bottom: 0.45rem;
+}
+.board-card-specs {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.81rem;
+  color: #475569;
+}

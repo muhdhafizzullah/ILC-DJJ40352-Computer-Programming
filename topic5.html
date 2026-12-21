@@ -65,6 +65,7 @@
           <span class="toc-title">On This Page</span>
         </div>
         <ul class="toc-list">
+          <li><a href="#t5-intro"><span class="toc-status-dot" aria-hidden="true"></span><span>Orientation: On-Board Controller Systems</span></a></li>
           <li><a href="#t5-1"><span class="toc-status-dot" aria-hidden="true"></span><span>5.1 Introduction to Internet of Things (5.1.1 – 5.1.6)</span></a></li>
           <li><a href="#t5-2"><span class="toc-status-dot" aria-hidden="true"></span><span>5.2 IoT Web Application &amp; Database (5.2.1 – 5.2.3)</span></a></li>
           <li><a href="#t5-3"><span class="toc-status-dot" aria-hidden="true"></span><span>5.3 Arduino Platform &amp; Development Boards (5.3.1 – 5.3.2)</span></a></li>
@@ -101,6 +102,115 @@
           <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>SQL telemetry, ISR timer &amp; Wokwi Ultrasonic Safety Guard.</div>
         </div>
       </div>
+
+      <!-- ORIENTATION: WHAT IS AN ON-BOARD CONTROLLER SYSTEM? -->
+      <section class="topic-section open" id="t5-intro">
+        <div class="section-header">
+          <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="body-t5-intro">
+            <span class="section-title-group">
+              <span class="section-chevron" aria-hidden="true">&#9654;</span>
+              <span>Orientation: What Is an On-Board Controller System? (Arduino, ESP32, NodeMCU &amp; Raspberry Pi)</span>
+            </span>
+          </button>
+          <span class="badge-board" style="margin-right:0.5rem;">Foundation Primer</span>
+        </div>
+        <div class="section-body" id="body-t5-intro">
+          <p>Before building Industrial IoT networks and web servers, every mechanical engineering student needs to know <strong>what an on-board controller system is</strong> and how physical hardware runs the C code you wrote in Topics 1–4.</p>
+          <ul class="notes-list">
+            <li><strong>What Is an On-Board Controller System?</strong> It is a compact printed circuit board (PCB) carrying a programmable processor chip, voltage regulator, USB programming port, and <strong>GPIO (General-Purpose Input/Output)</strong> pins. Instead of needing a desktop monitor and keyboard, it sits directly <em>on board</em> a machine, robot, conveyor, or smart greenhouse to read sensors and drive actuators automatically.</li>
+            <li><strong>How It Connects to Topics 1–4:</strong> The exact same C concepts you already learned — <code>int</code>/<code>float</code> variables, <code>if-else</code> decisions, <code>for</code>/<code>while</code> loops, and arrays — are compiled and uploaded into the board's Flash memory so the controller runs 24/7 whenever power is connected.</li>
+            <li><strong>Key Anatomy on Every Board:</strong> (1) <strong>Main Chip (MCU / MPU)</strong> — the "brain", (2) <strong>USB &amp; Power Circuit</strong> — uploads code and regulates 5 V / 3.3 V power, (3) <strong>GPIO / Analog Pins</strong> — connect sensors (DHT11, HC-SR04) and actuator drivers (relays, fans, motors), and (4) <strong>Wireless RF Module</strong> (on IoT boards like ESP32/NodeMCU) — sends live telemetry over Wi-Fi or Bluetooth.</li>
+          </ul>
+
+          <h3>Visual Guide: Common On-Board Controller &amp; Prototyping Boards</h3>
+          <p style="font-size:0.88rem;color:#475569;margin-bottom:0.5rem;">Click <strong>⛶ Fullscreen</strong> on any board card below to inspect the PCB layout, chip, and pins up close.</p>
+          <div class="board-gallery-grid">
+            <figure class="board-card">
+              <div class="board-card-img-wrap">
+                <img src="assets/img/boards/arduino-uno.jpg" alt="Arduino UNO Microcontroller Development Board">
+              </div>
+              <figcaption>
+                <div class="board-card-title">1. Arduino UNO (MCU)</div>
+                <span class="board-card-badge">5V Logic • Beginner Prototyping</span>
+                <div>The classic classroom microcontroller board for learning digital I/O, analog sensors, and PWM motor control without an operating system.</div>
+                <ul class="board-card-specs">
+                  <li><strong>Chip:</strong> ATmega328P (8-bit) / UNO R4 (32-bit Arm)</li>
+                  <li><strong>Pins:</strong> 14 Digital I/O, 6 Analog (ADC)</li>
+                  <li><strong>Connectivity:</strong> USB Serial (no built-in Wi-Fi on classic UNO)</li>
+                </ul>
+              </figcaption>
+            </figure>
+
+            <figure class="board-card" style="border-top-color:#0F766E;">
+              <div class="board-card-img-wrap">
+                <img src="assets/img/boards/esp32-devkit.jpg" alt="ESP32 DevKit V1 Wi-Fi and Bluetooth Microcontroller Board">
+              </div>
+              <figcaption>
+                <div class="board-card-title">2. ESP32 DevKit (IoT MCU)</div>
+                <span class="board-card-badge" style="background:#CCFBF1;color:#0F766E;border-color:#99F6E4;">3.3V Logic • Wi-Fi + Bluetooth</span>
+                <div>Modern dual-core 32-bit IoT controller recommended for new industrial wireless sensor nodes, MQTT telemetry, and real-time dashboards.</div>
+                <ul class="board-card-specs">
+                  <li><strong>Chip:</strong> ESP-WROOM-32 (Dual-core up to 240 MHz)</li>
+                  <li><strong>Pins:</strong> 30+ GPIO, 12-bit ADC, PWM, I2C, SPI, UART</li>
+                  <li><strong>Connectivity:</strong> Built-in Wi-Fi + Bluetooth / BLE</li>
+                </ul>
+              </figcaption>
+            </figure>
+
+            <figure class="board-card" style="border-top-color:#D97706;">
+              <div class="board-card-img-wrap">
+                <img src="assets/img/boards/nodemcu-esp8266.jpg" alt="NodeMCU ESP8266 Wi-Fi Development Board">
+              </div>
+              <figcaption>
+                <div class="board-card-title">3. NodeMCU ESP8266 (IoT MCU)</div>
+                <span class="board-card-badge" style="background:#FEF3C7;color:#92400E;border-color:#FDE68A;">3.3V Logic • Built-in Wi-Fi</span>
+                <div>Compact, low-cost Wi-Fi microcontroller board widely used in polytechnic labs for NodeMCU web servers, DHT11, and HC-SR04 projects.</div>
+                <ul class="board-card-specs">
+                  <li><strong>Chip:</strong> ESP-12E (80 MHz, 32-bit)</li>
+                  <li><strong>Pins:</strong> Digital GPIO (D0–D8), 1 Analog (A0)</li>
+                  <li><strong>Connectivity:</strong> Built-in 2.4 GHz Wi-Fi</li>
+                </ul>
+              </figcaption>
+            </figure>
+
+            <figure class="board-card" style="border-top-color:#7C3AED;">
+              <div class="board-card-img-wrap">
+                <img src="assets/img/boards/raspberry-pi.jpg" alt="Raspberry Pi Single-Board Computer">
+              </div>
+              <figcaption>
+                <div class="board-card-title">4. Raspberry Pi (SBC)</div>
+                <span class="board-card-badge" style="background:#EDE9FE;color:#5B21B6;border-color:#DDD6FE;">3.3V GPIO • Full Linux OS</span>
+                <div>A credit-card-sized <strong>Single-Board Computer (SBC)</strong> that runs full Linux — ideal as an IoT Gateway, SQL database server, or AI vision hub.</div>
+                <ul class="board-card-specs">
+                  <li><strong>Chip:</strong> Quad-core Arm Cortex-A MPU + GB RAM</li>
+                  <li><strong>Ports:</strong> HDMI, USB, Ethernet, 40-pin GPIO</li>
+                  <li><strong>Role:</strong> Edge server collecting data from ESP32/Arduino nodes</li>
+                </ul>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Board / System</th><th>Category</th><th>Logic Voltage</th><th>Built-in Wireless</th><th>Best Mechanical Engineering Use Case</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Arduino UNO</strong></td><td>Microcontroller (MCU)</td><td>5.0 V</td><td>None (add shield)</td><td>Standalone sensor/actuator rigs, stepper motors, basic lab automation.</td></tr>
+                <tr><td><strong>NodeMCU (ESP8266)</strong></td><td>Wi-Fi MCU</td><td>3.3 V</td><td>Wi-Fi</td><td>Low-cost Wi-Fi web servers, DHT11 &amp; HC-SR04 lab monitoring nodes.</td></tr>
+                <tr><td><strong>ESP32 DevKit</strong></td><td>Dual-Core IoT MCU</td><td>3.3 V</td><td>Wi-Fi + BLE</td><td>New Industry 4.0 IoT nodes, fast ADC vibration/temperature telemetry, MQTT.</td></tr>
+                <tr><td><strong>Raspberry Pi</strong></td><td>Single-Board Computer (SBC)</td><td>3.3 V</td><td>Wi-Fi + BLE + LAN</td><td>Factory IoT Gateway, local SQL/Node-RED server, camera inspection.</td></tr>
+                <tr><td><strong>Industrial PLC</strong></td><td>Rugged Factory Controller</td><td>24 V DC</td><td>Industrial Ethernet / Modbus</td><td>Heavy-duty 24/7 factory assembly lines (rugged industrial counterpart to MCU).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="card card-notice" style="margin-top:0.85rem;">
+            <div class="card-label">⚠️ Beginner Hardware Safety Rule • 3.3 V vs. 5 V Logic</div>
+            <p><strong>Arduino UNO</strong> uses <strong>5 V</strong> logic pins, whereas <strong>ESP32, NodeMCU (ESP8266), and Raspberry Pi</strong> use <strong>3.3 V</strong> logic pins. Connecting a 5 V sensor output (such as an HC-SR04 <code>ECHO</code> pin) directly into a 3.3 V GPIO pin without a voltage divider or level shifter can permanently damage the chip. Always check the board voltage and datasheet before wiring!</p>
+          </aside>
+        </div>
+      </section>
 
       <!-- 5.1 INTRODUCTION TO IOT -->
       <section class="topic-section open" id="t5-1">
