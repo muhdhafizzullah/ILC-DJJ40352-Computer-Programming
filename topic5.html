@@ -243,6 +243,50 @@
             <p><strong>Arduino UNO</strong> uses <strong>5 V</strong> logic pins, whereas <strong>ESP32, NodeMCU (ESP8266), STM32, and Raspberry Pi</strong> use <strong>3.3 V</strong> logic pins. Connecting a 5 V sensor output (such as an HC-SR04 <code>ECHO</code> pin) directly into a 3.3 V GPIO pin without a voltage divider or level shifter can permanently damage the chip. Always check the board voltage and datasheet before wiring!</p>
           </aside>
 
+          <h3 style="margin-top:1.35rem;">Controller Board vs. PC, Where to Code &amp; How It Differs from Standard C</h3>
+          <p>Students starting Topic 5 often ask three essential questions: <em>How is a controller board different from my laptop? Where do I type the code? And how is it different from the C programming I learned in Topics 1–4?</em></p>
+
+          <h4>1. Controller Board (MCU) vs. Normal Computer (PC / Laptop)</h4>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Feature</th><th>Normal Computer (PC / Laptop)</th><th>On-Board Controller (Arduino / ESP32 / STM32)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Main Purpose</strong></td><td>General-purpose multitasking (Word, CAD, browser, games).</td><td>Dedicated real-time machine control (read sensors, drive motors/fans 24/7).</td></tr>
+                <tr><td><strong>Operating System</strong></td><td>Heavy OS (Windows / macOS / Linux) — takes 15–60 s to boot.</td><td><strong>No OS (bare-metal)</strong> — starts executing your C code in milliseconds!</td></tr>
+                <tr><td><strong>Physical Hardware Pins</strong></td><td>No bare GPIO pins (only USB, HDMI, audio).</td><td>Built-in <strong>GPIO, ADC, PWM, I2C, SPI</strong> pins to wire directly to sensors &amp; relays.</td></tr>
+                <tr><td><strong>Power &amp; Size</strong></td><td>45–300 W mains/battery; desktop or laptop size.</td><td>&lt; 1 W (5 V USB or battery); fits in the palm of your hand inside a machine panel.</td></tr>
+                <tr><td><strong>Cost</strong></td><td>RM 2,000 – RM 6,000+</td><td>RM 20 – RM 120 (affordable to embed permanently in every machine).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>2. Where Do You Write &amp; Upload the Program?</h4>
+          <ul class="notes-list">
+            <li><strong>Arduino IDE 2.x (Free — Windows/Mac/Linux):</strong> The standard beginner editor for <strong>Arduino UNO, NodeMCU (ESP8266), and ESP32</strong>. You write your code on your PC, plug in the board via USB cable, select the Board &amp; COM Port, and click <strong>Upload (&rarr;)</strong>.</li>
+            <li><strong>Tinkercad Circuits &amp; Wokwi (Free — Web Browser):</strong> No installation needed! Write code and test virtual wiring directly in Chrome/Edge before touching real hardware (see step-by-step guide below).</li>
+            <li><strong>STM32CubeIDE / VS Code + PlatformIO:</strong> Industry-grade IDEs used for <strong>STM32</strong> bare-metal C firmware and large multi-file ESP32 projects.</li>
+            <li><strong>Raspberry Pi / Jetson Orin Nano:</strong> Because these run Linux, you can type C or Python code directly on the board (using VS Code or terminal <code>gcc</code>) or remotely over SSH.</li>
+          </ul>
+
+          <h4>3. Standard C (Topics 1–4) vs. Controller Board Code (Topic 5)</h4>
+          <p style="font-size:0.88rem;color:#334155;margin-bottom:0.5rem;">Good news: <strong>90% of the C language is identical!</strong> Variables (<code>int</code>, <code>float</code>, <code>bool</code>), operators, <code>if-else</code>, <code>switch</code>, <code>for</code>/<code>while</code> loops, arrays, and functions work the exact same way. Only the <em>program lifecycle</em> and <em>I/O commands</em> change:</p>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Concept</th><th>Standard C on PC (Topics 1–4)</th><th>Controller Board / Arduino C++ (Topic 5)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Entry Point &amp; Lifecycle</strong></td><td><code>int main(void) { ... return 0; }</code> — runs once and exits back to the OS.</td><td><code>void setup()</code> (runs <strong>once</strong> at power-on) + <code>void loop()</code> (repeats <strong>forever</strong> until power is cut).</td></tr>
+                <tr><td><strong>Display Output</strong></td><td><code>printf("Temp = %.1f\n", t);</code> on the PC console screen.</td><td><code>Serial.println(t);</code> sent over USB to the Serial Monitor (or shown on an OLED/Web page).</td></tr>
+                <tr><td><strong>Reading Input</strong></td><td><code>scanf("%d", &amp;x);</code> from the PC keyboard.</td><td><code>digitalRead(pin)</code> / <code>analogRead(A0)</code> / <code>dht.readTemperature()</code> from physical sensors.</td></tr>
+                <tr><td><strong>Controlling Hardware</strong></td><td>Cannot directly switch physical voltages.</td><td><code>pinMode(pin, OUTPUT);</code> + <code>digitalWrite(pin, HIGH);</code> / <code>analogWrite(pin, pwm);</code></td></tr>
+                <tr><td><strong>Core Logic (Identical!)</strong></td><td><code>if (t &gt;= 30.0) { ... }</code>, <code>for (int i=0; i&lt;5; i++)</code>, arrays &amp; functions.</td><td><strong>100% identical!</strong> Every C control structure you mastered in Topics 1–4 runs directly on the chip.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
           <h3 id="t5-gpio" style="margin-top:1.35rem;">Understanding GPIO, Pin Layout &amp; Every Pin Function</h3>
           <p>Before connecting sensors or jumping into IoT networking in Section 5.1, learn what the pins around a controller board do:</p>
           <ul class="notes-list">
