@@ -131,6 +131,9 @@
   - `login.html`: Input `#regClass` (`Class / Section`, placeholder `e.g. DTP2C (no spaces)`) dilengkapi *live auto-correction* semasa menaip & semasa `submit` (`.toUpperCase().replace(/[^A-Z0-9]/g, '')`, cth. `dtp 2c` / `DTP-2C` → `DTP2C`).
   - `lecturer_dashboard.html`: Modal **Add / Edit User** auto-normalisasi `student_class` untuk peranan `student` (manakala `staff`/`admin` kekalkan `.trim().toUpperCase()` seperti `JKM PMM`). Kad KPI **Active Classes** (`#kpiClasses` & `#kpiClassesSub`) menormalisasi kod kelas, mengecualikan akaun `suspended` serta `JKM`/`JKMPMM`, dan memaparkan pecahan kelas & bilangan pelajar (cth. `DTP2C (13) • DKM2A (1)`).
   - `google-sheets/Code.gs`: Ditambah `normalizeStudentClass_(val)` (100% Pure ASCII) dalam `register`/`verify_register`, `admin_add_user`, dan `admin_edit_user` (apabila peranan `student`). **Deploy sebagai New version** di Apps Script untuk mengaktifkannya di pelayan.
+- [x] **Kemas Kini 21 Dis 2026 — Penyeragaman Penomboran & Pengenalan Visual Topic 5 (On-Board Controllers, Tinkercad/Wokwi & Blok Diagram IoT DKM/DTP):**
+  - Kesemua **21 kad tugasan** diseragamkan mengikut turutan ketat (`Task 1.1`–`1.4`, `Task 2.1`–`2.2`, `Task 3.1`–`3.4`, `Task 4.1`–`4.5`, `Task 5.1`–`5.3`, `Task B.1`–`B.3`), tajuk `2.1.1 – 2.1.4` diperjelas, dan lencana `Bonus 4.1.5` dibetulkan kepada `Bonus B.3 Visual Aid`.
+  - `topic5.html` ditambah bahagian **Orientation: What Is an On-Board Controller System?** dengan 5 gambar studio papan pengawal (`assets/img/boards/`: `arduino-uno.jpg`, `esp32-devkit.jpg`, `nodemcu-esp8266.jpg`, `stm32-nucleo.jpg`, `raspberry-pi.jpg`), panduan langkah demi langkah **Tinkercad Circuits & Wokwi** (+ kod permulaan *Hello Hardware*), serta **Blok Diagram Projek IoT 5-Peringkat (SVG Fullscreen)** & jadual pelan projek untuk **Diploma Kejuruteraan Mekanikal (DKM — Am)** dan **Pembuatan (DTP)**.
 
 ---
 

@@ -321,6 +321,157 @@ void loop() {
             <li><strong>People &amp; Process (5.1.4):</strong> Data only creates engineering value when engineers, technicians, and automated workflows act on dashboards, threshold alerts, and predictive maintenance schedules.</li>
           </ul>
 
+          <h3>End-to-End IoT Project Block Diagram — Mechanical (DKM) &amp; Manufacturing (DTP)</h3>
+          <p style="font-size:0.88rem;color:#475569;margin-bottom:0.55rem;">Use this 5-stage system block diagram as your blueprint when designing a <strong>Diploma in Mechanical Engineering (General / DKM)</strong> or <strong>Manufacturing (DTP)</strong> IoT prototype. Click <strong>⛶ Fullscreen</strong> to zoom in during class.</p>
+          <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.9rem;margin:0.75rem 0 1rem;">
+            <svg viewBox="0 0 980 390" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="5-Stage Industrial IoT Project Block Diagram for Mechanical and Manufacturing Engineering">
+              <defs>
+                <marker id="iotArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E69AA"/>
+                </marker>
+                <marker id="iotArrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+                </marker>
+                <marker id="iotArrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+                </marker>
+              </defs>
+
+              <!-- Title Strip -->
+              <rect x="10" y="8" width="960" height="36" rx="8" fill="#14304E"/>
+              <text x="490" y="31" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">END-TO-END IoT PROJECT ARCHITECTURE — MECHANICAL (DKM) &amp; MANUFACTURING (DTP)</text>
+
+              <!-- STAGE 1: SENSORS -->
+              <rect x="14" y="60" width="198" height="205" rx="10" fill="#EFF6FC" stroke="#1E69AA" stroke-width="2"/>
+              <rect x="14" y="60" width="198" height="28" rx="8" fill="#1E69AA"/>
+              <text x="113" y="79" fill="#FFFFFF" font-size="11.5" font-weight="800" text-anchor="middle">1. SENSORS (INPUT)</text>
+              <text x="26" y="106" fill="#14304E" font-size="10.5" font-weight="800">Mechanical (DKM):</text>
+              <text x="26" y="122" fill="#334155" font-size="10">• Temp/Humid (DHT22 / PT100)</text>
+              <text x="26" y="137" fill="#334155" font-size="10">• Vibration (MPU6050 / Piezo)</text>
+              <text x="26" y="152" fill="#334155" font-size="10">• Tank Level (HC-SR04) / Flow</text>
+              <line x1="24" y1="165" x2="200" y2="165" stroke="#BFDBFE" stroke-width="1"/>
+              <text x="26" y="182" fill="#0F766E" font-size="10.5" font-weight="800">Manufacturing (DTP):</text>
+              <text x="26" y="198" fill="#334155" font-size="10">• IR / Inductive Part Counter</text>
+              <text x="26" y="213" fill="#334155" font-size="10">• Spindle Temp / Current (ACS712)</text>
+              <text x="26" y="228" fill="#334155" font-size="10">• Safety Guard (HC-SR04 / Limit)</text>
+              <text x="26" y="250" fill="#64748B" font-size="9.5" font-style="italic">Physical signal &rarr; Electrical</text>
+
+              <!-- Arrow 1->2 -->
+              <line x1="212" y1="162" x2="240" y2="162" stroke="#1E69AA" stroke-width="2.5" marker-end="url(#iotArr)"/>
+
+              <!-- STAGE 2: SIGNAL CONDITIONING -->
+              <rect x="244" y="88" width="144" height="148" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+              <rect x="244" y="88" width="144" height="28" rx="8" fill="#D97706"/>
+              <text x="316" y="107" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">2. INTERFACE</text>
+              <text x="255" y="135" fill="#14304E" font-size="10" font-weight="700">Signal Protection:</text>
+              <text x="255" y="152" fill="#334155" font-size="9.8">• 5V &rarr; 3.3V Divider</text>
+              <text x="255" y="168" fill="#334155" font-size="9.8">• Pull-up Resistor</text>
+              <text x="255" y="184" fill="#334155" font-size="9.8">• ADC Filtering</text>
+              <text x="255" y="200" fill="#334155" font-size="9.8">• Opto / Relay Driver</text>
+              <text x="255" y="222" fill="#92400E" font-size="9.2" font-weight="700">Protects MCU GPIO!</text>
+
+              <!-- Arrow 2->3 -->
+              <line x1="388" y1="162" x2="416" y2="162" stroke="#1E69AA" stroke-width="2.5" marker-end="url(#iotArr)"/>
+
+              <!-- STAGE 3: CONTROLLER -->
+              <rect x="420" y="60" width="188" height="205" rx="10" fill="#14304E" stroke="#E1AB37" stroke-width="2.5"/>
+              <rect x="420" y="60" width="188" height="28" rx="8" fill="#E1AB37"/>
+              <text x="514" y="79" fill="#14304E" font-size="11.5" font-weight="800" text-anchor="middle">3. ON-BOARD CONTROLLER</text>
+              <text x="514" y="108" fill="#FFE6A8" font-size="11" font-weight="800" text-anchor="middle">ESP32 / NodeMCU /</text>
+              <text x="514" y="123" fill="#FFE6A8" font-size="11" font-weight="800" text-anchor="middle">Arduino UNO / STM32</text>
+              <rect x="434" y="135" width="160" height="114" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1"/>
+              <text x="514" y="153" fill="#93C5FD" font-size="10.2" font-weight="800" text-anchor="middle">C / Arduino Firmware</text>
+              <text x="444" y="170" fill="#E2E8F0" font-size="9.6">• Read ADC / Digital Pins</text>
+              <text x="444" y="186" fill="#E2E8F0" font-size="9.6">• Filter &amp; Array Averaging</text>
+              <text x="444" y="202" fill="#E2E8F0" font-size="9.6">• if-else Safety &amp; Hysteresis</text>
+              <text x="444" y="218" fill="#E2E8F0" font-size="9.6">• Trigger Local Actuators</text>
+              <text x="444" y="234" fill="#86EFAC" font-size="9.6">• Publish MQTT / HTTP JSON</text>
+
+              <!-- Arrow 3->4 (Wireless Cloud) -->
+              <line x1="608" y1="125" x2="640" y2="125" stroke="#0F766E" stroke-width="2.5" marker-end="url(#iotArrGreen)"/>
+              <text x="624" y="116" fill="#0F766E" font-size="9" font-weight="800" text-anchor="middle">Wi-Fi</text>
+
+              <!-- STAGE 4: NETWORK & CLOUD -->
+              <rect x="644" y="60" width="148" height="128" rx="10" fill="#F0FDF4" stroke="#0F766E" stroke-width="2"/>
+              <rect x="644" y="60" width="148" height="28" rx="8" fill="#0F766E"/>
+              <text x="718" y="79" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">4. CONNECTIVITY</text>
+              <text x="655" y="108" fill="#14304E" font-size="10" font-weight="700">Protocols:</text>
+              <text x="655" y="124" fill="#334155" font-size="9.8">• MQTT Broker</text>
+              <text x="655" y="140" fill="#334155" font-size="9.8">• HTTP / Web Server</text>
+              <text x="655" y="156" fill="#334155" font-size="9.8">• Wi-Fi / BLE / LoRa</text>
+              <text x="655" y="176" fill="#0F766E" font-size="9.4" font-weight="700">&rarr; SQL / Cloud DB</text>
+
+              <!-- Arrow 4->5 -->
+              <line x1="792" y1="125" x2="818" y2="125" stroke="#0F766E" stroke-width="2.5" marker-end="url(#iotArrGreen)"/>
+
+              <!-- STAGE 5: DASHBOARD & ACTION -->
+              <rect x="822" y="60" width="148" height="205" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+              <rect x="822" y="60" width="148" height="28" rx="8" fill="#7C3AED"/>
+              <text x="896" y="79" fill="#FFFFFF" font-size="10.8" font-weight="800" text-anchor="middle">5. DASHBOARD</text>
+              <text x="833" y="108" fill="#14304E" font-size="10" font-weight="800">Monitoring &amp; Data:</text>
+              <text x="833" y="124" fill="#334155" font-size="9.6">• ThingSpeak / Blynk</text>
+              <text x="833" y="139" fill="#334155" font-size="9.6">• Node-RED / Web UI</text>
+              <text x="833" y="154" fill="#334155" font-size="9.6">• SQL / Google Sheets</text>
+              <line x1="832" y1="167" x2="960" y2="167" stroke="#DDD6FE" stroke-width="1"/>
+              <text x="833" y="184" fill="#5B21B6" font-size="10" font-weight="800">Engineering Value:</text>
+              <text x="833" y="200" fill="#334155" font-size="9.6">• Overheat Alerts</text>
+              <text x="833" y="215" fill="#334155" font-size="9.6">• Production Count</text>
+              <text x="833" y="230" fill="#334155" font-size="9.6">• OEE &amp; Downtime</text>
+              <text x="833" y="245" fill="#334155" font-size="9.6">• Predictive Maint.</text>
+
+              <!-- LOCAL ACTUATOR LOOP (BOTTOM) -->
+              <line x1="514" y1="265" x2="514" y2="294" stroke="#D97706" stroke-width="2.5" marker-end="url(#iotArrAmber)"/>
+              <rect x="244" y="298" width="548" height="76" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+              <rect x="244" y="298" width="548" height="24" rx="8" fill="#DC2626"/>
+              <text x="518" y="314" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">LOCAL ACTUATORS &amp; SAFETY OUTPUTS (VIA RELAY / TRANSISTOR DRIVER)</text>
+              <text x="260" y="341" fill="#14304E" font-size="10.2" font-weight="700">DKM (Mechanical): Cooling Fan, Water Pump Relay, Solenoid Valve, Exhaust Damper Servo</text>
+              <text x="260" y="360" fill="#14304E" font-size="10.2" font-weight="700">DTP (Manufacturing): Conveyor Stop Relay, Reject Pusher Servo, Andon Tower Light &amp; Buzzer</text>
+
+              <!-- Power Supply Box (Bottom Left) -->
+              <rect x="14" y="298" width="198" height="76" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
+              <text x="113" y="320" fill="#14304E" font-size="11" font-weight="800" text-anchor="middle">⚡ POWER SUPPLY</text>
+              <text x="26" y="339" fill="#334155" font-size="9.8">• 5V USB / 3.3V Logic Rail</text>
+              <text x="26" y="355" fill="#334155" font-size="9.8">• Separate 12V/24V Actuator PSU</text>
+              <text x="26" y="369" fill="#64748B" font-size="9.2" font-weight="700">Common Ground (GND) required!</text>
+              <line x1="212" y1="336" x2="240" y2="336" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3"/>
+            </svg>
+            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.55rem;text-align:center;"><strong>Figure 5.1:</strong> Standard 5-Stage IoT System Block Diagram bridging Mechanical (DKM) and Manufacturing (DTP) sensors, on-board C firmware, local actuator safety, and cloud analytics.</figcaption>
+          </figure>
+
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Programme Track</th><th>Example IoT Mini-Project</th><th>Sensors &rarr; Controller &rarr; Actuators</th><th>Cloud / Database Output</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Diploma in Mechanical Engineering (DKM — General)</strong></td>
+                  <td><strong>Smart Motor / Compressor Overheat &amp; Cooling Monitor</strong></td>
+                  <td>DHT22 + Vibration Sensor &rarr; <strong>ESP32 / NodeMCU</strong> &rarr; Relay + Cooling Fan (Hysteresis 30/27 &deg;C)</td>
+                  <td>Live Web Dashboard + SQL temperature &amp; fault log for preventive maintenance</td>
+                </tr>
+                <tr>
+                  <td><strong>Diploma in Mechanical Engineering (DKM — General)</strong></td>
+                  <td><strong>Automated Water / Coolant Tank Level Controller</strong></td>
+                  <td>HC-SR04 Ultrasonic &rarr; <strong>Arduino UNO / ESP32</strong> &rarr; Pump Relay + Low-Level Buzzer</td>
+                  <td>Real-time tank level (%) graph &amp; refill alert on smartphone</td>
+                </tr>
+                <tr>
+                  <td><strong>Diploma in Mechanical — Manufacturing (DTP)</strong></td>
+                  <td><strong>CNC / Machine Guard Proximity Safety Interlock</strong></td>
+                  <td>HC-SR04 Ultrasonic + Limit Switch &rarr; <strong>ESP32 / STM32</strong> &rarr; Machine Stop Relay + Red Andon Light</td>
+                  <td>Timestamped safety-stop event log in SQL database</td>
+                </tr>
+                <tr>
+                  <td><strong>Diploma in Mechanical — Manufacturing (DTP)</strong></td>
+                  <td><strong>Smart Conveyor Part Counter &amp; Reject Sorter (Industry 4.0)</strong></td>
+                  <td>IR Proximity Sensor + Inductive Sensor &rarr; <strong>NodeMCU / ESP32</strong> &rarr; Reject Servo + Cycle Counter</td>
+                  <td>Live shift production count, defect rate (%) &amp; OEE dashboard</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
           <h3>5.1.5 – 5.1.6 IoT Computing Platforms &amp; Protocols</h3>
           <div class="table-wrap">
             <table class="notes-table">
