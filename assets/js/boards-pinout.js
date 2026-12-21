@@ -24,44 +24,86 @@
 
   const BOARDS = {
     uno: {
-      title: 'Arduino UNO (ATmega328P / UNO R4)',
+      title: 'Arduino UNO (ATmega328P — Full Port Register Pinout)',
       os: 'None (Bare-Metal) — runs your C/C++ firmware directly from Flash memory in milliseconds.',
-      langs: 'C, C++ (Arduino), Assembly',
-      hobbyist: 'Arduino C/C++ in Arduino IDE (or Tinkercad / Wokwi for beginners)',
+      langs: 'C (AVR Port Registers), C++ (Arduino), Assembly',
+      hobbyist: 'Arduino C/C++ in Arduino IDE (or Bare-Metal C with DDRx/PORTx/PINx registers)',
       voltage: '5.0 V Logic (Max 20 mA safe continuous per GPIO pin)',
-      caption: 'Figure 5.1A: Arduino UNO Pinout — 14 Digital I/O pins (6 PWM), 6 Analog 10-bit ADC pins, I2C (A4/A5), SPI (D10-D13), and UART (D0/D1).',
-      tip: '💡 Lab Tip: Avoid connecting sensors to D0 (RX) and D1 (TX) because they are shared with the USB upload cable. Use D2–D13 for digital sensors/LEDs and A0–A5 for analog sensors.',
-      svg: () => `
-        <svg viewBox="0 0 780 340" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Arduino UNO Pinout Diagram">
+      caption: 'Figure 5.1A: Full Arduino UNO Pinout (circuito.io style) — Every individual pin mapped to its ATmega328P Port Register (PORTB PB0–PB5, PORTC PC0–PC5, PORTD PD0–PD7), PWM (~), Interrupts, SPI, I2C, and UART.',
+      tip: '💡 Port Register Tip: Pin 13 = PB5 (PORTB bit 5), Pins 8–13 = PORTB (PB0–PB5), Pins A0–A5 = PORTC (PC0–PC5), and Pins 0–7 = PORTD (PD0–PD7). Avoid D0/D1 (PD0/PD1) for sensors because USB uses them!',
+      svg: () => {
+        const leftPins = [
+          { pin: 'IOREF', port: '5V REF', fn: 'Logic Ref', c: '#DC2626', pc: '#991B1B' },
+          { pin: 'RESET', port: 'PC6', fn: 'Reset', c: '#64748B', pc: '#334155' },
+          { pin: '3.3V',  port: 'PWR', fn: '3.3V Out (50mA)', c: '#DC2626', pc: '#991B1B' },
+          { pin: '5V',    port: 'PWR', fn: '5V Out', c: '#DC2626', pc: '#991B1B' },
+          { pin: 'GND',   port: '0V',  fn: 'Ground', c: '#475569', pc: '#1E293B' },
+          { pin: 'VIN',   port: '7-12V', fn: 'Ext DC In', c: '#DC2626', pc: '#991B1B' },
+          { pin: 'A0',    port: 'PC0', fn: 'ADC0 / D14', c: '#D97706', pc: '#0369A1' },
+          { pin: 'A1',    port: 'PC1', fn: 'ADC1 / D15', c: '#D97706', pc: '#0369A1' },
+          { pin: 'A2',    port: 'PC2', fn: 'ADC2 / D16', c: '#D97706', pc: '#0369A1' },
+          { pin: 'A3',    port: 'PC3', fn: 'ADC3 / D17', c: '#D97706', pc: '#0369A1' },
+          { pin: 'A4',    port: 'PC4', fn: 'ADC4 / I2C SDA', c: '#7C3AED', pc: '#0369A1' },
+          { pin: 'A5',    port: 'PC5', fn: 'ADC5 / I2C SCL', c: '#7C3AED', pc: '#0369A1' }
+        ];
+        const rightPins = [
+          { pin: 'D13', port: 'PB5', fn: 'LED / SPI SCK', c: '#7C3AED', pc: '#0369A1' },
+          { pin: 'D12', port: 'PB4', fn: 'SPI MISO', c: '#7C3AED', pc: '#0369A1' },
+          { pin: '~D11', port: 'PB3', fn: 'PWM / SPI MOSI', c: '#0F766E', pc: '#0369A1' },
+          { pin: '~D10', port: 'PB2', fn: 'PWM / SPI SS', c: '#0F766E', pc: '#0369A1' },
+          { pin: '~D9',  port: 'PB1', fn: 'PWM (OC1A)', c: '#0F766E', pc: '#0369A1' },
+          { pin: 'D8',   port: 'PB0', fn: 'Digital GPIO', c: '#1E69AA', pc: '#0369A1' },
+          { pin: 'D7',   port: 'PD7', fn: 'Digital GPIO', c: '#1E69AA', pc: '#0F766E' },
+          { pin: '~D6',  port: 'PD6', fn: 'PWM (OC0A)', c: '#0F766E', pc: '#0F766E' },
+          { pin: '~D5',  port: 'PD5', fn: 'PWM (OC0B)', c: '#0F766E', pc: '#0F766E' },
+          { pin: 'D4',   port: 'PD4', fn: 'Digital GPIO', c: '#1E69AA', pc: '#0F766E' },
+          { pin: '~D3',  port: 'PD3', fn: 'PWM / INT1', c: '#0F766E', pc: '#0F766E' },
+          { pin: 'D2',   port: 'PD2', fn: 'Digital / INT0', c: '#1E69AA', pc: '#0F766E' },
+          { pin: 'D1',   port: 'PD1', fn: 'UART TX', c: '#7C3AED', pc: '#0F766E' },
+          { pin: 'D0',   port: 'PD0', fn: 'UART RX', c: '#7C3AED', pc: '#0F766E' }
+        ];
+        const lSvg = leftPins.map((p, i) => {
+          const y = 66 + i * 25;
+          return `
+            <rect x="14" y="${y}" width="112" height="20" rx="4" fill="${p.c}"/>
+            <text x="70" y="${y + 13.5}" fill="#FFF" font-size="9.5" font-weight="700" text-anchor="middle">${p.fn}</text>
+            <rect x="130" y="${y}" width="52" height="20" rx="4" fill="${p.pc}"/>
+            <text x="156" y="${y + 13.5}" fill="#FFF" font-size="9.5" font-weight="800" text-anchor="middle">${p.port}</text>
+            <rect x="186" y="${y}" width="54" height="20" rx="4" fill="#1E293B"/>
+            <text x="213" y="${y + 13.5}" fill="#FFE6A8" font-size="9.5" font-weight="800" text-anchor="middle">${p.pin}</text>
+            <line x1="240" y1="${y + 10}" x2="262" y2="${y + 10}" stroke="#94A3B8" stroke-width="1.5"/>`;
+        }).join('');
+        const rSvg = rightPins.map((p, i) => {
+          const y = 60 + i * 23;
+          return `
+            <line x1="518" y1="${y + 9.5}" x2="540" y2="${y + 9.5}" stroke="#94A3B8" stroke-width="1.5"/>
+            <rect x="540" y="${y}" width="54" height="19" rx="4" fill="#1E293B"/>
+            <text x="567" y="${y + 13}" fill="#FFE6A8" font-size="9.5" font-weight="800" text-anchor="middle">${p.pin}</text>
+            <rect x="598" y="${y}" width="48" height="19" rx="4" fill="${p.pc}"/>
+            <text x="622" y="${y + 13}" fill="#FFF" font-size="9.5" font-weight="800" text-anchor="middle">${p.port}</text>
+            <rect x="650" y="${y}" width="116" height="19" rx="4" fill="${p.c}"/>
+            <text x="708" y="${y + 13}" fill="#FFF" font-size="9.5" font-weight="700" text-anchor="middle">${p.fn}</text>`;
+        }).join('');
+        return `
+        <svg viewBox="0 0 780 392" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Full Arduino UNO Pinout with AVR Port Registers PB, PC, PD">
           ${LEGEND}
-          <rect x="275" y="56" width="230" height="266" rx="12" fill="#0E7490" stroke="#155E75" stroke-width="3"/>
-          <rect x="300" y="48" width="60" height="28" rx="4" fill="#CBD5E1" stroke="#64748B"/>
-          <text x="330" y="66" fill="#0F172A" font-size="10" font-weight="800" text-anchor="middle">USB</text>
-          <rect x="424" y="48" width="54" height="28" rx="4" fill="#1E293B"/>
-          <text x="451" y="66" fill="#E2E8F0" font-size="9.5" font-weight="700" text-anchor="middle">7-12V</text>
-          <rect x="342" y="128" width="96" height="136" rx="6" fill="#1E293B" stroke="#94A3B8"/>
-          <text x="390" y="184" fill="#FFFFFF" font-size="12" font-weight="800" text-anchor="middle">ATmega328P</text>
-          <text x="390" y="202" fill="#BAE6FD" font-size="10.5" font-weight="700" text-anchor="middle">5V • 16 MHz</text>
-          <text x="390" y="220" fill="#94A3B8" font-size="9.5" text-anchor="middle">32 KB Flash • 2 KB RAM</text>
-          ${makePinRows(18, 68, 28, 240, [
-            { c: '#DC2626', t: '3.3V / 5V Regulated Power Out' },
-            { c: '#475569', t: 'GND (0V Common Ground)' },
-            { c: '#DC2626', t: 'VIN (External 7–12V DC Input)' },
-            { c: '#64748B', t: 'RESET (Restart Firmware)' },
-            { c: '#D97706', t: 'A0 – A3 (10-bit ADC: 0..1023)' },
-            { c: '#7C3AED', t: 'A4 (SDA — I2C Data / Analog)' },
-            { c: '#7C3AED', t: 'A5 (SCL — I2C Clock / Analog)' }
-          ])}
-          ${makePinRows(522, 68, 28, 240, [
-            { c: '#7C3AED', t: 'D13 (Built-in LED / SPI SCK)' },
-            { c: '#7C3AED', t: 'D12 (MISO) • ~D11 (MOSI) • ~D10 (SS)' },
-            { c: '#0F766E', t: '~D9, ~D6, ~D5 (Hardware PWM)' },
-            { c: '#1E69AA', t: 'D8, D7, D4 (General Digital GPIO)' },
-            { c: '#0F766E', t: '~D3 (PWM + Interrupt INT1)' },
-            { c: '#1E69AA', t: 'D2 (Digital + Interrupt INT0)' },
-            { c: '#7C3AED', t: 'D1 (TX) / D0 (RX — USB UART)' }
-          ])}
-        </svg>`
+          <rect x="262" y="54" width="256" height="328" rx="12" fill="#0E7490" stroke="#155E75" stroke-width="3"/>
+          <rect x="288" y="46" width="64" height="28" rx="4" fill="#CBD5E1" stroke="#64748B"/>
+          <text x="320" y="64" fill="#0F172A" font-size="10" font-weight="800" text-anchor="middle">USB-B</text>
+          <rect x="434" y="46" width="58" height="28" rx="4" fill="#1E293B"/>
+          <text x="463" y="64" fill="#E2E8F0" font-size="9.5" font-weight="700" text-anchor="middle">7-12V</text>
+          <rect x="334" y="138" width="112" height="146" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="390" y="186" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">ATmega328P</text>
+          <text x="390" y="205" fill="#BAE6FD" font-size="10.5" font-weight="700" text-anchor="middle">5V • 16 MHz</text>
+          <text x="390" y="224" fill="#FFE6A8" font-size="9.5" font-weight="700" text-anchor="middle">PORTB: D8–D13</text>
+          <text x="390" y="240" fill="#FFE6A8" font-size="9.5" font-weight="700" text-anchor="middle">PORTC: A0–A5</text>
+          <text x="390" y="256" fill="#FFE6A8" font-size="9.5" font-weight="700" text-anchor="middle">PORTD: D0–D7</text>
+          <text x="390" y="316" fill="#E0F2FE" font-size="9.5" font-weight="700" text-anchor="middle">Tag Format: [Pin] [AVR Port] [Function]</text>
+          <text x="390" y="334" fill="#BAE6FD" font-size="9" text-anchor="middle">~ = Hardware PWM • INT = Ext Interrupt</text>
+          ${lSvg}
+          ${rSvg}
+        </svg>`;
+      }
     },
     nodemcu: {
       title: 'NodeMCU (ESP8266 ESP-12E)',

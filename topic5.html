@@ -333,6 +333,43 @@
             </table>
           </div>
 
+          <h4 style="margin-top:1.15rem;">Under the Hood: AVR Port Registers (<code>DDRx</code>, <code>PORTx</code>, <code>PINx</code>) &amp; Bitwise Pin Control</h4>
+          <p style="font-size:0.88rem;color:#334155;">When you call <code>pinMode()</code>, <code>digitalWrite()</code>, or <code>digitalRead()</code> on an Arduino UNO (ATmega328P), the chip actually reads and writes three 8-bit <strong>Port Registers</strong> (grouped as <code>B</code> for D8–D13, <code>C</code> for A0–A5, and <code>D</code> for D0–D7). Understanding these registers links pure Embedded C bitwise operators directly to physical hardware pins:</p>
+          <div class="table-wrap">
+            <table class="notes-table">
+              <thead>
+                <tr><th>Register</th><th>Full Name</th><th>Role (Bit = <code>1</code> vs. <code>0</code>)</th><th>Arduino API Equivalent</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong><code>DDRx</code></strong><br>(<code>DDRB</code>, <code>DDRC</code>, <code>DDRD</code>)</td><td><strong>Data Direction Register</strong></td><td>Sets each pin's direction: <code>1</code> = <strong>OUTPUT</strong>, <code>0</code> = <strong>INPUT</strong>.</td><td><code>pinMode(pin, OUTPUT / INPUT);</code></td></tr>
+                <tr><td><strong><code>PORTx</code></strong><br>(<code>PORTB</code>, <code>PORTC</code>, <code>PORTD</code>)</td><td><strong>Output / Pull-Up Register</strong></td><td>When pin is <strong>OUTPUT</strong>: <code>1</code> = <strong>HIGH (5V)</strong>, <code>0</code> = <strong>LOW (0V)</strong>.<br>When pin is <strong>INPUT</strong>: <code>1</code> = <strong>Internal Pull-Up ON</strong>, <code>0</code> = Pull-Up OFF.</td><td><code>digitalWrite(pin, HIGH / LOW);</code><br>or <code>pinMode(pin, INPUT_PULLUP);</code></td></tr>
+                <tr><td><strong><code>PINx</code></strong><br>(<code>PINB</code>, <code>PINC</code>, <code>PIND</code>)</td><td><strong>Port Input Register</strong></td><td>Read-only register holding the live voltage state (<code>1</code> = HIGH, <code>0</code> = LOW) on input pins.</td><td><code>digitalRead(pin);</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <div class="code-block-title">Direct Port Register C Example — Pin 13 (<code>PB5</code>) Output &amp; Pin 2 (<code>PD2</code>) Pull-Up Input <span class="badge-board">Board-specific, not ISO C</span></div>
+              <div class="code-actions">
+                <button type="button" class="btn-copy-code">Copy Code</button>
+              </div>
+            </div>
+            <pre class="code-pre"><code><span class="code-comment">// (1 &lt;&lt; PB5) shifts binary 00000001 left 5 bits &rarr; 00100000 (targets Pin 13 / PB5 only!)</span>
+DDRB  |=  (1 &lt;&lt; PB5);   <span class="code-comment">// 1. Data Direction: Set Pin 13 (PB5) as OUTPUT</span>
+PORTB |=  (1 &lt;&lt; PB5);   <span class="code-comment">// 2. Output HIGH (5V) &rarr; Turn built-in LED ON</span>
+PORTB &amp;= ~(1 &lt;&lt; PB5);   <span class="code-comment">// 3. Output LOW  (0V) &rarr; Turn built-in LED OFF</span>
+
+<span class="code-comment">// Reading a Push Button on Pin 2 (PD2) with Internal Pull-Up Resistor:</span>
+DDRD  &amp;= ~(1 &lt;&lt; PD2);   <span class="code-comment">// 4. Data Direction: Set Pin 2 (PD2) as INPUT (bit = 0)</span>
+PORTD |=  (1 &lt;&lt; PD2);   <span class="code-comment">// 5. Enable Internal PULL-UP on PD2 (same as INPUT_PULLUP)</span>
+
+if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Input Register PIND: LOW (0) means button pressed!</span>
+    PORTB |= (1 &lt;&lt; PB5);     <span class="code-comment">// Turn LED ON (10–20x faster than digitalWrite!)</span>
+}</code></pre>
+            <div class="code-caption"><strong>Why learn Port Registers?</strong> <code>PORTB |= (1 &lt;&lt; PB5)</code> executes in ~2 CPU clock cycles (~125 ns) — 10–20&times; faster than <code>digitalWrite()</code> — and is the exact bitwise technique used in industrial STM32 and bare-metal C firmware!</div>
+          </div>
+
           <h3 style="margin-top:1.35rem;">Start Safely in Your Browser: Step-by-Step Practice with Tinkercad &amp; Wokwi</h3>
           <p>Before wiring physical boards in the workshop, practise safely in a free online circuit simulator — zero risk of burning a chip, and you can inspect every wire, LED, and Serial Monitor message step by step.</p>
 
