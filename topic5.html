@@ -226,6 +226,75 @@
             <div class="card-label">⚠️ Beginner Hardware Safety Rule • 3.3 V vs. 5 V Logic</div>
             <p><strong>Arduino UNO</strong> uses <strong>5 V</strong> logic pins, whereas <strong>ESP32, NodeMCU (ESP8266), STM32, and Raspberry Pi</strong> use <strong>3.3 V</strong> logic pins. Connecting a 5 V sensor output (such as an HC-SR04 <code>ECHO</code> pin) directly into a 3.3 V GPIO pin without a voltage divider or level shifter can permanently damage the chip. Always check the board voltage and datasheet before wiring!</p>
           </aside>
+
+          <h3 style="margin-top:1.35rem;">Start Safely in Your Browser: Step-by-Step Practice with Tinkercad &amp; Wokwi</h3>
+          <p>Before wiring physical boards in the workshop, practise safely in a free online circuit simulator — zero risk of burning a chip, and you can inspect every wire, LED, and Serial Monitor message step by step.</p>
+
+          <div class="board-gallery-grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));">
+            <div class="board-card" style="border-top-color:#059669;padding:1rem 1.1rem;">
+              <div class="board-card-title">🟢 Option A: Tinkercad Circuits (Best for Arduino UNO Basics)</div>
+              <span class="board-card-badge" style="background:#DCFCE7;color:#166534;border-color:#86EFAC;align-self:flex-start;">Visual Breadboard • Multimeter • Beginner Friendly</span>
+              <p style="font-size:0.86rem;margin:0.35rem 0 0.55rem;color:#334155;">Ideal for your very first circuit — lets you drag an <strong>Arduino UNO</strong>, breadboard, LED, 220 &Omega; resistor, and multimeter, and inspect voltage/current visually.</p>
+              <ol style="margin:0 0 0.75rem 1.2rem;font-size:0.84rem;line-height:1.55;color:#1E293B;">
+                <li>Open <strong>Tinkercad Circuits</strong> and click <strong>Create &rarr; Circuit</strong>.</li>
+                <li>Drag <strong>Arduino Uno R3</strong>, <strong>LED</strong>, and a <strong>220 &Omega; Resistor</strong> onto the canvas (connect Pin <code>13</code> &rarr; Resistor &rarr; LED Anode <code>+</code> &rarr; Cathode <code>-</code> &rarr; <code>GND</code>).</li>
+                <li>Click <strong>Code</strong> (top right), switch from <em>Blocks</em> to <strong>Text</strong>, and paste the starter sketch below.</li>
+                <li>Click <strong>Start Simulation</strong> and open the <strong>Serial Monitor</strong> at the bottom to watch live status messages!</li>
+              </ol>
+              <div style="margin-top:auto;">
+                <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener noreferrer" class="btn-online-compiler" style="display:inline-block;text-decoration:none;">🚀 Open Tinkercad Circuits</a>
+              </div>
+            </div>
+
+            <div class="board-card" style="border-top-color:#1E69AA;padding:1rem 1.1rem;">
+              <div class="board-card-title">🔵 Option B: Wokwi Simulator (Best for ESP32, STM32 &amp; IoT)</div>
+              <span class="board-card-badge" style="align-self:flex-start;">No Login Required • ESP32 / UNO / STM32 / DHT22 / HC-SR04</span>
+              <p style="font-size:0.86rem;margin:0.35rem 0 0.55rem;color:#334155;">Fast browser simulator built for real firmware — supports <strong>Arduino UNO</strong>, <strong>ESP32 Wi-Fi</strong>, <strong>STM32 Nucleo</strong>, DHT22, HC-SR04 ultrasonic sensors, and Serial Monitor out of the box.</p>
+              <ol style="margin:0 0 0.75rem 1.2rem;font-size:0.84rem;line-height:1.55;color:#1E293B;">
+                <li>Choose a starter board below (<strong>Arduino UNO</strong>, <strong>ESP32</strong>, or <strong>STM32</strong>).</li>
+                <li>Click the blue <strong><code>+</code></strong> button in the diagram pane to add an <strong>LED + Resistor</strong> (or DHT22 / HC-SR04 later in Section 5.4).</li>
+                <li>Paste the starter C/C++ sketch into <code>sketch.ino</code> on the left editor.</li>
+                <li>Press the green <strong>▶ Start Simulation</strong> button and verify the blinking LED and Serial Monitor output!</li>
+              </ol>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:auto;">
+                <a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener noreferrer" class="btn-online-compiler" style="text-decoration:none;">⚡ Wokwi: Arduino UNO</a>
+                <a href="https://wokwi.com/projects/new/esp32" target="_blank" rel="noopener noreferrer" class="btn-online-compiler" style="text-decoration:none;background:#0F766E;">📡 Wokwi: ESP32</a>
+                <a href="https://wokwi.com/projects/new/stm32-nucleo-c031c6" target="_blank" rel="noopener noreferrer" class="btn-online-compiler" style="text-decoration:none;background:#0284C7;">⚙️ Wokwi: STM32</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <div class="code-block-title">Step-by-Step Starter Sketch — "Hello Hardware" (LED Blink + Serial Monitor) <span class="badge-board">Board-specific, not ISO C</span></div>
+              <div class="code-actions">
+                <button type="button" class="btn-copy-code">Copy Code</button>
+              </div>
+            </div>
+            <pre class="code-pre"><code><span class="code-comment">// Works in BOTH Tinkercad Circuits (Arduino UNO) and Wokwi (UNO / ESP32)</span>
+const int LED_PIN = LED_BUILTIN; <span class="code-comment">// Pin 13 on Arduino UNO, Pin 2 on most ESP32</span>
+int cycleCount = 0;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);      <span class="code-comment">// Configure GPIO pin as digital output</span>
+  Serial.begin(9600);            <span class="code-comment">// Start Serial Monitor at 9600 bps</span>
+  Serial.println("Controller Ready! Starting LED test...");
+}
+
+void loop() {
+  cycleCount++;
+  digitalWrite(LED_PIN, HIGH);   <span class="code-comment">// Turn LED ON (5V on UNO / 3.3V on ESP32)</span>
+  Serial.print("Cycle ");
+  Serial.print(cycleCount);
+  Serial.println(": LED ON");
+  delay(1000);                   <span class="code-comment">// Wait 1000 ms (1 second)</span>
+
+  digitalWrite(LED_PIN, LOW);    <span class="code-comment">// Turn LED OFF (0V)</span>
+  Serial.println("LED OFF");
+  delay(1000);                   <span class="code-comment">// Wait 1 second before repeating</span>
+}</code></pre>
+            <div class="code-caption"><strong>Try modifying it:</strong> Change <code>delay(1000)</code> to <code>delay(250)</code> for a fast machine-warning blink, or add an <code>if (cycleCount &gt;= 5)</code> alert message using the selection logic from Topic 4!</div>
+          </div>
         </div>
       </section>
 
