@@ -109,7 +109,7 @@
           <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="body-t5-intro">
             <span class="section-title-group">
               <span class="section-chevron" aria-hidden="true">&#9654;</span>
-              <span>Orientation: What Is an On-Board Controller System? (Arduino, ESP32, NodeMCU, STM32 &amp; Raspberry Pi)</span>
+              <span>Orientation: What Is an On-Board Controller System? (Arduino, ESP32, NodeMCU, STM32, Raspberry Pi &amp; Edge AI Boards)</span>
             </span>
           </button>
           <span class="badge-board" style="margin-right:0.5rem;">Foundation Primer</span>
@@ -204,6 +204,21 @@
                 </ul>
               </figcaption>
             </figure>
+
+            <figure class="board-card" style="border-top-color:#10B981;">
+              <div class="board-card-img-wrap">
+                <img src="assets/img/boards/edge-ai-board.svg" alt="Edge AI Controller Boards: NVIDIA Jetson Orin Nano and ESP32-S3 TinyML">
+              </div>
+              <figcaption>
+                <div class="board-card-title">6. Edge AI Controller Boards (AI + IoT)</div>
+                <span class="board-card-badge" style="background:#D1FAE5;color:#065F46;border-color:#6EE7B7;">GPU / NPU • TinyML &amp; Vision AI</span>
+                <div>Next-generation Industry 4.0 boards with dedicated AI hardware — running machine-learning models directly on the machine without waiting for the cloud!</div>
+                <ul class="board-card-specs">
+                  <li><strong>TinyML MCUs (C/C++):</strong> <strong>ESP32-S3</strong> (AI vector instructions, ~RM35) &amp; <strong>STM32N6</strong> (built-in NPU) for bearing vibration &amp; sound anomaly detection</li>
+                  <li><strong>Edge AI Computers:</strong> <strong>NVIDIA Jetson Orin Nano</strong> (up to 67 TOPS GPU) &amp; <strong>Raspberry Pi 5 + AI HAT+</strong> (Hailo NPU) for real-time camera defect inspection</li>
+                </ul>
+              </figcaption>
+            </figure>
           </div>
 
           <div class="table-wrap">
@@ -217,6 +232,7 @@
                 <tr><td><strong>ESP32 DevKit</strong></td><td>Dual-Core IoT MCU</td><td>3.3 V</td><td>Wi-Fi + BLE</td><td>New Industry 4.0 IoT nodes, fast ADC vibration/temperature telemetry, MQTT.</td></tr>
                 <tr><td><strong>STM32 (Nucleo / Blue Pill)</strong></td><td>Industrial 32-bit Arm MCU</td><td>3.3 V (5V-tolerant on selected pins)</td><td>External module / CAN bus</td><td>Real-time motor drives, CNC/3D printer control, robotics, automotive &amp; bare-metal C firmware.</td></tr>
                 <tr><td><strong>Raspberry Pi</strong></td><td>Single-Board Computer (SBC)</td><td>3.3 V</td><td>Wi-Fi + BLE + LAN</td><td>Factory IoT Gateway, local SQL/Node-RED server, camera inspection.</td></tr>
+                <tr><td><strong>Edge AI Boards (ESP32-S3 / Jetson Orin Nano / RPi 5 + AI HAT+)</strong></td><td>AI MCU (TinyML) / Edge AI Computer</td><td>3.3 V</td><td>Wi-Fi + BLE + LAN</td><td><strong>DKM:</strong> Predictive motor/bearing vibration fault AI. <strong>DTP:</strong> Real-time conveyor camera defect &amp; PPE safety detection.</td></tr>
                 <tr><td><strong>Industrial PLC</strong></td><td>Rugged Factory Controller</td><td>24 V DC</td><td>Industrial Ethernet / Modbus</td><td>Heavy-duty 24/7 factory assembly lines (rugged industrial counterpart to MCU).</td></tr>
               </tbody>
             </table>

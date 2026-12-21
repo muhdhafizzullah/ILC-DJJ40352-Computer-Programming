@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Edge AI Controller Board Illustration showing NVIDIA Jetson Orin Nano and ESP32-S3 TinyML">
+  <defs>
+    <linearGradient id="pcbDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="heatsink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="aiAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#FFFFFF"/>
+
+  <!-- Main Carrier PCB (Jetson Orin Nano style) -->
+  <rect x="46" y="42" width="388" height="316" rx="14" fill="url(#pcbDark)" stroke="#334155" stroke-width="3"/>
+
+  <!-- 40-Pin GPIO Header (Top Edge) -->
+  <rect x="92" y="54" width="248" height="22" rx="3" fill="#0B1220" stroke="#475569" stroke-width="1.5"/>
+  <g fill="#EAB308">
+    <circle cx="106" cy="61" r="2.6"/><circle cx="118" cy="61" r="2.6"/><circle cx="130" cy="61" r="2.6"/><circle cx="142" cy="61" r="2.6"/>
+    <circle cx="154" cy="61" r="2.6"/><circle cx="166" cy="61" r="2.6"/><circle cx="178" cy="61" r="2.6"/><circle cx="190" cy="61" r="2.6"/>
+    <circle cx="202" cy="61" r="2.6"/><circle cx="214" cy="61" r="2.6"/><circle cx="226" cy="61" r="2.6"/><circle cx="238" cy="61" r="2.6"/>
+    <circle cx="250" cy="61" r="2.6"/><circle cx="262" cy="61" r="2.6"/><circle cx="274" cy="61" r="2.6"/><circle cx="286" cy="61" r="2.6"/>
+    <circle cx="298" cy="61" r="2.6"/><circle cx="310" cy="61" r="2.6"/><circle cx="322" cy="61" r="2.6"/>
+    <circle cx="106" cy="69" r="2.6"/><circle cx="118" cy="69" r="2.6"/><circle cx="130" cy="69" r="2.6"/><circle cx="142" cy="69" r="2.6"/>
+    <circle cx="154" cy="69" r="2.6"/><circle cx="166" cy="69" r="2.6"/><circle cx="178" cy="69" r="2.6"/><circle cx="190" cy="69" r="2.6"/>
+    <circle cx="202" cy="69" r="2.6"/><circle cx="214" cy="69" r="2.6"/><circle cx="226" cy="69" r="2.6"/><circle cx="238" cy="69" r="2.6"/>
+    <circle cx="250" cy="69" r="2.6"/><circle cx="262" cy="69" r="2.6"/><circle cx="274" cy="69" r="2.6"/><circle cx="286" cy="69" r="2.6"/>
+    <circle cx="298" cy="69" r="2.6"/><circle cx="310" cy="69" r="2.6"/><circle cx="322" cy="69" r="2.6"/>
+  </g>
+  <text x="216" y="88" fill="#94A3B8" font-family="system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle">40-PIN GPIO HEADER</text>
+
+  <!-- Central AI GPU Heatsink & Fan -->
+  <rect x="108" y="102" width="218" height="176" rx="10" fill="url(#heatsink)" stroke="#475569" stroke-width="2"/>
+  <g stroke="#1E293B" stroke-width="3">
+    <line x1="116" y1="118" x2="318" y2="118"/><line x1="116" y1="130" x2="318" y2="130"/>
+    <line x1="116" y1="142" x2="318" y2="142"/><line x1="116" y1="154" x2="318" y2="154"/>
+    <line x1="116" y1="226" x2="318" y2="226"/><line x1="116" y1="238" x2="318" y2="238"/>
+    <line x1="116" y1="250" x2="318" y2="250"/><line x1="116" y1="262" x2="318" y2="262"/>
+  </g>
+  <circle cx="217" cy="190" r="56" fill="#0F172A" stroke="#10B981" stroke-width="3"/>
+  <circle cx="217" cy="190" r="22" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+  <text x="217" y="187" fill="#34D399" font-family="system-ui,sans-serif" font-size="11" font-weight="800" text-anchor="middle">AI GPU</text>
+  <text x="217" y="200" fill="#E2E8F0" font-family="system-ui,sans-serif" font-size="9" font-weight="700" text-anchor="middle">67 TOPS</text>
+
+  <!-- Ports (Bottom & Right) -->
+  <rect x="74" y="316" width="58" height="44" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+  <text x="103" y="342" fill="#0F172A" font-family="system-ui,sans-serif" font-size="10" font-weight="800" text-anchor="middle">LAN</text>
+
+  <rect x="148" y="320" width="44" height="40" rx="3" fill="#2563EB" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="170" y="344" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">USB3</text>
+
+  <rect x="206" y="320" width="44" height="40" rx="3" fill="#2563EB" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="228" y="344" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">USB3</text>
+
+  <rect x="268" y="324" width="48" height="36" rx="3" fill="#475569" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="292" y="346" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">DP</text>
+
+  <rect x="334" y="326" width="44" height="34" rx="3" fill="#0F172A" stroke="#EAB308" stroke-width="1.5"/>
+  <text x="356" y="347" fill="#FDE047" font-family="system-ui,sans-serif" font-size="9" font-weight="800" text-anchor="middle">DC IN</text>
+
+  <!-- Dual CSI Camera Connectors -->
+  <rect x="356" y="120" width="58" height="26" rx="4" fill="#10B981" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="385" y="137" fill="#052E16" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">CAM 0</text>
+  <rect x="356" y="158" width="58" height="26" rx="4" fill="#10B981" stroke="#6EE7B7" stroke-width="1.5"/>
+  <text x="385" y="175" fill="#052E16" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">CAM 1</text>
+
+  <!-- Badge Label on Jetson -->
+  <rect x="116" y="286" width="202" height="22" rx="5" fill="url(#aiAccent)"/>
+  <text x="217" y="301" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle">EDGE AI COMPUTER (GPU / NPU)</text>
+
+  <!-- Companion Mini TinyML MCU Card (Right Side: ESP32-S3) -->
+  <rect x="466" y="88" width="136" height="224" rx="12" fill="#0F172A" stroke="#0EA5E9" stroke-width="2.5"/>
+  <rect x="492" y="108" width="84" height="72" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+  <text x="534" y="140" fill="#0F172A" font-family="system-ui,sans-serif" font-size="11" font-weight="800" text-anchor="middle">ESP32-S3</text>
+  <text x="534" y="156" fill="#0369A1" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">AI Vector</text>
+  <text x="534" y="169" fill="#475569" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">TinyML MCU</text>
+
+  <!-- ESP32-S3 Side Pins -->
+  <g fill="#EAB308">
+    <circle cx="476" cy="112" r="3"/><circle cx="476" cy="128" r="3"/><circle cx="476" cy="144" r="3"/><circle cx="476" cy="160" r="3"/>
+    <circle cx="476" cy="176" r="3"/><circle cx="476" cy="192" r="3"/><circle cx="476" cy="208" r="3"/><circle cx="476" cy="224" r="3"/>
+    <circle cx="476" cy="240" r="3"/><circle cx="476" cy="256" r="3"/>
+    <circle cx="592" cy="112" r="3"/><circle cx="592" cy="128" r="3"/><circle cx="592" cy="144" r="3"/><circle cx="592" cy="160" r="3"/>
+    <circle cx="592" cy="176" r="3"/><circle cx="592" cy="192" r="3"/><circle cx="592" cy="208" r="3"/><circle cx="592" cy="224" r="3"/>
+    <circle cx="592" cy="240" r="3"/><circle cx="592" cy="256" r="3"/>
+  </g>
+  <rect x="512" y="286" width="44" height="24" rx="4" fill="#94A3B8"/>
+  <text x="534" y="302" fill="#0F172A" font-family="system-ui,sans-serif" font-size="9" font-weight="800" text-anchor="middle">USB-C</text>
+  <text x="534" y="218" fill="#38BDF8" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">Vibration AI</text>
+  <text x="534" y="234" fill="#BAE6FD" font-family="system-ui,sans-serif" font-size="9" text-anchor="middle">Sound / Cam</text>
+  <text x="534" y="250" fill="#86EFAC" font-family="system-ui,sans-serif" font-size="9" font-weight="700" text-anchor="middle">3.3V Low Power</text>
+</svg>
