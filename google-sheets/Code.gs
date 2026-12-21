@@ -429,6 +429,10 @@ function progressCountsFromLog_(r, email, matric) {
   return counts;
 }
 
+function normalizeStudentClass_(val) {
+  return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
 function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
@@ -504,7 +508,7 @@ function doPost(e) {
       var pw2 = String(b.password || '');
       var name2 = String(b.name || '').trim().toUpperCase();
       var matric2 = String(b.matric || '').trim().toUpperCase();
-      var cls2 = String(b.student_class || '').trim().toUpperCase();
+      var cls2 = normalizeStudentClass_(b.student_class);
       var code2 = String(b.access_code || '').trim().toUpperCase();
       if (!email2 || !tac2 || !name2 || !matric2 || !cls2 || !code2 || pw2.length < 6) return out_({ ok: false, error: 'All fields are required (password min 6 characters).' });
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email2)) return out_({ ok: false, error: 'Invalid email address.' });
@@ -710,8 +714,10 @@ function doPost(e) {
       var newEmail = String(b.email || '').trim().toLowerCase();
       var newName = String(b.name || '').trim().toUpperCase();
       var newMatric = String(b.matric || '').trim().toUpperCase();
-      var newClass = String(b.student_class || '').trim().toUpperCase();
       var newRole = String(b.role || 'student').trim().toLowerCase();
+      var newClass = newRole === 'student'
+        ? normalizeStudentClass_(b.student_class)
+        : String(b.student_class || '').trim().toUpperCase();
       var newStatus = String(b.status || 'active').trim().toLowerCase();
       var newPw = String(b.password || '');
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) return out_({ ok: false, error: 'Valid email address is required.' });
@@ -736,7 +742,9 @@ function doPost(e) {
       var updRole = String(b.role || fEdit.row[3]).trim().toLowerCase();
       var updName = String(b.name || fEdit.row[4]).trim().toUpperCase();
       var updMatric = String(b.matric || fEdit.row[5]).trim().toUpperCase();
-      var updClass = String(b.student_class || fEdit.row[6]).trim().toUpperCase();
+      var updClass = updRole === 'student'
+        ? normalizeStudentClass_(b.student_class || fEdit.row[6])
+        : String(b.student_class || fEdit.row[6]).trim().toUpperCase();
       var updStatus = String(b.status || fEdit.row[8]).trim().toLowerCase();
       if (updRole !== 'student' && updRole !== 'staff' && updRole !== 'admin,staff') return out_({ ok: false, error: 'Invalid role selected.' });
       if (updStatus !== 'active' && updStatus !== 'suspended') updStatus = 'active';

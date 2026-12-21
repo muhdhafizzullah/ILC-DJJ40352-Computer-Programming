@@ -164,7 +164,7 @@
       <div class="kpi-card navy">
         <div class="kpi-label">Active Classes</div>
         <div class="kpi-value" id="kpiClasses">0</div>
-        <div class="kpi-sub">Distinct student classes only</div>
+        <div class="kpi-sub" id="kpiClassesSub">Distinct student classes only</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Active Access Codes</div>
@@ -638,6 +638,10 @@
         e.preventDefault();
         if (!isCurrentUserAdmin) return;
         const mode = umMode.value;
+        const selectedRole = umRole.value;
+        const cleanClassVal = selectedRole === 'student'
+          ? umClass.value.toUpperCase().replace(/[^A-Z0-9]/g, '')
+          : umClass.value.trim().toUpperCase();
         const payload = mode === 'add'
           ? {
               action: 'admin_add_user',
@@ -645,8 +649,8 @@
               email: umEmail.value.trim().toLowerCase(),
               matric: umMatric.value.trim().toUpperCase(),
               name: umName.value.trim().toUpperCase(),
-              student_class: umClass.value.trim().toUpperCase(),
-              role: umRole.value,
+              student_class: cleanClassVal,
+              role: selectedRole,
               status: umStatus.value,
               password: umPassword.value,
               notify_email: umNotifyEmail.checked
@@ -657,8 +661,8 @@
               target_email: umEmail.value.trim().toLowerCase(),
               matric: umMatric.value.trim().toUpperCase(),
               name: umName.value.trim().toUpperCase(),
-              student_class: umClass.value.trim().toUpperCase(),
-              role: umRole.value,
+              student_class: cleanClassVal,
+              role: selectedRole,
               status: umStatus.value
             };
         showSt('userModalStatus', 'info', mode === 'add' ? 'Creating user account...' : 'Saving user changes...');
@@ -677,12 +681,22 @@
         document.getElementById('kpiStudents').textContent = String(studentUsers.length);
         document.getElementById('kpiRecords').textContent = String(allRecords.length);
 
-        const classSet = new Set();
+        const classCounts = {};
         studentUsers.forEach(s => {
-          const cls = String(s.student_class || '').trim().toUpperCase();
-          if (cls && cls !== '-' && cls !== 'JKM' && cls !== 'JKM PMM') classSet.add(cls);
+          if (String(s.status || 'active').trim().toLowerCase() === 'suspended') return;
+          const cls = String(s.student_class || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (cls && cls !== 'JKM' && cls !== 'JKMPMM') {
+            classCounts[cls] = (classCounts[cls] || 0) + 1;
+          }
         });
-        document.getElementById('kpiClasses').textContent = String(classSet.size);
+        const sortedClasses = Object.keys(classCounts).sort((a, b) => classCounts[b] - classCounts[a] || a.localeCompare(b));
+        document.getElementById('kpiClasses').textContent = String(sortedClasses.length);
+        const clsSubEl = document.getElementById('kpiClassesSub');
+        if (clsSubEl) {
+          clsSubEl.textContent = sortedClasses.length
+            ? sortedClasses.map(c => `${c} (${classCounts[c]})`).join(' • ')
+            : 'Distinct student classes only';
+        }
 
         const activeCodeCount = allCodes.filter(c => c.status === 'active' && !c.expired).length;
         document.getElementById('kpiCodes').textContent = String(activeCodeCount);
