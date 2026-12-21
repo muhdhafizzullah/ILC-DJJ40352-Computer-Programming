@@ -20,7 +20,7 @@ This repository delivers an interactive, mobile-first **Interactive Learning Cou
 | Page | Official Syllabus Topic | CLO & SLT | Key Highlights |
 |---|---|---|---|
 | `topic1.html` | **Topic 1.0:** Introduction to Programming Concepts | CLO1–2 • 8h | Paradigms, IPO, Flowcharts, Pseudocode, 3 Interactive Builders (`topic1-builders.js`), Data Types, Operators & Expressions |
-| `topic2.html` | **Topic 2.0:** C Fundamentals | CLO1–2 • 5h | C Program Structure, `#include`/`#define`, `main()`, `return`, Comments, 4-Stage Build Pipeline & Debugging |
+| `topic2.html` | **Topic 2.0:** C Fundamentals | CLO1–2 • 5h | C Program Structure (6 zones), Standard Headers & 6 C Tokens, Scope & Exit Codes, Comments, 4-Stage Build Pipeline, 4 Error Categories & GCC Flags (deck: 59 slides) |
 | `topic3.html` | **Topic 3.0:** Data Input and Output | CLO1–2 • 5h | Console I/O (`printf`, `puts`, `scanf`, safe `fgets`), Format Specifiers, and **C File I/O** (`fopen`, `fprintf`, `fscanf`, `fclose`) |
 | `topic4.html` | **Topic 4.0:** Control Statements & Arrays | CLO1–2 • 8h | Selection (`if`/`switch`), Loops (`for`/`while`/`do-while`), 1D Arrays, and **2D Multi-Dimensional Arrays** with bounds safety |
 | `topic5.html` | **Topic 5.0:** IoT in Industries & Arduino | CLO1–3 • 17.5h | IoT Ecosystem & MQTT, **NodeMCU Web Server & SQL/NoSQL Database**, Arduino Boards, **DHT11/DHT22 & HC-SR04 Ultrasonic**, Hysteresis Control, & Technical Presentation |
