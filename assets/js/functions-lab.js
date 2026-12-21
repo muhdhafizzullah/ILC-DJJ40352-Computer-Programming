@@ -45,7 +45,7 @@
     host.innerHTML = `
       <div style="background:#FFFFFF;border:1.5px solid #C9DCEB;border-top:4px solid #1E69AA;border-radius:10px;padding:1.15rem 1.25rem;margin:1.15rem 0;box-shadow:0 4px 14px rgba(20,48,78,0.07);">
         <span style="display:inline-block;background:#14304E;color:#FFE4A3;font-size:0.75rem;font-weight:700;padding:2px 9px;border-radius:999px;text-transform:uppercase;">Interactive Visual Studio • Functions Primer</span>
-        <h4 style="margin:0.35rem 0 0.65rem;color:#14304E;font-size:1.08rem;">🧩 How C Functions Work — Live Call, Return &amp; Usage Simulator</h4>
+        <h4 style="margin:0.35rem 0 0.65rem;color:#14304E;font-size:1.08rem;">🧩 How C Functions Work: Live Call, Return &amp; Usage Simulator</h4>
         <div style="background:#EFF6FB;border:1px solid #C9DCEB;border-radius:6px;padding:0.6rem 0.85rem;font-size:0.86rem;color:#14304E;margin-bottom:0.9rem;">
           <strong>🎯 Activity Instructions:</strong> Adjust Voltage &amp; Current in Tab 1 and click <strong>▶ Next Step</strong> to watch how <code>main()</code> passes inputs into a function and receives a <code>return</code> value back. Compare <code>void</code> vs value-returning functions in Tab 2, see where functions are used across Topics 2–5 in Tab 3, and try the <strong>🎯 Practice</strong> quiz!
         </div>
@@ -117,11 +117,11 @@
           : `<strong>Program Output:</strong> (waiting for step 4...)`;
 
         const notes = [
-          `<strong>Step 0 — START in <code>main()</code>:</strong> Every C program always begins execution inside <code>main()</code>.`,
-          `<strong>Step 1 — Function Call:</strong> <code>main()</code> pauses and passes arguments <code>(${V}, ${I})</code> into parameters <code>(v, i)</code> of <code>calcPower()</code>.`,
-          `<strong>Step 2 — Execute Function Body:</strong> Inside <code>calcPower()</code>, C computes <code>p = ${V} * ${I} = ${P}</code>.`,
-          `<strong>Step 3 — Return Value:</strong> <code>return p;</code> sends <code>${P}</code> back to <code>main()</code> and stores it inside <code>power</code>.`,
-          `<strong>Step 4 — Resume &amp; END:</strong> <code>main()</code> resumes, prints <code>Power = ${P} W</code>, and finishes cleanly with <code>return 0;</code>.`
+          `<strong>Step 0 (START in <code>main()</code>):</strong> Every C program always begins execution inside <code>main()</code>.`,
+          `<strong>Step 1 (Function Call):</strong> <code>main()</code> pauses and passes arguments <code>(${V}, ${I})</code> into parameters <code>(v, i)</code> of <code>calcPower()</code>.`,
+          `<strong>Step 2 (Execute Function Body):</strong> Inside <code>calcPower()</code>, C computes <code>p = ${V} * ${I} = ${P}</code>.`,
+          `<strong>Step 3 (Return Value):</strong> <code>return p;</code> sends <code>${P}</code> back to <code>main()</code> and stores it inside <code>power</code>.`,
+          `<strong>Step 4 (Resume &amp; END):</strong> <code>main()</code> resumes, prints <code>Power = ${P} W</code>, and finishes cleanly with <code>return 0;</code>.`
         ];
         stage.querySelector('#fn-note').innerHTML = notes[step];
 
@@ -256,7 +256,7 @@ int main(void) {
           ask: 'Is printf() a Predefined (Library) function or a User-Defined function?',
           opts: ['Predefined (Library) function', 'User-Defined function', 'A loop statement', 'A preprocessor macro'],
           ans: 0,
-          why: 'printf() is built into the C standard library (<stdio.h>) — you simply #include the header and call it.'
+          why: 'printf() is built into the C standard library (<stdio.h>), so you simply #include the header and call it.'
         }
       ];
       let idx = 0, score = 0;

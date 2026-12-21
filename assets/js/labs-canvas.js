@@ -21,7 +21,7 @@
           <h3>Operator Precedence &amp; Integer vs. Float Division Evaluator</h3>
         </div>
         <div class="lab-instructions">
-          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <div class="lab-instructions-title">🎯 Activity Instructions: Try These 3 Steps</div>
           <ol>
             <li>Choose <code>2 + 3 * 4</code> and then <code>(2 + 3) * 4</code> under <strong>Preset</strong> to see how parentheses change evaluation order (<code>14</code> vs. <code>20</code>).</li>
             <li>Compare <code>5 / 2 (Integer Division Trap)</code> against <code>5.0 / 2 (Floating-Point Division)</code> to observe why C drops the decimal part for two <code>int</code> values.</li>
@@ -137,7 +137,7 @@
           <h3><code>printf()</code> Format Specifier &amp; C23 <code>%b</code> Binary Visualizer</h3>
         </div>
         <div class="lab-instructions">
-          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 4 Steps:</div>
+          <div class="lab-instructions-title">🎯 Activity Instructions: Try These 4 Steps</div>
           <ol>
             <li>Enter a whole number in <strong>Value</strong> (e.g. <code>5</code>, <code>4</code>, <code>12</code>, or <code>255</code>) and watch which bits turn on in the <strong>8-bit Binary Register</strong> (Bit 7 down to Bit 0).</li>
             <li>Switch <strong>Specifier</strong> between <code>%08b</code> (padded to 8 bits) and <code>%b</code> (no leading zeros) to compare the <strong>Console Output</strong>.</li>
@@ -236,9 +236,9 @@
           <h3>Loop Step-Tracer &amp; 1D Array Bounds Safety Visualizer</h3>
         </div>
         <div class="lab-instructions">
-          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <div class="lab-instructions-title">🎯 Activity Instructions: Try These 3 Steps</div>
           <ol>
-            <li>Switch <strong>Loop</strong> between <code>for</code>, <code>while</code>, and <code>do-while</code> — try setting <code>start = 6</code> and <code>end = 5</code> to see why <code>do-while</code> still executes once while <code>for</code>/<code>while</code> run 0 times.</li>
+            <li>Switch <strong>Loop</strong> between <code>for</code>, <code>while</code>, and <code>do-while</code>. Try setting <code>start = 6</code> and <code>end = 5</code> to see why <code>do-while</code> still executes once while <code>for</code>/<code>while</code> run 0 times.</li>
             <li>Set <code>step = 0</code> (or negative) to trigger the <strong>Infinite Loop Risk</strong> warning.</li>
             <li>Drag the <strong>Array Index</strong> slider across valid indices <code>0..4</code> (green) and outside to <code>-1</code> or <code>5</code> (red) to observe out-of-bounds memory corruption.</li>
           </ol>
@@ -326,7 +326,7 @@
 
       const oob = idx < 0 || idx >= arr.length;
       if (oob) {
-        faults.push(`<strong>💥 OUT-OF-BOUNDS MEMORY CORRUPTION — Why Doesn't This Work?</strong> Index <code>temp_c[${idx}]</code> is outside the valid range <code>0..4</code>! C does not check array bounds automatically — always guard with <code>if (index &gt;= 0 &amp;&amp; index &lt; count)</code> and test using <code>-fsanitize=address,undefined</code>.`);
+        faults.push(`<strong>💥 OUT-OF-BOUNDS MEMORY CORRUPTION: Why Doesn't This Work?</strong> Index <code>temp_c[${idx}]</code> is outside the valid range <code>0..4</code>! C does not check array bounds automatically, so always guard with <code>if (index &gt;= 0 &amp;&amp; index &lt; count)</code> and test using <code>-fsanitize=address,undefined</code>.`);
       }
 
       out.innerHTML = `<div><strong>Loop Trace (${kind}):</strong> <code>${trace.length ? trace.join(' -> ') : '(0 iterations)'}</code> (${trace.length} passes)</div>
@@ -352,10 +352,10 @@
           <h3>Call-by-Value vs. Call-by-Reference (Pass by Pointer <code>&amp;</code> / <code>*</code>)</h3>
         </div>
         <div class="lab-instructions">
-          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <div class="lab-instructions-title">🎯 Activity Instructions: Try These 3 Steps</div>
           <ol>
-            <li>Select <code>Call by Value: changeValue(x)</code> and click <strong>▶ Simulate Function Call</strong> — observe that caller <code>x</code> stays <code>10</code> while only the local copy changes to <code>99</code>.</li>
-            <li>Switch to <code>Pass by Pointer: setValue(&amp;x)</code> and click <strong>▶ Simulate Function Call</strong> — follow the green pointer arrow (<code>*p -&gt; 0x7FF0</code>) updating caller <code>x</code> directly to <code>99</code>.</li>
+            <li>Select <code>Call by Value: changeValue(x)</code> and click <strong>▶ Simulate Function Call</strong> to observe that caller <code>x</code> stays <code>10</code> while only the local copy changes to <code>99</code>.</li>
+            <li>Switch to <code>Pass by Pointer: setValue(&amp;x)</code> and click <strong>▶ Simulate Function Call</strong> and follow the green pointer arrow (<code>*p -&gt; 0x7FF0</code>) updating caller <code>x</code> directly to <code>99</code>.</li>
             <li>Select <code>NULL Pointer Dereference (*p = 99)</code> and simulate to see why checking <code>if (p != NULL)</code> prevents a segmentation fault crash.</li>
           </ol>
         </div>
@@ -463,7 +463,7 @@
           <h3>ADC Voltage Scaling &amp; PWM Oscilloscope + GPIO Safety Check</h3>
         </div>
         <div class="lab-instructions">
-          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <div class="lab-instructions-title">🎯 Activity Instructions: Try These 3 Steps</div>
           <ol>
             <li>Change <strong>ADC Bits</strong> (<code>12-bit</code> vs. <code>10-bit</code>), <strong>Vref</strong>, and drag <strong>Vin</strong> to observe how the raw ADC count converts to integer millivolts (<code>mV</code>).</li>
             <li>Move the <strong>PWM Duty</strong> slider (<code>0%</code>–<code>100%</code>) and watch the oscilloscope pulse width and average voltage (<code>Vavg</code>) update in real time.</li>
@@ -481,7 +481,7 @@
           <label>PWM Duty: <input type="range" id="t5-duty" min="0" max="100" value="40"> <strong id="t5-duty-lbl">40%</strong></label>
           <label>GPIO Load:
             <select id="t5-load">
-              <option value="led">Status LED + 330&Omega; (10 mA — Safe)</option>
+              <option value="led">Status LED + 330&Omega; (10 mA, Safe)</option>
               <option value="driver">DC Motor via MOSFET Driver (Safe)</option>
               <option value="motor">DC Motor Direct on GPIO (150 mA!)</option>
             </select>
@@ -563,7 +563,7 @@
 
       if (loadIn.value === 'motor') {
         fault.style.display = 'block';
-        fault.innerHTML = '<strong>⚠️ GPIO OVERCURRENT WARNING (&gt; 20 mA) — Why Doesn\'t This Work?</strong> Microcontroller GPIO pins are designed for logic-level signals only (typically ~12–20 mA max). Connecting a DC motor (150 mA+) directly to a GPIO pin can <strong>permanently damage the MCU chip</strong>! Use a transistor/MOSFET driver circuit with a flyback diode.';
+        fault.innerHTML = '<strong>⚠️ GPIO OVERCURRENT WARNING (&gt; 20 mA): Why Doesn\'t This Work?</strong> Microcontroller GPIO pins are designed for logic-level signals only (typically ~12–20 mA max). Connecting a DC motor (150 mA+) directly to a GPIO pin can <strong>permanently damage the MCU chip</strong>! Use a transistor/MOSFET driver circuit with a flyback diode.';
       } else {
         fault.style.display = 'none';
       }
@@ -581,10 +581,10 @@
           <h3>Hysteresis Cooling-Fan Controller Simulator (Deadband Anti-Chatter)</h3>
         </div>
         <div class="lab-instructions">
-          <div class="lab-instructions-title">🎯 Activity Instructions — Try These 3 Steps:</div>
+          <div class="lab-instructions-title">🎯 Activity Instructions: Try These 3 Steps</div>
           <ol>
             <li>Drag <strong>Sensor Temp</strong> upward past <code>80 °C</code> (red dashed line) to turn the cooling fan <strong>ON</strong>.</li>
-            <li>Slowly lower <strong>Sensor Temp</strong> into the yellow deadband (<code>76–79 °C</code>) — notice the fan <strong>holds its ON state</strong> instead of rapidly switching off.</li>
+            <li>Slowly lower <strong>Sensor Temp</strong> into the yellow deadband (<code>76–79 °C</code>) and notice that the fan <strong>holds its ON state</strong> instead of rapidly switching off.</li>
             <li>Lower it to <code>75 °C</code> (blue dashed line) to turn the fan <strong>OFF</strong>, then try setting <code>OFF Limit &gt;= ON Limit</code> to observe the anti-chatter fault warning.</li>
           </ol>
         </div>

@@ -182,7 +182,7 @@
         <h3>1.1.1 Fundamental Programming Terminology</h3>
         <aside class="card card-notice" style="margin:0.75rem 0 1rem;">
           <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 1 (Language &amp; File Extension)</div>
-          <p><strong>Don't mix up C and C++!</strong> In this course (Topics 1–4), we write <strong>Standard C</strong> saved as <strong><code>.c</code></strong> files and compiled with <code>gcc</code> (procedural/structured programming). <strong>C++</strong> is a separate language saved as <strong><code>.cpp</code></strong> files (compiled with <code>g++</code>) that adds Object-Oriented Programming (<code>class</code>) and stream I/O (<code>cout</code>/<code>cin</code>). Always select <strong>C</strong> — not C++ — in OnlineGDB or your IDE for Topics 1–4.</p>
+          <p><strong>Don't mix up C and C++!</strong> In this course (Topics 1–4), we write <strong>Standard C</strong> saved as <strong><code>.c</code></strong> files and compiled with <code>gcc</code> (procedural/structured programming). <strong>C++</strong> is a separate language saved as <strong><code>.cpp</code></strong> files (compiled with <code>g++</code>) that adds Object-Oriented Programming (<code>class</code>) and stream I/O (<code>cout</code>/<code>cin</code>). Always select <strong>C</strong> (not C++) in OnlineGDB or your IDE for Topics 1–4.</p>
         </aside>
         <p>Before writing C code, engineers use precise terminology to describe how human ideas become running computer instructions. Like a <strong>workshop recipe</strong> (e.g. <em>Ingredients = Input, Recipe Steps = Process, Meal = Output</em>), a computer follows instructions literally in exact order and never guesses what the programmer meant.</p>
         <div class="table-wrap">
@@ -208,7 +208,7 @@
         <p>Understanding where C came from explains why it remains the backbone of operating systems, microcontrollers and industrial embedded systems more than five decades after its creation (Ref: Kochan, <em>Programming in C</em>; Dey &amp; Ghosh, <em>Computer Fundamentals and Programming in C</em>).</p>
         <ul>
           <li><strong>Origins at AT&amp;T Bell Laboratories (1969–1972):</strong> C evolved from earlier systems languages: <strong>ALGOL 60</strong> (1960, structured block concepts) &rarr; <strong>BCPL</strong> (1967) &rarr; <strong>B</strong> (1969) &rarr; <strong>C</strong> (1972). Dennis Ritchie created C specifically to rewrite and port the <strong>UNIX</strong> operating system so it would no longer be tied to a single computer's assembly language.</li>
-          <li><strong>Why C Succeeded:</strong> C combined the readability and portability of a high-level language with direct, efficient access to memory and hardware registers — earning its reputation as a <em>"middle-level"</em> or <em>systems-capable high-level language</em>.</li>
+          <li><strong>Why C Succeeded:</strong> C combined the readability and portability of a high-level language with direct, efficient access to memory and hardware registers, earning its reputation as a <em>"middle-level"</em> or <em>systems-capable high-level language</em>.</li>
           <li><strong>Evolution Lineage:</strong> <code>ALGOL 60 (1960) &rarr; BCPL (1967) &rarr; B (1969) &rarr; Traditional C (1972) &rarr; K&amp;R C (1978) &rarr; ANSI C89 / ISO C90 &rarr; C99 &rarr; C11 &rarr; C17 &rarr; C23 (ISO/IEC 9899:2024)</code>.</li>
         </ul>
         <div class="table-wrap">
@@ -220,19 +220,19 @@
               <tr><td><strong>Martin Richards</strong></td><td>Created <strong>BCPL</strong> (Basic Combined Programming Language, 1967) at Cambridge University.</td><td>Introduced typeless systems-programming ideas that directly inspired the B language.</td></tr>
               <tr><td><strong>Ken Thompson</strong></td><td>Created the <strong>B</strong> language (1969) and co-created the <strong>UNIX</strong> operating system at Bell Labs.</td><td>Shaped C's compact syntax and UNIX design philosophy (1983 ACM Turing Award laureate).</td></tr>
               <tr><td><strong>Dennis M. Ritchie</strong></td><td><strong>Creator of the C language (1972)</strong> and co-creator of UNIX at AT&amp;T Bell Laboratories.</td><td>Added data types, structures and hardware efficiency to B, enabling portable operating systems and embedded firmware (1983 ACM Turing Award laureate).</td></tr>
-              <tr><td><strong>Brian W. Kernighan</strong></td><td>Co-authored <em>The C Programming Language</em> (1978) with Dennis Ritchie — widely known as <strong>K&amp;R C</strong>.</td><td>Established the de-facto C specification before ANSI C89 and popularised the classic <code>"Hello, World!"</code> introductory program.</td></tr>
+              <tr><td><strong>Brian W. Kernighan</strong></td><td>Co-authored <em>The C Programming Language</em> (1978) with Dennis Ritchie, widely known as <strong>K&amp;R C</strong>.</td><td>Established the de-facto C specification before ANSI C89 and popularised the classic <code>"Hello, World!"</code> introductory program.</td></tr>
             </tbody>
           </table>
         </div>
 
         <h4>Why C Remains Relevant After More Than 50 Years (Since 1972)</h4>
-        <p>Even though C was created in 1972 — over five decades ago — it continues to power critical modern engineering systems alongside newer languages:</p>
+        <p>Even though C was created in 1972 (over five decades ago), it continues to power critical modern engineering systems alongside newer languages:</p>
         <ul>
-          <li><strong>Direct Hardware &amp; Memory Access:</strong> C lets engineers manipulate memory addresses (pointers), individual bits, and hardware registers directly — essential for microcontrollers, sensors, actuators and device drivers.</li>
+          <li><strong>Direct Hardware &amp; Memory Access:</strong> C lets engineers manipulate memory addresses (pointers), individual bits, and hardware registers directly, which is essential for microcontrollers, sensors, actuators, and device drivers.</li>
           <li><strong>Deterministic Speed &amp; Tiny Footprint:</strong> C compiles straight to native machine code with no garbage-collector pauses, making it ideal for real-time control loops and resource-constrained embedded chips (STM32, ESP32, AVR, PIC).</li>
           <li><strong>Foundation of Modern Software ("Lingua Franca"):</strong> Operating system kernels (Linux, Windows, macOS), databases (SQLite, PostgreSQL), Git, and even the standard <strong>Python (CPython)</strong> interpreter are built in C.</li>
           <li><strong>Extreme Portability:</strong> Standard ISO C runs on virtually every processor ever manufactured, from tiny 8-bit industrial controllers to supercomputers.</li>
-          <li><strong>Strong Engineering Foundation:</strong> Mastering C reveals how memory, data types, expressions and compilation truly work beneath the surface — making it much easier to learn C++, Java, Python or Rust later.</li>
+          <li><strong>Strong Engineering Foundation:</strong> Mastering C reveals how memory, data types, expressions and compilation truly work beneath the surface, making it much easier to learn C++, Java, Python, or Rust later.</li>
         </ul>
 
         <h3>1.1.2 Types of Programming Language</h3>
@@ -256,7 +256,7 @@
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">1.1.2 Complete C Program — Add 2 and 3</div>
+    <div class="code-block-title">1.1.2 Complete C Program: Add 2 and 3</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -344,7 +344,7 @@ int main(void)
             <ul>
               <li><strong>Popularity signal:</strong> TIOBE index ranked C #2 behind Python in January 2026 (10.99%) and May 2026 (11.55%). TIOBE counts search-engine results; it shows visibility, not code quality.</li>
               <li><strong>Safety signal:</strong> CISA and NSA joint guidance (June 2025) urges memory-safe languages where practical. C and C++ are not memory-safe by default: array bounds and pointers are the programmer's responsibility.</li>
-              <li><strong>What this means for you:</strong> Build safe habits now — check array indexes, validate input, turn on compiler warnings, and test. Safety-critical teams also follow guidelines such as MISRA C:2025 (published March 2025).</li>
+              <li><strong>What this means for you:</strong> Build safe habits now by checking array indexes, validating input, turning on compiler warnings, and testing thoroughly. Safety-critical teams also follow guidelines such as MISRA C:2025 (published March 2025).</li>
             </ul>
           
 </aside>
@@ -414,7 +414,7 @@ int main(void)
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">1.2.6 Example Defect — Typo in Identifier</div>
+    <div class="code-block-title">1.2.6 Example Defect: Typo in Identifier</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -548,13 +548,13 @@ int main(void)
             </tbody>
           </table>
         </div>
-        <p><strong>Implementation &amp; Precision Note:</strong> Exact memory size and numeric range depend on the compiler and target processor — use the <code>sizeof</code> operator to inspect object size on your system. Floating-point values (<code>float</code> / <code>double</code>) are approximate representations.</p>
+        <p><strong>Implementation &amp; Precision Note:</strong> Exact memory size and numeric range depend on the compiler and target processor, so use the <code>sizeof</code> operator to inspect object size on your system. Floating-point values (<code>float</code> / <code>double</code>) are approximate representations.</p>
 
         <h3>1.4.1 Booleans in C (<code>bool</code>, <code>true</code> and <code>false</code>)</h3>
         <ul>
           <li><strong>How C represents truth:</strong> In C, <code>0</code> means <strong>false</strong> and <strong>any non-zero value</strong> (typically <code>1</code>) means <strong>true</strong>.</li>
           <li><strong>Portable <code>bool</code> usage:</strong> Include <code>#include &lt;stdbool.h&gt;</code> (works in C99, C11, C17, and OnlineGDB) to declare readable Boolean flags such as <code>bool isSafe = true;</code>. In <strong>C23 (ISO/IEC 9899:2024)</strong>, <code>bool</code>, <code>true</code>, and <code>false</code> are built-in keywords even without the header.</li>
-          <li><strong>Printing a Boolean:</strong> There is no separate <code>%b</code> format specifier for Booleans — print them as integers using <code>%d</code> (prints <code>1</code> or <code>0</code>) or convert to text with the ternary operator (<code>isSafe ? "TRUE" : "FALSE"</code>).</li>
+          <li><strong>Printing a Boolean:</strong> There is no separate <code>%b</code> format specifier for Booleans. Print them as integers using <code>%d</code> (prints <code>1</code> or <code>0</code>) or convert to text with the ternary operator (<code>isSafe ? "TRUE" : "FALSE"</code>).</li>
         </ul>
         <div class="code-block-wrapper">
           <div class="code-block-header">
@@ -589,8 +589,8 @@ int main(void)
             </thead>
             <tbody>
               <tr><td><strong>Implicit Conversion</strong><br><em>(Automatic Promotion)</em></td><td>Performed automatically by the compiler when mixing types: narrower types promote toward wider types (<code>char</code> &rarr; <code>int</code> &rarr; <code>long</code> &rarr; <code>float</code> &rarr; <code>double</code>).</td><td><code>int a = 5; double b = 2.5;</code><br><code>a + b</code> &rarr; <code>5.0 + 2.5 = 7.5</code> (<code>double</code>)</td></tr>
-              <tr><td><strong>Implicit Narrowing</strong><br><em>(Truncation Trap)</em></td><td>Assigning a floating-point value to an <code>int</code> automatically <strong>truncates</strong> (drops) the decimal part — it does <em>not</em> round!</td><td><code>int n = 3.9;</code><br><code>n</code> becomes <code>3</code> (not <code>4</code>)</td></tr>
-              <tr><td><strong>Explicit Conversion</strong><br><em>(Type Casting)</em></td><td>Programmer forces a conversion using the cast operator <code>(target_type)expr</code> — essential to prevent integer division loss.</td><td><code>int sum = 7, cnt = 2;</code><br><code>(double)sum / cnt</code> &rarr; <code>3.50</code></td></tr>
+              <tr><td><strong>Implicit Narrowing</strong><br><em>(Truncation Trap)</em></td><td>Assigning a floating-point value to an <code>int</code> automatically <strong>truncates</strong> (drops) the decimal part. It does <em>not</em> round!</td><td><code>int n = 3.9;</code><br><code>n</code> becomes <code>3</code> (not <code>4</code>)</td></tr>
+              <tr><td><strong>Explicit Conversion</strong><br><em>(Type Casting)</em></td><td>Programmer forces a conversion using the cast operator <code>(target_type)expr</code>, which is essential to prevent integer division loss.</td><td><code>int sum = 7, cnt = 2;</code><br><code>(double)sum / cnt</code> &rarr; <code>3.50</code></td></tr>
             </tbody>
           </table>
         </div>
@@ -618,7 +618,7 @@ int main(void)
     printf(&quot;Truncated (int)3.9 = %d\n&quot;, truncated);
     return 0;
 }</code></pre>
-          <div class="code-caption">Key rule: Cast at least one operand <em>before</em> dividing — <code>(double)(totalReadings / samples)</code> is too late because <code>7 / 2</code> already truncated to <code>3</code>!</div>
+          <div class="code-caption">Key rule: Cast at least one operand <em>before</em> dividing, because <code>(double)(totalReadings / samples)</code> is too late because <code>7 / 2</code> already truncated to <code>3</code>!</div>
         </div>
 
         <div data-djj-video="t1-variables"></div>
@@ -689,7 +689,7 @@ int y = (2 + 3) * 4;</code></pre>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Integrated Example — Electrical Energy</div>
+    <div class="code-block-title">Integrated Example: Electrical Energy</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -723,7 +723,7 @@ int main(void)
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Starter Code — Temperature Conversion</div>
+    <div class="code-block-title">Starter Code: Temperature Conversion</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -769,7 +769,7 @@ int main(void)
 <aside class="card card-sources">
   <div class="card-label">Sources • Topic 1</div>
   <h4>Sources for Topic 1 Updated Notes</h4>
-  <p>Checked on 3 December 2026. Figures and tool versions change, so re-check before each semester.</p><ul><li><strong>Official Course Deck &amp; Curriculum:</strong> Politeknik Merlimau Melaka (JPPKK/PMM), <em>DJJ40352 Computer Programming — Topic 1 Official Lecture Deck (V2027-E1, Slides 1–80)</em></li><li><strong>History, Pioneers &amp; Fundamentals of C:</strong> Stephen G. Kochan, <em>Programming in C (4th Edition)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Brian W. Kernighan &amp; Dennis M. Ritchie, <em>The C Programming Language (1978)</em></li><li><strong>C23 and GCC 15:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>TIOBE index (via TechRepublic):</strong> techrepublic.com/article/news-tiobe-commentary-jan-2026  •  TIOBE Index, May 2026 ranking</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  Frequently asked questions (version history)</li><li><strong>Malaysia: NIMP 2030 and NSS:</strong> mida.gov.my  •  National Semiconductor Strategy to guide industry up value chain (June 2024)</li><li><strong>AI tools survey:</strong> stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li><li><strong>Supplemental Video &amp; Hands-On Sandbox Resources:</strong> Neso Academy (<em>Features &amp; First C Program</em>), Portfolio Courses (<em>Variables and Data Types in C</em>), and OnlineGDB C Compiler (<code>onlinegdb.com/online_c_compiler</code>).</li></ul>
+  <p>Checked on 3 December 2026. Figures and tool versions change, so re-check before each semester.</p><ul><li><strong>Official Course Deck &amp; Curriculum:</strong> Politeknik Merlimau Melaka (JPPKK/PMM), <em>DJJ40352 Computer Programming: Topic 1 Official Lecture Deck (V2027-E1, Slides 1–80)</em></li><li><strong>History, Pioneers &amp; Fundamentals of C:</strong> Stephen G. Kochan, <em>Programming in C (4th Edition)</em>; Pradip Dey &amp; Manas Ghosh, <em>Computer Fundamentals and Programming in C</em>; Brian W. Kernighan &amp; Dennis M. Ritchie, <em>The C Programming Language (1978)</em></li><li><strong>C23 and GCC 15:</strong> gcc.gnu.org/gcc-15/porting_to.html  •  gcc.gnu.org/onlinedocs/gcc/Standards.html  •  en.cppreference.com/w/c/23</li><li><strong>TIOBE index (via TechRepublic):</strong> techrepublic.com/article/news-tiobe-commentary-jan-2026  •  TIOBE Index, May 2026 ranking</li><li><strong>Memory safety guidance:</strong> cisa.gov  •  Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development (June 2025)</li><li><strong>MISRA C:2025:</strong> misra.org.uk  •  Frequently asked questions (version history)</li><li><strong>Malaysia: NIMP 2030 and NSS:</strong> mida.gov.my  •  National Semiconductor Strategy to guide industry up value chain (June 2024)</li><li><strong>AI tools survey:</strong> stackoverflow.co/company/press/archive/stack-overflow-2025-developer-survey</li><li><strong>Supplemental Video &amp; Hands-On Sandbox Resources:</strong> Neso Academy (<em>Features &amp; First C Program</em>), Portfolio Courses (<em>Variables and Data Types in C</em>), and OnlineGDB C Compiler (<code>onlinegdb.com/online_c_compiler</code>).</li></ul>
 </aside>
       </section>
 

@@ -118,12 +118,12 @@
           <p>Before building Industrial IoT networks and web servers, every mechanical engineering student needs to know <strong>what an on-board controller system is</strong> and how physical hardware runs the C code you wrote in Topics 1–4.</p>
           <ul class="notes-list">
             <li><strong>What Is an On-Board Controller System?</strong> It is a compact printed circuit board (PCB) carrying a programmable processor chip, voltage regulator, USB programming port, and <strong>GPIO (General-Purpose Input/Output)</strong> pins. Instead of needing a desktop monitor and keyboard, it sits directly <em>on board</em> a machine, robot, conveyor, or smart greenhouse to read sensors and drive actuators automatically.</li>
-            <li><strong>How It Connects to Topics 1–4:</strong> The exact same C concepts you already learned — <code>int</code>/<code>float</code> variables, <code>if-else</code> decisions, <code>for</code>/<code>while</code> loops, and arrays — are compiled and uploaded into the board's Flash memory so the controller runs 24/7 whenever power is connected.</li>
-            <li><strong>Key Anatomy on Every Board:</strong> (1) <strong>Main Chip (MCU / MPU)</strong> — the "brain", (2) <strong>USB &amp; Power Circuit</strong> — uploads code and regulates 5 V / 3.3 V power, (3) <strong>GPIO / Analog Pins</strong> — connect sensors (DHT11, HC-SR04) and actuator drivers (relays, fans, motors), and (4) <strong>Wireless RF Module</strong> (on IoT boards like ESP32/NodeMCU) — sends live telemetry over Wi-Fi or Bluetooth.</li>
+            <li><strong>How It Connects to Topics 1–4:</strong> The exact same C concepts you already learned (<code>int</code>/<code>float</code> variables, <code>if-else</code> decisions, <code>for</code>/<code>while</code> loops, and arrays) are compiled and uploaded into the board's Flash memory so the controller runs 24/7 whenever power is connected.</li>
+            <li><strong>Key Anatomy on Every Board:</strong> (1) <strong>Main Chip (MCU / MPU)</strong>, which acts as the controller brain; (2) <strong>USB &amp; Power Circuit</strong>, which uploads code and regulates 5 V / 3.3 V power; (3) <strong>GPIO / Analog Pins</strong>, which connect sensors (DHT11, HC-SR04) and actuator drivers (relays, fans, motors); and (4) <strong>Wireless RF Module</strong> (on IoT boards like ESP32/NodeMCU), which sends live telemetry over Wi-Fi or Bluetooth.</li>
           </ul>
 
           <h3 id="t5-mech-evolution">Why Mechanical Engineers Need Computer Control: From Manual &amp; NC Machines to AI-Powered Systems</h3>
-          <p>Today, almost every piece of modern mechanical equipment — from CNC machining centres, hydraulic presses, and industrial chillers to robotic welding cells and EV powertrains — is tightly integrated with <strong>computerized control systems</strong>. What began as purely mechanical gears and handwheels evolved through the <strong>NC (Numerical Control)</strong> revolution into computer-controlled <strong>CNC / PLC</strong> machinery, connected <strong>IoT</strong> factories, and now <strong>AI-assisted</strong> intelligent machines:</p>
+          <p>Today, almost every piece of modern mechanical equipment (from CNC machining centres, hydraulic presses, and industrial chillers to robotic welding cells and EV powertrains) is tightly integrated with <strong>computerized control systems</strong>. What began as purely mechanical gears and handwheels evolved through the <strong>NC (Numerical Control)</strong> revolution into computer-controlled <strong>CNC / PLC</strong> machinery, connected <strong>IoT</strong> factories, and now <strong>AI-assisted</strong> intelligent machines:</p>
 
           <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.85rem;margin:0.75rem 0 1rem;">
             <svg viewBox="0 0 980 215" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Evolution of Mechanical Equipment Control: Manual to NC to CNC/PLC to IoT to AI-Assisted Systems">
@@ -133,7 +133,7 @@
                 </marker>
               </defs>
               <rect x="8" y="6" width="964" height="32" rx="7" fill="#14304E"/>
-              <text x="490" y="27" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">EVOLUTION OF MECHANICAL EQUIPMENT CONTROL — FROM MANUAL MACHINES TO AI-POWERED AUTOMATION</text>
+              <text x="490" y="27" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">EVOLUTION OF MECHANICAL EQUIPMENT CONTROL: FROM MANUAL MACHINES TO AI-POWERED AUTOMATION</text>
 
               <!-- Stage 1 -->
               <rect x="12" y="50" width="174" height="150" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
@@ -264,7 +264,7 @@
               <figcaption>
                 <div class="board-card-title">4. STM32 Nucleo / Blue Pill (Industrial MCU)</div>
                 <span class="board-card-badge" style="background:#E0F2FE;color:#0369A1;border-color:#7DD3FC;">3.3V Logic • Arm Cortex-M 32-bit</span>
-                <div>Industry-grade STMicroelectronics microcontroller family used in CNC controllers, 3D printers, drones, robotics, and motor drives — programmed directly in bare-metal C or STM32CubeIDE.</div>
+                <div>Industry-grade STMicroelectronics microcontroller family used in CNC controllers, 3D printers, drones, robotics, and motor drives, programmed directly in bare-metal C or STM32CubeIDE.</div>
                 <ul class="board-card-specs">
                   <li><strong>Chip:</strong> Arm Cortex-M0 / M4 / M7 (up to 480 MHz)</li>
                   <li><strong>Peripherals:</strong> High-speed 12-bit ADC, hardware PWM timers, CAN bus, DMA, built-in ST-LINK debugger</li>
@@ -280,7 +280,7 @@
               <figcaption>
                 <div class="board-card-title">5. Raspberry Pi (SBC)</div>
                 <span class="board-card-badge" style="background:#EDE9FE;color:#5B21B6;border-color:#DDD6FE;">3.3V GPIO • Full Linux OS</span>
-                <div>A credit-card-sized <strong>Single-Board Computer (SBC)</strong> that runs full Linux — ideal as an IoT Gateway, SQL database server, or AI vision hub.</div>
+                <div>A credit-card-sized <strong>Single-Board Computer (SBC)</strong> that runs full Linux, making it ideal as an IoT Gateway, SQL database server, or AI vision hub.</div>
                 <ul class="board-card-specs">
                   <li><strong>Chip:</strong> Quad-core Arm Cortex-A MPU + GB RAM</li>
                   <li><strong>Ports:</strong> HDMI, USB, Ethernet, 40-pin GPIO</li>
@@ -296,7 +296,7 @@
               <figcaption>
                 <div class="board-card-title">6. Edge AI Controller Boards (AI + IoT)</div>
                 <span class="board-card-badge" style="background:#D1FAE5;color:#065F46;border-color:#6EE7B7;">GPU / NPU • TinyML &amp; Vision AI</span>
-                <div>Next-generation Industry 4.0 boards with dedicated AI hardware — running machine-learning models directly on the machine without waiting for the cloud!</div>
+                <div>Next-generation Industry 4.0 boards with dedicated AI hardware that run machine-learning models directly on the machine without waiting for the cloud.</div>
                 <ul class="board-card-specs">
                   <li><strong>TinyML MCUs (C/C++):</strong> <strong>ESP32-S3</strong> (AI vector instructions, ~RM35) &amp; <strong>STM32N6</strong> (built-in NPU) for bearing vibration &amp; sound anomaly detection</li>
                   <li><strong>Edge AI Computers:</strong> <strong>NVIDIA Jetson Orin Nano</strong> (up to 67 TOPS GPU) &amp; <strong>Raspberry Pi 5 + AI HAT+</strong> (Hailo NPU) for real-time camera defect inspection</li>
@@ -473,9 +473,9 @@
 
               <!-- Bottom Rule-of-Thumb Strip -->
               <rect x="12" y="572" width="956" height="66" rx="9" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8"/>
-              <text x="26" y="593" fill="#92400E" font-size="11" font-weight="800">🎯 MECHANICAL ENGINEERING RULE OF THUMB — WHICH ONE SHOULD YOU CHOOSE?</text>
+              <text x="26" y="593" fill="#92400E" font-size="11" font-weight="800">🎯 MECHANICAL ENGINEERING RULE OF THUMB: WHICH ONE SHOULD YOU CHOOSE?</text>
               <text x="26" y="611" fill="#1E293B" font-size="10.2">• Choose a <tspan font-weight="800" fill="#1E69AA">Microcontroller (MCU)</tspan> for fast, deterministic machine control, direct analog sensors (ADC), low power &amp; instant startup.</text>
-              <text x="26" y="628" fill="#1E293B" font-size="10.2">• Choose a <tspan font-weight="800" fill="#6D28D9">Microcomputer (SBC)</tspan> for AI cameras, databases &amp; HMI screens — or combine <tspan font-weight="800">BOTH</tspan> (MCU for control + SBC for AI/Dashboard)!</text>
+              <text x="26" y="628" fill="#1E293B" font-size="10.2">• Choose a <tspan font-weight="800" fill="#6D28D9">Microcomputer (SBC)</tspan> for AI cameras, databases &amp; HMI screens, or combine <tspan font-weight="800">BOTH</tspan> (MCU for control + SBC for AI/Dashboard)!</text>
             </svg>
             <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.5rem;text-align:center;"><strong>Infographic 5.1:</strong> Side-by-side visual architecture and technical specification comparison between a <strong>Microcontroller (MCU)</strong> and a <strong>Microcomputer / Single-Board Computer (SBC)</strong>.</figcaption>
           </figure>
@@ -491,7 +491,7 @@
               </thead>
               <tbody>
                 <tr><td><strong>Main Purpose</strong></td><td>General-purpose multitasking (Word, CAD, browser, games).</td><td>Dedicated real-time machine control (read sensors, drive motors/fans 24/7).</td></tr>
-                <tr><td><strong>Operating System</strong></td><td>Heavy OS (Windows / macOS / Linux) — takes 15–60 s to boot.</td><td><strong>No OS (bare-metal)</strong> — starts executing your C code in milliseconds!</td></tr>
+                <tr><td><strong>Operating System</strong></td><td>Heavy OS (Windows / macOS / Linux) that takes 15–60 s to boot.</td><td><strong>No OS (bare-metal)</strong>, starting execution of your C code in milliseconds.</td></tr>
                 <tr><td><strong>Physical Hardware Pins</strong></td><td>No bare GPIO pins (only USB, HDMI, audio).</td><td>Built-in <strong>GPIO, ADC, PWM, I2C, SPI</strong> pins to wire directly to sensors &amp; relays.</td></tr>
                 <tr><td><strong>Power &amp; Size</strong></td><td>45–300 W mains/battery; desktop or laptop size.</td><td>&lt; 1 W (5 V USB or battery); fits in the palm of your hand inside a machine panel.</td></tr>
                 <tr><td><strong>Cost</strong></td><td>RM 2,000 – RM 6,000+</td><td>RM 20 – RM 120 (affordable to embed permanently in every machine).</td></tr>
@@ -501,8 +501,8 @@
 
           <h4>2. Where Do You Write &amp; Upload the Program?</h4>
           <ul class="notes-list">
-            <li><strong>Arduino IDE 2.x (Free — Windows/Mac/Linux):</strong> The standard beginner editor for <strong>Arduino UNO, NodeMCU (ESP8266), and ESP32</strong>. You write your code on your PC, plug in the board via USB cable, select the Board &amp; COM Port, and click <strong>Upload (&rarr;)</strong>.</li>
-            <li><strong>Tinkercad Circuits &amp; Wokwi (Free — Web Browser):</strong> No installation needed! Write code and test virtual wiring directly in Chrome/Edge before touching real hardware (see step-by-step guide below).</li>
+            <li><strong>Arduino IDE 2.x (Free for Windows/Mac/Linux):</strong> The standard beginner editor for <strong>Arduino UNO, NodeMCU (ESP8266), and ESP32</strong>. You write your code on your PC, plug in the board via USB cable, select the Board &amp; COM Port, and click <strong>Upload (&rarr;)</strong>.</li>
+            <li><strong>Tinkercad Circuits &amp; Wokwi (Free in Web Browser):</strong> No installation needed! Write code and test virtual wiring directly in Chrome/Edge before touching real hardware (see step-by-step guide below).</li>
             <li><strong>STM32CubeIDE / VS Code + PlatformIO:</strong> Industry-grade IDEs used for <strong>STM32</strong> bare-metal C firmware and large multi-file ESP32 projects.</li>
             <li><strong>Raspberry Pi / Jetson Orin Nano:</strong> Because these run Linux, you can type C or Python code directly on the board (using VS Code or terminal <code>gcc</code>) or remotely over SSH.</li>
           </ul>
@@ -515,7 +515,7 @@
                 <tr><th>Concept</th><th>Standard C on PC (Topics 1–4)</th><th>Controller Board / Arduino C++ (Topic 5)</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>Entry Point &amp; Lifecycle</strong></td><td><code>int main(void) { ... return 0; }</code> — runs once and exits back to the OS.</td><td><code>void setup()</code> (runs <strong>once</strong> at power-on) + <code>void loop()</code> (repeats <strong>forever</strong> until power is cut).</td></tr>
+                <tr><td><strong>Entry Point &amp; Lifecycle</strong></td><td><code>int main(void) { ... return 0; }</code> runs once and exits back to the OS.</td><td><code>void setup()</code> (runs <strong>once</strong> at power-on) + <code>void loop()</code> (repeats <strong>forever</strong> until power is cut).</td></tr>
                 <tr><td><strong>Display Output</strong></td><td><code>printf("Temp = %.1f\n", t);</code> on the PC console screen.</td><td><code>Serial.println(t);</code> sent over USB to the Serial Monitor (or shown on an OLED/Web page).</td></tr>
                 <tr><td><strong>Reading Input</strong></td><td><code>scanf("%d", &amp;x);</code> from the PC keyboard.</td><td><code>digitalRead(pin)</code> / <code>analogRead(A0)</code> / <code>dht.readTemperature()</code> from physical sensors.</td></tr>
                 <tr><td><strong>Controlling Hardware</strong></td><td>Cannot directly switch physical voltages.</td><td><code>pinMode(pin, OUTPUT);</code> + <code>digitalWrite(pin, HIGH);</code> / <code>analogWrite(pin, pwm);</code></td></tr>
@@ -562,7 +562,7 @@
                 <tr><td><strong>Digital GPIO (<code>D2–D13</code>, <code>GPIO</code>)</strong></td><td>Binary (<code>HIGH</code> / <code>LOW</code>)</td><td>Reads ON/OFF states (<code>digitalRead</code>) or switches outputs ON/OFF (<code>digitalWrite</code>). Use <code>INPUT_PULLUP</code> for push buttons to avoid floating noise.</td><td>Push button, limit switch, IR sensor, LED, buzzer, relay driver.</td></tr>
                 <tr><td><strong>PWM (<code>~</code> on UNO / software PWM on ESP)</strong></td><td>Pulsed Digital (0–100% duty)</td><td>Simulates variable power using rapid ON/OFF pulses via <code>analogWrite()</code> or <code>ledcWrite()</code>.</td><td>DC cooling fan speed control, servo motor angle, LED dimming.</td></tr>
                 <tr><td><strong>Analog Input (<code>A0–A5</code> / ADC)</strong></td><td>Continuous Voltage &rarr; Integer</td><td>Converts sensor voltage into a digital number (10-bit: <code>0–1023</code> on UNO; 12-bit: <code>0–4095</code> on ESP32/STM32) via <code>analogRead()</code>.</td><td>Potentiometer, LM35 temperature, pressure transducer, ACS712 current sensor.</td></tr>
-                <tr><td><strong>UART (<code>TX</code> / <code>RX</code>)</strong></td><td>Serial Comm (2 wires)</td><td>Asynchronous point-to-point serial data — also connects to PC USB Serial Monitor.</td><td>Debugging via <code>Serial.println()</code>, GPS module, Bluetooth HC-05.</td></tr>
+                <tr><td><strong>UART (<code>TX</code> / <code>RX</code>)</strong></td><td>Serial Comm (2 wires)</td><td>Asynchronous point-to-point serial data that also connects to the PC USB Serial Monitor.</td><td>Debugging via <code>Serial.println()</code>, GPS module, Bluetooth HC-05.</td></tr>
                 <tr><td><strong>I2C (<code>SDA</code> / <code>SCL</code>)</strong></td><td>Bus Comm (2 wires)</td><td>Connects multiple smart devices on the same 2 wires using unique 7-bit addresses.</td><td>16&times;2 I2C LCD, OLED screen, MPU6050 vibration/accelerometer, BME280.</td></tr>
                 <tr><td><strong>SPI (<code>MOSI</code>, <code>MISO</code>, <code>SCK</code>, <code>SS</code>)</strong></td><td>High-Speed Bus (4 wires)</td><td>Fast synchronous data transfer for memory cards and high-speed displays.</td><td>MicroSD data logger, RFID reader (RC522), TFT LCD display.</td></tr>
                 <tr><td><strong><code>RST</code> / <code>EN</code></strong></td><td>Control</td><td>Pulling <code>RST</code> LOW restarts the microcontroller firmware from <code>setup()</code>.</td><td>Hardware reset button or external watchdog timer.</td></tr>
@@ -587,7 +587,7 @@
 
           <div class="code-block-wrapper">
             <div class="code-block-header">
-              <div class="code-block-title">Direct Port Register C Example — Pin 13 (<code>PB5</code>) Output &amp; Pin 2 (<code>PD2</code>) Pull-Up Input <span class="badge-board">Board-specific, not ISO C</span></div>
+              <div class="code-block-title">Direct Port Register C Example: Pin 13 (<code>PB5</code>) Output &amp; Pin 2 (<code>PD2</code>) Pull-Up Input <span class="badge-board">Board-specific, not ISO C</span></div>
               <div class="code-actions">
                 <button type="button" class="btn-copy-code">Copy Code</button>
               </div>
@@ -604,17 +604,17 @@ PORTD |=  (1 &lt;&lt; PD2);   <span class="code-comment">// 5. Enable Internal P
 if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Input Register PIND: LOW (0) means button pressed!</span>
     PORTB |= (1 &lt;&lt; PB5);     <span class="code-comment">// Turn LED ON (10–20x faster than digitalWrite!)</span>
 }</code></pre>
-            <div class="code-caption"><strong>Why learn Port Registers?</strong> <code>PORTB |= (1 &lt;&lt; PB5)</code> executes in ~2 CPU clock cycles (~125 ns) — 10–20&times; faster than <code>digitalWrite()</code> — and is the exact bitwise technique used in industrial STM32 and bare-metal C firmware!</div>
+            <div class="code-caption"><strong>Why learn Port Registers?</strong> <code>PORTB |= (1 &lt;&lt; PB5)</code> executes in ~2 CPU clock cycles (~125 ns), which is 10–20&times; faster than <code>digitalWrite()</code>, and is the exact bitwise technique used in industrial STM32 and bare-metal C firmware!</div>
           </div>
 
           <h3 style="margin-top:1.35rem;">Start Safely in Your Browser: Step-by-Step Practice with Tinkercad &amp; Wokwi</h3>
-          <p>Before wiring physical boards in the workshop, practise safely in a free online circuit simulator — zero risk of burning a chip, and you can inspect every wire, LED, and Serial Monitor message step by step.</p>
+          <p>Before wiring physical boards in the workshop, practise safely in a free online circuit simulator with zero risk of burning a chip, allowing you to inspect every wire, LED, and Serial Monitor message step by step.</p>
 
           <div class="board-gallery-grid" style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr));">
             <div class="board-card" style="border-top-color:#059669;padding:1rem 1.1rem;">
               <div class="board-card-title">🟢 Option A: Tinkercad Circuits (Best for Arduino UNO Basics)</div>
               <span class="board-card-badge" style="background:#DCFCE7;color:#166534;border-color:#86EFAC;align-self:flex-start;">Visual Breadboard • Multimeter • Beginner Friendly</span>
-              <p style="font-size:0.86rem;margin:0.35rem 0 0.55rem;color:#334155;">Ideal for your very first circuit — lets you drag an <strong>Arduino UNO</strong>, breadboard, LED, 220 &Omega; resistor, and multimeter, and inspect voltage/current visually.</p>
+              <p style="font-size:0.86rem;margin:0.35rem 0 0.55rem;color:#334155;">Ideal for your very first circuit because it lets you drag an <strong>Arduino UNO</strong>, breadboard, LED, 220 &Omega; resistor, and multimeter, and inspect voltage/current visually.</p>
               <ol style="margin:0 0 0.75rem 1.2rem;font-size:0.84rem;line-height:1.55;color:#1E293B;">
                 <li>Open <strong>Tinkercad Circuits</strong> and click <strong>Create &rarr; Circuit</strong>.</li>
                 <li>Drag <strong>Arduino Uno R3</strong>, <strong>LED</strong>, and a <strong>220 &Omega; Resistor</strong> onto the canvas (connect Pin <code>13</code> &rarr; Resistor &rarr; LED Anode <code>+</code> &rarr; Cathode <code>-</code> &rarr; <code>GND</code>).</li>
@@ -629,7 +629,7 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
             <div class="board-card" style="border-top-color:#1E69AA;padding:1rem 1.1rem;">
               <div class="board-card-title">🔵 Option B: Wokwi Simulator (Best for ESP32, STM32 &amp; IoT)</div>
               <span class="board-card-badge" style="align-self:flex-start;">No Login Required • ESP32 / UNO / STM32 / DHT22 / HC-SR04</span>
-              <p style="font-size:0.86rem;margin:0.35rem 0 0.55rem;color:#334155;">Fast browser simulator built for real firmware — supports <strong>Arduino UNO</strong>, <strong>ESP32 Wi-Fi</strong>, <strong>STM32 Nucleo</strong>, DHT22, HC-SR04 ultrasonic sensors, and Serial Monitor out of the box.</p>
+              <p style="font-size:0.86rem;margin:0.35rem 0 0.55rem;color:#334155;">Fast browser simulator built for real firmware that supports <strong>Arduino UNO</strong>, <strong>ESP32 Wi-Fi</strong>, <strong>STM32 Nucleo</strong>, DHT22, HC-SR04 ultrasonic sensors, and Serial Monitor out of the box.</p>
               <ol style="margin:0 0 0.75rem 1.2rem;font-size:0.84rem;line-height:1.55;color:#1E293B;">
                 <li>Choose a starter board below (<strong>Arduino UNO</strong>, <strong>ESP32</strong>, or <strong>STM32</strong>).</li>
                 <li>Click the blue <strong><code>+</code></strong> button in the diagram pane to add an <strong>LED + Resistor</strong> (or DHT22 / HC-SR04 later in Section 5.4).</li>
@@ -689,11 +689,11 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
           <ul class="notes-list">
             <li><strong>Internet of Things (IoT):</strong> A network of physical devices embedded with sensors, microcontrollers, software, and connectivity that exchange real-time data over the internet for monitoring and automation (Industry 4.0 / Smart Manufacturing).</li>
             <li><strong>Sensors &amp; Actuators (5.1.2):</strong> <em>Sensors</em> convert physical phenomena (temperature, humidity, distance, vibration) into electrical signals; <em>Actuators</em> (relays, cooling fans, servo motors, solenoid valves) perform physical actions in response to control commands.</li>
-            <li><strong>Connectivity (5.1.3):</strong> Links edge nodes to gateways or the cloud — Wi-Fi (high throughput, short range), Bluetooth Low Energy / BLE (low power, personal area), LoRaWAN (long range, low power for agriculture/factories), Ethernet, and 4G/5G cellular.</li>
+            <li><strong>Connectivity (5.1.3):</strong> Links edge nodes to gateways or the cloud using technologies such as Wi-Fi (high throughput, short range), Bluetooth Low Energy / BLE (low power, personal area), LoRaWAN (long range, low power for agriculture/factories), Ethernet, and 4G/5G cellular.</li>
             <li><strong>People &amp; Process (5.1.4):</strong> Data only creates engineering value when engineers, technicians, and automated workflows act on dashboards, threshold alerts, and predictive maintenance schedules.</li>
           </ul>
 
-          <h3>End-to-End IoT Project Block Diagram — Mechanical Engineering Applications</h3>
+          <h3>End-to-End IoT Project Block Diagram: Mechanical Engineering Applications</h3>
           <p style="font-size:0.88rem;color:#475569;margin-bottom:0.55rem;">Use this 5-stage system block diagram as your blueprint when designing a <strong>Mechanical Engineering</strong> IoT or automated equipment prototype (covering thermal/fluid machinery and CNC/workshop automation). Click <strong>⛶ Fullscreen</strong> to zoom in during class.</p>
           <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.9rem;margin:0.75rem 0 1rem;">
             <svg viewBox="0 0 980 390" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="5-Stage Industrial IoT Project Block Diagram for Mechanical Engineering Applications">
@@ -711,7 +711,7 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
 
               <!-- Title Strip -->
               <rect x="10" y="8" width="960" height="36" rx="8" fill="#14304E"/>
-              <text x="490" y="31" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">END-TO-END IoT PROJECT ARCHITECTURE — MECHANICAL ENGINEERING SYSTEMS</text>
+              <text x="490" y="31" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">END-TO-END IoT PROJECT ARCHITECTURE: MECHANICAL ENGINEERING SYSTEMS</text>
 
               <!-- STAGE 1: SENSORS -->
               <rect x="14" y="60" width="198" height="205" rx="10" fill="#EFF6FC" stroke="#1E69AA" stroke-width="2"/>
@@ -807,7 +807,7 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
               <text x="26" y="369" fill="#64748B" font-size="9.2" font-weight="700">Common Ground (GND) required!</text>
               <line x1="212" y1="336" x2="240" y2="336" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3"/>
             </svg>
-            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.55rem;text-align:center;"><strong>Figure 5.2:</strong> Standard 5-Stage IoT System Block Diagram for Mechanical Engineering applications — bridging sensors, on-board C firmware, local actuator safety, and cloud/AI analytics.</figcaption>
+            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.55rem;text-align:center;"><strong>Figure 5.2:</strong> Standard 5-Stage IoT System Block Diagram for Mechanical Engineering applications, bridging sensors, on-board C firmware, local actuator safety, and cloud/AI analytics.</figcaption>
           </figure>
 
           <div class="table-wrap">
@@ -910,8 +910,8 @@ void loop() {
 
           <h3>5.2.2 – 5.2.3 Types of Databases &amp; Constructing a Sensor Database</h3>
           <ul class="notes-list">
-            <li><strong>Relational Database (SQL — e.g. MySQL, PostgreSQL, SQLite):</strong> Stores structured rows and columns with strict schemas and primary keys — ideal for student records, machine asset tables, and structured logs.</li>
-            <li><strong>NoSQL / Document &amp; Time-Series Databases (e.g. Firebase Realtime DB, MongoDB, InfluxDB):</strong> Flexible JSON documents or timestamp-optimized series — ideal for high-frequency IoT telemetry.</li>
+            <li><strong>Relational Database (SQL, e.g. MySQL, PostgreSQL, SQLite):</strong> Stores structured rows and columns with strict schemas and primary keys, making it ideal for student records, machine asset tables, and structured logs.</li>
+            <li><strong>NoSQL / Document &amp; Time-Series Databases (e.g. Firebase Realtime DB, MongoDB, InfluxDB):</strong> Flexible JSON documents or timestamp-optimized series that are ideal for high-frequency IoT telemetry.</li>
           </ul>
           <div class="code-block-wrapper">
             <div class="code-block-header">
@@ -955,7 +955,7 @@ void loop() {
         <h3>5.3.1 What Is a Microcontroller (MCU)?</h3>
         <aside class="card card-notice" style="margin:0.75rem 0 1rem;">
           <div class="card-label">⚡ C vs. C++ Quick Spotter • Topic 5 (Why Arduino Sketches Look Like C++)</div>
-          <p><strong>Important bridge for Topic 5:</strong> While Topics 1–4 use pure <strong>ISO C</strong> (<code>printf</code>, <code>main()</code>), Arduino IDE compiles <code>.ino</code> sketches using a <strong>C++ compiler</strong>! That is why Arduino/NodeMCU code uses C++ objects with dot-notation such as <code>Serial.begin(115200);</code>, <code>dht.readTemperature();</code>, <code>server.send(...);</code>, and <code>String</code> — while still using the exact same C logic (<code>if</code>, <code>for</code>, <code>while</code>, variables, arrays, and bitwise operators) you mastered in Topics 1–4.</p>
+          <p><strong>Important bridge for Topic 5:</strong> While Topics 1–4 use pure <strong>ISO C</strong> (<code>printf</code>, <code>main()</code>), Arduino IDE compiles <code>.ino</code> sketches using a <strong>C++ compiler</strong>! That is why Arduino/NodeMCU code uses C++ objects with dot-notation such as <code>Serial.begin(115200);</code>, <code>dht.readTemperature();</code>, <code>server.send(...);</code>, and <code>String</code>, while still using the exact same C logic (<code>if</code>, <code>for</code>, <code>while</code>, variables, arrays, and bitwise operators) you mastered in Topics 1–4.</p>
         </aside>
         <ul>
           <li>A <strong>microcontroller (MCU)</strong> is an integrated circuit containing a processor core (CPU), memory and peripheral interfaces on one chip, designed for dedicated tasks inside an embedded system.</li>
@@ -985,8 +985,8 @@ void loop() {
   <h4>5.3.2 Microcontroller &amp; Arduino Development Boards</h4>
   
             <ul>
-              <li><strong>Arduino UNO R4:</strong> Pure microcontroller board — Renesas RA4M1 MCU (Arm Cortex-M4 at 48 MHz). Good for learning GPIO, ADC and PWM with simple firmware.</li>
-              <li><strong>Arduino UNO Q (Oct 2025):</strong> Two processors on one board — Qualcomm Dragonwing QRB2210 MPU runs Debian Linux, while STM32U585 MCU (Cortex-M33, up to 160 MHz) handles real-time control.</li>
+              <li><strong>Arduino UNO R4:</strong> Pure microcontroller board built around the Renesas RA4M1 MCU (Arm Cortex-M4 at 48 MHz). Good for learning GPIO, ADC and PWM with simple firmware.</li>
+              <li><strong>Arduino UNO Q (Oct 2025):</strong> Two processors on one board: a Qualcomm Dragonwing QRB2210 MPU runs Debian Linux, while STM32U585 MCU (Cortex-M33, up to 160 MHz) handles real-time control.</li>
               <li><strong>ESP8266 and ESP32:</strong> Espressif marks ESP8266 as NRND (not recommended for new designs; still in production with longevity commitment to 2029). New Wi-Fi projects normally start on an ESP32-series chip.</li>
             </ul>
             <p>Always confirm specifications in the official datasheet.</p>
@@ -1034,12 +1034,12 @@ void loop() {
               </tr>
               <tr>
                 <td><strong>Programming &amp; Maintainability</strong></td>
-                <td>Arduino C/C++, MicroPython, PlatformIO — flexible for R&amp;D, but harder for night-shift plant technicians to debug live.</td>
+                <td>Arduino C/C++, MicroPython, and PlatformIO are flexible for R&amp;D, but harder for night-shift plant technicians to debug live.</td>
                 <td><strong>IEC 61131-3</strong> languages (Ladder Logic, Function Block, Structured Text) &amp; Industrial C with live online monitoring, HMI/SCADA, and Modbus/PROFINET.</td>
               </tr>
               <tr>
                 <td><strong>Safety Certification &amp; Cost</strong></td>
-                <td><strong>RM 20 – RM 150</strong>. <strong>No safety certification</strong> — never legal for E-Stop or human-safety guarding.</td>
+                <td><strong>RM 20 – RM 150</strong>. <strong>No safety certification</strong>, so it is never legal for E-Stop or human-safety guarding.</td>
                 <td><strong>RM 800 – RM 15,000+</strong>. UL / CE / ATEX / <strong>SIL / ISO 13849</strong> certified options for production &amp; safety-critical machinery.</td>
               </tr>
             </tbody>
@@ -1094,7 +1094,7 @@ void loop() {
 
         <aside class="card card-notice" style="margin:0.85rem 0 1rem;">
           <div class="card-label">🎯 Engineering Bridge • Why We Still Learn With Arduino / NodeMCU First</div>
-          <p><strong>Same brain, different armour:</strong> Inside every industrial PLC is a microcontroller or microprocessor executing the <em>exact same programming logic</em> you write in DJJ40352 — <code>if-else</code> interlocks, hysteresis deadbands, array filtering, timers, and fail-safe fault checks. Learning on Arduino/ESP32 lets you build real systems safely at 3.3 V / 5 V for a fraction of the cost, and modern hybrid bridges such as <strong>Arduino Opta (Micro-PLC)</strong> and <strong>Controllino</strong> even bring DIN-rail 24 V industrial I/O to Arduino C &amp; IEC 61131-3. In your Final Year Project or CLO3 presentation (Section 5.5), always state clearly that your kit is a <em>proof-of-concept prototype</em> and specify which industrial PLC/sensors would be used for real factory deployment!</p>
+          <p><strong>Same brain, different armour:</strong> Inside every industrial PLC is a microcontroller or microprocessor executing the <em>exact same programming logic</em> you write in DJJ40352, including <code>if-else</code> interlocks, hysteresis deadbands, array filtering, timers, and fail-safe fault checks. Learning on Arduino/ESP32 lets you build real systems safely at 3.3 V / 5 V for a fraction of the cost, and modern hybrid bridges such as <strong>Arduino Opta (Micro-PLC)</strong> and <strong>Controllino</strong> even bring DIN-rail 24 V industrial I/O to Arduino C &amp; IEC 61131-3. In your Final Year Project or CLO3 presentation (Section 5.5), always state clearly that your kit is a <em>proof-of-concept prototype</em> and specify which industrial PLC/sensors would be used for real factory deployment!</p>
         </aside>
 
         <div data-djj-video="t5-plc-vs-mcu"></div>
@@ -1114,7 +1114,7 @@ void loop() {
             
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Simulated Interrupt Flag Pattern — Runs on a PC</div>
+    <div class="code-block-title">Simulated Interrupt Flag Pattern (Runs on a PC)</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -1187,7 +1187,7 @@ int main(void)
           <h3>5.4.1 – 5.4.2 Digital Input/Output Capability &amp; Connecting NodeMCU</h3>
           <ul class="notes-list">
             <li><span class="badge-board">Board-specific, not ISO C</span> Configure pins with <code>pinMode(pin, INPUT | INPUT_PULLUP | OUTPUT)</code>, read logic levels with <code>digitalRead(pin)</code>, and drive LEDs/relays with <code>digitalWrite(pin, HIGH | LOW)</code>.</li>
-            <li><strong>GPIO Electrical Safety:</strong> Arduino UNO pins operate at <strong>5 V</strong> (max 20 mA safe continuous); NodeMCU / ESP32 / STM32 pins operate at <strong>3.3 V</strong> (max 12 mA — never feed 5 V directly into a 3.3 V GPIO pin!). Always drive motors, fans, or relays through a transistor/MOSFET or opto-isolated relay module with a flyback diode.</li>
+            <li><strong>GPIO Electrical Safety:</strong> Arduino UNO pins operate at <strong>5 V</strong> (max 20 mA safe continuous); NodeMCU / ESP32 / STM32 pins operate at <strong>3.3 V</strong> (max 12 mA; never feed 5 V directly into a 3.3 V GPIO pin!). Always drive motors, fans, or relays through a transistor/MOSFET or opto-isolated relay module with a flyback diode.</li>
             <li><strong>Need a Pinout Refresher?</strong> Jump back to <a href="#t5-gpio"><strong>Figure 5.1 (Arduino UNO vs. NodeMCU Pin Layout &amp; Pin Functions)</strong></a> in the Orientation section before wiring DHT11 or HC-SR04.</li>
           </ul>
 
@@ -1220,7 +1220,7 @@ void loop() {
   float tempC    = dht.readTemperature();
 
   if (isnan(humidity) || isnan(tempC)) {
-    Serial.println("DHT read error — check wiring!");
+    Serial.println("DHT read error: check wiring!");
     delay(2000);
     return;
   }
@@ -1303,7 +1303,7 @@ void loop() {
           <li><strong>5.5.3 Explain Code Without Reading It:</strong> Identify entry structure (<code>main()</code> or framework entry), explain modular functions and key decision logic rather than reading code line-by-line.</li>
           <li><strong>5.5.4 Demonstration Planning:</strong> Check hardware, cables, power, sensor and software beforehand; prepare normal and boundary tests; keep a backup video/simulation only as contingency (state clearly if live demo is unavailable).</li>
           <li><strong>5.5.5 Present Test Results Clearly:</strong> Avoid reporting only "it works". Use a table: <code>Test ID | Input | Expected | Observed | Pass/Fail | Note</code>.</li>
-          <li><strong>5.5.6 Visual Design &amp; 5.5.7 Handling Questions:</strong> One main idea per slide, high contrast, listen fully before answering, and acknowledge limitations honestly — never claim a student prototype is industrially safe or production-ready without validation.</li>
+          <li><strong>5.5.6 Visual Design &amp; 5.5.7 Handling Questions:</strong> One main idea per slide, high contrast, listen fully before answering, and acknowledge limitations honestly, and never claim a student prototype is industrially safe or production-ready without validation.</li>
           <li><strong>5.5.8 Suggested Presentation Rubric &amp; Submission Checklist:</strong> Assessed on problem/requirements, technical design, code explanation, test evidence, demonstration, and Q&amp;A. Verify any AI-assisted code against exact board documentation and record AI disclosure if required by the lecturer.</li>
         </ul>
       

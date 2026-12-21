@@ -76,7 +76,7 @@ PART 2: STRUCTURED NOTES (READY TO PASTE INTO GOOGLE SITES)
         
 
   
-    Function Prototype & Definition — Rectangle Area (Slide 22)
+    Function Prototype & Definition: Rectangle Area (Slide 22)
 
     
       Copy Code
@@ -480,7 +480,7 @@ void swap(int *a, int *b)
             
 
   
-    Function Pointers as Callbacks — Extension Content (Slide 50)
+    Function Pointers as Callbacks (Extension Content, Slide 50)
 
     
       Copy Code

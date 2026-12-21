@@ -128,11 +128,11 @@ History, Pioneers & Evolution of the C Language (Kochan 4th Ed.; Dey & Ghosh; Sl
 - Origins (1969-1972 at AT&T Bell Laboratories): ALGOL 60 (1960) -> BCPL (Martin Richards, 1967) -> B (Ken Thompson, 1969) -> Traditional C (Dennis M. Ritchie, 1972, created to rewrite UNIX) -> K&R C (Brian W. Kernighan & Dennis M. Ritchie, 1978, popularised "Hello, World!") -> ANSI C89 / ISO C90 -> C99 -> C11 -> C17 -> C23 (ISO/IEC 9899:2024).
 - Why C Remains Relevant After 50+ Years (Since 1972): Direct hardware & memory access (pointers, registers), deterministic real-time speed & tiny footprint (no garbage collector pauses), foundation of modern OS kernels (Linux/Windows/macOS) & CPython, extreme portability across CPUs, and strong engineering foundation for learning C++, Java, Python or Rust.
 - Comparing Popular Languages:
-  * C: Compiled native binary, Structured/Modular, manual memory control — embedded firmware, microcontrollers, OS kernels, drivers.
-  * C++: Compiled native binary, Multi-paradigm (OOP + Procedural + Generic), manual/RAII memory — robotics, ECUs, CAD/simulation.
-  * Python: Interpreted/Bytecode (CPython), Multi-paradigm, garbage-collected — AI/ML, data analysis, test automation, rapid prototyping.
-  * Java: JVM Bytecode + JIT, Object-Oriented, garbage-collected — enterprise backends, Android, industrial SCADA/web platforms.
-  * JavaScript: Interpreted/JIT (Browser & Node.js), Event-driven/Multi-paradigm, garbage-collected — interactive web dashboards & IoT portals.
+  * C: Compiled native binary, Structured/Modular, manual memory control. Ideal for embedded firmware, microcontrollers, OS kernels, drivers.
+  * C++: Compiled native binary, Multi-paradigm (OOP + Procedural + Generic), manual/RAII memory. Ideal for robotics, ECUs, and CAD/simulation.
+  * Python: Interpreted/Bytecode (CPython), Multi-paradigm, garbage-collected. Ideal for AI/ML, data analysis, test automation, and rapid prototyping.
+  * Java: JVM Bytecode + JIT, Object-Oriented, garbage-collected. Ideal for enterprise backends, Android, and industrial SCADA/web platforms.
+  * JavaScript: Interpreted/JIT (Browser & Node.js), Event-driven/Multi-paradigm, garbage-collected. Ideal for interactive web dashboards and IoT portals.
 
 1.1.1 Types of Programming Language
 
@@ -147,7 +147,7 @@ History, Pioneers & Evolution of the C Language (Kochan 4th Ed.; Dey & Ghosh; Sl
         
 
   
-    1.1.1 Complete C Program — Add 2 and 3 (Slide 18)
+    1.1.1 Complete C Program: Add 2 and 3 (Slide 18)
 
     
       Copy Code
@@ -236,7 +236,7 @@ int main(void)
 
               - Safety signal: CISA and NSA joint guidance (June 2025) urges memory-safe languages where practical. C and C++ are not memory-safe by default: array bounds and pointers are the programmer's responsibility.
 
-              - What this means for you: Build safe habits now — check array indexes, validate input, turn on compiler warnings, and test. Safety-critical teams also follow guidelines such as MISRA C:2025 (published March 2025).
+              - What this means for you: Build safe habits now by checking array indexes, validating input, turning on compiler warnings, and testing thoroughly. Safety-critical teams also follow guidelines such as MISRA C:2025 (published March 2025).
 
             
           
@@ -290,7 +290,7 @@ int main(void)
         
 
   
-    1.2.6 Example Defect — Typo in Identifier (Slide 38)
+    1.2.6 Example Defect: Typo in Identifier (Slide 38)
 
     
       Copy Code
@@ -384,7 +384,7 @@ int y = (2 + 3) * 4;
         
 
   
-    Integrated Example — Electrical Energy (Slide 57)
+    Integrated Example: Electrical Energy (Slide 57)
 
     
       Copy Code
@@ -426,7 +426,7 @@ int main(void)
         
 
   
-    Starter Code — Temperature Conversion (Slide 59)
+    Starter Code: Temperature Conversion (Slide 59)
 
     
       Copy Code

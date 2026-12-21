@@ -185,7 +185,7 @@ double avg = (double)sum / n;</pre>`;
           ? `<strong>Loop ready.</strong> Click <em>▶ Next Iteration</em> to scan index <code>0 &rarr; 4</code>.`
           : `<strong>i = ${Math.min(step, 4)}</strong> | Running Sum = <strong>${sum}</strong> | Current Max = <strong>${maxV}</strong>${done ? `<br>✅ Final Average = <strong>${(sum / arrData.length).toFixed(1)} &deg;C</strong>` : ''}`;
 
-        stage.querySelector('#al-note').innerHTML = `<strong>Why Loops + Arrays Always Pair Together:</strong> Instead of writing <code>temp[0] + temp[1] + temp[2] + ...</code> manually, one <code>for (int i = 0; i &lt; n; i++)</code> loop handles 5 sensors — or 5,000 sensors — with the exact same 4 lines of code!`;
+        stage.querySelector('#al-note').innerHTML = `<strong>Why Loops + Arrays Always Pair Together:</strong> Instead of writing <code>temp[0] + temp[1] + temp[2] + ...</code> manually, one <code>for (int i = 0; i &lt; n; i++)</code> loop handles 5 sensors (or even 5,000 sensors) with the exact same 4 lines of code!`;
       }
 
       stage.querySelector('#al-step').addEventListener('click', () => { step = step < arrData.length ? step + 1 : 0; draw(); });

@@ -778,7 +778,7 @@ int main(void) {
       checkBox.style.display = 'block';
       checkBox.innerHTML = `
         <div style="font-weight:800;color:${report.allPassed ? '#14532D' : '#92400E'};margin-bottom:0.35rem;">
-          ${report.allPassed ? '✅ All Task Requirements Verified!' : `🔎 Task Check: ${report.passed}/${report.total} requirements met — keep refining:`}
+          ${report.allPassed ? '✅ All Task Requirements Verified!' : `🔎 Task Check: ${report.passed}/${report.total} requirements met. Keep refining:`}
         </div>
         <ul style="margin:0 0 0.35rem 1.15rem;padding:0;">
           ${report.results.map(r => `<li style="color:${r.ok ? '#15803D' : '#B91C1C'};margin-bottom:0.2rem;">${r.ok ? '✅' : '❌'} ${esc(r.label)}</li>`).join('')}

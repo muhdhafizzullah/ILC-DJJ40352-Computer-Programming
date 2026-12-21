@@ -1,5 +1,5 @@
 /**
- * DJJ40352 Computer Programming — Guarded Study AI Chatbot (Bottom-Right)
+ * DJJ40352 Computer Programming: Guarded Study AI Chatbot (Bottom-Right)
  * - Strictly scoped to DJJ40352 C Programming syllabus (Topics 1–5 + Bonus Functions & Pointers)
  * - Blocks PII (IC/phone/passwords/tokens), exam answer requests, prompt injection & off-topic queries
  * - Calls server-side Gemini AI via Apps Script (GEMINI_API_KEY) with curated local fallback
@@ -56,7 +56,7 @@
     {
       topic: 'Topic 2 (C Fundamentals, Functions & C vs C++)',
       keys: ['main', 'include', 'define', 'return', 'c++', 'cout', 'cin', 'function', 'void', 'parameter', 'argument'],
-      html: '<strong>Topic 2 Quick Guide:</strong><br>• Standard C uses <code>#include &lt;stdio.h&gt;</code>, <code>int main(void)</code>, and <code>return 0;</code> (never <code>iostream</code> or <code>cout</code> — those are C++).<br>• <strong>Functions:</strong> <code>return_type name(params) { body; return val; }</code>. Use <code>void</code> when a function performs an action and returns no value.',
+      html: '<strong>Topic 2 Quick Guide:</strong><br>• Standard C uses <code>#include &lt;stdio.h&gt;</code>, <code>int main(void)</code>, and <code>return 0;</code> (never <code>iostream</code> or <code>cout</code>, because those belong to C++).<br>• <strong>Functions:</strong> <code>return_type name(params) { body; return val; }</code>. Use <code>void</code> when a function performs an action and returns no value.',
       link: 'topic2.html', linkLabel: 'Open Topic 2: C Fundamentals & Functions'
     },
     {

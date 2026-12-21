@@ -135,7 +135,7 @@ const DJMQuiz = (function () {
           scoreBanner.style.backgroundColor = '#E8F6EC';
           scoreBanner.style.color = '#14532D';
           scoreBanner.style.borderColor = '#86EFAC';
-          scoreBanner.innerHTML = `<strong>Score: ${score} / ${quizData.length} (100%).</strong> Well done — you answered every question correctly.`;
+          scoreBanner.innerHTML = `<strong>Score: ${score} / ${quizData.length} (100%).</strong> Well done! You answered every question correctly.`;
         } else {
           scoreBanner.style.backgroundColor = '#FFF8E6';
           scoreBanner.style.color = '#7A5200';

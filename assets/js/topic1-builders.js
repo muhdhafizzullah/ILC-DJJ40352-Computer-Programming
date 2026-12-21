@@ -479,11 +479,11 @@
           </div>
 
           <div class="lab-instructions">
-            <div class="lab-instructions-title">🎯 Activity Instructions — How to Complete:</div>
+            <div class="lab-instructions-title">🎯 Activity Instructions: How to Complete</div>
             <ol>
               <li>Read the <strong>Engineering Scenario</strong> below (or click <strong>🎲 Random Problem</strong> for a new challenge).</li>
               <li><strong>Desktop:</strong> Drag each statement card into the correct <strong>Input</strong>, <strong>Process</strong>, or <strong>Output</strong> column. <strong>Mobile / Touch:</strong> Tap a card and tap a column, or tap its quick <code>I</code> / <code>P</code> / <code>O</code> buttons.</li>
-              <li>Watch out for <strong>1 irrelevant distractor card</strong> — leave any irrelevant detail in the <em>Statement Bank</em>, then click <strong>Check IPO Chart</strong>.</li>
+              <li>Watch out for <strong>1 irrelevant distractor card</strong>. Leave any irrelevant detail in the <em>Statement Bank</em>, then click <strong>Check IPO Chart</strong>.</li>
             </ol>
           </div>
 
@@ -614,7 +614,7 @@
           if (placed === expected) {
             correct++;
           } else if (it.bucket === 'distractor') {
-            notes.push(`<li><strong>"${escHtml(it.text)}"</strong> is an irrelevant detail — move it back to the Statement Bank.</li>`);
+            notes.push(`<li><strong>"${escHtml(it.text)}"</strong> is an irrelevant detail, so move it back to the Statement Bank.</li>`);
           } else {
             notes.push(`<li><strong>"${escHtml(it.text)}"</strong> is currently in <em>${placed.toUpperCase()}</em>, but belongs in <strong>${expected.toUpperCase()}</strong>.</li>`);
           }
@@ -626,16 +626,16 @@
           const badge = container.querySelector('.t12-solved-badge');
           if (badge) badge.textContent = `Solved: ${solvedIds.size}/${PROBLEMS.length}`;
           fb.className = 't12-feedback pass';
-          fb.innerHTML = `<strong>✅ Excellent! ${correct}/${total} (${pct}%)</strong> — Your IPO Chart for <em>${escHtml(currentProblem.title)}</em> is 100% accurate and filters out irrelevant data.`;
+          fb.innerHTML = `<strong>✅ Excellent! ${correct}/${total} (${pct}%)</strong>. Your IPO Chart for <em>${escHtml(currentProblem.title)}</em> is 100% accurate and filters out irrelevant data.`;
         } else {
           fb.className = 't12-feedback fail';
-          fb.innerHTML = `<strong>⚠️ Score: ${correct}/${total} (${pct}%)</strong> — Fix the items below and check again:<ul>${notes.join('')}</ul>`;
+          fb.innerHTML = `<strong>⚠️ Score: ${correct}/${total} (${pct}%)</strong>. Fix the items below and check again:<ul>${notes.join('')}</ul>`;
         }
 
         logActivityToTracker(
           'Topic 1.2 IPO Builder',
           `${correct}/${total} (${pct}%)`,
-          `${currentProblem.title} — ${correct === total ? 'Passed' : 'Attempted'}`,
+          `${currentProblem.title}: ${correct === total ? 'Passed' : 'Attempted'}`,
           syncEl
         );
       });
@@ -852,10 +852,10 @@
           </div>
 
           <div class="lab-instructions">
-            <div class="lab-instructions-title">🎯 Activity Instructions — Build Your ANSI Flowchart:</div>
+            <div class="lab-instructions-title">🎯 Activity Instructions: Build Your ANSI Flowchart</div>
             <ol>
               <li>Read the scenario and note whether it is a <strong>Sequential</strong> calculation or a <strong>Selection (Decision)</strong> problem.</li>
-              <li><strong>Add ANSI Shapes:</strong> Drag a symbol from the <em>ANSI Shape Palette</em> into the Flowchart Queue — or simply <strong>tap any shape</strong> (mobile-friendly).</li>
+              <li><strong>Add ANSI Shapes:</strong> Drag a symbol from the <em>ANSI Shape Palette</em> into the Flowchart Queue, or simply <strong>tap any shape</strong> (mobile-friendly).</li>
               <li><strong>Set Parameters &amp; Arrows:</strong> Click/tap any placed block to choose its <strong>Statement Parameter</strong> and <strong>Outgoing Arrow</strong> (use <code>↙ Yes / No ↘ Split</code> on a Decision Diamond, then <code>✔ Yes Branch</code> and <code>✘ No Branch</code> on its two branches).</li>
               <li>Watch the <strong>Live ANSI Diagram</strong> update automatically, then click <strong>Check Flowchart</strong>.</li>
             </ol>
@@ -1100,7 +1100,7 @@
           const badge = container.querySelector('.t12-solved-badge');
           if (badge) badge.textContent = `Solved: ${solvedIds.size}/${PROBLEMS.length}`;
           fb.className = 't12-feedback pass';
-          fb.innerHTML = `<strong>✅ Perfect Flowchart! ${matched}/${exp.length} (${pct}%)</strong> — All ANSI symbols, parameters, and flowline arrows for <em>${escHtml(currentProblem.title)}</em> are correct.`;
+          fb.innerHTML = `<strong>✅ Perfect Flowchart! ${matched}/${exp.length} (${pct}%)</strong>. All ANSI symbols, parameters, and flowline arrows for <em>${escHtml(currentProblem.title)}</em> are correct.`;
         } else {
           fb.className = 't12-feedback fail';
           fb.innerHTML = `<strong>⚠️ Score: ${matched}/${exp.length} steps matched (${pct}%)</strong><ul>${issues.join('')}</ul>`;
@@ -1109,7 +1109,7 @@
         logActivityToTracker(
           'Topic 1.2 Flowchart Builder',
           `${matched}/${exp.length} (${pct}%)`,
-          `${currentProblem.title} — ${passed ? 'Passed' : 'Attempted'}`,
+          `${currentProblem.title}: ${passed ? 'Passed' : 'Attempted'}`,
           syncEl
         );
       });
@@ -1189,7 +1189,7 @@
           </div>
 
           <div class="lab-instructions">
-            <div class="lab-instructions-title">🎯 Activity Instructions — Assemble Your Pseudocode:</div>
+            <div class="lab-instructions-title">🎯 Activity Instructions: Assemble Your Pseudocode</div>
             <ol>
               <li>Click/tap or drag statements from the <strong>Statement Bank</strong> into the <strong>Pseudocode Workspace</strong> in exact logical order (<code>START</code> &rarr; <code>END</code>).</li>
               <li>Use <strong>▲ / ▼</strong> to adjust order, and select the correct engineering formula/condition inside any <strong>dropdown slot</strong>.</li>
@@ -1364,7 +1364,7 @@
           if (got.id !== want.id) {
             issues.push(`<li><strong>Line ${i + 1}:</strong> Expected <code>${escHtml(want.keyword)} ${escHtml(want.expr)}</code>.</li>`);
           } else if (want.choices && got.chosenExpr !== want.expr) {
-            issues.push(`<li><strong>Line ${i + 1} (${escHtml(want.keyword)}):</strong> Check your selected formula/condition — currently <code>${escHtml(got.chosenExpr || '(blank)')}</code>.</li>`);
+            issues.push(`<li><strong>Line ${i + 1} (${escHtml(want.keyword)}):</strong> Check your selected formula/condition, which is currently <code>${escHtml(got.chosenExpr || '(blank)')}</code>.</li>`);
           } else {
             matched++;
           }
@@ -1378,7 +1378,7 @@
           const badge = container.querySelector('.t12-solved-badge');
           if (badge) badge.textContent = `Solved: ${solvedIds.size}/${PROBLEMS.length}`;
           fb.className = 't12-feedback pass';
-          fb.innerHTML = `<strong>✅ Pseudocode Verified! ${matched}/${exp.length} (${pct}%)</strong> — Clean, unambiguous algorithm ready to translate into C code!`;
+          fb.innerHTML = `<strong>✅ Pseudocode Verified! ${matched}/${exp.length} (${pct}%)</strong>. Your clean, unambiguous algorithm is ready to translate into C code!`;
         } else {
           fb.className = 't12-feedback fail';
           fb.innerHTML = `<strong>⚠️ Score: ${matched}/${exp.length} lines correct (${pct}%)</strong><ul>${issues.join('')}</ul>`;
@@ -1387,7 +1387,7 @@
         logActivityToTracker(
           'Topic 1.2 Pseudocode Builder',
           `${matched}/${exp.length} (${pct}%)`,
-          `${currentProblem.title} — ${passed ? 'Passed' : 'Attempted'}`,
+          `${currentProblem.title}: ${passed ? 'Passed' : 'Attempted'}`,
           syncEl
         );
       });

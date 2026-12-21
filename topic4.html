@@ -162,7 +162,7 @@
                 <td><code>if-else</code></td>
                 <td><strong>2-Way Fork</strong> (Always 1 of 2)</td>
                 <td>Choose between exactly two mutually exclusive outcomes (e.g., PASS vs. FAIL, Fan ON vs. OFF).</td>
-                <td>Writing a condition after <code>else</code> — <code>else</code> catches everything not matched by <code>if</code> and takes <em>no</em> condition.</td>
+                <td>Writing a condition after <code>else</code> is invalid because <code>else</code> catches everything not matched by <code>if</code> and takes <em>no</em> condition.</td>
               </tr>
               <tr>
                 <td><code>else-if</code> Ladder</td>
@@ -354,8 +354,8 @@ int main(void)
         <h4>Pre-Test Loops (Entry-Controlled) vs. Post-Test Loops (Exit-Controlled) (Kochan Ch. 4; Dey &amp; Ghosh Ch. 5)</h4>
         <p>In structured C programming, loops are classified by <strong>when the stopping condition is tested</strong>:</p>
         <ul>
-          <li><strong>Pre-Test Loop (Entry-Controlled — <code>for</code> and <code>while</code>):</strong> The condition is evaluated <em>before</em> entering the loop body. If the condition is initially false (<code>0</code>), the body executes <strong>zero times</strong>.</li>
-          <li><strong>Post-Test Loop (Exit-Controlled — <code>do-while</code>):</strong> The loop body executes first, and the condition is evaluated <em>after</em> the body (note the mandatory trailing semicolon <code>while (condition);</code>). Even if the condition is false on the first check, the body is guaranteed to execute <strong>at least once</strong>.</li>
+          <li><strong>Pre-Test Loop (Entry-Controlled: <code>for</code> and <code>while</code>):</strong> The condition is evaluated <em>before</em> entering the loop body. If the condition is initially false (<code>0</code>), the body executes <strong>zero times</strong>.</li>
+          <li><strong>Post-Test Loop (Exit-Controlled: <code>do-while</code>):</strong> The loop body executes first, and the condition is evaluated <em>after</em> the body (note the mandatory trailing semicolon <code>while (condition);</code>). Even if the condition is false on the first check, the body is guaranteed to execute <strong>at least once</strong>.</li>
         </ul>
         <div class="table-wrap">
           <table class="notes-table">
@@ -764,11 +764,11 @@ int main(void)
               <tr><td><strong>1-Dimensional (1D)</strong></td><td><code>double s[5];</code></td><td><code>5</code></td><td><code>s[i]</code></td><td>Time-series readings from 1 sensor, list of test scores.</td></tr>
               <tr><td><strong>2-Dimensional (2D)</strong></td><td><code>int mat[2][3];</code></td><td><code>2 &times; 3 = 6</code></td><td><code>mat[row][col]</code></td><td>Rows &amp; columns table: CNC inspection matrix, shift vs. machine logs.</td></tr>
               <tr><td><strong>3-Dimensional (3D)</strong></td><td><code>double t[2][2][3];</code></td><td><code>2 &times; 2 &times; 3 = 12</code></td><td><code>t[layer][row][col]</code></td><td>3D thermal grid in a furnace, RGB image pixels, multi-floor sensor racks.</td></tr>
-              <tr><td><strong>Multi-Dimensional (N-D)</strong></td><td><code>float g[d1][d2]...[dn];</code></td><td><code>d1 &times; d2 &times; ... &times; dn</code></td><td><code>g[i1][i2]...[in]</code></td><td>Finite-element simulation grids (X, Y, Z, time) — requires N nested loops.</td></tr>
+              <tr><td><strong>Multi-Dimensional (N-D)</strong></td><td><code>float g[d1][d2]...[dn];</code></td><td><code>d1 &times; d2 &times; ... &times; dn</code></td><td><code>g[i1][i2]...[in]</code></td><td>Finite-element simulation grids (X, Y, Z, time), which require N nested loops.</td></tr>
             </tbody>
           </table>
         </div>
-        <p><strong>Strings as Null-Terminated <code>char</code> Arrays (Kochan Ch. 9; Dey &amp; Ghosh Ch. 7):</strong> Standard C has no built-in <code>string</code> keyword — text is stored in a <code>char</code> array ending with the null character <code>'\0'</code> (for example, <code>char unit[4] = "rpm";</code> occupies 4 bytes: <code>'r'</code>, <code>'p'</code>, <code>'m'</code>, <code>'\0'</code>). Always reserve <code>length + 1</code> bytes for the null terminator.</p>
+        <p><strong>Strings as Null-Terminated <code>char</code> Arrays (Kochan Ch. 9; Dey &amp; Ghosh Ch. 7):</strong> Standard C has no built-in <code>string</code> keyword. Instead, text is stored in a <code>char</code> array ending with the null character <code>'\0'</code> (for example, <code>char unit[4] = "rpm";</code> occupies 4 bytes: <code>'r'</code>, <code>'p'</code>, <code>'m'</code>, <code>'\0'</code>). Always reserve <code>length + 1</code> bytes for the null terminator.</p>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
@@ -796,7 +796,7 @@ int main(void)
 
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">3-Dimensional (3D) Array Example — Furnace Thermal Grid (2 &times; 2 &times; 3)</div>
+    <div class="code-block-title">3-Dimensional (3D) Array Example: Furnace Thermal Grid (2 &times; 2 &times; 3)</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -896,7 +896,7 @@ int main(void)
         <div class="section-body" id="body-t4-4">
           <h3>4.4.1 Why Multi-Dimensional Arrays Are Needed</h3>
           <ul class="notes-list">
-            <li>A 1D array stores a single list of values (e.g. temperature readings from one sensor). Many engineering problems require tabular <strong>rows &times; columns</strong> data — such as temperatures across 2 workshops over 3 shifts, 2D matrices, or CNC grid coordinates.</li>
+            <li>A 1D array stores a single list of values (e.g. temperature readings from one sensor). Many engineering problems require tabular <strong>rows &times; columns</strong> data, such as temperatures across 2 workshops over 3 shifts, 2D matrices, or CNC grid coordinates.</li>
             <li>A <strong>two-dimensional (2D) array</strong> in C is declared as <code>data_type array_name[ROWS][COLS];</code> and accessed via two zero-based indices: <code>array_name[row][col]</code>.</li>
           </ul>
 
@@ -1057,7 +1057,7 @@ int main(void) {
       "Only goto labels can access 2D arrays"
     ],
     "correct": 1,
-    "explanation": "Nested-loop pattern — rows loop outside; columns loop inside."
+    "explanation": "In a nested-loop pattern, the outer loop iterates through rows while the inner loop iterates through columns."
   }
 ];
   document.addEventListener('DOMContentLoaded', () => {

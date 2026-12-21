@@ -222,7 +222,7 @@
         },
         {
           id: 'TyWxge5glDA',
-          label: '2. Arduino vs. Raspberry Pi — What Is the Difference? (ZetBit)',
+          label: '2. Arduino vs. Raspberry Pi: What Is the Difference? (ZetBit)',
           channel: 'ZetBit',
           focus: [
             'Compare a bare-metal microcontroller (Arduino) against a Linux single-board computer (Raspberry Pi).',
@@ -516,7 +516,7 @@
                   <div style="background:#FFFBEB;border:1.5px solid #FCD34D;border-radius:7px;padding:0.75rem;">
                     <div style="font-weight:800;color:#92400E;margin-bottom:0.3rem;">With Parentheses ( ( ) runs first )</div>
                     <code style="display:block;margin-bottom:0.35rem;">(${numA} + ${numB}) * ${numC} = ${numA + numB} * ${numC} = ${withParen}</code>
-                    <div style="font-size:0.83rem;color:#78350F;">Parentheses force addition first — essential when translating formulas like <code>(V2 - V1) / t</code>!</div>
+                    <div style="font-size:0.83rem;color:#78350F;">Parentheses force addition first, which is essential when translating formulas like <code>(V2 - V1) / t</code>!</div>
                   </div>
                 </div>
               `}
@@ -597,7 +597,7 @@
         label: 'Misspelled Variable (totl)',
         stage: 'Stage 2: Compiler (Semantic Error)',
         msg: "main.c:5:20: error: 'totl' undeclared (first use in this function); did you mean 'total'?",
-        fix: 'Match exact spelling and uppercase/lowercase letters — C identifiers are strictly case-sensitive.'
+        fix: 'Match exact spelling and uppercase/lowercase letters, because C identifiers are strictly case-sensitive.'
       },
       {
         label: 'Type Mismatch in printf (%d vs double)',
@@ -909,7 +909,7 @@
         : [
             'Step 1 (Before Call): main() owns int x = 10 at RAM address 0x7FFC10.',
             'Step 2 (Call changeValue(x)): C copies value 10 into a separate local variable at 0x7FFC00.',
-            'Step 3 (value = 99 & Return): Only local copy 0x7FFC00 became 99 and is destroyed on return — main() x stays 10!'
+            'Step 3 (value = 99 & Return): Only local copy 0x7FFC00 became 99 and is destroyed on return, so main() x stays 10!'
           ];
 
       el.innerHTML = `
@@ -998,7 +998,7 @@
         labSpecs: '5 V TRIG/ECHO pulse • Exposed piezo transducers • Affected by dust, oil, and angled surfaces • No safety rating',
         indName: 'M18/M30 Industrial Ultrasonic, Inductive Proximity, or Safety Light Curtain',
         indSpecs: '24 V DC PNP/NPN or IO-Link / 4–20 mA • IP67/IP69K washdown housing • Dual-channel redundant safety output',
-        failure: 'HC-SR04 cannot legally guard human hands on a press or CNC machine — a missed echo or single-wire failure would fail to stop the blade.',
+        failure: 'HC-SR04 cannot legally guard human hands on a press or CNC machine because a missed echo or single-wire failure would fail to stop the blade.',
         standard: 'IEC 61496 (Safety Light Curtains) & ISO 13849-1 (Performance Level)'
       },
       {
@@ -1103,7 +1103,7 @@
               <div style="font-size:0.86rem;background:#FFFFFF;border:1px solid #CBD5E1;padding:0.6rem 0.8rem;border-radius:6px;color:#14304E;">
                 ${isInd
                   ? '<strong>🏭 Industrial Panel Takeaway:</strong> Notice the <strong>three barriers</strong> protecting the factory CPU: (1) 24 V DC regulated power with surge/MCB protection, (2) 4–20 mA / 24 V optically isolated I/O that blocks motor EMI, and (3) DIN-rail screw terminals inside an IP65 steel cabinet rated for 10+ years of 24/7 uptime.'
-                  : '<strong>🧪 Classroom Rig Takeaway:</strong> Learning boards (Arduino UNO, NodeMCU, ESP32) remove cost and high-voltage danger so you can master <strong>C control logic, sensors, hysteresis, and IoT web servers</strong> safely on a desk — but they lack galvanic isolation, EMI shielding, and safety certification for real factories.'}
+                  : '<strong>🧪 Classroom Rig Takeaway:</strong> Learning boards (Arduino UNO, NodeMCU, ESP32) remove cost and high-voltage danger so you can master <strong>C control logic, sensors, hysteresis, and IoT web servers</strong> safely on a desk, but they lack galvanic isolation, EMI shielding, and safety certification for real factories.'}
               </div>
             </div>
           ` : `

@@ -157,6 +157,15 @@ for (const sf of scanFiles) {
   }
 }
 
+// 8. Zero em-dash guardrail across all ILC HTML, JS & fallback notes
+const emDashFiles = [...htmlPages, ...jsFiles, ...[1, 2, 3, 4, 5, 6].map(t => `fallback-content/topic${t}-notes-and-quiz.txt`)];
+for (const ef of emDashFiles) {
+  const full = path.join(root, ef);
+  if (!fs.existsSync(full)) continue;
+  const txt = fs.readFileSync(full, 'utf8');
+  check(!/\u2014|&mdash;/i.test(txt), `${ef} has zero em-dash characters`);
+}
+
 console.log('\n=== SUMMARY ===');
 console.log('Total failures:', failures);
 process.exit(failures > 0 ? 1 : 0);

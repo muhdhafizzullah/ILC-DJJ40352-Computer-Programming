@@ -197,8 +197,8 @@
         const note = stage.querySelector('#sel-ie-note');
         note.className = 'sel-note ' + (pass ? 'ok' : 'warn');
         note.innerHTML = pass
-          ? `<strong>2-Way Fork — TRUE Branch:</strong> Because <code>${m} &gt;= 50</code> is TRUE, C runs the <code>if</code> block and <strong>completely skips</strong> the <code>else</code> block.`
-          : `<strong>2-Way Fork — FALSE Branch:</strong> Because <code>${m} &gt;= 50</code> is FALSE, C skips the <code>if</code> block and <strong>always runs</strong> the <code>else</code> block. Exactly ONE path executes — never both!`;
+          ? `<strong>2-Way Fork (TRUE Branch):</strong> Because <code>${m} &gt;= 50</code> is TRUE, C runs the <code>if</code> block and <strong>completely skips</strong> the <code>else</code> block.`
+          : `<strong>2-Way Fork (FALSE Branch):</strong> Because <code>${m} &gt;= 50</code> is FALSE, C skips the <code>if</code> block and <strong>always runs</strong> the <code>else</code> block. Exactly ONE path executes, never both!`;
 
         const cT = pass ? '#15803D' : '#94A3B8';
         const cF = !pass ? '#B91C1C' : '#94A3B8';
@@ -283,10 +283,10 @@
         stage.querySelector('#sel-ei-out').innerHTML = `<strong>Program Output:</strong><br>${outTxt}`;
         const note = stage.querySelector('#sel-ei-note');
         note.className = 'sel-note ok';
-        const checks = branch === 0 ? '1st condition matched immediately — remaining branches SKIPPED!' :
-                       branch === 1 ? '1st was FALSE, 2nd matched — 3rd and else SKIPPED!' :
-                       branch === 2 ? '1st & 2nd were FALSE, 3rd matched — else SKIPPED!' :
-                       'All 3 conditions were FALSE — fallback else executed!';
+        const checks = branch === 0 ? 'The 1st condition matched immediately, so all remaining branches were SKIPPED!' :
+                       branch === 1 ? 'The 1st condition was FALSE and the 2nd matched, so the 3rd and else branches were SKIPPED!' :
+                       branch === 2 ? 'The 1st and 2nd conditions were FALSE and the 3rd matched, so the else branch was SKIPPED!' :
+                       'All 3 conditions were FALSE, so the fallback else branch executed!';
         note.innerHTML = `<strong>Top-to-Bottom Ladder:</strong> ${checks} <em>Key rule: always order ranges from highest to lowest (or lowest to highest) so an earlier branch doesn't accidentally catch everything!</em>`;
 
         const steps = [
@@ -398,7 +398,7 @@
         const note = stage.querySelector('#sel-sw-note');
         if (!hasBreak && m !== 9) {
           note.className = 'sel-note err';
-          note.innerHTML = `<strong>💥 FALL-THROUGH BUG!</strong> Without <code>break;</code>, C enters <code>case ${m}:</code> and keeps running EVERY case below it — even printing <code>Error: Unknown Mode</code>! Always end each case with <code>break;</code>.`;
+          note.innerHTML = `<strong>💥 FALL-THROUGH BUG!</strong> Without <code>break;</code>, C enters <code>case ${m}:</code> and keeps running EVERY case below it, even printing <code>Error: Unknown Mode</code>! Always end each case with <code>break;</code>.`;
         } else {
           note.className = 'sel-note ok';
           note.innerHTML = `<strong>Clean <code>switch</code> Dispatch:</strong> C jumps directly to <code>${m === 9 ? 'default' : 'case ' + m}</code> and exits immediately at <code>break;</code>. Remember: <code>switch</code> works ONLY with exact <code>int</code> or <code>char</code> values (not <code>float</code> or ranges like <code>&gt;= 80</code>).`;
@@ -474,7 +474,7 @@
           ask: 'Choose the correct statement:',
           opts: ['if', 'if-else', 'else-if ladder', 'switch'],
           ans: 3,
-          why: 'C switch statements ONLY accept exact integer/char constant expressions — use if / else-if for ranges or floating-point values.'
+          why: 'C switch statements ONLY accept exact integer/char constant expressions; use if / else-if for ranges or floating-point values.'
         }
       ];
       let idx = 0, score = 0;

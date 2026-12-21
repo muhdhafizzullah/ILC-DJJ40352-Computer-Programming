@@ -580,7 +580,7 @@
     const cancelFocusBtn = document.getElementById('cancelFocusBtn');
     const sendFocusBtn = document.getElementById('sendFocusBtn');
 
-    // Slide & Tool State (Role-gated Lecturer Broadcast — zero plaintext PIN)
+    // Slide & Tool State (Role-gated Lecturer Broadcast, zero plaintext PIN)
     const MQTT_BROKER = 'wss://broker.emqx.io:8084/mqtt';
     function isAuthenticatedLecturer() {
       return !!(window.DJJAuth && window.DJJAuth.hasStaffAccess(window.DJJ_AUTH_USER));

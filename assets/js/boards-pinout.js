@@ -71,12 +71,12 @@
 
   const BOARDS = {
     uno: {
-      title: 'Arduino UNO (ATmega328P — Full Port Register Pinout)',
-      os: 'None (Bare-Metal) — runs your C/C++ firmware directly from Flash memory in milliseconds.',
+      title: 'Arduino UNO (ATmega328P: Full Port Register Pinout)',
+      os: 'None (Bare-Metal). It runs your C/C++ firmware directly from Flash memory in milliseconds.',
       langs: 'C (AVR Port Registers), C++ (Arduino), Assembly',
       hobbyist: 'Arduino C/C++ in Arduino IDE (or Bare-Metal C with DDRx/PORTx/PINx registers)',
       voltage: '5.0 V Logic (Max 20 mA safe continuous per GPIO pin)',
-      caption: 'Figure 5.1A: Full Arduino UNO Pinout (circuito.io style) — Every individual pin mapped to its ATmega328P Port Register (PORTB PB0–PB5, PORTC PC0–PC5, PORTD PD0–PD7), PWM (~), Interrupts, SPI, I2C, and UART.',
+      caption: 'Figure 5.1A: Full Arduino UNO Pinout (circuito.io style) showing every individual pin mapped to its ATmega328P Port Register (PORTB PB0–PB5, PORTC PC0–PC5, PORTD PD0–PD7), PWM (~), Interrupts, SPI, I2C, and UART.',
       tip: '💡 Port Register Tip: Pin 13 = PB5 (PORTB bit 5), Pins 8–13 = PORTB (PB0–PB5), Pins A0–A5 = PORTC (PC0–PC5), and Pins 0–7 = PORTD (PD0–PD7). Avoid D0/D1 (PD0/PD1) for sensors because USB uses them!',
       svg: () => {
         const leftPins = [
@@ -153,12 +153,12 @@
       }
     },
     nodemcu: {
-      title: 'NodeMCU (ESP8266 ESP-12E — Full GPIO Pinout)',
+      title: 'NodeMCU (ESP8266 ESP-12E: Full GPIO Pinout)',
       os: 'Bare-Metal / Non-OS SDK (built-in Wi-Fi TCP/IP stack).',
       langs: 'C, C++ (Arduino Core), MicroPython, Lua',
       hobbyist: 'Arduino C/C++ in Arduino IDE (using ESP8266WiFi & ESP8266WebServer)',
-      voltage: '3.3 V Logic ONLY (Max 12 mA per pin — never feed 5 V directly!)',
-      caption: 'Figure 5.1B: Full NodeMCU ESP8266 Pinout (circuito.io style) — Every printed label (D0–D8, A0) mapped to its internal ESP8266 GPIO number and hardware peripheral.',
+      voltage: '3.3 V Logic ONLY (Max 12 mA per pin; never feed 5 V directly!)',
+      caption: 'Figure 5.1B: Full NodeMCU ESP8266 Pinout (circuito.io style) showing every printed label (D0–D8, A0) mapped to its internal ESP8266 GPIO number and hardware peripheral.',
       tip: '💡 Port / GPIO Tip: Printed D-labels do NOT match GPIO numbers (e.g. D1 = GPIO5, D4 = GPIO2)! Safest general-purpose pins for sensors & relays are D1, D2, D5, D6, and D7 (no boot interference).',
       svg: () => buildCircuitoSvg({
         aria: 'Full NodeMCU ESP8266 Pinout Diagram',
@@ -194,12 +194,12 @@
       })
     },
     esp32: {
-      title: 'ESP32 DevKit V1 (Dual-Core Wi-Fi + BLE — Full Pinout)',
-      os: 'FreeRTOS (Real-Time OS built into ESP-IDF & Arduino Core — supports dual-core tasks).',
+      title: 'ESP32 DevKit V1 (Dual-Core Wi-Fi + BLE: Full Pinout)',
+      os: 'FreeRTOS (Real-Time OS built into ESP-IDF and Arduino Core, supporting dual-core tasks).',
       langs: 'C, C++ (Arduino / ESP-IDF), MicroPython, Rust',
       hobbyist: 'Arduino C/C++ in Arduino IDE (or MicroPython with Thonny IDE)',
       voltage: '3.3 V Logic ONLY (18× 12-bit ADC channels, 0–4095 resolution)',
-      caption: 'Figure 5.1C: Full ESP32 DevKit Pinout (circuito.io style) — Individual GPIO mapping for 12-bit ADC1/ADC2, DAC, Touch, I2C, SPI, UART2, and hardware PWM.',
+      caption: 'Figure 5.1C: Full ESP32 DevKit Pinout (circuito.io style) showing individual GPIO mapping for 12-bit ADC1/ADC2, DAC, Touch, I2C, SPI, UART2, and hardware PWM.',
       tip: '💡 Register / Pin Tip: GPIO34, 35, 36 (VP), and 39 (VN) are INPUT-ONLY (no internal pull-up/down). Prefer ADC1 pins (GPIO32–39) when Wi-Fi is active! Direct C register: GPIO.out_w1ts = (1 << 2);',
       svg: () => buildCircuitoSvg({
         aria: 'Full ESP32 DevKit Pinout Diagram',
@@ -239,12 +239,12 @@
       })
     },
     stm32: {
-      title: 'STM32 (Nucleo-64 / Blue Pill — Arm Cortex-M Full Pinout)',
+      title: 'STM32 (Nucleo-64 / Blue Pill: Arm Cortex-M Full Pinout)',
       os: 'Bare-Metal (No OS) or FreeRTOS / Zephyr RTOS for deterministic industrial timing.',
       langs: 'C (Primary Industry Standard), C++, MicroPython, Rust',
       hobbyist: 'C in STM32CubeIDE (HAL/LL) or Arduino C/C++ via STM32duino Core',
-      voltage: '3.3 V Logic (many pins are 5 V-tolerant "FT" — check datasheet!)',
-      caption: 'Figure 5.1D: Full STM32 Pinout (circuito.io style) — Port-bit naming (PA/PB/PC), 12-bit ADC, hardware motor timers (TIM1–TIM4), CAN bus, I2C, SPI, and ST-LINK SWD.',
+      voltage: '3.3 V Logic (many pins are 5 V-tolerant "FT"; always check the datasheet!).',
+      caption: 'Figure 5.1D: Full STM32 Pinout (circuito.io style) showing port-bit naming (PA/PB/PC), 12-bit ADC, hardware motor timers (TIM1–TIM4), CAN bus, I2C, SPI, and ST-LINK SWD.',
       tip: '💡 Bare-Metal C Register Tip: STM32 uses memory-mapped port structs! Set PA5 HIGH atomically with GPIOA->BSRR = (1U << 5); and LOW with GPIOA->BSRR = (1U << (5 + 16)); (or HAL_GPIO_WritePin).',
       svg: () => buildCircuitoSvg({
         aria: 'Full STM32 Port Pinout Diagram',
@@ -283,13 +283,13 @@
       })
     },
     rpi: {
-      title: 'Raspberry Pi 4 / 5 (40-Pin GPIO Header — Full Pinout)',
-      os: 'Raspberry Pi OS (Debian Linux) — full desktop/terminal OS (also supports Ubuntu Linux).',
+      title: 'Raspberry Pi 4 / 5 (40-Pin GPIO Header: Full Pinout)',
+      os: 'Raspberry Pi OS (Debian Linux), a full desktop and terminal OS that also supports Ubuntu Linux.',
       langs: 'Python (Most Popular), C, C++, JavaScript (Node.js), Java, Bash',
       hobbyist: 'Python 3 (using gpiozero, RPi.GPIO, OpenCV, Flask, Node-RED & SQLite)',
-      voltage: '3.3 V GPIO Logic (NO built-in Analog ADC — use MCP3008 / ADS1115 or ESP32!)',
-      caption: 'Figure 5.1E: Full Raspberry Pi 40-Pin GPIO Pinout (circuito.io style) — Odd pins (Left) & Even pins (Right) mapped to Broadcom BCM GPIO numbers used in Python/C.',
-      tip: '💡 Python & Linux Tip: Most hobbyists control Raspberry Pi pins in Python 3 using gpiozero (e.g. led = LED(17); led.on()). Remember: Raspberry Pi has NO analog ADC pins — pair it with an ESP32/Arduino or I2C ADC!',
+      voltage: '3.3 V GPIO Logic (NO built-in Analog ADC; use MCP3008 / ADS1115 or pair with an ESP32).',
+      caption: 'Figure 5.1E: Full Raspberry Pi 40-Pin GPIO Pinout (circuito.io style) with odd pins (Left) & Even pins (Right) mapped to Broadcom BCM GPIO numbers used in Python/C.',
+      tip: '💡 Python & Linux Tip: Most hobbyists control Raspberry Pi pins in Python 3 using gpiozero (e.g. led = LED(17); led.on()). Remember: Raspberry Pi has NO analog ADC pins, so pair it with an ESP32/Arduino or an I2C ADC module.',
       svg: () => buildCircuitoSvg({
         aria: 'Full Raspberry Pi 40-Pin GPIO Pinout Diagram',
         pcbFill: '#15803D', pcbStroke: '#166534',
@@ -332,7 +332,7 @@
       langs: 'Jetson: Python (PyTorch, OpenCV, YOLO), C++, CUDA • ESP32-S3: C, C++, MicroPython',
       hobbyist: 'Jetson: Python + YOLOv8/OpenCV • ESP32-S3: Arduino C++ + Edge Impulse TinyML',
       voltage: '3.3 V GPIO Logic (Jetson 40-pin header is Raspberry Pi pin-compatible!)',
-      caption: 'Figure 5.1F: Full Edge AI Pinout & Interface Map (circuito.io style) — Jetson 40-Pin GPIO (RPi-compatible) + Dual CSI Camera & ESP32-S3 TinyML triggers.',
+      caption: 'Figure 5.1F: Full Edge AI Pinout & Interface Map (circuito.io style) covering Jetson 40-Pin GPIO (RPi-compatible) + Dual CSI Camera & ESP32-S3 TinyML triggers.',
       tip: '💡 Factory AI Workflow: Train an AI model in Python (PyTorch / Edge Impulse), run real-time camera or vibration inference on Jetson/ESP32-S3, and drive a 3.3 V GPIO pin (Jetson.GPIO.output / digitalWrite) to fire a reject pusher or stop relay!',
       svg: () => buildCircuitoSvg({
         aria: 'Full Edge AI Controller Pinout Diagram',
@@ -385,7 +385,7 @@
       <div class="pinout-meta-box" style="border-left-color:#DC2626;"><strong>⚡ Voltage &amp; Electrical Spec</strong>${b.voltage}</div>
     `;
     svgEl.innerHTML = b.svg();
-    if (capEl) capEl.innerHTML = `<strong>${b.title}</strong> — ${b.caption}`;
+    if (capEl) capEl.innerHTML = `<strong>${b.title}:</strong> ${b.caption}`;
     if (tipEl) tipEl.textContent = b.tip;
   }
 
@@ -410,7 +410,7 @@
   // ---- INTERACTIVE 5-ACTIVITY TINKERCAD / WOKWI VIRTUAL PRACTICE DECK ----
   const SIM_LABS = {
     led: {
-      title: 'Lab 1: "Hello Hardware" — LED Blink & Serial Monitor',
+      title: 'Lab 1: "Hello Hardware" (LED Blink & Serial Monitor)',
       badge: 'Beginner • Tinkercad UNO / Wokwi UNO & ESP32',
       simUrl: 'https://wokwi.com/projects/new/arduino-uno',
       simLabel: '⚡ Try in Wokwi (UNO)',

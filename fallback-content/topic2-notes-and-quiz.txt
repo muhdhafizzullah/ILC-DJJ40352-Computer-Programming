@@ -130,7 +130,7 @@ int main(void)        // Starts the main function
             
 
   
-    Modern C (C23) Example — Overheat Check (Slide 27)
+    Modern C (C23) Example: Overheat Check (Slide 27)
 
     
       Copy Code
@@ -298,9 +298,9 @@ status = 00000101
         
           - scanf() reads formatted input; for most scalar variables pass the address using & (e.g. scanf("%d", &count);) and check the return value (number of successfully assigned items or EOF).
 
-          - gets() — syllabus note and safety (Slide 54): gets() was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. gets() was removed from the C standard in C11 and must not be used in new code.
+          - gets() (Syllabus Note and Safety, Slide 54): gets() was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. gets() was removed from the C standard in C11 and must not be used in new code.
 
-          - fgets() — safer line input (Slide 55): Use fgets(buffer, sizeof buffer, stdin) for bounded line input (including spaces). It may retain a newline if read; mixing scanf() and fgets() requires attention to leftover newlines.
+          - fgets() (Safer Line Input, Slide 55): Use fgets(buffer, sizeof buffer, stdin) for bounded line input (including spaces). It may retain a newline if read; mixing scanf() and fgets() requires attention to leftover newlines.
 
         
         
@@ -420,7 +420,7 @@ Deviation: 0.120 mm
         
 
   
-    Challenge 3: Engineering Utility — Cutting Speed (Slide 72)
+    Challenge 3: Engineering Utility (Cutting Speed, Slide 72)
 
     
       Copy Code

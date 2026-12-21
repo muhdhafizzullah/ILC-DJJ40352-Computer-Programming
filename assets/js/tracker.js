@@ -390,7 +390,7 @@ const DJMTracker = (function () {
           noteEl.textContent = `✅ All ${checkboxes.length} sections completed (100%). Great self-directed revision!`;
           noteEl.style.color = '#15803D';
         } else {
-          noteEl.textContent = `Step ${doneCount}/${checkboxes.length} done — follow each section in order to record your self-study progress.`;
+          noteEl.textContent = `Step ${doneCount}/${checkboxes.length} done. Follow each section in order to record your self-study progress.`;
           noteEl.style.color = '';
         }
       }

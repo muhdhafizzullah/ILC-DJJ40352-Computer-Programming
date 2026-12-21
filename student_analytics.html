@@ -406,7 +406,7 @@
 
       function renderTopicCell(tObj) {
         if (!tObj || (tObj.pct === 0 && !tObj.bestQuiz && tObj.count === 0)) {
-          return '<span class="cell-pill cell-none">—</span>';
+          return '<span class="cell-pill cell-none">-</span>';
         }
         const cls = (tObj.pct >= 80 || (tObj.bestQuiz && tObj.bestQuiz.pct >= 80))
           ? 'cell-done'
@@ -422,7 +422,7 @@
         if (r.aiFlags > 0) return `<span class="cell-pill cell-flag">🚨 ${r.aiFlags} Flag</span>`;
         if (r.mixedFlags > 0) return `<span class="cell-pill cell-mid">⚠️ ${r.mixedFlags} Mixed</span>`;
         if (r.humanOk > 0) return `<span class="cell-pill cell-done">✅ ${r.humanOk} Typed</span>`;
-        return '<span class="cell-pill cell-none">—</span>';
+        return '<span class="cell-pill cell-none">-</span>';
       }
 
       function renderCharts(rows) {
@@ -465,7 +465,7 @@
       }
 
       function formatLastLogin(val) {
-        if (!val) return '—';
+        if (!val) return '-';
         const d = new Date(val);
         if (isNaN(d.getTime())) return String(val);
         return d.toLocaleString('en-MY', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -506,8 +506,8 @@
         const clsLabel = document.getElementById('selClass').value;
         document.getElementById('matrixHeading').textContent =
           clsLabel === 'ALL'
-            ? `🎓 Student Progress Matrix — All Classes (${rows.length} students)`
-            : `🎓 Student Progress Matrix — Class ${clsLabel} (${rows.length} students)`;
+            ? `🎓 Student Progress Matrix: All Classes (${rows.length} students)`
+            : `🎓 Student Progress Matrix: Class ${clsLabel} (${rows.length} students)`;
 
         // KPIs
         const activeCount = rows.filter(r => r.logCount > 0).length;
@@ -520,7 +520,7 @@
 
         const withQuiz = rows.filter(r => r.avgQuizPct !== null);
         const avgQ = withQuiz.length ? Math.round(withQuiz.reduce((a, r) => a + r.avgQuizPct, 0) / withQuiz.length) : 0;
-        document.getElementById('kpiAvgQuiz').textContent = withQuiz.length ? `${avgQ}%` : '—';
+        document.getElementById('kpiAvgQuiz').textContent = withQuiz.length ? `${avgQ}%` : 'N/A';
         document.getElementById('kpiQuizSub').textContent = `${withQuiz.length} of ${rows.length} students attempted quizzes`;
 
         const totalLogs = rows.reduce((a, r) => a + r.logCount, 0);
@@ -546,7 +546,7 @@
           <td>${renderTopicCell(r.topics[4])}</td>
           <td>${renderTopicCell(r.topics[5])}</td>
           <td><strong>${r.overallPct}%</strong></td>
-          <td><strong>${r.avgQuizPct !== null ? r.avgQuizPct + '%' : '—'}</strong></td>
+          <td><strong>${r.avgQuizPct !== null ? r.avgQuizPct + '%' : '-'}</strong></td>
           <td style="font-size:0.78rem;white-space:nowrap;">${escHtml(formatLastLogin(r.last_login))}</td>
           <td>${renderIntegrityCell(r)}</td>
           <td><button type="button" class="dash-btn dash-btn-sm" data-detail="${escHtml(r.matric)}">🔍 Detail (${r.logCount})</button></td>

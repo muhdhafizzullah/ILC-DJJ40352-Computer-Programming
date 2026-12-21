@@ -83,7 +83,7 @@ Important • Course Syllabus Alignment (Slide 3)
 
           - 6.1.3 First Test Program: Start with a small hosted C program with known input/output to verify the toolchain before adding complexity.
 
-          - 6.1.4 Build Process & 6.1.5 Compile, Run and Verify: C source -> preprocess -> compile -> assemble -> link -> executable / firmware image. Do not report a program as verified merely because it compiled — verify expected vs. actual output in a test table.
+          - 6.1.4 Build Process & 6.1.5 Compile, Run and Verify: C source -> preprocess -> compile -> assemble -> link -> executable / firmware image. Do not report a program as verified merely because it compiled; always verify expected versus actual output in a test table.
 
           - 6.1.6 Debugging & 6.1.7 Common Problems: Reproduce with exact input, read the first diagnostic, isolate and change one factor at a time.
 
@@ -222,7 +222,7 @@ $ git commit -m "First test program"
 $ git commit -am "Add comment"
 $ git log --oneline
 
-  Do not commit compiled files such as app; list them in a .gitignore file. Sharing on GitHub is optional — follow your lecturer's submission instructions.
+  Do not commit compiled files such as app; list them in a .gitignore file. Sharing on GitHub is optional, so follow your lecturer's submission instructions.
 
             
 
@@ -320,7 +320,7 @@ int main(void) {
             
 
   
-    Two-Threshold Hysteresis Control — Simulated on PC (Slide 29)
+    Two-Threshold Hysteresis Control (Simulated on PC, Slide 29)
 
     
       Copy Code
@@ -401,6 +401,6 @@ int main(void)
 
           - 6.3.5 Present Test Results Clearly: Avoid reporting only "it works". Use a table: Test ID | Input | Expected | Observed | Pass/Fail | Note.
 
-          - 6.3.6 Visual Design & 6.3.7 Handling Questions: One main idea per slide, high contrast, listen fully before answering, and acknowledge limitations honestly — never claim a student prototype is industrially safe or production-ready without validation.
+          - 6.3.6 Visual Design & 6.3.7 Handling Questions: One main idea per slide, high contrast, listen fully before answering, and acknowledge limitations honestly, and never claim a student prototype is industrially safe or production-ready without validation.
 
           - 6.3.8 Suggested Presentation Rubric & Submission Checklist (Slides 43–49): Assessed on problem/requirements, technical design, code explanation, test evidence, demonstration, and Q&A. Verify any AI-assisted code against exact board documentation and record AI disclosure if required by the lecturer.

@@ -165,7 +165,7 @@ int main(void)
     printf(&quot;status = %08b\n&quot;, status);
     return 0;
 }</code></pre>
-  <div class="code-caption">Requires C23 library support (e.g. GCC 13+/14+ with glibc 2.38+ and <code>-std=c23</code> / <code>-std=c2x</code>). On OnlineGDB's default C17 environment or older C libraries, <code>%b</code> may not format as binary — use a bit-mask loop (<code>(status &gt;&gt; i) &amp; 1</code>) as a portable C11/C17 fallback.</div>
+  <div class="code-caption">Requires C23 library support (e.g. GCC 13+/14+ with glibc 2.38+ and <code>-std=c23</code> / <code>-std=c2x</code>). On OnlineGDB's default C17 environment or older C libraries, <code>%b</code> may not format as binary; use a bit-mask loop (<code>(status &gt;&gt; i) &amp; 1</code>) as a portable C11/C17 fallback.</div>
 </div>
             
 <div class="predict-widget">
@@ -197,17 +197,17 @@ status = 00000101</pre>
               <tr><th>Format Specifier (Kochan Ch. 15)</th><th>Matching Data Type</th><th>Common Escape Sequences</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>%d</code> / <code>%i</code></td><td>Signed decimal <code>int</code></td><td><code>\n</code> — Newline</td></tr>
-              <tr><td><code>%u</code> / <code>%ld</code></td><td><code>unsigned int</code> / <code>long int</code></td><td><code>\t</code> — Horizontal tab</td></tr>
-              <tr><td><code>%f</code> (<code>printf</code>) / <code>%lf</code> (<code>scanf</code>)</td><td><code>float</code> / <code>double</code> (use <code>%.2f</code> for 2 decimals)</td><td><code>\\</code> — Literal backslash</td></tr>
-              <tr><td><code>%c</code> / <code>%s</code> / <code>%%</code></td><td>Single <code>char</code> / string / literal <code>%</code> sign</td><td><code>\"</code> &amp; <code>\'</code> — Double / single quote</td></tr>
+              <tr><td><code>%d</code> / <code>%i</code></td><td>Signed decimal <code>int</code></td><td><code>\n</code>: Newline</td></tr>
+              <tr><td><code>%u</code> / <code>%ld</code></td><td><code>unsigned int</code> / <code>long int</code></td><td><code>\t</code>: Horizontal tab</td></tr>
+              <tr><td><code>%f</code> (<code>printf</code>) / <code>%lf</code> (<code>scanf</code>)</td><td><code>float</code> / <code>double</code> (use <code>%.2f</code> for 2 decimals)</td><td><code>\\</code>: Literal backslash</td></tr>
+              <tr><td><code>%c</code> / <code>%s</code> / <code>%%</code></td><td>Single <code>char</code> / string / literal <code>%</code> sign</td><td><code>\"</code> &amp; <code>\'</code>: Double / single quote</td></tr>
             </tbody>
           </table>
         </div>
         <ul>
           <li><code>scanf()</code> reads formatted input; for most scalar variables pass the address using <code>&amp;</code> (e.g. <code>scanf("%d", &amp;count);</code>) and check the return value (number of successfully assigned items or <code>EOF</code>). <strong>Classic Buffer Tip (Kochan / Dey &amp; Ghosh):</strong> When reading a <code>char</code> after a number, add a leading space (<code>scanf(" %c", &amp;ch);</code>) so <code>scanf()</code> skips any leftover newline (<code>\n</code>) in the input buffer.</li>
-          <li><strong><code>gets()</code> — syllabus note and safety:</strong> <code>gets()</code> was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. <strong><code>gets()</code> was removed from the C standard in C11 and must not be used in new code.</strong></li>
-          <li><strong><code>fgets()</code> — safer line input:</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
+          <li><strong><code>gets()</code> (Syllabus Note and Safety):</strong> <code>gets()</code> was historically used to read a line of text, cannot limit the number of characters read and can overflow the destination array. <strong><code>gets()</code> was removed from the C standard in C11 and must not be used in new code.</strong></li>
+          <li><strong><code>fgets()</code> (Safer Line Input):</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
         </ul>
 
         <div data-djj-video="t3-console-io"></div>
@@ -309,7 +309,7 @@ Deviation: 0.120 mm</pre>
         
 <div class="code-block-wrapper">
   <div class="code-block-header">
-    <div class="code-block-title">Challenge 3: Engineering Utility — Cutting Speed</div>
+    <div class="code-block-title">Challenge 3: Engineering Utility (Cutting Speed)</div>
     <div class="code-actions">
       <button type="button" class="btn-copy-code">Copy Code</button>
       <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>

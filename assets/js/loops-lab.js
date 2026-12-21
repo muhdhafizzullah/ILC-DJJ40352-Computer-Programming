@@ -83,10 +83,10 @@
         stage.querySelector('#lp-for-out').innerHTML = `<strong>Output:</strong> ${output.length ? output.join(' ') : '(none yet)'}${phase === 'done' ? '<br>Total = ' + sum : ''}`;
 
         const msgMap = {
-          init: `<strong>Step 1 — Initialize:</strong> Set <code>sum = 0</code> and <code>i = 1</code> (runs ONCE before loop starts).`,
-          test: `<strong>Step 2 — Pre-Test Condition:</strong> Is <code>${i} &lt;= ${N}</code>? <strong>${i <= N ? 'TRUE (enter body)' : 'FALSE (exit loop!)'}</strong>.`,
-          body: `<strong>Step 3 — Loop Body:</strong> Added <code>i = ${i}</code> to <code>sum</code> (now <code>${sum}</code>) and printed <code>${i}</code>.`,
-          update: `<strong>Step 4 — Update Counter:</strong> Executed <code>i++</code> &rarr; <code>i</code> becomes <code>${i}</code>, looping back to re-test condition.`,
+          init: `<strong>Step 1 (Initialize):</strong> Set <code>sum = 0</code> and <code>i = 1</code> (runs ONCE before loop starts).`,
+          test: `<strong>Step 2 (Pre-Test Condition):</strong> Is <code>${i} &lt;= ${N}</code>? <strong>${i <= N ? 'TRUE (enter body)' : 'FALSE (exit loop!)'}</strong>.`,
+          body: `<strong>Step 3 (Loop Body):</strong> Added <code>i = ${i}</code> to <code>sum</code> (now <code>${sum}</code>) and printed <code>${i}</code>.`,
+          update: `<strong>Step 4 (Update Counter):</strong> Executed <code>i++</code> &rarr; <code>i</code> becomes <code>${i}</code>, looping back to re-test condition.`,
           done: `<strong>Finished!</strong> Condition <code>${i} &lt;= ${N}</code> was FALSE, so C exited the loop and printed <code>Total = ${sum}</code>.`
         };
         stage.querySelector('#lp-for-note').innerHTML = msgMap[phase];
@@ -177,7 +177,7 @@
           : [`int x = ${startX};`, `while (x <= 3) {`, `    printf("x=%d ", x);`, `    x++;`, `}`, `// May run 0 times!`];
         const active = isDoWhile ? [0, 1, 2, 3, 4] : (ran ? [0, 1, 2, 3, 4] : [0, 1]);
         stage.querySelector('#lp-wd-code').innerHTML = renderCode(lines, active);
-        stage.querySelector('#lp-wd-out').innerHTML = `<strong>Executions: ${outs.length} time(s)</strong><br>Output: ${ran ? outs.join(' ') : '(nothing printed — body skipped!)'}`;
+        stage.querySelector('#lp-wd-out').innerHTML = `<strong>Executions: ${outs.length} time(s)</strong><br>Output: ${ran ? outs.join(' ') : '(nothing printed because the loop body was skipped!)'}`;
         const note = stage.querySelector('#lp-wd-note');
         note.className = 'sel-note ' + (isDoWhile && startX > 3 ? 'warn' : 'ok');
         note.innerHTML = isDoWhile

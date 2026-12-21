@@ -74,9 +74,9 @@ What Is a Microcontroller (MCU)?
 
   
             
-              - Arduino UNO R4: Pure microcontroller board — Renesas RA4M1 MCU (Arm Cortex-M4 at 48 MHz). Good for learning GPIO, ADC and PWM with simple firmware.
+              - Arduino UNO R4: Pure microcontroller board built around the Renesas RA4M1 MCU (Arm Cortex-M4 at 48 MHz). Good for learning GPIO, ADC and PWM with simple firmware.
 
-              - Arduino UNO Q (Oct 2025): Two processors on one board — Qualcomm Dragonwing QRB2210 MPU runs Debian Linux, while STM32U585 MCU (Cortex-M33, up to 160 MHz) handles real-time control.
+              - Arduino UNO Q (Oct 2025): Two processors on one board: a Qualcomm Dragonwing QRB2210 MPU runs Debian Linux, while STM32U585 MCU (Cortex-M33, up to 160 MHz) handles real-time control.
 
               - ESP8266 and ESP32: Espressif marks ESP8266 as NRND (not recommended for new designs; still in production with longevity commitment to 2029). New Wi-Fi projects normally start on an ESP32-series chip.
 
@@ -95,7 +95,7 @@ What Is a Microcontroller (MCU)?
             
 
   
-    Simulated Interrupt Flag Pattern — Runs on a PC (Slide 23)
+    Simulated Interrupt Flag Pattern (Runs on a PC, Slide 23)
 
     
       Copy Code
@@ -366,7 +366,7 @@ int main(void)
 
               - STM32: ST offers STM32CubeIDE for VS Code and STM32CubeMX2 (generated code often uses a HAL).
 
-              - ESP32: Espressif uses ESP-IDF (C framework with FreeRTOS; ESP-IDF v6.0 released — check the version your board needs).
+              - ESP32: Espressif uses ESP-IDF (C framework with FreeRTOS; ESP-IDF v6.0 released; check the version your board needs).
 
             
             Tools change faster than the C language; the workflow stays the same: write, compile, flash, test and fix.

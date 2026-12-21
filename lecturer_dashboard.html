@@ -709,7 +709,7 @@
         if (sel) {
           sel.innerHTML = '<option value="">-- No Session Bound --</option>' + allSessions.map(s => {
             const tag = s.status === 'active' && !s.expired ? '' : ' [Closed/Expired]';
-            return `<option value="${escHtml(s.session_code)}">${escHtml(s.session_code)} — ${escHtml(s.label || s.session_code)} (Ends ${escHtml(s.end_date || '-')})${tag}</option>`;
+            return `<option value="${escHtml(s.session_code)}">${escHtml(s.session_code)}: ${escHtml(s.label || s.session_code)} (Ends ${escHtml(s.end_date || '-')})${tag}</option>`;
           }).join('');
           if (prevSel) sel.value = prevSel;
         }
@@ -782,7 +782,7 @@
           const expStr = c.expires_at ? new Date(c.expires_at).toLocaleString() : '-';
           const sessPill = c.session_code
             ? `<span class="pill-staff">${escHtml(c.session_code)}</span>`
-            : '<span style="color:#64748B;font-size:0.8rem;">—</span>';
+            : '<span style="color:#64748B;font-size:0.8rem;">-</span>';
           return `<tr>
             <td><strong><code>${escHtml(c.code)}</code></strong></td>
             <td>${escHtml(c.label || '-')}</td>

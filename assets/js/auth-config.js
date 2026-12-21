@@ -1,6 +1,6 @@
 /**
  * Central Authentication Config for DJJ40352 – C Programming ILC (GitHub Pages)
- * No plaintext passwords are stored in this repository — only precomputed SHA-256 hex hashes.
+ * No plaintext passwords are stored in this repository; only precomputed SHA-256 hex hashes are used.
  */
 window.DJJ_AUTH_CONFIG = {
   AUTH_API_URL: 'https://script.google.com/macros/s/AKfycbx6p--7C3YQPqq-xWuReqtsXH2wakBqeDMakslCBOZwTh5GeHtluDKp8qEki_m0qNaD/exec',
