@@ -294,99 +294,24 @@
             <li><span class="badge-board">Board-specific, not ISO C</span> In Arduino C/C++, you configure pins with <code>pinMode(pin, INPUT | INPUT_PULLUP | OUTPUT)</code>, read logic states with <code>digitalRead(pin)</code> (<code>HIGH</code> / <code>LOW</code>), and drive outputs with <code>digitalWrite(pin, HIGH | LOW)</code>.</li>
           </ul>
 
-          <h4>Visual Pin Layout: Arduino UNO vs. NodeMCU (ESP8266 / ESP32)</h4>
-          <p style="font-size:0.87rem;color:#475569;margin-bottom:0.5rem;">Every colour below represents a pin function group. Click <strong>⛶ Fullscreen</strong> to zoom in on the pin labels during lab wiring.</p>
-          <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.9rem;margin:0.65rem 0 1rem;">
-            <svg viewBox="0 0 980 410" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Color-coded Pinout Layout Diagram for Arduino UNO and NodeMCU ESP8266">
-              <!-- Legend Bar -->
-              <rect x="12" y="8" width="956" height="36" rx="8" fill="#14304E"/>
-              <text x="26" y="30" fill="#FFFFFF" font-size="11.5" font-weight="800">PIN FUNCTION LEGEND:</text>
-              <rect x="195" y="17" width="14" height="14" rx="3" fill="#DC2626"/><text x="215" y="29" fill="#F8FAFC" font-size="10.5" font-weight="700">Power (5V/3.3V/VIN)</text>
-              <rect x="352" y="17" width="14" height="14" rx="3" fill="#475569"/><text x="372" y="29" fill="#F8FAFC" font-size="10.5" font-weight="700">GND (0V)</text>
-              <rect x="448" y="17" width="14" height="14" rx="3" fill="#1E69AA"/><text x="468" y="29" fill="#F8FAFC" font-size="10.5" font-weight="700">Digital GPIO</text>
-              <rect x="562" y="17" width="14" height="14" rx="3" fill="#0F766E"/><text x="582" y="29" fill="#F8FAFC" font-size="10.5" font-weight="700">PWM (~)</text>
-              <rect x="655" y="17" width="14" height="14" rx="3" fill="#D97706"/><text x="675" y="29" fill="#F8FAFC" font-size="10.5" font-weight="700">Analog ADC</text>
-              <rect x="772" y="17" width="14" height="14" rx="3" fill="#7C3AED"/><text x="792" y="29" fill="#F8FAFC" font-size="10.5" font-weight="700">Comm (UART/I2C/SPI)</text>
-
-              <!-- LEFT PANEL: ARDUINO UNO -->
-              <rect x="12" y="56" width="468" height="340" rx="10" fill="#F8FAFC" stroke="#1E69AA" stroke-width="2"/>
-              <text x="246" y="79" fill="#14304E" font-size="13.5" font-weight="800" text-anchor="middle">ARDUINO UNO (5V Logic • 14 Digital, 6 Analog)</text>
-
-              <!-- UNO Board Body -->
-              <rect x="150" y="96" width="190" height="275" rx="10" fill="#0E7490" stroke="#155E75" stroke-width="2.5"/>
-              <rect x="172" y="88" width="52" height="26" rx="3" fill="#CBD5E1" stroke="#64748B"/>
-              <text x="198" y="105" fill="#1E293B" font-size="9" font-weight="800" text-anchor="middle">USB</text>
-              <rect x="276" y="88" width="44" height="26" rx="3" fill="#1E293B"/>
-              <text x="298" y="105" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">7-12V</text>
-              <rect x="206" y="168" width="78" height="125" rx="4" fill="#1E293B" stroke="#94A3B8"/>
-              <text x="245" y="226" fill="#E2E8F0" font-size="10" font-weight="800" text-anchor="middle">ATmega</text>
-              <text x="245" y="241" fill="#BAE6FD" font-size="9.5" font-weight="700" text-anchor="middle">328P</text>
-              <text x="245" y="257" fill="#94A3B8" font-size="8.5" text-anchor="middle">16 MHz</text>
-
-              <!-- UNO Left Pins (Power + Analog) -->
-              <g font-size="9.5" font-weight="700">
-                <rect x="24" y="124" width="118" height="19" rx="4" fill="#DC2626"/><text x="83" y="137" fill="#FFF" text-anchor="middle">3.3V / 5V Power Out</text>
-                <rect x="24" y="147" width="118" height="19" rx="4" fill="#475569"/><text x="83" y="160" fill="#FFF" text-anchor="middle">GND (0V Reference)</text>
-                <rect x="24" y="170" width="118" height="19" rx="4" fill="#DC2626"/><text x="83" y="183" fill="#FFF" text-anchor="middle">VIN (7-12V Ext In)</text>
-                <rect x="24" y="206" width="118" height="19" rx="4" fill="#D97706"/><text x="83" y="219" fill="#FFF" text-anchor="middle">A0 - A3 (10-bit ADC)</text>
-                <rect x="24" y="229" width="118" height="19" rx="4" fill="#7C3AED"/><text x="83" y="242" fill="#FFF" text-anchor="middle">A4 (SDA - I2C Data)</text>
-                <rect x="24" y="252" width="118" height="19" rx="4" fill="#7C3AED"/><text x="83" y="265" fill="#FFF" text-anchor="middle">A5 (SCL - I2C Clock)</text>
-                <text x="83" y="294" fill="#475569" font-size="9" text-anchor="middle">Analog 0–5V &rarr; 0..1023</text>
-              </g>
-
-              <!-- UNO Right Pins (Digital + PWM + SPI + UART) -->
-              <g font-size="9.5" font-weight="700">
-                <rect x="348" y="124" width="122" height="19" rx="4" fill="#7C3AED"/><text x="409" y="137" fill="#FFF" text-anchor="middle">D13 (LED / SPI SCK)</text>
-                <rect x="348" y="147" width="122" height="19" rx="4" fill="#7C3AED"/><text x="409" y="160" fill="#FFF" text-anchor="middle">D12-D10 (SPI / ~PWM)</text>
-                <rect x="348" y="170" width="122" height="19" rx="4" fill="#0F766E"/><text x="409" y="183" fill="#FFF" text-anchor="middle">~D9, ~D6, ~D5 (PWM)</text>
-                <rect x="348" y="193" width="122" height="19" rx="4" fill="#1E69AA"/><text x="409" y="206" fill="#FFF" text-anchor="middle">D8, D7, D4 (Digital)</text>
-                <rect x="348" y="216" width="122" height="19" rx="4" fill="#0F766E"/><text x="409" y="229" fill="#FFF" text-anchor="middle">~D3, D2 (Interrupt/PWM)</text>
-                <rect x="348" y="239" width="122" height="19" rx="4" fill="#7C3AED"/><text x="409" y="252" fill="#FFF" text-anchor="middle">D1 (TX) / D0 (RX UART)</text>
-                <text x="409" y="280" fill="#991B1B" font-size="8.8" text-anchor="middle">Avoid D0/D1 for sensors</text>
-                <text x="409" y="292" fill="#991B1B" font-size="8.8" text-anchor="middle">(used by USB upload!)</text>
-              </g>
-
-              <!-- RIGHT PANEL: NODEMCU / ESP8266 -->
-              <rect x="500" y="56" width="468" height="340" rx="10" fill="#F8FAFC" stroke="#0F766E" stroke-width="2"/>
-              <text x="734" y="79" fill="#14304E" font-size="13.5" font-weight="800" text-anchor="middle">NodeMCU ESP8266 (3.3V Logic • Printed Label vs GPIO)</text>
-
-              <!-- NodeMCU Board Body -->
-              <rect x="646" y="96" width="176" height="275" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="2.5"/>
-              <rect x="674" y="110" width="120" height="84" rx="4" fill="#CBD5E1" stroke="#64748B"/>
-              <text x="734" y="148" fill="#1E293B" font-size="10.5" font-weight="800" text-anchor="middle">ESP-12E</text>
-              <text x="734" y="164" fill="#475569" font-size="9" font-weight="700" text-anchor="middle">Wi-Fi 2.4 GHz</text>
-              <rect x="706" y="346" width="56" height="26" rx="3" fill="#94A3B8" stroke="#475569"/>
-              <text x="734" y="363" fill="#0F172A" font-size="9" font-weight="800" text-anchor="middle">Micro-USB</text>
-              <text x="734" y="232" fill="#FFE6A8" font-size="9.5" font-weight="800" text-anchor="middle">3.3V ONLY!</text>
-              <text x="734" y="248" fill="#CBD5E1" font-size="8.6" text-anchor="middle">No direct 5V on GPIO</text>
-
-              <!-- NodeMCU Left Pins -->
-              <g font-size="9.5" font-weight="700">
-                <rect x="512" y="124" width="126" height="19" rx="4" fill="#D97706"/><text x="575" y="137" fill="#FFF" text-anchor="middle">A0 (ADC0 • 0-3.3V)</text>
-                <rect x="512" y="147" width="126" height="19" rx="4" fill="#475569"/><text x="575" y="160" fill="#FFF" text-anchor="middle">GND (0V Reference)</text>
-                <rect x="512" y="170" width="126" height="19" rx="4" fill="#DC2626"/><text x="575" y="183" fill="#FFF" text-anchor="middle">3V3 (3.3V Out)</text>
-                <rect x="512" y="193" width="126" height="19" rx="4" fill="#DC2626"/><text x="575" y="206" fill="#FFF" text-anchor="middle">VIN (5V USB Power)</text>
-                <rect x="512" y="220" width="126" height="19" rx="4" fill="#64748B"/><text x="575" y="233" fill="#FFF" text-anchor="middle">RST / EN (Reset)</text>
-                <text x="575" y="266" fill="#0F766E" font-size="8.8" text-anchor="middle">ESP32 upgrade offers</text>
-                <text x="575" y="279" fill="#0F766E" font-size="8.8" text-anchor="middle">18x 12-bit ADC channels!</text>
-              </g>
-
-              <!-- NodeMCU Right Pins (D0-D8) -->
-              <g font-size="9.5" font-weight="700">
-                <rect x="830" y="124" width="128" height="19" rx="4" fill="#1E69AA"/><text x="894" y="137" fill="#FFF" text-anchor="middle">D0 = GPIO16 (Wake)</text>
-                <rect x="830" y="147" width="128" height="19" rx="4" fill="#7C3AED"/><text x="894" y="160" fill="#FFF" text-anchor="middle">D1 = GPIO5 (I2C SCL)</text>
-                <rect x="830" y="170" width="128" height="19" rx="4" fill="#7C3AED"/><text x="894" y="183" fill="#FFF" text-anchor="middle">D2 = GPIO4 (I2C SDA)</text>
-                <rect x="830" y="193" width="128" height="19" rx="4" fill="#0F766E"/><text x="894" y="206" fill="#FFF" text-anchor="middle">D5 = GPIO14 (PWM/SCK)</text>
-                <rect x="830" y="216" width="128" height="19" rx="4" fill="#0F766E"/><text x="894" y="229" fill="#FFF" text-anchor="middle">D6 = GPIO12 (PWM/MISO)</text>
-                <rect x="830" y="239" width="128" height="19" rx="4" fill="#0F766E"/><text x="894" y="252" fill="#FFF" text-anchor="middle">D7 = GPIO13 (PWM/MOSI)</text>
-                <rect x="830" y="262" width="128" height="19" rx="4" fill="#1E69AA"/><text x="894" y="275" fill="#FFF" text-anchor="middle">D4 = GPIO2 (Built-in LED)</text>
-                <rect x="830" y="285" width="128" height="19" rx="4" fill="#7C3AED"/><text x="894" y="298" fill="#FFF" text-anchor="middle">TX/RX = GPIO1/3 (UART)</text>
-                <text x="894" y="324" fill="#92400E" font-size="8.6" text-anchor="middle">Best safe pins: D1, D2,</text>
-                <text x="894" y="336" fill="#92400E" font-size="8.6" text-anchor="middle">D5, D6, D7 (no boot issue)</text>
-              </g>
-            </svg>
-            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.55rem;text-align:center;"><strong>Figure 5.1:</strong> Side-by-side Pin Layout of Arduino UNO (5 V) and NodeMCU ESP8266 (3.3 V), highlighting Power, GND, Digital GPIO, PWM, Analog ADC, and Communication buses.</figcaption>
-          </figure>
+          <h4>Interactive Board Pinout, OS &amp; Programming Language Explorer</h4>
+          <p style="font-size:0.87rem;color:#475569;margin-bottom:0.5rem;">Select any controller board below to inspect its dedicated <strong>Pin Layout</strong>, <strong>Operating System (OS)</strong>, <strong>Supported Languages</strong>, and what <strong>most hobbyists &amp; students use</strong>. Click <strong>⛶ Fullscreen</strong> on the diagram to zoom in.</p>
+          <div class="pinout-explorer" id="t5-pinout-explorer">
+            <div class="pinout-tab-bar" role="tablist" aria-label="Select controller board">
+              <button type="button" class="pinout-tab-btn active" data-board="uno" role="tab" aria-selected="true">1. Arduino UNO</button>
+              <button type="button" class="pinout-tab-btn" data-board="nodemcu" role="tab" aria-selected="false">2. NodeMCU (ESP8266)</button>
+              <button type="button" class="pinout-tab-btn" data-board="esp32" role="tab" aria-selected="false">3. ESP32 DevKit</button>
+              <button type="button" class="pinout-tab-btn" data-board="stm32" role="tab" aria-selected="false">4. STM32 (Nucleo / Blue Pill)</button>
+              <button type="button" class="pinout-tab-btn" data-board="rpi" role="tab" aria-selected="false">5. Raspberry Pi (SBC)</button>
+              <button type="button" class="pinout-tab-btn" data-board="edgeai" role="tab" aria-selected="false">6. Edge AI (Jetson / ESP32-S3)</button>
+            </div>
+            <div id="t5-board-meta" class="pinout-meta-grid"></div>
+            <figure class="diagram-frame" id="t5-board-fig" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.85rem;margin:0.5rem 0 0.75rem;">
+              <div id="t5-board-svg-wrap"></div>
+              <figcaption id="t5-board-caption" style="font-size:0.82rem;color:#475569;margin-top:0.55rem;text-align:center;"></figcaption>
+            </figure>
+            <div id="t5-board-tip" style="background:#FFFBEB;border-left:4px solid #D97706;padding:0.65rem 0.85rem;border-radius:6px;font-size:0.84rem;color:#78350F;"></div>
+          </div>
 
           <h4>Complete Pin Function Reference Table (What Every Pin Label Does)</h4>
           <div class="table-wrap">
@@ -1059,6 +984,7 @@ void loop() {
 <script src="assets/js/tracker.js"></script>
 <script src="assets/js/quiz.js"></script>
 <script src="assets/js/labs-canvas.js"></script>
+<script src="assets/js/boards-pinout.js"></script>
 <script src="assets/js/learning-progression.js"></script>
 <script src="assets/js/task-telemetry.js"></script>
 <script src="assets/js/calc-checker.js"></script>

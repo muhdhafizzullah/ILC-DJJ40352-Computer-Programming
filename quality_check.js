@@ -70,7 +70,7 @@ for (let t = 1; t <= 6; t++) {
 // 3. Required JS assets & syntax
 const jsFiles = [
   'assets/js/auth-config.js', 'assets/js/auth.js', 'assets/js/tracker.js',
-  'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js', 'assets/js/c-chatbot.js',
+  'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js', 'assets/js/boards-pinout.js', 'assets/js/c-chatbot.js',
   'assets/js/topic1-builders.js', 'assets/js/functions-lab.js', 'assets/js/selection-lab.js', 'assets/js/loops-lab.js', 'assets/js/arrays-lab.js', 'assets/js/learning-progression.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js',
   'assets/js/task-telemetry.js'
 ];
