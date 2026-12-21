@@ -127,6 +127,10 @@
   5. **Peta Pingat Kemajuan & Sijil Pencapaian Boleh Cetak (`my_achievements.html`):** Pautan `🏅 My Progress` pada bar pengguna, peta 6 modul + Trofi Master, lencana khas, profil kompetensi C, dan Sijil Pencapaian Rasmi PMM boleh cetak (`@media print`).
   6. **Auto-Logger Bacaan Aktif 30s & Analitik `Last Login` (`assets/js/tracker.js` + `student_analytics.html`):** `tracker.js` merekod bacaan aktif setiap 30 saat (hanya bila `visibilityState === 'visible'`) ke `Rekod_Kemajuan_Kuiz`, dan `student_analytics.html` memaparkan lajur `Last Login` pada matriks pelajar, modal butiran individu, dan eksport CSV.
   - **Tindakan Pensyarah (Wajib):** Tampal `google-sheets/Code.gs` terkini ke Apps Script & **Deploy → Manage deployments → Edit → New version** supaya tab `Academic_Sessions` & `Chatbot_Logs` aktif (dan tambah `GEMINI_API_KEY` dalam *Project Settings → Script Properties* jika mahu jawapan Gemini AI langsung).
+- [x] **Kemas Kini 21 Dis 2026 — Auto-Correction Kod Kelas Pelajar & Normalisasi KPI Active Classes:**
+  - `login.html`: Input `#regClass` (`Class / Section`, placeholder `e.g. DTP2C (no spaces)`) dilengkapi *live auto-correction* semasa menaip & semasa `submit` (`.toUpperCase().replace(/[^A-Z0-9]/g, '')`, cth. `dtp 2c` / `DTP-2C` → `DTP2C`).
+  - `lecturer_dashboard.html`: Modal **Add / Edit User** auto-normalisasi `student_class` untuk peranan `student` (manakala `staff`/`admin` kekalkan `.trim().toUpperCase()` seperti `JKM PMM`). Kad KPI **Active Classes** (`#kpiClasses` & `#kpiClassesSub`) menormalisasi kod kelas, mengecualikan akaun `suspended` serta `JKM`/`JKMPMM`, dan memaparkan pecahan kelas & bilangan pelajar (cth. `DTP2C (13) • DKM2A (1)`).
+  - `google-sheets/Code.gs`: Ditambah `normalizeStudentClass_(val)` (100% Pure ASCII) dalam `register`/`verify_register`, `admin_add_user`, dan `admin_edit_user` (apabila peranan `student`). **Deploy sebagai New version** di Apps Script untuk mengaktifkannya di pelayan.
 
 ---
 
