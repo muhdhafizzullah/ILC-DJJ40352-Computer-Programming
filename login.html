@@ -393,8 +393,10 @@
         showMsg(loginMsg, 'info', `You were logged out automatically after ${idleMin} minutes of inactivity. Please log in again.`);
       }
 
-      // Show confirmation when opened via lecturer invite link (?api=...)
-      if (params.get('api')) {
+      // Show confirmation when opened via lecturer invite link (?api=...) or session expiry (?expired=1)
+      if (params.get('expired') === '1') {
+        showMsg(loginMsg, 'error', '⛔ Your Academic Session batch access has expired. Please contact your lecturer if you need renewal.');
+      } else if (params.get('api')) {
         showMsg(loginMsg, 'ok', '✅ Course API link synced automatically. You may now log in or register.');
       }
 

@@ -216,12 +216,13 @@
               <th>Topic 5</th>
               <th>Overall</th>
               <th>Avg Quiz</th>
+              <th>Last Login</th>
               <th>Integrity</th>
               <th>Detail</th>
             </tr>
           </thead>
           <tbody id="matrixTbody">
-            <tr><td colspan="13">Loading student &amp; progress data from Google Sheets...</td></tr>
+            <tr><td colspan="14">Loading student &amp; progress data from Google Sheets...</td></tr>
           </tbody>
         </table>
       </div>
@@ -356,6 +357,7 @@
             name: String(s.name || '-').trim().toUpperCase(),
             email: em,
             student_class: cls,
+            last_login: s.last_login || '',
             topics,
             overallPct,
             avgQuizPct,
@@ -462,11 +464,18 @@
         }).join('');
       }
 
+      function formatLastLogin(val) {
+        if (!val) return '—';
+        const d = new Date(val);
+        if (isNaN(d.getTime())) return String(val);
+        return d.toLocaleString('en-MY', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      }
+
       function openStudentModal(matric) {
         const s = enrichedRows.find(r => r.matric === matric);
         if (!s) return;
         document.getElementById('sdmTitle').textContent = `${s.name} (${s.matric})`;
-        document.getElementById('sdmSubtitle').textContent = `Class: ${s.student_class} • Email: ${s.email}`;
+        document.getElementById('sdmSubtitle').textContent = `Class: ${s.student_class} • Email: ${s.email} • Last Login: ${formatLastLogin(s.last_login)}`;
         document.getElementById('sdmSummaryPills').innerHTML = `
           <span class="cell-pill cell-done">Overall Progress: ${s.overallPct}%</span>
           <span class="cell-pill cell-mid">Avg Quiz: ${s.avgQuizPct !== null ? s.avgQuizPct + '%' : 'N/A'}</span>
@@ -523,7 +532,7 @@
 
         const tbody = document.getElementById('matrixTbody');
         if (!rows.length) {
-          tbody.innerHTML = '<tr><td colspan="13">No registered students match the selected class/filter.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="14">No registered students match the selected class/filter.</td></tr>';
           return;
         }
         tbody.innerHTML = rows.map((r, idx) => `<tr>
@@ -538,6 +547,7 @@
           <td>${renderTopicCell(r.topics[5])}</td>
           <td><strong>${r.overallPct}%</strong></td>
           <td><strong>${r.avgQuizPct !== null ? r.avgQuizPct + '%' : '—'}</strong></td>
+          <td style="font-size:0.78rem;white-space:nowrap;">${escHtml(formatLastLogin(r.last_login))}</td>
           <td>${renderIntegrityCell(r)}</td>
           <td><button type="button" class="dash-btn dash-btn-sm" data-detail="${escHtml(r.matric)}">🔍 Detail (${r.logCount})</button></td>
         </tr>`).join('');
@@ -548,7 +558,7 @@
       }
 
       async function loadAnalytics() {
-        document.getElementById('matrixTbody').innerHTML = '<tr><td colspan="13">Loading live class &amp; student data...</td></tr>';
+        document.getElementById('matrixTbody').innerHTML = '<tr><td colspan="14">Loading live class &amp; student data...</td></tr>';
         const [uResp, rResp] = await Promise.all([
           window.DJJAuth.apiCall({ action: 'admin_list_users', token }),
           window.DJJAuth.apiCall({ action: 'admin_list_records', token })
@@ -578,7 +588,7 @@
       document.getElementById('btnExportClassCsv').addEventListener('click', () => {
         const rows = getFilteredRows();
         const cls = document.getElementById('selClass').value;
-        const headers = ['No', 'Matric No', 'Student Name', 'Class', 'T1 (%)', 'T1 Quiz', 'T2 (%)', 'T2 Quiz', 'T3 (%)', 'T3 Quiz', 'T4 (%)', 'T4 Quiz', 'T5 (%)', 'T5 Quiz', 'Overall (%)', 'Avg Quiz (%)', 'Total Logs', 'Integrity Flags'];
+        const headers = ['No', 'Matric No', 'Student Name', 'Class', 'T1 (%)', 'T1 Quiz', 'T2 (%)', 'T2 Quiz', 'T3 (%)', 'T3 Quiz', 'T4 (%)', 'T4 Quiz', 'T5 (%)', 'T5 Quiz', 'Overall (%)', 'Avg Quiz (%)', 'Last Login', 'Total Logs', 'Integrity Flags'];
         const csvRows = rows.map((r, i) => [
           i + 1, r.matric, r.name, r.student_class,
           r.topics[1].pct, r.topics[1].bestQuiz ? r.topics[1].bestQuiz.label : '',
@@ -586,7 +596,7 @@
           r.topics[3].pct, r.topics[3].bestQuiz ? r.topics[3].bestQuiz.label : '',
           r.topics[4].pct, r.topics[4].bestQuiz ? r.topics[4].bestQuiz.label : '',
           r.topics[5].pct, r.topics[5].bestQuiz ? r.topics[5].bestQuiz.label : '',
-          r.overallPct, r.avgQuizPct !== null ? r.avgQuizPct : '', r.logCount, r.aiFlags + r.mixedFlags
+          r.overallPct, r.avgQuizPct !== null ? r.avgQuizPct : '', r.last_login || '', r.logCount, r.aiFlags + r.mixedFlags
         ]);
         const escCsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
         const lines = [headers.map(escCsv).join(',')].concat(csvRows.map(rr => rr.map(escCsv).join(',')));

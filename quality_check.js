@@ -13,7 +13,7 @@ function check(cond, msg) {
 console.log('=== DJJ40352 ILC AUTOMATED QUALITY CHECK ===');
 
 const htmlPages = [
-  'login.html', 'index.html', 'lecturer_dashboard.html', 'student_analytics.html',
+  'login.html', 'index.html', 'lecturer_dashboard.html', 'student_analytics.html', 'my_achievements.html',
   'topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'bonus-functions.html',
   'glossary.html', 'interactive_slides.html'
 ];
@@ -70,7 +70,7 @@ for (let t = 1; t <= 6; t++) {
 // 3. Required JS assets & syntax
 const jsFiles = [
   'assets/js/auth-config.js', 'assets/js/auth.js', 'assets/js/tracker.js',
-  'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js',
+  'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js', 'assets/js/c-chatbot.js',
   'assets/js/topic1-builders.js', 'assets/js/functions-lab.js', 'assets/js/selection-lab.js', 'assets/js/loops-lab.js', 'assets/js/arrays-lab.js', 'assets/js/learning-progression.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js',
   'assets/js/task-telemetry.js'
 ];
@@ -103,7 +103,7 @@ for (const gsRel of ['google-sheets/Code.gs']) {
   } catch (e) {
     check(false, `${gsRel} syntax error: ` + e.message);
   }
-  for (const tab of ['Users', 'TAC_Codes', 'Access_Codes', 'Rekod_Kemajuan_Kuiz']) {
+  for (const tab of ['Users', 'TAC_Codes', 'Access_Codes', 'Rekod_Kemajuan_Kuiz', 'Academic_Sessions', 'Chatbot_Logs']) {
     check(gs.includes(`'${tab}'`), `${gsRel} auto-creates ${tab} tab`);
   }
   check(gs.includes("act === 'verify_code'") && gs.includes("act === 'list'"), `${gsRel} supports GET verify_code and list`);
@@ -127,6 +127,8 @@ check(dashTxt.includes('id="kpiStudents"') && dashTxt.includes('id="kpiRecords"'
 check(dashTxt.includes('btnCopyInvite') && dashTxt.includes('codeGsPre'), 'lecturer_dashboard.html includes Invite Link and Code.gs copy panel');
 check(dashTxt.includes('id="sec-idle-logout"') && dashTxt.includes('admin_set_idle_timeout'), 'lecturer_dashboard.html includes admin-only Auto-Logout After Inactivity card');
 check(dashTxt.includes('id="userModal"') && dashTxt.includes('admin_add_user') && dashTxt.includes('admin_edit_user') && dashTxt.includes('admin_remove_user'), 'lecturer_dashboard.html includes Admin User CRUD modal');
+check(dashTxt.includes('id="sec-sessions"') && dashTxt.includes('admin_create_session') && dashTxt.includes('admin_assign_all_session'), 'lecturer_dashboard.html includes Academic Session & Batch Expiry Manager');
+check(dashTxt.includes('id="sec-chatbot-logs"') && dashTxt.includes('admin_list_chatbot_logs'), 'lecturer_dashboard.html includes AI Chatbot Logs table');
 
 // 6. Live Slides MQTT course isolation, zero-blur at 100%, PDF paths & .gitignore protection
 const slidesTxt = fs.readFileSync(path.join(root, 'interactive_slides.html'), 'utf8');

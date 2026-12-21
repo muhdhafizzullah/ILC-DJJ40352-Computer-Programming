@@ -190,6 +190,45 @@
       <div id="apiStatus" class="dash-status" role="status"></div>
     </section>
 
+    <!-- SECTION 1A: ACADEMIC SESSION & BATCH EXPIRY MANAGER -->
+    <section class="dash-section" id="sec-sessions">
+      <div class="dash-section-head">
+        <h3>1A. 📅 Academic Session &amp; Semester Batch Expiry (Tab: <code>Academic_Sessions</code>)</h3>
+        <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshSessions">🔄 Refresh Sessions</button>
+      </div>
+      <p style="font-size:0.86rem;color:#46586C;margin:0 0 0.8rem;">Control when a semester batch of students automatically loses portal access after the session ends. Staff and Admin accounts are always exempt from batch expiry.</p>
+      <form id="formCreateSession" style="background:var(--color-light);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--color-border);margin-bottom:1rem;">
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label for="inpSessCode">Session Code (UPPERCASE)</label>
+            <input type="text" id="inpSessCode" placeholder="e.g. SESI-II-2026-2027" style="text-transform:uppercase;font-weight:700;" required>
+          </div>
+          <div class="dash-field">
+            <label for="inpSessLabel">Display Label</label>
+            <input type="text" id="inpSessLabel" placeholder="e.g. SESI II : 2026/2027" required>
+          </div>
+          <div class="dash-field">
+            <label for="inpSessStart">Start Date</label>
+            <input type="date" id="inpSessStart" required>
+          </div>
+          <div class="dash-field">
+            <label for="inpSessEnd">Batch Access End Date</label>
+            <input type="date" id="inpSessEnd" required>
+          </div>
+        </div>
+        <button type="submit" class="dash-btn">➕ Create / Update Academic Session</button>
+        <div id="sessionStatus" class="dash-status" role="status"></div>
+      </form>
+      <div class="table-wrap">
+        <table class="notes-table">
+          <thead>
+            <tr><th>Session Code</th><th>Label</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="sessionsTbody"><tr><td colspan="6">Loading academic sessions...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- SECTION 1B: ACCESS CODE MANAGER -->
     <section class="dash-section" id="sec-codes">
       <div class="dash-section-head">
@@ -207,6 +246,12 @@
             <input type="text" id="inpLabel" placeholder="e.g. Session 2026/2027 - DKM3A">
           </div>
           <div class="dash-field">
+            <label for="inpCodeSession">Academic Session (Batch Expiry)</label>
+            <select id="inpCodeSession">
+              <option value="">-- No Session Bound --</option>
+            </select>
+          </div>
+          <div class="dash-field">
             <label for="inpExpiry">Expiry Date &amp; Time (Default +24 Hours)</label>
             <input type="datetime-local" id="inpExpiry" required>
           </div>
@@ -217,9 +262,9 @@
       <div class="table-wrap">
         <table class="notes-table">
           <thead>
-            <tr><th>Access Code</th><th>Label / Class</th><th>Expires At</th><th>Status</th><th>Action</th></tr>
+            <tr><th>Access Code</th><th>Label / Class</th><th>Academic Session</th><th>Expires At</th><th>Status</th><th>Action</th></tr>
           </thead>
-          <tbody id="codesTbody"><tr><td colspan="5">Loading access codes...</td></tr></tbody>
+          <tbody id="codesTbody"><tr><td colspan="6">Loading access codes...</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -327,6 +372,39 @@
       </div>
     </section>
 
+    <!-- SECTION 4B: AI CHATBOT QUERY LOGS -->
+    <section class="dash-section" id="sec-chatbot-logs">
+      <div class="dash-section-head">
+        <h3>4B. 🤖 C Programming AI Study Assistant Logs (Tab: <code>Chatbot_Logs</code>)</h3>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="dash-btn" id="btnRefreshChatLogs">🔄 Refresh Logs</button>
+          <button type="button" class="dash-btn dash-btn-gold" id="btnExportChatLogs">📥 Export CSV</button>
+        </div>
+      </div>
+      <div class="dash-toolbar">
+        <input type="search" id="chatSearch" class="dash-search" placeholder="Search by matric, student name, topic, status, or question...">
+      </div>
+      <div id="chatStatus" class="dash-status" role="status"></div>
+      <div class="table-wrap">
+        <table class="notes-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Matric No.</th>
+              <th>Student Name</th>
+              <th>Class</th>
+              <th>Page</th>
+              <th>Question (PII Redacted)</th>
+              <th>Topic</th>
+              <th>Status</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="chatLogsTbody"><tr><td colspan="9">Loading chatbot logs...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- SECTION 5: GOOGLE SHEET SETUP GUIDE + FULL CODE.GS -->
     <section class="dash-section" id="sec-setup">
       <div class="dash-section-head">
@@ -336,7 +414,7 @@
           <a href="google-sheets/Code.gs" target="_blank" rel="noopener noreferrer" class="btn-outline" style="text-decoration:none;">📄 Open Raw File</a>
         </div>
       </div>
-      <p style="margin-bottom:0.65rem;">100% pure ASCII script starting directly with <code>var</code> on line 1. Automatically creates 4 tabs: <code>Users</code>, <code>TAC_Codes</code>, <code>Access_Codes</code>, and <code>Rekod_Kemajuan_Kuiz</code>.</p>
+      <p style="margin-bottom:0.65rem;">100% pure ASCII script starting directly with <code>var</code> on line 1. Automatically creates 6 tabs: <code>Users</code>, <code>TAC_Codes</code>, <code>Access_Codes</code>, <code>Rekod_Kemajuan_Kuiz</code>, <code>Academic_Sessions</code>, and <code>Chatbot_Logs</code>. Optionally add <code>GEMINI_API_KEY</code> in Apps Script <strong>Project Settings &rarr; Script Properties</strong> to enable server-side Gemini AI replies.</p>
       <ol style="margin-left:1.35rem;line-height:1.7;margin-bottom:0.75rem;">
         <li>Open your course Google Sheet &rarr; <strong>Extensions &rarr; Apps Script</strong>.</li>
         <li>Press <code>Ctrl + A</code> &rarr; <code>Delete</code> &rarr; click <strong>📋 Copy Code.gs</strong> above &rarr; paste &rarr; <strong>Save</strong>.</li>
@@ -476,6 +554,14 @@
       let allUsersMap = {};
       let allRecords = [];
       let allCodes = [];
+      let allSessions = [];
+      let allChatLogs = [];
+
+      // Default Academic Session dates (today to +5 months)
+      const nowDate = new Date();
+      const endDate = new Date(nowDate.getFullYear(), nowDate.getMonth() + 5, nowDate.getDate());
+      document.getElementById('inpSessStart').value = `${nowDate.getFullYear()}-${pad(nowDate.getMonth() + 1)}-${pad(nowDate.getDate())}`;
+      document.getElementById('inpSessEnd').value = `${endDate.getFullYear()}-${pad(endDate.getMonth() + 1)}-${pad(endDate.getDate())}`;
 
       // Admin User CRUD Modal Helpers
       const userModal = document.getElementById('userModal');
@@ -602,10 +688,73 @@
         document.getElementById('kpiCodes').textContent = String(activeCodeCount);
       }
 
+      function renderSessions() {
+        const tbody = document.getElementById('sessionsTbody');
+        const sel = document.getElementById('inpCodeSession');
+        const prevSel = sel ? sel.value : '';
+        if (sel) {
+          sel.innerHTML = '<option value="">-- No Session Bound --</option>' + allSessions.map(s => {
+            const tag = s.status === 'active' && !s.expired ? '' : ' [Closed/Expired]';
+            return `<option value="${escHtml(s.session_code)}">${escHtml(s.session_code)} — ${escHtml(s.label || s.session_code)} (Ends ${escHtml(s.end_date || '-')})${tag}</option>`;
+          }).join('');
+          if (prevSel) sel.value = prevSel;
+        }
+        if (!allSessions.length) {
+          tbody.innerHTML = '<tr><td colspan="6">No academic sessions configured yet. Create your active semester session above.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = allSessions.map(s => {
+          const isClosed = s.status !== 'active';
+          const badge = isClosed
+            ? '<span class="pill-off">CLOSED</span>'
+            : (s.expired ? '<span class="pill-expired">EXPIRED</span>' : '<span class="pill-active">ACTIVE</span>');
+          const nextSt = isClosed ? 'active' : 'closed';
+          const toggleCls = isClosed ? 'dash-btn dash-btn-ok dash-btn-sm' : 'dash-btn dash-btn-danger dash-btn-sm';
+          const toggleTxt = isClosed ? '✅ Reopen' : '🚫 Close';
+          return `<tr>
+            <td><strong><code>${escHtml(s.session_code)}</code></strong></td>
+            <td>${escHtml(s.label || '-')}</td>
+            <td>${escHtml(s.start_date || '-')}</td>
+            <td><strong>${escHtml(s.end_date || '-')}</strong></td>
+            <td>${badge}</td>
+            <td>
+              <div class="action-btn-group">
+                <button type="button" class="${toggleCls}" data-sess-toggle="${escHtml(s.session_code)}" data-sess-next="${nextSt}">${toggleTxt}</button>
+                <button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-sess-assign="${escHtml(s.session_code)}">⚡ Assign All Existing Students &amp; Codes</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('[data-sess-toggle]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const sc = btn.getAttribute('data-sess-toggle');
+            const ns = btn.getAttribute('data-sess-next');
+            showSt('sessionStatus', 'info', `Updating session ${sc}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_toggle_session', token, session_code: sc, status: ns });
+            if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to update session status.'); return; }
+            showSt('sessionStatus', 'ok', '✅ ' + (r.message || 'Session updated.'));
+            loadAllData();
+          });
+        });
+
+        tbody.querySelectorAll('[data-sess-assign]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const sc = btn.getAttribute('data-sess-assign');
+            if (!confirm(`Assign ALL existing unassigned Access Codes and Students to session "${sc}"?`)) return;
+            showSt('sessionStatus', 'info', `Assigning existing students & codes to ${sc}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_assign_all_session', token, session_code: sc });
+            if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to assign session.'); return; }
+            showSt('sessionStatus', 'ok', '✅ ' + (r.message || 'Assigned successfully.'));
+            loadAllData();
+          });
+        });
+      }
+
       function renderCodes() {
         const tbody = document.getElementById('codesTbody');
         if (!allCodes.length) {
-          tbody.innerHTML = '<tr><td colspan="5">No access codes yet. Create your first code above.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6">No access codes yet. Create your first code above.</td></tr>';
           return;
         }
         tbody.innerHTML = allCodes.map(c => {
@@ -617,9 +766,13 @@
           const btnCls = isOff ? 'dash-btn dash-btn-ok' : 'dash-btn dash-btn-danger';
           const btnTxt = isOff ? '✅ Enable' : '🚫 Disable';
           const expStr = c.expires_at ? new Date(c.expires_at).toLocaleString() : '-';
+          const sessPill = c.session_code
+            ? `<span class="pill-staff">${escHtml(c.session_code)}</span>`
+            : '<span style="color:#64748B;font-size:0.8rem;">—</span>';
           return `<tr>
             <td><strong><code>${escHtml(c.code)}</code></strong></td>
             <td>${escHtml(c.label || '-')}</td>
+            <td>${sessPill}</td>
             <td>${escHtml(expStr)}</td>
             <td>${badge}</td>
             <td><button type="button" class="${btnCls}" data-toggle="${escHtml(c.code)}" data-next="${nextSt}">${btnTxt}</button></td>
@@ -766,11 +919,43 @@
         }).join('');
       }
 
+      function renderChatLogs(filter = '') {
+        const tbody = document.getElementById('chatLogsTbody');
+        const q = filter.trim().toLowerCase();
+        const rows = allChatLogs.filter(c =>
+          !q || [c.matric, c.name, c.student_class, c.page, c.question, c.topic, c.status, c.source].some(v => String(v || '').toLowerCase().includes(q))
+        );
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="9">No AI Chatbot queries logged yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = rows.map(c => {
+          const ts = c.timestamp ? new Date(c.timestamp).toLocaleString() : '-';
+          const stLow = String(c.status || '').toLowerCase();
+          const stBadge = stLow.includes('block')
+            ? `<span class="pill-off">${escHtml(c.status)}</span>`
+            : `<span class="pill-active">${escHtml(c.status || 'answered')}</span>`;
+          return `<tr>
+            <td>${escHtml(ts)}</td>
+            <td><code>${escHtml(c.matric || '-')}</code></td>
+            <td>${escHtml(c.name || '-')}</td>
+            <td>${escHtml(c.student_class || '-')}</td>
+            <td><code>${escHtml(c.page || '-')}</code></td>
+            <td style="max-width:280px;white-space:normal;">${escHtml(c.question || '-')}</td>
+            <td>${escHtml(c.topic || '-')}</td>
+            <td>${stBadge}</td>
+            <td><code>${escHtml(c.source || '-')}</code></td>
+          </tr>`;
+        }).join('');
+      }
+
       async function loadAllData() {
-        const [uResp, rResp, cResp] = await Promise.all([
+        const [uResp, rResp, cResp, sResp, chResp] = await Promise.all([
           window.DJJAuth.apiCall({ action: 'admin_list_users', token }),
           window.DJJAuth.apiCall({ action: 'admin_list_records', token }),
-          window.DJJAuth.apiCall({ action: 'admin_list_access_codes', token })
+          window.DJJAuth.apiCall({ action: 'admin_list_access_codes', token }),
+          window.DJJAuth.apiCall({ action: 'admin_list_sessions', token }),
+          window.DJJAuth.apiCall({ action: 'admin_list_chatbot_logs', token })
         ]);
 
         if (uResp && uResp.ok && Array.isArray(uResp.users)) {
@@ -799,11 +984,25 @@
           showSt('codeStatus', 'error', (cResp && cResp.error) || 'Failed to load access codes.');
         }
 
+        if (sResp && sResp.ok && Array.isArray(sResp.sessions)) {
+          allSessions = sResp.sessions;
+        } else {
+          allSessions = [];
+        }
+
+        if (chResp && chResp.ok && Array.isArray(chResp.logs)) {
+          allChatLogs = chResp.logs;
+        } else {
+          allChatLogs = [];
+        }
+
         updateKpis();
+        renderSessions();
         renderCodes();
         renderStudents(document.getElementById('studentSearch').value);
         renderStaff();
         renderRecords(document.getElementById('recSearch').value);
+        renderChatLogs(document.getElementById('chatSearch').value);
       }
 
       // Section 1: Save API URL & Copy Invite Link
@@ -832,12 +1031,39 @@
 
       document.getElementById('btnReloadAll').addEventListener('click', loadAllData);
       document.getElementById('btnRefreshCodes').addEventListener('click', loadAllData);
+      document.getElementById('btnRefreshSessions').addEventListener('click', loadAllData);
+      document.getElementById('btnRefreshChatLogs').addEventListener('click', loadAllData);
+
+      // Section 1A: Create / Update Academic Session
+      document.getElementById('formCreateSession').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const session_code = document.getElementById('inpSessCode').value.trim().toUpperCase();
+        const label = document.getElementById('inpSessLabel').value.trim() || session_code;
+        const start_date = document.getElementById('inpSessStart').value;
+        const end_date = document.getElementById('inpSessEnd').value;
+        if (!session_code || !end_date) return;
+        showSt('sessionStatus', 'info', `Saving Academic Session ${session_code}...`);
+        const r = await window.DJJAuth.apiCall({
+          action: 'admin_create_session',
+          token,
+          session_code,
+          label,
+          start_date,
+          end_date
+        });
+        if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to save session. Deploy latest Code.gs first.'); return; }
+        showSt('sessionStatus', 'ok', '✅ ' + (r.message || `Session ${session_code} saved.`));
+        document.getElementById('inpSessCode').value = '';
+        document.getElementById('inpSessLabel').value = '';
+        loadAllData();
+      });
 
       // Section 1B: Create / Update Access Code
       document.getElementById('formCreateCode').addEventListener('submit', async (e) => {
         e.preventDefault();
         const code = document.getElementById('inpCode').value.trim().toUpperCase();
         const label = document.getElementById('inpLabel').value.trim() || 'Class Code';
+        const session_code = document.getElementById('inpCodeSession').value.trim().toUpperCase();
         const expLocal = document.getElementById('inpExpiry').value;
         if (!code || !expLocal) return;
         showSt('codeStatus', 'info', `Saving Access Code ${code}...`);
@@ -846,6 +1072,7 @@
           token,
           code,
           label,
+          session_code,
           expires_at: new Date(expLocal).toISOString()
         });
         if (!r.ok) { showSt('codeStatus', 'error', r.error || 'Failed to save access code.'); return; }
@@ -892,6 +1119,13 @@
       // Live search & CSV export
       document.getElementById('studentSearch').addEventListener('input', e => renderStudents(e.target.value));
       document.getElementById('recSearch').addEventListener('input', e => renderRecords(e.target.value));
+      document.getElementById('chatSearch').addEventListener('input', e => renderChatLogs(e.target.value));
+
+      document.getElementById('btnExportChatLogs').addEventListener('click', () => {
+        exportCsv('DJJ40352_Chatbot_Logs.csv',
+          ['Timestamp', 'Matric No', 'Student Name', 'Class', 'Page', 'Question', 'Topic', 'Status', 'Source'],
+          allChatLogs.map(c => [c.timestamp, c.matric, c.name, c.student_class, c.page, c.question, c.topic, c.status, c.source]));
+      });
 
       document.getElementById('btnExportStudents').addEventListener('click', () => {
         exportCsv('DJJ40352_Registered_Students.csv',

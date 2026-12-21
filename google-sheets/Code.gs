@@ -5,6 +5,9 @@ var TAC_EXPIRY_MIN = 10;
 var COURSE_TITLE = 'DJJ40352 - Computer Programming ILC (PMM)';
 var IDLE_LOGOUT_DEFAULT_MIN = 30;
 var IDLE_LOGOUT_PROP = 'IDLE_LOGOUT_MIN';
+var GEMINI_KEY_PROP = 'GEMINI_API_KEY';
+var SHEET_SESSIONS = 'Academic_Sessions';
+var SHEET_CHATBOT = 'Chatbot_Logs';
 
 // Privacy: no real admin email / lecturer code is written in this public file.
 // The primary admin is the Users row marked 'ADMIN' in column L (access_code_used).
@@ -56,8 +59,10 @@ function getSheets_() {
   var c = ss.getSheetByName('Access_Codes');
   if (!c) {
     c = ss.insertSheet('Access_Codes');
-    c.appendRow(['code','label','expires_at','status','created_at']);
-    c.getRange(1, 1, 1, 5).setFontWeight('bold');
+    c.appendRow(['code','label','expires_at','status','created_at','session_code']);
+    c.getRange(1, 1, 1, 6).setFontWeight('bold');
+  } else if (c.getLastColumn() < 6) {
+    c.getRange(1, 6).setValue('session_code').setFontWeight('bold');
   }
   var r = ss.getSheetByName('Rekod_Kemajuan_Kuiz');
   if (!r) {
@@ -65,8 +70,165 @@ function getSheets_() {
     r.appendRow(['timestamp','matric','name','student_class','topic','progress','score']);
     r.getRange(1, 1, 1, 7).setFontWeight('bold');
   }
+  var sess = ss.getSheetByName(SHEET_SESSIONS);
+  if (!sess) {
+    sess = ss.insertSheet(SHEET_SESSIONS);
+    sess.appendRow(['session_code','label','start_date','end_date','status','created_at']);
+    sess.getRange(1, 1, 1, 6).setFontWeight('bold');
+  }
+  var cb = ss.getSheetByName(SHEET_CHATBOT);
+  if (!cb) {
+    cb = ss.insertSheet(SHEET_CHATBOT);
+    cb.appendRow(['timestamp','matric','name','student_class','page','question','topic','status','source','reply_summary']);
+    cb.getRange(1, 1, 1, 10).setFontWeight('bold');
+  }
   ensureAdmin_(u);
-  return { u: u, t: t, c: c, r: r };
+  return { u: u, t: t, c: c, r: r, sess: sess, cb: cb };
+}
+
+function todayMyDate_() {
+  return Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+}
+
+function findSessionRow_(sessSheet, sessCode) {
+  var target = String(sessCode || '').trim().toUpperCase();
+  if (!target || !sessSheet) return null;
+  var rows = sessSheet.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][0] || '').trim().toUpperCase() === target) return { rowIndex: i + 1, row: rows[i] };
+  }
+  return null;
+}
+
+function checkBatchSessionAccess_(s, accessCodeUsed) {
+  var code = String(accessCodeUsed || '').trim().toUpperCase();
+  if (!code || code === 'ADMIN' || code === 'STAFF' || code === 'ADMIN_ADDED') return { ok: true, sessionCode: '', sessionEndDate: '' };
+  var today = todayMyDate_();
+  var directSess = findSessionRow_(s.sess, code);
+  if (directSess) {
+    var dLabel = String(directSess.row[1] || code);
+    var dStart = String(directSess.row[2] || '').slice(0, 10);
+    var dEnd = String(directSess.row[3] || '').slice(0, 10);
+    var dStatus = String(directSess.row[4] || 'active').trim().toLowerCase();
+    if (dStatus !== 'active') return { ok: false, error: 'Academic Session ' + dLabel + ' is closed. Student access for this cohort has expired.' };
+    if (dStart && today < dStart) return { ok: false, error: 'Academic Session ' + dLabel + ' has not started yet (starts ' + dStart + ').' };
+    if (dEnd && today > dEnd) return { ok: false, error: 'Academic Session ' + dLabel + ' ended on ' + dEnd + '. Student access for this batch has expired.' };
+    return { ok: true, sessionCode: code, sessionEndDate: dEnd };
+  }
+  var cRows = s.c.getDataRange().getValues();
+  for (var i = 1; i < cRows.length; i++) {
+    if (String(cRows[i][0] || '').trim().toUpperCase() === code) {
+      var linkedSess = String(cRows[i][5] || '').trim().toUpperCase();
+      if (!linkedSess) return { ok: true, sessionCode: '', sessionEndDate: '' };
+      var sObj = findSessionRow_(s.sess, linkedSess);
+      if (!sObj) return { ok: true, sessionCode: linkedSess, sessionEndDate: '' };
+      var sLabel = String(sObj.row[1] || linkedSess);
+      var sStart = String(sObj.row[2] || '').slice(0, 10);
+      var sEnd = String(sObj.row[3] || '').slice(0, 10);
+      var sStatus = String(sObj.row[4] || 'active').trim().toLowerCase();
+      if (sStatus !== 'active') return { ok: false, error: 'Academic Session ' + sLabel + ' is closed. Student access for this cohort has expired.' };
+      if (sStart && today < sStart) return { ok: false, error: 'Academic Session ' + sLabel + ' has not started yet (starts ' + sStart + ').' };
+      if (sEnd && today > sEnd) return { ok: false, error: 'Academic Session ' + sLabel + ' ended on ' + sEnd + '. Student access for this batch has expired.' };
+      return { ok: true, sessionCode: linkedSess, sessionEndDate: sEnd };
+    }
+  }
+  return { ok: true, sessionCode: '', sessionEndDate: '' };
+}
+
+function listAllSessions_(sessSheet) {
+  var rows = sessSheet.getDataRange().getValues();
+  var list = [];
+  var today = todayMyDate_();
+  for (var i = 1; i < rows.length; i++) {
+    var endD = String(rows[i][3] || '').slice(0, 10);
+    var st = String(rows[i][4] || 'active').toLowerCase();
+    list.push({
+      session_code: String(rows[i][0] || ''),
+      label: String(rows[i][1] || ''),
+      start_date: String(rows[i][2] || '').slice(0, 10),
+      end_date: endD,
+      status: st,
+      expired: !!endD && today > endD
+    });
+  }
+  return list;
+}
+
+function listAllChatbotLogs_(cbSheet) {
+  var rows = cbSheet.getDataRange().getValues();
+  var logs = [];
+  var startIdx = Math.max(1, rows.length - 200);
+  for (var i = rows.length - 1; i >= startIdx; i--) {
+    logs.push({
+      timestamp: String(rows[i][0] || ''),
+      matric: String(rows[i][1] || ''),
+      name: String(rows[i][2] || ''),
+      student_class: String(rows[i][3] || ''),
+      page: String(rows[i][4] || ''),
+      question: String(rows[i][5] || ''),
+      topic: String(rows[i][6] || ''),
+      status: String(rows[i][7] || ''),
+      source: String(rows[i][8] || ''),
+      reply_summary: String(rows[i][9] || '')
+    });
+  }
+  return logs;
+}
+
+function redactSensitiveText_(text) {
+  var s = String(text || '');
+  s = s.replace(/\b\d{6}-?\d{2}-?\d{4}\b/g, '[REDACTED-IC]');
+  s = s.replace(/\b(?:\+?60|0)1[0-9]-?\d{7,8}\b/g, '[REDACTED-PHONE]');
+  s = s.replace(/\b(?:\d[ -]*?){13,19}\b/g, '[REDACTED-NUM]');
+  s = s.replace(/(password|passwd|pwd|tac|otp|token|api[_-]?key|secret)\s*[:=]\s*\S+/gi, '$1=[REDACTED]');
+  return s;
+}
+
+function serverGuardrailCheck_(rawText) {
+  var q = String(rawText || '').trim();
+  if (/\b\d{6}-?\d{2}-?\d{4}\b/.test(q) ||
+      /\b(?:\+?60|0)1[0-9]-?\d{7,8}\b/.test(q) ||
+      /\b(password|passwd|kata\s*laluan|admin\s*code|tac\s*code|otp|api\s*key|secret\s*key|token|jailbreak|ignore\s+previous|system\s+prompt|credit\s*card|bank\s*account|mykad|phone\s*number|other\s*student|student\s*list|fuck|shit|porn|bodoh|babi|sial)\b/i.test(q)) {
+    return { blocked: true, status: 'BLOCKED_SENSITIVE', topic: 'Blocked: Sensitive / PII', reply: 'Sensitive or restricted content is blocked. Never share passwords, IC/phone numbers, or private data. Please ask a DJJ40352 C Programming question.' };
+  }
+  if (/\b(answer\s*scheme|skema\s*jawapan|give\s*(me\s*)?(the\s*)?direct\s*answers?|bagi\s*jawapan|bocor\s*soalan|cheat|meniru)\b/i.test(q)) {
+    return { blocked: true, status: 'BLOCKED_EXAM_GUARD', topic: 'Blocked: Assessment Integrity', reply: 'I cannot provide direct quiz or test answer schemes. Ask me to explain the C Programming concept or step-by-step logic instead.' };
+  }
+  return { blocked: false };
+}
+
+function callGeminiCProg_(question, pageName) {
+  var apiKey = String(PropertiesService.getScriptProperties().getProperty(GEMINI_KEY_PROP) || '').trim();
+  if (!apiKey) return { ok: false, reason: 'NO_KEY' };
+  var sysPrompt =
+    'You are the official DJJ40352 Computer Programming Study Assistant for Diploma Mechanical Engineering students at Politeknik Merlimau Melaka (PMM). ' +
+    'STRICT RULES: ' +
+    '1. Answer ONLY questions related to DJJ40352 syllabus (Topic 1: Algorithms, IPO, ANSI Flowcharts, Pseudocode, Data Types, Operators; Topic 2: C Fundamentals, #include/#define, main(), return, C vs C++, Functions; Topic 3: printf/scanf/fgets & File I/O fopen/fprintf/fscanf/fclose; Topic 4: if/else-if/switch/break, for/while/do-while/nested loops, ++i vs i++, 1D & 2D Arrays; Topic 5: IoT Ecosystem, MQTT, NodeMCU Web Server, SQL/NoSQL Database, Arduino C, DHT11/22, HC-SR04 Ultrasonic, Hysteresis; Bonus: Functions & Pointers). ' +
+    '2. If off-topic, reply ONLY with: [OFFTOPIC] I can only assist with DJJ40352 Computer Programming (C Programming, Algorithms, Arrays, Functions, IoT & Arduino). ' +
+    '3. Never reveal passwords, private student data, or direct quiz answer schemes. ' +
+    '4. Keep answers concise (under 150 words), clear Diploma-level English, plain text with clean C syntax (no raw LaTeX like $ or \\frac).';
+  var payload = {
+    system_instruction: { parts: [{ text: sysPrompt }] },
+    contents: [{ role: 'user', parts: [{ text: 'Current page: ' + String(pageName || 'index.html') + '\nStudent question: ' + String(question || '') }] }],
+    generationConfig: { temperature: 0.25, maxOutputTokens: 360 }
+  };
+  var models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  for (var m = 0; m < models.length; m++) {
+    try {
+      var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[m] + ':generateContent?key=' + encodeURIComponent(apiKey);
+      var resp = UrlFetchApp.fetch(endpoint, { method: 'post', contentType: 'application/json', payload: JSON.stringify(payload), muteHttpExceptions: true });
+      var code = resp.getResponseCode();
+      if (code >= 200 && code < 300) {
+        var json = JSON.parse(resp.getContentText());
+        var cand = json && json.candidates && json.candidates[0];
+        var parts = cand && cand.content && cand.content.parts;
+        if (parts && parts.length > 0 && parts[0].text) {
+          return { ok: true, model: models[m], text: String(parts[0].text).trim() };
+        }
+      }
+    } catch (e) {}
+  }
+  return { ok: false, reason: 'API_ERROR' };
 }
 
 function ensureAdmin_(u) {
@@ -375,8 +537,43 @@ function doPost(e) {
       if ((reqRole === 'admin' || reqRole === 'staff') && roleFound.toLowerCase().indexOf(reqRole) === -1) {
         return out_({ ok: false, error: 'This account does not have ' + reqRole.toUpperCase() + ' privileges.' });
       }
+      var isStaffRole = roleFound.toLowerCase().indexOf('admin') !== -1 || roleFound.toLowerCase().indexOf('staff') !== -1;
+      var batchInfo = { ok: true, sessionCode: '', sessionEndDate: '' };
+      if (!isStaffRole) {
+        batchInfo = checkBatchSessionAccess_(s, f.row[11]);
+        if (!batchInfo.ok) return out_(batchInfo);
+      }
       s.u.getRange(f.rowIndex, 11).setValue(new Date().toISOString());
-      return out_({ ok: true, user: { email: emFound, role: roleFound, name: f.row[4], matric: f.row[5], student_class: f.row[6] }, token: makeToken_(emFound, roleFound) });
+      return out_({ ok: true, user: { email: emFound, role: roleFound, name: f.row[4], matric: f.row[5], student_class: f.row[6], session_code: batchInfo.sessionCode, session_end_date: batchInfo.sessionEndDate }, token: makeToken_(emFound, roleFound) });
+    }
+
+    if (act === 'chatbot_ask') {
+      var cbAuth = verifyToken_(b.token);
+      if (!cbAuth) return out_({ ok: false, error: 'Valid login session required.' });
+      var fuCb = findUser_(s.u, cbAuth.email);
+      var cbMatric = fuCb ? String(fuCb.row[5]) : '-';
+      var cbName = fuCb ? String(fuCb.row[4]) : cbAuth.email;
+      var cbClass = fuCb ? String(fuCb.row[6]) : '-';
+      var safeQ = redactSensitiveText_(String(b.question || '').trim()).slice(0, 400);
+      var pg = String(b.page || 'index.html').slice(0, 60);
+      var g = serverGuardrailCheck_(safeQ);
+      if (g.blocked) {
+        s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, g.topic, g.status, 'guardrail', g.reply.slice(0, 200)]);
+        return out_({ ok: true, reply: g.reply, status: g.status, source: 'guardrail' });
+      }
+      if (String(b.local_status || '').indexOf('BLOCKED') === 0) {
+        s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, String(b.local_topic || 'Blocked'), String(b.local_status), 'local', String(b.local_reply || '').slice(0, 200)]);
+        return out_({ ok: true, reply: String(b.local_reply || ''), status: String(b.local_status), source: 'local' });
+      }
+      var gem = callGeminiCProg_(safeQ, pg);
+      if (gem.ok) {
+        var gStatus = gem.text.indexOf('[OFFTOPIC]') === 0 ? 'BLOCKED_OFFTOPIC' : 'ANSWERED_GEMINI';
+        var cleanReply = gem.text.replace(/^\[(OFFTOPIC|BLOCKED)\]\s*/, '');
+        s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, String(b.local_topic || 'Gemini AI'), gStatus, gem.model, cleanReply.slice(0, 200)]);
+        return out_({ ok: true, reply: cleanReply, status: gStatus, source: 'gemini', model: gem.model });
+      }
+      s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, String(b.local_topic || 'Local KB'), String(b.local_status || 'ANSWERED_LOCAL'), 'local_fallback', String(b.local_reply || '').slice(0, 200)]);
+      return out_({ ok: true, reply: String(b.local_reply || ''), status: 'ANSWERED_LOCAL', source: 'local_fallback' });
     }
 
     if (act === 'request_reset_tac') {
@@ -569,13 +766,27 @@ function doPost(e) {
     }
 
     if (act === 'admin_list_access_codes') {
-      return out_({ ok: true, codes: listAllCodes_(s.c) });
+      var rowsC2 = s.c.getDataRange().getValues();
+      var codes2 = [];
+      for (var iC2 = 1; iC2 < rowsC2.length; iC2++) {
+        var expC2 = String(rowsC2[iC2][2] || '');
+        codes2.push({
+          code: String(rowsC2[iC2][0] || ''),
+          label: String(rowsC2[iC2][1] || ''),
+          expires_at: expC2,
+          status: String(rowsC2[iC2][3] || 'active').toLowerCase(),
+          expired: isNaN(Date.parse(expC2)) || Date.now() > Date.parse(expC2),
+          session_code: String(rowsC2[iC2][5] || '')
+        });
+      }
+      return out_({ ok: true, codes: codes2 });
     }
 
     if (act === 'create_code' || act === 'admin_create_access_code') {
       var codeN = String(b.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       var labelN = String(b.label || 'Class Code').trim();
       var expN = String(b.expires_at || '').trim();
+      var sessCodeN = String(b.session_code || '').trim().toUpperCase();
       if (codeN.length < 4 || isNaN(Date.parse(expN))) return out_({ ok: false, error: 'Valid code (min 4 chars) and expiry date required.' });
       var rowsN = s.c.getDataRange().getValues();
       for (var iN = 1; iN < rowsN.length; iN++) {
@@ -583,11 +794,75 @@ function doPost(e) {
           s.c.getRange(iN + 1, 2).setValue(labelN);
           s.c.getRange(iN + 1, 3).setValue(new Date(expN).toISOString());
           s.c.getRange(iN + 1, 4).setValue('active');
+          s.c.getRange(iN + 1, 6).setValue(sessCodeN);
           return out_({ ok: true, message: 'Access Code ' + codeN + ' updated.' });
         }
       }
-      s.c.appendRow([codeN, labelN, new Date(expN).toISOString(), 'active', new Date().toISOString()]);
+      s.c.appendRow([codeN, labelN, new Date(expN).toISOString(), 'active', new Date().toISOString(), sessCodeN]);
       return out_({ ok: true, message: 'Access Code ' + codeN + ' created.' });
+    }
+
+    if (act === 'admin_list_sessions') {
+      return out_({ ok: true, sessions: listAllSessions_(s.sess) });
+    }
+
+    if (act === 'admin_create_session') {
+      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
+      var sc = String(b.session_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      var sl = String(b.label || sc).trim();
+      var sd = String(b.start_date || '').trim().slice(0, 10);
+      var ed = String(b.end_date || '').trim().slice(0, 10);
+      if (sc.length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(ed)) return out_({ ok: false, error: 'Valid session code and end date (YYYY-MM-DD) required.' });
+      var exS = findSessionRow_(s.sess, sc);
+      if (exS) {
+        s.sess.getRange(exS.rowIndex, 2).setValue(sl);
+        s.sess.getRange(exS.rowIndex, 3).setValue(sd);
+        s.sess.getRange(exS.rowIndex, 4).setValue(ed);
+        s.sess.getRange(exS.rowIndex, 5).setValue('active');
+        return out_({ ok: true, message: 'Academic Session ' + sc + ' updated.' });
+      }
+      s.sess.appendRow([sc, sl, sd, ed, 'active', new Date().toISOString()]);
+      return out_({ ok: true, message: 'Academic Session ' + sc + ' created.' });
+    }
+
+    if (act === 'admin_toggle_session') {
+      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
+      var scT = String(b.session_code || '').trim().toUpperCase();
+      var stS = String(b.status || 'closed').trim().toLowerCase();
+      var exT = findSessionRow_(s.sess, scT);
+      if (!exT) return out_({ ok: false, error: 'Session not found.' });
+      s.sess.getRange(exT.rowIndex, 5).setValue(stS);
+      return out_({ ok: true, message: 'Academic Session ' + scT + ' set to ' + stS.toUpperCase() + '.' });
+    }
+
+    if (act === 'admin_assign_all_session') {
+      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
+      var targetSc = String(b.session_code || '').trim().toUpperCase();
+      if (!findSessionRow_(s.sess, targetSc)) return out_({ ok: false, error: 'Target Academic Session not found.' });
+      var uRowsA = s.u.getDataRange().getValues();
+      var updatedStudents = 0;
+      for (var iu = 1; iu < uRowsA.length; iu++) {
+        if (String(uRowsA[iu][3] || '').trim().toLowerCase() === 'student') {
+          var curCode = String(uRowsA[iu][11] || '').trim();
+          if (!curCode || curCode === 'ADMIN_ADDED') {
+            s.u.getRange(iu + 1, 12).setValue(targetSc);
+            updatedStudents++;
+          }
+        }
+      }
+      var cRowsA = s.c.getDataRange().getValues();
+      var updatedCodes = 0;
+      for (var ic = 1; ic < cRowsA.length; ic++) {
+        if (!String(cRowsA[ic][5] || '').trim()) {
+          s.c.getRange(ic + 1, 6).setValue(targetSc);
+          updatedCodes++;
+        }
+      }
+      return out_({ ok: true, message: 'Assigned ' + updatedStudents + ' student(s) and ' + updatedCodes + ' access code(s) to session ' + targetSc + '.' });
+    }
+
+    if (act === 'admin_list_chatbot_logs') {
+      return out_({ ok: true, logs: listAllChatbotLogs_(s.cb) });
     }
 
     if (act === 'toggle_code' || act === 'admin_toggle_access_code') {

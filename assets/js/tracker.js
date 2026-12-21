@@ -275,9 +275,24 @@ const DJMTracker = (function () {
     topicTotalsCache[topicId] = checkboxes.length;
 
     // Track active study time on this topic page (pauses when tab is hidden)
+    // Auto-logs Active Reading every 30s of visible engagement (up to 60 logs / 30 min per session)
     let activeSeconds = 0;
+    let lastLoggedActiveSec = 0;
     setInterval(() => {
-      if (document.visibilityState === 'visible') activeSeconds++;
+      if (document.visibilityState === 'visible') {
+        activeSeconds++;
+        if (activeSeconds - lastLoggedActiveSec >= 30 && activeSeconds <= 1800) {
+          lastLoggedActiveSec = activeSeconds;
+          const curPct = getTopicPercent(topicId, checkboxes.length);
+          logRecord(
+            'Active Reading',
+            topicId,
+            `Active: ${formatDuration(activeSeconds)}`,
+            `Auto-logged 30s active reading engagement on Topic ${topicId}`,
+            curPct
+          );
+        }
+      }
     }, 1000);
 
     let syncTimer = null;

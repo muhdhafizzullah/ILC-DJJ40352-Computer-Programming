@@ -183,6 +183,20 @@
     return r.includes('admin') || r.includes('staff');
   }
 
+  function isStaffOrAdmin(user) {
+    const u = user || (loadSession() && loadSession().user);
+    return hasStaffAccess(u);
+  }
+
+  function isStudentSessionExpired(user) {
+    if (!user || hasStaffAccess(user)) return false;
+    const endDate = String(user.session_end_date || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(endDate)) return false;
+    const now = new Date();
+    const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    return today > endDate;
+  }
+
   async function apiGet(params) {
     const url = getApiUrl();
     if (!url) return { ok: false, error: 'Auth API URL not configured.' };
@@ -242,6 +256,8 @@
     saveSession,
     clearSession,
     hasStaffAccess,
+    isStaffOrAdmin,
+    isStudentSessionExpired,
     getApiUrl,
     setApiUrl,
     apiGet,
@@ -336,6 +352,14 @@
   }, IDLE_CHECK_MS);
   refreshIdleSettings(false);
 
+  // Strictly block students whose Academic Session batch has expired
+  if (isStudentSessionExpired(session.user)) {
+    clearSession();
+    document.documentElement.classList.add('djj-locked');
+    window.location.replace('login.html?expired=1');
+    return;
+  }
+
   // Strictly block students from lecturer_dashboard.html and student_analytics.html before paint
   if ((fileName === 'lecturer_dashboard.html' || fileName === 'student_analytics.html') && !hasStaffAccess(session.user)) {
     document.documentElement.classList.add('djj-locked');
@@ -365,6 +389,7 @@
         <span class="djj-role-pill ${badgeCls}">${badgeTxt}</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <a href="my_achievements.html" class="djj-bar-btn">🏅 My Progress</a>
         ${(isAdmin || isStaff) ? '<a href="student_analytics.html" class="djj-bar-btn">📈 Student Analytics</a><a href="lecturer_dashboard.html" class="djj-bar-btn djj-bar-btn-gold">📊 Staff Dashboard</a>' : ''}
         <button type="button" class="djj-bar-btn" id="djj-logout-btn">🚪 Logout</button>
       </div>
