@@ -370,36 +370,28 @@
             </div>
           </div>
 
-          <div class="code-block-wrapper">
-            <div class="code-block-header">
-              <div class="code-block-title">Step-by-Step Starter Sketch — "Hello Hardware" (LED Blink + Serial Monitor) <span class="badge-board">Board-specific, not ISO C</span></div>
-              <div class="code-actions">
-                <button type="button" class="btn-copy-code">Copy Code</button>
-              </div>
+          <div class="pinout-explorer" id="t5-sim-deck" style="margin-top:0.85rem;">
+            <div style="font-weight:800;color:#14304E;font-size:0.95rem;margin-bottom:0.55rem;">🛠️ 5 Guided Hands-On Mini-Labs (Try Step-by-Step in Tinkercad or Wokwi):</div>
+            <div class="pinout-tab-bar" role="tablist" aria-label="Select virtual mini-lab">
+              <button type="button" class="pinout-tab-btn sim-lab-tab active" data-sim-lab="led" role="tab" aria-selected="true">1. LED Blink &amp; Serial</button>
+              <button type="button" class="pinout-tab-btn sim-lab-tab" data-sim-lab="temp" role="tab" aria-selected="false">2. Temp &amp; Cooling Fan</button>
+              <button type="button" class="pinout-tab-btn sim-lab-tab" data-sim-lab="ultra" role="tab" aria-selected="false">3. Ultrasonic + Buzzer</button>
+              <button type="button" class="pinout-tab-btn sim-lab-tab" data-sim-lab="motor" role="tab" aria-selected="false">4. DC Motor PWM Speed</button>
+              <button type="button" class="pinout-tab-btn sim-lab-tab" data-sim-lab="conveyor" role="tab" aria-selected="false">5. Conveyor Counter + Servo</button>
             </div>
-            <pre class="code-pre"><code><span class="code-comment">// Works in BOTH Tinkercad Circuits (Arduino UNO) and Wokwi (UNO / ESP32)</span>
-const int LED_PIN = LED_BUILTIN; <span class="code-comment">// Pin 13 on Arduino UNO, Pin 2 on most ESP32</span>
-int cycleCount = 0;
+            <div id="t5-sim-lab-body"></div>
+          </div>
 
-void setup() {
-  pinMode(LED_PIN, OUTPUT);      <span class="code-comment">// Configure GPIO pin as digital output</span>
-  Serial.begin(9600);            <span class="code-comment">// Start Serial Monitor at 9600 bps</span>
-  Serial.println("Controller Ready! Starting LED test...");
-}
-
-void loop() {
-  cycleCount++;
-  digitalWrite(LED_PIN, HIGH);   <span class="code-comment">// Turn LED ON (5V on UNO / 3.3V on ESP32)</span>
-  Serial.print("Cycle ");
-  Serial.print(cycleCount);
-  Serial.println(": LED ON");
-  delay(1000);                   <span class="code-comment">// Wait 1000 ms (1 second)</span>
-
-  digitalWrite(LED_PIN, LOW);    <span class="code-comment">// Turn LED OFF (0V)</span>
-  Serial.println("LED OFF");
-  delay(1000);                   <span class="code-comment">// Wait 1 second before repeating</span>
-}</code></pre>
-            <div class="code-caption"><strong>Try modifying it:</strong> Change <code>delay(1000)</code> to <code>delay(250)</code> for a fast machine-warning blink, or add an <code>if (cycleCount &gt;= 5)</code> alert message using the selection logic from Topic 4!</div>
+          <div class="card-task" data-task-id="t5-virtual-sim">
+            <div class="card-task-title">Task 5.0 (Virtual Lab Challenge) • Build &amp; Simulate a Complete Controller Circuit in Tinkercad or Wokwi <span class="badge-board">Board-specific, not ISO C</span></div>
+            <p>Choose <strong>ONE</strong> engineering scenario below, wire and simulate it step-by-step in <strong>Tinkercad Circuits</strong> or <strong>Wokwi</strong>, then paste your working C/C++ sketch (plus your Tinkercad/Wokwi share link in a comment at line 1) into the workbench below:</p>
+            <ul class="notes-list" style="margin:0.4rem 0 0.6rem;">
+              <li><strong>Option A (DKM — Smart Cooling System):</strong> TMP36/DHT22 sensor + Cooling Fan LED (ON &ge; 30 &deg;C, OFF &le; 27 &deg;C) + Red Overheat LED &amp; Buzzer (&ge; 38 &deg;C).</li>
+              <li><strong>Option B (DTP — Machine Safety Guard):</strong> HC-SR04 Ultrasonic + Yellow Caution LED (20–40 cm) + Red Danger LED &amp; Buzzer Alarm (&lt; 20 cm).</li>
+              <li><strong>Option C (DTP — Conveyor Batch Counter):</strong> Push button (IR sensor) + Servo reject pusher + Buzzer alert every 5 parts counted.</li>
+            </ul>
+            <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+            <div class="task-hint-content">Start by copying one of the 5 Guided Mini-Labs above into Tinkercad or Wokwi, verify it runs cleanly, then add the extra LED/Buzzer/condition required by your chosen option and verify the Serial Monitor output!</div>
           </div>
         </div>
       </section>

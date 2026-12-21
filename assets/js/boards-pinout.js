@@ -293,9 +293,263 @@
     renderBoard('uno');
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+  // ---- INTERACTIVE 5-ACTIVITY TINKERCAD / WOKWI VIRTUAL PRACTICE DECK ----
+  const SIM_LABS = {
+    led: {
+      title: 'Lab 1: "Hello Hardware" — LED Blink & Serial Monitor',
+      badge: 'Beginner • Tinkercad UNO / Wokwi UNO & ESP32',
+      simUrl: 'https://wokwi.com/projects/new/arduino-uno',
+      simLabel: '⚡ Try in Wokwi (UNO)',
+      parts: 'Arduino UNO (or ESP32), 1× LED, 1× 220 Ω Resistor, Jumper Wires',
+      wiring: [
+        'Connect <strong>Pin 13</strong> (or built-in LED) &rarr; <strong>220 Ω Resistor</strong> &rarr; <strong>LED Anode (+)</strong> (longer leg).',
+        'Connect <strong>LED Cathode (-)</strong> (flat edge) &rarr; <strong>GND</strong>.',
+        'Open <strong>Serial Monitor (9600 baud)</strong> and press <strong>Start Simulation</strong>.'
+      ],
+      code: `// Lab 1: Hello Hardware (Tinkercad Arduino UNO & Wokwi)
+const int LED_PIN = 13;
+int cycleCount = 0;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Controller Ready! Starting LED test...");
+}
+
+void loop() {
+  cycleCount++;
+  digitalWrite(LED_PIN, HIGH);
+  Serial.print("Cycle "); Serial.print(cycleCount); Serial.println(": LED ON");
+  delay(1000);
+
+  digitalWrite(LED_PIN, LOW);
+  Serial.println("LED OFF");
+  delay(1000);
+}`,
+      challenge: '🎯 Mini Challenge: Change delay(1000) to delay(250) for a fast machine-warning strobe, and print "MAINTENANCE CHECK!" when cycleCount >= 5.'
+    },
+    temp: {
+      title: 'Lab 2: Smart Temperature & Cooling Fan Controller (Hysteresis 30/27 °C)',
+      badge: 'DKM Mechanical • Tinkercad (TMP36) / Wokwi (Pot/DHT)',
+      simUrl: 'https://www.tinkercad.com/circuits',
+      simLabel: '🟢 Try in Tinkercad Circuits',
+      parts: 'Arduino UNO, TMP36 Temperature Sensor, DC Fan/LED (Fan Indicator), 220 Ω Resistor',
+      wiring: [
+        '<strong>TMP36 Sensor:</strong> Left pin &rarr; <code>5V</code>, Middle (Vout) &rarr; <code>A0</code>, Right pin &rarr; <code>GND</code>.',
+        '<strong>Cooling Fan / Relay Indicator:</strong> <code>Pin 8</code> &rarr; 220 Ω Resistor &rarr; Green LED (or Relay IN) &rarr; <code>GND</code>.',
+        'Click the TMP36 during simulation and drag its temperature slider from 20 °C to 40 °C!'
+      ],
+      code: `// Lab 2: Hysteresis Cooling Fan Control (ON >= 30 C, OFF <= 27 C)
+const int TEMP_PIN = A0;
+const int FAN_PIN  = 8;
+bool fanOn = false;
+
+void setup() {
+  pinMode(FAN_PIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(TEMP_PIN);                // 0..1023
+  float voltage = raw * (5.0 / 1023.0);          // Convert to Volts
+  float tempC = (voltage - 0.5) * 100.0;         // TMP36 formula
+
+  if (!fanOn && tempC >= 30.0) fanOn = true;     // Hysteresis upper limit
+  else if (fanOn && tempC <= 27.0) fanOn = false;// Hysteresis lower limit
+
+  digitalWrite(FAN_PIN, fanOn ? HIGH : LOW);
+  Serial.print("Temp: "); Serial.print(tempC, 1);
+  Serial.print(" C | Fan: "); Serial.println(fanOn ? "ON" : "OFF");
+  delay(500);
+}`,
+      challenge: '🎯 Mini Challenge: Add a Red Overheat Alarm LED on Pin 9 and a Piezo Buzzer on Pin 6 that activate whenever tempC >= 38.0 °C!'
+    },
+    ultra: {
+      title: 'Lab 3: Ultrasonic Machine Safety Guard + Buzzer Alarm (HC-SR04)',
+      badge: 'DTP Manufacturing • Tinkercad & Wokwi',
+      simUrl: 'https://wokwi.com/projects/new/arduino-uno',
+      simLabel: '⚡ Try in Wokwi (Add HC-SR04 + Buzzer)',
+      parts: 'Arduino UNO, HC-SR04 Ultrasonic Sensor, Piezo Buzzer, Red LED + 220 Ω Resistor',
+      wiring: [
+        '<strong>HC-SR04:</strong> <code>VCC</code> &rarr; <code>5V</code>, <code>GND</code> &rarr; <code>GND</code>, <code>TRIG</code> &rarr; <code>Pin 9</code>, <code>ECHO</code> &rarr; <code>Pin 10</code>.',
+        '<strong>Piezo Buzzer:</strong> Positive (<code>+</code>) &rarr; <code>Pin 6</code>, Negative (<code>-</code>) &rarr; <code>GND</code>.',
+        '<strong>Red Danger LED:</strong> <code>Pin 7</code> &rarr; 220 Ω &rarr; LED &rarr; <code>GND</code>. Drag the virtual object closer than 20 cm!'
+      ],
+      code: `// Lab 3: Ultrasonic Proximity Safety Guard + Buzzer Alarm
+const int TRIG_PIN = 9, ECHO_PIN = 10;
+const int BUZZER_PIN = 6, RED_LED = 7;
+
+void setup() {
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(RED_LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  long duration = pulseIn(ECHO_PIN, HIGH, 30000);
+  float distCm = (duration * 0.0343) / 2.0;
+
+  if (distCm > 0 && distCm < 20.0) {
+    digitalWrite(RED_LED, HIGH);
+    tone(BUZZER_PIN, 1000);                      // 1 kHz warning alarm
+    Serial.print("SAFETY STOP! Hand at "); Serial.print(distCm, 1); Serial.println(" cm");
   } else {
+    digitalWrite(RED_LED, LOW);
+    noTone(BUZZER_PIN);
+    Serial.print("Safe Zone: "); Serial.print(distCm, 1); Serial.println(" cm");
+  }
+  delay(250);
+}`,
+      challenge: '🎯 Mini Challenge: Add a Yellow Caution LED on Pin 5 for 20–40 cm (slow beep) and keep Red + continuous alarm for < 20 cm!'
+    },
+    motor: {
+      title: 'Lab 4: DC Motor / Fan PWM Speed Control (Potentiometer + Transistor)',
+      badge: 'DKM & DTP • Tinkercad Circuits',
+      simUrl: 'https://www.tinkercad.com/circuits',
+      simLabel: '🟢 Try in Tinkercad (Add DC Motor + NPN)',
+      parts: 'Arduino UNO, 10 kΩ Potentiometer, NPN Transistor (2N2222 / TIP120), 1 kΩ Base Resistor, Flyback Diode (1N4007), DC Motor',
+      wiring: [
+        '<strong>Potentiometer:</strong> Outer pins to <code>5V</code> and <code>GND</code>; middle wiper pin to <code>A0</code>.',
+        '<strong>PWM Pin 5</strong> &rarr; <code>1 kΩ</code> resistor &rarr; NPN Transistor <strong>Base</strong> (never drive a motor directly from a GPIO pin!).',
+        '<strong>DC Motor:</strong> Connect between external <code>5V/9V</code> supply and Transistor <strong>Collector</strong> (with flyback diode across motor); <strong>Emitter</strong> &rarr; <code>GND</code>.'
+      ],
+      code: `// Lab 4: PWM DC Fan / Motor Speed Control via Potentiometer
+const int POT_PIN = A0;
+const int MOTOR_PWM = 5;   // Must use a ~PWM pin!
+
+void setup() {
+  pinMode(MOTOR_PWM, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(POT_PIN);                 // 0..1023
+  int pwmVal = map(raw, 0, 1023, 0, 255);        // Scale to 8-bit PWM
+  int speedPct = map(pwmVal, 0, 255, 0, 100);
+
+  analogWrite(MOTOR_PWM, pwmVal);
+  Serial.print("Speed: "); Serial.print(speedPct);
+  Serial.print("% (PWM="); Serial.print(pwmVal); Serial.println(")");
+  delay(200);
+}`,
+      challenge: '🎯 Mini Challenge: Add an Emergency Stop push button on Pin 2 (INPUT_PULLUP) that immediately sets analogWrite(MOTOR_PWM, 0) when pressed!'
+    },
+    conveyor: {
+      title: 'Lab 5: Conveyor Part Counter & Reject Pusher (Button + Servo + Buzzer)',
+      badge: 'DTP Manufacturing Automation • Tinkercad & Wokwi',
+      simUrl: 'https://wokwi.com/projects/new/arduino-uno',
+      simLabel: '⚡ Try in Wokwi (Add Servo + Button + Buzzer)',
+      parts: 'Arduino UNO, Push Button (simulates IR Part Sensor), Micro Servo (SG90), Piezo Buzzer',
+      wiring: [
+        '<strong>Part Sensor Button:</strong> One side &rarr; <code>Pin 2</code>, other side &rarr; <code>GND</code> (uses internal <code>INPUT_PULLUP</code>).',
+        '<strong>Reject Servo (SG90):</strong> Red &rarr; <code>5V</code>, Brown &rarr; <code>GND</code>, Orange Signal &rarr; <code>Pin 9</code>.',
+        '<strong>Batch Buzzer:</strong> Positive &rarr; <code>Pin 6</code>, Negative &rarr; <code>GND</code>.'
+      ],
+      code: `// Lab 5: Conveyor Part Counter + Reject Servo + Batch Buzzer
+#include <Servo.h>
+Servo pusher;
+const int SENSOR_PIN = 2, BUZZER_PIN = 6;
+int partCount = 0;
+
+void setup() {
+  pinMode(SENSOR_PIN, INPUT_PULLUP);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pusher.attach(9);
+  pusher.write(0);                               // Home position
+  Serial.begin(9600);
+  Serial.println("Conveyor Counter Ready...");
+}
+
+void loop() {
+  if (digitalRead(SENSOR_PIN) == LOW) {          // Part detected!
+    partCount++;
+    Serial.print("Part Counted: #"); Serial.println(partCount);
+    if (partCount % 5 == 0) {                    // Every 5th part = batch check
+      tone(BUZZER_PIN, 1200, 200);
+      pusher.write(90); delay(500);              // Divert sample part
+      pusher.write(0);
+      Serial.println(">> Batch Sample Diverted!");
+    }
+    delay(350);                                  // Debounce delay
+  }
+}`,
+      challenge: '🎯 Mini Challenge: Add a second "Defect Sensor" button on Pin 3 that immediately triggers the reject servo and increments a separate rejectCount variable!'
+    }
+  };
+
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderSimLab(key) {
+    const lab = SIM_LABS[key] || SIM_LABS.led;
+    const box = document.getElementById('t5-sim-lab-body');
+    if (!box) return;
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.55rem;">
+        <div>
+          <strong style="font-size:1rem;color:#14304E;">${lab.title}</strong><br>
+          <span class="board-card-badge" style="margin-top:0.25rem;">${lab.badge}</span>
+        </div>
+        <a href="${lab.simUrl}" target="_blank" rel="noopener noreferrer" class="btn-online-compiler" style="text-decoration:none;">${lab.simLabel}</a>
+      </div>
+      <div style="font-size:0.85rem;color:#334155;margin-bottom:0.5rem;"><strong>🧰 Virtual Components Needed:</strong> ${lab.parts}</div>
+      <ol style="margin:0 0 0.75rem 1.25rem;font-size:0.84rem;line-height:1.55;color:#1E293B;">
+        ${lab.wiring.map(w => `<li>${w}</li>`).join('')}
+      </ol>
+      <div class="code-block-wrapper" style="margin:0.5rem 0 0.75rem;">
+        <div class="code-block-header">
+          <div class="code-block-title">${lab.title} <span class="badge-board">Board-specific, not ISO C</span></div>
+          <div class="code-actions">
+            <button type="button" class="btn-copy-code" id="t5-sim-copy-btn">Copy Code</button>
+          </div>
+        </div>
+        <pre class="code-pre"><code id="t5-sim-code-el">${escHtml(lab.code)}</code></pre>
+      </div>
+      <div style="background:#EFF6FC;border-left:4px solid #1E69AA;padding:0.65rem 0.85rem;border-radius:6px;font-size:0.84rem;color:#14304E;">
+        <strong>${lab.challenge}</strong>
+      </div>
+    `;
+    const copyBtn = document.getElementById('t5-sim-copy-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(lab.code).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Code'; }, 1400);
+        }).catch(() => {});
+      });
+    }
+  }
+
+  function initSimLabs() {
+    const deck = document.getElementById('t5-sim-deck');
+    if (!deck) return;
+    const btns = deck.querySelectorAll('.sim-lab-tab');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderSimLab(btn.getAttribute('data-sim-lab'));
+      });
+    });
+    renderSimLab('led');
+  }
+
+  function bootAll() {
     init();
+    initSimLabs();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAll);
+  } else {
+    bootAll();
   }
 })();
