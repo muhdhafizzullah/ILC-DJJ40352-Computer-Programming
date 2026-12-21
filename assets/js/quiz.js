@@ -14,15 +14,26 @@ const DJMQuiz = (function () {
       .replace(/"/g, '&quot;');
   }
 
+  function detectDisplayTopic(fallbackId) {
+    try {
+      const p = (window.location.pathname.split('/').pop() || '').toLowerCase();
+      if (p === 'bonus-functions.html') return { label: 'Bonus Reference: Functions', logId: 6 };
+      const m = p.match(/^topic(\d)\.html$/);
+      if (m) return { label: 'Topic ' + m[1], logId: Number(m[1]) };
+    } catch (e) {}
+    return { label: 'Topic ' + fallbackId, logId: fallbackId };
+  }
+
   return {
     init: function (topicId, quizData) {
       const container = document.getElementById(`quiz-container-${topicId}`);
       if (!container || !Array.isArray(quizData) || quizData.length === 0) return;
+      const displayTopic = detectDisplayTopic(topicId);
 
       let html = `
         <div class="quiz-box">
           <div class="quiz-header">
-            <div class="quiz-header-title">Topic ${topicId} • Knowledge Check Quiz</div>
+            <div class="quiz-header-title">${displayTopic.label} • Knowledge Check Quiz</div>
             <div class="quiz-header-badge">${quizData.length} Questions</div>
           </div>
           <div class="quiz-body">
@@ -166,7 +177,7 @@ const DJMQuiz = (function () {
         scoreBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
         if (typeof DJMTracker !== 'undefined' && DJMTracker.logRecord) {
-          DJMTracker.logRecord('Quiz', topicId, `${score}/${quizData.length} | Time: ${elapsedTxt}`, `Topic ${topicId} MCQ Quiz (${elapsedTxt})`);
+          DJMTracker.logRecord('Quiz', displayTopic.logId, `${score}/${quizData.length} | Time: ${elapsedTxt}`, `${displayTopic.label} MCQ Quiz (${elapsedTxt})`);
         }
       });
 

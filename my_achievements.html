@@ -294,9 +294,11 @@
       ];
 
       function getQuizCompleted(allStore, pageSlug, topicId) {
-        var k = 'q_' + pageSlug + '_' + topicId;
-        var q = allStore && allStore[k];
-        return !!(q && q.submitted);
+        if (!allStore || typeof allStore !== 'object') return false;
+        var prefix = 'q_' + pageSlug + '_';
+        return Object.keys(allStore).some(function (k) {
+          return k.indexOf(prefix) === 0 && allStore[k] && allStore[k].submitted;
+        });
       }
 
       function buildPage() {
