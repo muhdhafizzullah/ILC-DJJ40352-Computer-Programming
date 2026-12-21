@@ -129,68 +129,86 @@
         <h3 id="t2-anatomy" style="margin-top:1.1rem;">Visual Guide: Anatomy of a Complete C Program</h3>
         <p style="font-size:0.88rem;color:#475569;margin-bottom:0.55rem;">Every well-structured C program follows six predictable zones from top to bottom. Click <strong>⛶ Fullscreen</strong> to inspect each structural zone and its exact syntax rules.</p>
         <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.85rem;margin:0.65rem 0 0.5rem;">
-          <svg viewBox="0 0 960 330" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Visual Anatomy of a Complete C Program showing Preprocessor Directives, Function Prototype, main Entry Point, Declarations, Statements, and Return Status">
+          <svg viewBox="0 0 960 368" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Visual Anatomy of a Complete C Program showing Preprocessor Directives, Function Prototype, Enclosing main Block with Nested Statements, and User-Defined Function Definition">
             <rect x="8" y="8" width="944" height="34" rx="7" fill="#14304E"/>
-            <text x="480" y="30" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">ANATOMY OF A COMPLETE C PROGRAM (6 STRUCTURAL ZONES)</text>
+            <text x="480" y="30" fill="#FFFFFF" font-size="13.5" font-weight="800" text-anchor="middle">ANATOMY OF A COMPLETE C PROGRAM (PROPER BLOCK NESTING)</text>
 
             <!-- Left Code Editor Panel -->
-            <rect x="14" y="54" width="490" height="264" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-            <text x="28" y="75" fill="#94A3B8" font-size="10" font-family="Consolas,monospace">/* thermal_check.c : Engineering C Structure */</text>
-            <!-- Zone 1 -->
-            <rect x="24" y="84" width="470" height="36" rx="4" fill="#1E3A8A" fill-opacity="0.45" stroke="#60A5FA" stroke-width="1"/>
-            <text x="32" y="99" fill="#93C5FD" font-size="11.5" font-family="Consolas,monospace">#include &lt;stdio.h&gt;</text>
-            <text x="32" y="114" fill="#93C5FD" font-size="11.5" font-family="Consolas,monospace">#define LIMIT_C 90.0</text>
-            <!-- Zone 2 -->
-            <rect x="24" y="126" width="470" height="22" rx="4" fill="#065F46" fill-opacity="0.45" stroke="#34D399" stroke-width="1"/>
-            <text x="32" y="141" fill="#A7F3D0" font-size="11.5" font-family="Consolas,monospace">double toKelvin(double c);</text>
-            <!-- Zone 3 -->
-            <rect x="24" y="154" width="470" height="22" rx="4" fill="#92400E" fill-opacity="0.5" stroke="#FBBF24" stroke-width="1"/>
-            <text x="32" y="169" fill="#FDE68A" font-size="11.5" font-family="Consolas,monospace">int main(void) {</text>
-            <!-- Zone 4 -->
-            <rect x="24" y="182" width="470" height="36" rx="4" fill="#312E81" fill-opacity="0.5" stroke="#A78BFA" stroke-width="1"/>
-            <text x="48" y="197" fill="#E2E8F0" font-size="11.5" font-family="Consolas,monospace">double tempC = 75.5;  // Local variable</text>
-            <text x="48" y="212" fill="#E2E8F0" font-size="11.5" font-family="Consolas,monospace">double tempK = toKelvin(tempC);</text>
-            <!-- Zone 5 -->
-            <rect x="24" y="224" width="470" height="24" rx="4" fill="#155E75" fill-opacity="0.5" stroke="#22D3EE" stroke-width="1"/>
-            <text x="48" y="240" fill="#CFFAFE" font-size="11.5" font-family="Consolas,monospace">printf("Temp: %.1f K\n", tempK);</text>
-            <!-- Zone 6 -->
-            <rect x="24" y="254" width="470" height="36" rx="4" fill="#7F1D1D" fill-opacity="0.5" stroke="#F87171" stroke-width="1"/>
-            <text x="48" y="269" fill="#FECACA" font-size="11.5" font-family="Consolas,monospace">return 0;  // 0 = Success to OS</text>
-            <text x="32" y="284" fill="#FDE68A" font-size="11.5" font-family="Consolas,monospace">}</text>
-            <text x="28" y="308" fill="#64748B" font-size="10" font-family="Consolas,monospace">double toKelvin(double c) { return c + 273.15; }</text>
+            <rect x="14" y="50" width="494" height="308" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+            <text x="26" y="68" fill="#94A3B8" font-size="9.8" font-family="Consolas,monospace">/* thermal_check.c : Complete C Program Structure */</text>
+
+            <!-- Zone 1: Outside main() - Preprocessor -->
+            <rect x="24" y="74" width="474" height="36" rx="5" fill="#1E3A8A" fill-opacity="0.45" stroke="#60A5FA" stroke-width="1.2"/>
+            <text x="32" y="89" fill="#93C5FD" font-size="11.2" font-family="Consolas,monospace">#include &lt;stdio.h&gt;</text>
+            <text x="32" y="104" fill="#93C5FD" font-size="11.2" font-family="Consolas,monospace">#define LIMIT_C 90.0</text>
+
+            <!-- Zone 2: Outside main() - Function Prototype -->
+            <rect x="24" y="115" width="474" height="23" rx="5" fill="#065F46" fill-opacity="0.45" stroke="#34D399" stroke-width="1.2"/>
+            <text x="32" y="130" fill="#A7F3D0" font-size="11.2" font-family="Consolas,monospace">double toKelvin(double c);</text>
+
+            <!-- Zone 3: SINGLE ENCLOSING OUTER BLOCK FOR int main(void) { ... } -->
+            <rect x="24" y="144" width="474" height="162" rx="6" fill="#1E293B" stroke="#FBBF24" stroke-width="2.2"/>
+            <rect x="24" y="144" width="474" height="21" rx="5" fill="#92400E"/>
+            <text x="32" y="159" fill="#FDE68A" font-size="11.2" font-weight="800" font-family="Consolas,monospace">int main(void) {</text>
+            <text x="488" y="159" fill="#FEF3C7" font-size="8.6" font-weight="800" text-anchor="end">ENCLOSING main() BLOCK</text>
+            <!-- Scope guide line inside main() -->
+            <line x1="35" y1="168" x2="35" y2="286" stroke="#FBBF24" stroke-width="2" stroke-dasharray="3,2"/>
+
+            <!-- Zone 4: Nested inside main() - Declarations & Call -->
+            <rect x="44" y="170" width="444" height="36" rx="4" fill="#312E81" fill-opacity="0.55" stroke="#A78BFA" stroke-width="1"/>
+            <text x="52" y="185" fill="#E2E8F0" font-size="11" font-family="Consolas,monospace">double tempC = 75.5;  // Local variable</text>
+            <text x="52" y="200" fill="#E2E8F0" font-size="11" font-family="Consolas,monospace">double tempK = toKelvin(tempC);</text>
+
+            <!-- Zone 5: Nested inside main() - Executable Statement -->
+            <rect x="44" y="211" width="444" height="25" rx="4" fill="#155E75" fill-opacity="0.55" stroke="#22D3EE" stroke-width="1"/>
+            <text x="52" y="227" fill="#CFFAFE" font-size="11" font-family="Consolas,monospace">printf("Temp: %.1f K\n", tempK);</text>
+
+            <!-- Zone 6: Nested inside main() - Return Status -->
+            <rect x="44" y="241" width="444" height="25" rx="4" fill="#7F1D1D" fill-opacity="0.55" stroke="#F87171" stroke-width="1"/>
+            <text x="52" y="257" fill="#FECACA" font-size="11" font-family="Consolas,monospace">return 0;  // 0 = Success to OS</text>
+
+            <!-- Closing brace of main() -->
+            <text x="32" y="299" fill="#FDE68A" font-size="11.5" font-weight="800" font-family="Consolas,monospace">}  // End of int main(void)</text>
+
+            <!-- Separate Block below main(): User-Defined Function Definition -->
+            <rect x="24" y="313" width="474" height="36" rx="5" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1.5"/>
+            <text x="32" y="328" fill="#A7F3D0" font-size="10.5" font-weight="700" font-family="Consolas,monospace">double toKelvin(double c) {</text>
+            <text x="48" y="343" fill="#D1FAE5" font-size="10.5" font-family="Consolas,monospace">return c + 273.15;  }  // Separate function block</text>
 
             <!-- Right Callout Boxes -->
-            <line x1="494" y1="102" x2="526" y2="75" stroke="#60A5FA" stroke-width="2"/>
-            <rect x="526" y="54" width="420" height="38" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
-            <text x="536" y="70" fill="#1E3A8A" font-size="10.5" font-weight="800">1. Preprocessor Directives (#include, #define)</text>
-            <text x="536" y="85" fill="#334155" font-size="9.6">Start with # and NEVER end with a semicolon (;). Run before compilation.</text>
+            <line x1="498" y1="92" x2="528" y2="70" stroke="#60A5FA" stroke-width="2"/>
+            <rect x="528" y="50" width="420" height="40" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.4"/>
+            <text x="538" y="66" fill="#1E3A8A" font-size="10.4" font-weight="800">1. Preprocessor Directives (Outside main())</text>
+            <text x="538" y="82" fill="#334155" font-size="9.5">Start with # and NEVER end with a semicolon (;). Run before compilation.</text>
 
-            <line x1="494" y1="137" x2="526" y2="117" stroke="#34D399" stroke-width="2"/>
-            <rect x="526" y="98" width="420" height="38" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
-            <text x="536" y="114" fill="#065F46" font-size="10.5" font-weight="800">2. Function Prototype (Optional Forward Declaration)</text>
-            <text x="536" y="129" fill="#334155" font-size="9.6">Tells the compiler a helper function's name, parameter types, and return type.</text>
+            <line x1="498" y1="126" x2="528" y2="116" stroke="#34D399" stroke-width="2"/>
+            <rect x="528" y="96" width="420" height="40" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+            <text x="538" y="112" fill="#065F46" font-size="10.4" font-weight="800">2. Function Prototype (Outside main())</text>
+            <text x="538" y="128" fill="#334155" font-size="9.5">Declares a helper function's signature before main() calls it.</text>
 
-            <line x1="494" y1="165" x2="526" y2="161" stroke="#FBBF24" stroke-width="2"/>
-            <rect x="526" y="142" width="420" height="38" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
-            <text x="536" y="158" fill="#92400E" font-size="10.5" font-weight="800">3. Program Entry Point: int main(void) { ... }</text>
-            <text x="536" y="173" fill="#334155" font-size="9.6">Execution ALWAYS begins here. Every opening brace { needs a matching }.</text>
+            <line x1="498" y1="154" x2="528" y2="162" stroke="#FBBF24" stroke-width="2"/>
+            <rect x="528" y="142" width="420" height="40" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.4"/>
+            <text x="538" y="158" fill="#92400E" font-size="10.4" font-weight="800">3. Enclosing int main(void) { ... } Block</text>
+            <text x="538" y="174" fill="#334155" font-size="9.5">All local variables, if-else, loops, and statements MUST stay INSIDE { ... }.</text>
 
-            <line x1="494" y1="200" x2="526" y2="205" stroke="#A78BFA" stroke-width="2"/>
-            <rect x="526" y="186" width="420" height="38" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
-            <text x="536" y="202" fill="#5B21B6" font-size="10.5" font-weight="800">4. Variable Declarations &amp; Comments (// or /* */)</text>
-            <text x="536" y="217" fill="#334155" font-size="9.6">Declare local variables inside the block; comments are stripped by cpp.</text>
+            <line x1="488" y1="188" x2="528" y2="208" stroke="#A78BFA" stroke-width="2"/>
+            <rect x="528" y="188" width="420" height="40" rx="6" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.4"/>
+            <text x="538" y="204" fill="#5B21B6" font-size="10.4" font-weight="800">4. Declarations &amp; Statements (Inside main())</text>
+            <text x="538" y="220" fill="#334155" font-size="9.5">Local variables, calculations, and printf() calls end with a semicolon (;).</text>
 
-            <line x1="494" y1="236" x2="526" y2="249" stroke="#22D3EE" stroke-width="2"/>
-            <rect x="526" y="230" width="420" height="38" rx="6" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.4"/>
-            <text x="536" y="246" fill="#155E75" font-size="10.5" font-weight="800">5. Executable Statements (Ended with Semicolon ;)</text>
-            <text x="536" y="261" fill="#334155" font-size="9.6">Perform calculations, function calls, and I/O. Every statement ends with ;.</text>
+            <line x1="488" y1="253" x2="528" y2="254" stroke="#F87171" stroke-width="2"/>
+            <rect x="528" y="234" width="420" height="40" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
+            <text x="538" y="250" fill="#991B1B" font-size="10.4" font-weight="800">5. Return Statement (Inside main(), Before })</text>
+            <text x="538" y="266" fill="#334155" font-size="9.5">return 0; reports success to the OS without printing 0 on screen.</text>
 
-            <line x1="494" y1="272" x2="526" y2="293" stroke="#F87171" stroke-width="2"/>
-            <rect x="526" y="274" width="420" height="44" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.4"/>
-            <text x="536" y="290" fill="#991B1B" font-size="10.5" font-weight="800">6. Return Statement (return 0; / Non-Zero Error Code)</text>
-            <text x="536" y="305" fill="#334155" font-size="9.6">Reports 0 (success) or non-zero (error) to the OS; does not print 0.</text>
+            <line x1="498" y1="331" x2="528" y2="318" stroke="#10B981" stroke-width="2"/>
+            <rect x="528" y="282" width="420" height="76" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"/>
+            <text x="538" y="300" fill="#065F46" font-size="10.4" font-weight="800">6. Separate User-Defined Function Block (Outside main())</text>
+            <text x="538" y="317" fill="#334155" font-size="9.5">Helper functions like toKelvin() are defined in their own { ... } block</text>
+            <text x="538" y="332" fill="#334155" font-size="9.5">outside main(), and are executed only when called from inside main().</text>
+            <text x="538" y="348" fill="#047857" font-size="9.3" font-weight="700">Rule: Executable code NEVER floats loose outside a function's { ... }!</text>
           </svg>
-          <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.5rem;text-align:center;"><strong>Figure 2.1:</strong> Visual anatomy of a complete C program showing how preprocessor directives, prototypes, <code>main()</code>, statements, comments, and exit codes fit together.</figcaption>
+          <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.5rem;text-align:center;"><strong>Figure 2.1:</strong> Visual anatomy of a complete C program showing how declarations, executable statements, and <code>return 0;</code> are strictly nested inside <code>int main(void) { ... }</code>, while helper functions live in their own separate <code>{ ... }</code> blocks.</figcaption>
         </figure>
       
   </div>
