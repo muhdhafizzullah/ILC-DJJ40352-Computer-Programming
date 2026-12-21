@@ -109,7 +109,7 @@
           <button type="button" class="section-toggle-btn" aria-expanded="true" aria-controls="body-t5-intro">
             <span class="section-title-group">
               <span class="section-chevron" aria-hidden="true">&#9654;</span>
-              <span>Orientation: What Is an On-Board Controller System? (Arduino, ESP32, NodeMCU &amp; Raspberry Pi)</span>
+              <span>Orientation: What Is an On-Board Controller System? (Arduino, ESP32, NodeMCU, STM32 &amp; Raspberry Pi)</span>
             </span>
           </button>
           <span class="badge-board" style="margin-right:0.5rem;">Foundation Primer</span>
@@ -173,12 +173,28 @@
               </figcaption>
             </figure>
 
+            <figure class="board-card" style="border-top-color:#0284C7;">
+              <div class="board-card-img-wrap">
+                <img src="assets/img/boards/stm32-nucleo.jpg" alt="STM32 Nucleo-64 Arm Cortex-M Microcontroller Development Board">
+              </div>
+              <figcaption>
+                <div class="board-card-title">4. STM32 Nucleo / Blue Pill (Industrial MCU)</div>
+                <span class="board-card-badge" style="background:#E0F2FE;color:#0369A1;border-color:#7DD3FC;">3.3V Logic • Arm Cortex-M 32-bit</span>
+                <div>Industry-grade STMicroelectronics microcontroller family used in CNC controllers, 3D printers, drones, robotics, and motor drives — programmed directly in bare-metal C or STM32CubeIDE.</div>
+                <ul class="board-card-specs">
+                  <li><strong>Chip:</strong> Arm Cortex-M0 / M4 / M7 (up to 480 MHz)</li>
+                  <li><strong>Peripherals:</strong> High-speed 12-bit ADC, hardware PWM timers, CAN bus, DMA, built-in ST-LINK debugger</li>
+                  <li><strong>Industry Note:</strong> Core real-time MCU family inside commercial automation &amp; Arduino UNO Q</li>
+                </ul>
+              </figcaption>
+            </figure>
+
             <figure class="board-card" style="border-top-color:#7C3AED;">
               <div class="board-card-img-wrap">
                 <img src="assets/img/boards/raspberry-pi.jpg" alt="Raspberry Pi Single-Board Computer">
               </div>
               <figcaption>
-                <div class="board-card-title">4. Raspberry Pi (SBC)</div>
+                <div class="board-card-title">5. Raspberry Pi (SBC)</div>
                 <span class="board-card-badge" style="background:#EDE9FE;color:#5B21B6;border-color:#DDD6FE;">3.3V GPIO • Full Linux OS</span>
                 <div>A credit-card-sized <strong>Single-Board Computer (SBC)</strong> that runs full Linux — ideal as an IoT Gateway, SQL database server, or AI vision hub.</div>
                 <ul class="board-card-specs">
@@ -199,6 +215,7 @@
                 <tr><td><strong>Arduino UNO</strong></td><td>Microcontroller (MCU)</td><td>5.0 V</td><td>None (add shield)</td><td>Standalone sensor/actuator rigs, stepper motors, basic lab automation.</td></tr>
                 <tr><td><strong>NodeMCU (ESP8266)</strong></td><td>Wi-Fi MCU</td><td>3.3 V</td><td>Wi-Fi</td><td>Low-cost Wi-Fi web servers, DHT11 &amp; HC-SR04 lab monitoring nodes.</td></tr>
                 <tr><td><strong>ESP32 DevKit</strong></td><td>Dual-Core IoT MCU</td><td>3.3 V</td><td>Wi-Fi + BLE</td><td>New Industry 4.0 IoT nodes, fast ADC vibration/temperature telemetry, MQTT.</td></tr>
+                <tr><td><strong>STM32 (Nucleo / Blue Pill)</strong></td><td>Industrial 32-bit Arm MCU</td><td>3.3 V (5V-tolerant on selected pins)</td><td>External module / CAN bus</td><td>Real-time motor drives, CNC/3D printer control, robotics, automotive &amp; bare-metal C firmware.</td></tr>
                 <tr><td><strong>Raspberry Pi</strong></td><td>Single-Board Computer (SBC)</td><td>3.3 V</td><td>Wi-Fi + BLE + LAN</td><td>Factory IoT Gateway, local SQL/Node-RED server, camera inspection.</td></tr>
                 <tr><td><strong>Industrial PLC</strong></td><td>Rugged Factory Controller</td><td>24 V DC</td><td>Industrial Ethernet / Modbus</td><td>Heavy-duty 24/7 factory assembly lines (rugged industrial counterpart to MCU).</td></tr>
               </tbody>
@@ -207,7 +224,7 @@
 
           <aside class="card card-notice" style="margin-top:0.85rem;">
             <div class="card-label">⚠️ Beginner Hardware Safety Rule • 3.3 V vs. 5 V Logic</div>
-            <p><strong>Arduino UNO</strong> uses <strong>5 V</strong> logic pins, whereas <strong>ESP32, NodeMCU (ESP8266), and Raspberry Pi</strong> use <strong>3.3 V</strong> logic pins. Connecting a 5 V sensor output (such as an HC-SR04 <code>ECHO</code> pin) directly into a 3.3 V GPIO pin without a voltage divider or level shifter can permanently damage the chip. Always check the board voltage and datasheet before wiring!</p>
+            <p><strong>Arduino UNO</strong> uses <strong>5 V</strong> logic pins, whereas <strong>ESP32, NodeMCU (ESP8266), STM32, and Raspberry Pi</strong> use <strong>3.3 V</strong> logic pins. Connecting a 5 V sensor output (such as an HC-SR04 <code>ECHO</code> pin) directly into a 3.3 V GPIO pin without a voltage divider or level shifter can permanently damage the chip. Always check the board voltage and datasheet before wiring!</p>
           </aside>
         </div>
       </section>
