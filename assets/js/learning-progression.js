@@ -207,6 +207,39 @@
         }
       ]
     },
+    't5-boards': {
+      kicker: '🎬 Guided Video Lesson • Topic 5 Orientation',
+      heading: 'Common On-Board Controllers: Arduino, ESP32 & Raspberry Pi Explained',
+      videos: [
+        {
+          id: 'LAB8MQM03pI',
+          label: '1. What Is Arduino? Beginner Guide (Robotics Back-End)',
+          channel: 'Robotics Back-End',
+          focus: [
+            'Understand what a microcontroller board is and how it differs from a desktop computer.',
+            'See how USB programming, GPIO pins, sensors, and actuators work together.'
+          ]
+        },
+        {
+          id: 'TyWxge5glDA',
+          label: '2. Arduino vs. Raspberry Pi — What Is the Difference? (ZetBit)',
+          channel: 'ZetBit',
+          focus: [
+            'Compare a bare-metal microcontroller (Arduino) against a Linux single-board computer (Raspberry Pi).',
+            'Learn when to choose C/C++ real-time control vs. Python Linux computing.'
+          ]
+        },
+        {
+          id: 'rOOlDIFmqTg',
+          label: '3. ESP32 Complete Beginner Guide 2026 (IoT Journal)',
+          channel: 'IoT Journal',
+          focus: [
+            'Discover why ESP32 (built-in Wi-Fi + Bluetooth + dual-core) is the go-to Industry 4.0 IoT controller.',
+            'Note the 3.3 V GPIO logic safety rule and Arduino IDE setup workflow.'
+          ]
+        }
+      ]
+    },
     't5-iot-web': {
       kicker: '🎬 Guided Video Lesson • Topic 5.1 & 5.2',
       heading: 'MQTT Publish/Subscribe Architecture & NodeMCU / ESP Web Server',
