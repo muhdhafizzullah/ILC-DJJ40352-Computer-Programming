@@ -230,7 +230,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="bonus-nodiscard">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task B.1 • Testing C23 [[nodiscard]] Warnings</div>
   <p>Delete the first call, then the <code>[[nodiscard]]</code>. Predict the warnings, then compile with <code>-Wall -Wextra</code>.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content"><code>[[nodiscard]]</code> asks the compiler to warn only when a caller ignores the return value.</div>
@@ -567,7 +567,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="bonus-callback-reject">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task B.2 • Hardware Callback Counter Function</div>
   <p>Add a function <code>on_part_rejected</code> with its own counter. Call it once and print both counts.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Follow the exact signature <code>void on_part_rejected(void)</code> so it matches <code>typedef void (*event_cb)(void);</code>.</div>
@@ -618,7 +618,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="bonus-assert-zero">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task B.3 • Automated Assertion Edge-Case Test</div>
   <p>Add a test for period <code>0.0</code>. Decide what the function should do, then change it.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Dividing by <code>0.0</code> is invalid for a physical period; decide on a clear guard condition or error return before dividing.</div>

@@ -322,7 +322,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="t4-state-80">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task 4.1 • Machine State Controller Trace</div>
   <p>Change <code>temp_c</code> to <code>80</code>. Predict the three lines, then run and check.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Check the condition <code>if (temp_c &gt; 90) state = FAULT;</code> when <code>temp_c</code> is 80.</div>
@@ -589,7 +589,7 @@ again: <span class="code-comment">// Destination label</span>
 </aside>
 
         <div class="card-task" data-task-id="t4-loop-batch">
-          <div class="card-task-title">Hands-On Task 4.2 • Sensor Batch Filter Loop with continue;</div>
+          <div class="card-task-title">Task 4.2 • Sensor Batch Filter Loop with continue;</div>
           <p>An array holds 5 temperature readings where disconnected sensors report <code>-999.0</code>. Complete the <code>for</code> loop so negative readings (<code>&lt; 0</code>) are skipped with <code>continue;</code>, while valid readings are summed and counted to print the clean average.</p>
           <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
           <div class="task-hint-content">Click <strong>Load Starter Template</strong> below: write <code>if (samples[i] &lt; 0) continue;</code>, then <code>sum += samples[i]; validCount++;</code>.</div>
@@ -671,7 +671,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="t4-bounds-check">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task 4.3 • Safe Array Bounds Checking</div>
   <p>Set <code>index</code> to <code>2</code> and then <code>-1</code>. Predict both outputs before running.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Check whether each value satisfies <code>index &gt;= 0 &amp;&amp; index &lt; count</code>.</div>
@@ -868,7 +868,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="t4-vib-rms">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task 4.4 • Vibration Monitoring RMS Alert</div>
   <p>In the array, change the <code>0.05</code> on the second row to <code>0.30</code>. Predict <code>ALERT</code> or <code>normal</code>. Compile with <code>-lm</code>.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Compute how much <code>0.30 * 0.30 / 8</code> adds inside <code>sqrt(...)</code> relative to <code>0.05</code>.</div>
@@ -938,7 +938,7 @@ int main(void) {
           </div>
 
           <div class="card-task" data-task-id="t4-2d-max">
-            <div class="card-task-title">Hands-On Task 4.4 • Finding Peak Workshop Temperature in a 2D Matrix</div>
+            <div class="card-task-title">Task 4.5 • Finding Peak Workshop Temperature in a 2D Matrix</div>
             <p>Given a 2&times;3 workshop temperature matrix <code>int temp[2][3] = {{30, 35, 31}, {28, 37, 30}};</code>, write nested <code>for</code> loops (rows outside, columns inside) to scan every cell and print the <strong>highest temperature</strong> (<code>maxTemp</code>).</p>
             <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
             <div class="task-hint-content">Initialise <code>int maxTemp = temp[0][0];</code>, then inside the inner loop check <code>if (temp[r][c] &gt; maxTemp) maxTemp = temp[r][c];</code>.</div>

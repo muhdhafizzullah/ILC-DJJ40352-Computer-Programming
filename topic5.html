@@ -211,7 +211,7 @@ void loop() {
           </div>
 
           <div class="card-task" data-task-id="t5-sql-webserver">
-            <div class="card-task-title">Hands-On Task 5.2 • Logging NodeMCU Sensor Data into SQL</div>
+            <div class="card-task-title">Task 5.1 • Logging NodeMCU Sensor Data into SQL</div>
             <p>Based on the <code>sensor_readings</code> table schema above, write an SQL <code>INSERT INTO</code> query to store a telemetry record from device <code>'NODEMCU_LAB1'</code> with temperature <code>33.4</code> &deg;C, humidity <code>70.5</code> %, and ultrasonic distance <code>14.2</code> cm.</p>
             <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
             <div class="task-hint-content">Click <strong>Load Starter Template</strong> below: <code>INSERT INTO sensor_readings (device_id, temp_c, humidity, distance_cm) VALUES ('NODEMCU_LAB1', 33.4, 70.5, 14.2);</code></div>
@@ -325,7 +325,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="t5-isr-15ms">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task 5.2 • Interrupt Flag Timer Pattern</div>
   <p>Change <code>10</code> to <code>15</code>. Predict the output, then run it.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Check which values of <code>ms</code> from 1 to 30 satisfy <code>ms % 15 == 0</code>.</div>
@@ -441,7 +441,7 @@ void loop() {
           </div>
 
           <div class="card-task" data-task-id="t5-ultrasonic-alarm">
-            <div class="card-task-title">Hands-On Task 5.4 • Ultrasonic Machine Proximity Safety Guard <span class="badge-board">Board-specific, not ISO C</span></div>
+            <div class="card-task-title">Task 5.3 • Ultrasonic Machine Proximity Safety Guard <span class="badge-board">Board-specific, not ISO C</span></div>
             <p>Extend the HC-SR04 ultrasonic sketch so that whenever an operator's hand comes closer than <strong>15.0 cm</strong> (<code>distanceCm &gt; 0 &amp;&amp; distanceCm &lt; 15.0f</code>), the safety indicator pin <code>ALARM_PIN</code> is driven <code>HIGH</code> and <code>"SAFETY STOP!"</code> is printed; otherwise <code>ALARM_PIN</code> is driven <code>LOW</code>. Test your finished sketch in the free <strong>Wokwi ESP32 Simulator</strong>!</p>
             <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
             <div class="task-hint-content">Click <strong>Load Starter Template</strong> below, add an <code>if (distanceCm &gt; 0 &amp;&amp; distanceCm &lt; 15.0f) { digitalWrite(ALARM_PIN, HIGH); ... } else { digitalWrite(ALARM_PIN, LOW); ... }</code> block, verify with <strong>Check Solution</strong>, and click <strong>Copy &amp; Simulate in Wokwi</strong>.</div>

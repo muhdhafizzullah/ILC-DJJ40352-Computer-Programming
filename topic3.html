@@ -183,7 +183,7 @@ status = 00000101</pre>
 </div>
             
 <div class="card-task" data-task-id="t3-binary-door">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task 3.1 • C23 Binary Bitmask Output</div>
   <p>Bit 0 = motor on, bit 2 = door closed. Set <code>status</code> so only the door bit is 1 and predict the output.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Bit 2 corresponds to binary position 2 (counting from bit 0 on the right).</div>
@@ -258,7 +258,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="t3-strtol-strict">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task 3.2 • Strict Input Validation with strtol()</div>
   <p>Input <code>42abc</code> is still accepted by this check. Extend the check so <code>42abc</code> is rejected.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Hint: look at what <code>*end</code> points to after <code>strtol()</code> finishes parsing.</div>
@@ -334,7 +334,7 @@ int main(void)
 </div>
 
         <div class="card-task" data-task-id="t3-cutting-io">
-          <div class="card-task-title">Hands-On Task 3.1 • Tensile Stress Console Input &amp; Formatted Output</div>
+          <div class="card-task-title">Task 3.3 • Tensile Stress Console Input &amp; Formatted Output</div>
           <p>Write a complete C program that prompts the user for applied <strong>Force (N)</strong> and cross-sectional <strong>Area (mm&sup2;)</strong> as <code>double</code> variables using <code>scanf("%lf", &amp;...)</code>, calculates <code>stress = force / area</code> (in MPa), and prints the result rounded to <strong>2 decimal places</strong> (<code>%.2f</code>).</p>
           <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
           <div class="task-hint-content">Click <strong>Load Starter Template</strong> below. Remember the address operator <code>&amp;force_n</code> and <code>&amp;area_mm2</code> inside <code>scanf()</code>!</div>
@@ -419,7 +419,7 @@ int main(void) {
           </div>
 
           <div class="card-task" data-task-id="t3-file-append">
-            <div class="card-task-title">Hands-On Task 3.2 • Persistent Shift Temperature File Logger</div>
+            <div class="card-task-title">Task 3.4 • Persistent Shift Temperature File Logger</div>
             <p>Write a C program that opens <code>"sensor_log.txt"</code> in <strong>append mode (<code>"a"</code>)</strong>, checks <code>if (fp == NULL)</code>, appends a formatted temperature log line using <code>fprintf(fp, ...)</code>, and closes the stream cleanly with <code>fclose(fp)</code>.</p>
             <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
             <div class="task-hint-content">Follow the 4-step file pattern: <code>FILE *fp = fopen("sensor_log.txt", "a");</code> &rarr; <code>if (fp == NULL) return 1;</code> &rarr; <code>fprintf(fp, ...);</code> &rarr; <code>fclose(fp);</code>.</div>

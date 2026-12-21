@@ -142,7 +142,7 @@
   </div>
   <div class="section-body" id="t2-1-structure-body">
     
-        <h3>2.1.1 General Form of a C Program</h3>
+        <h3>2.1.1 – 2.1.4 General Form, Blocks, Return &amp; Comments</h3>
         <ul>
           <li><strong>Preprocessor directive:</strong> Begins with <code>#</code> (for example <code>#include &lt;stdio.h&gt;</code>), processed before compilation proper, and does not end with a semicolon.</li>
           <li><strong>2.1.2 Block in <code>main()</code>:</strong> A pair of braces <code>{ ... }</code> encloses a compound statement (block).</li>
@@ -262,7 +262,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="t2-overheat-85">
-  <div class="card-task-title">Your Task</div>
+  <div class="card-task-title">Task 2.1 • Modern C (C23) Overheat Check</div>
   <p>Change <code>temp_c</code> to <code>85</code>. Predict the output, then compile and check.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Compare <code>85 &gt; 90</code> to see whether <code>overheat</code> stays <code>false</code> or becomes <code>true</code>.</div>
@@ -296,7 +296,7 @@ int main(void)
         <div data-djj-visual="t2-pipeline"></div>
 
         <div class="card-task" data-task-id="t2-debug-clinic">
-          <div class="card-task-title">Hands-On Task 2.2 • Hydraulic Pressure Debugging Clinic (Fix 3 Defects)</div>
+          <div class="card-task-title">Task 2.2 • Hydraulic Pressure Debugging Clinic (Fix 3 Defects)</div>
           <p>Click <strong>Load Starter Template</strong> below to load a broken hydraulic pressure monitor containing <strong>3 classic C bugs</strong> (a missing semicolon, an identifier typo, and a wrong <code>printf</code> format specifier for <code>double</code>). Repair one defect at a time until all checks pass!</p>
           <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
           <div class="task-hint-content">1) End the <code>double pressure_bar = 6.45;</code> declaration with <code>;</code>. 2) Spell <code>pressure_bar</code> identically in <code>printf()</code>. 3) Replace <code>%d</code> with <code>%.2f</code>.</div>
