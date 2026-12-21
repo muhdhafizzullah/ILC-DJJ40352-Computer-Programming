@@ -68,12 +68,12 @@
           <li><a href="#t5-intro"><span class="toc-status-dot" aria-hidden="true"></span><span>Orientation: On-Board Controller Systems</span></a></li>
           <li><a href="#t5-1"><span class="toc-status-dot" aria-hidden="true"></span><span>5.1 Introduction to Internet of Things (5.1.1 – 5.1.6)</span></a></li>
           <li><a href="#t5-2"><span class="toc-status-dot" aria-hidden="true"></span><span>5.2 IoT Web Application &amp; Database (5.2.1 – 5.2.3)</span></a></li>
-          <li><a href="#t5-3"><span class="toc-status-dot" aria-hidden="true"></span><span>5.3 Arduino Platform &amp; Development Boards (5.3.1 – 5.3.2)</span></a></li>
+          <li><a href="#t5-3"><span class="toc-status-dot" aria-hidden="true"></span><span>5.3 Arduino Platform, Boards &amp; Lab vs. Industrial Specs (5.3.1 – 5.3.3)</span></a></li>
           <li><a href="#t5-4"><span class="toc-status-dot" aria-hidden="true"></span><span>5.4 Arduino C Project: NodeMCU, DHT &amp; Ultrasonic (5.4.1 – 5.4.4)</span></a></li>
           <li><a href="#t5-5"><span class="toc-status-dot" aria-hidden="true"></span><span>5.5 Technical Standard Presentation (CLO3)</span></a></li>
           <li><a href="#topic5-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Labs (ADC/PWM &amp; Hysteresis)</span></a></li>
           <li><a href="#topic5-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
-          <li><a href="#topic5-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 5 Quiz (5 MCQs)</span></a></li>
+          <li><a href="#topic5-quiz"><span class="toc-status-dot" aria-hidden="true"></span><span>Topic 5 Quiz (7 MCQs)</span></a></li>
           <li><a href="#topic5-sources"><span class="toc-status-dot" aria-hidden="true"></span><span>Sources</span></a></li>
         </ul>
       </div>
@@ -83,7 +83,7 @@
       <div class="topic-hero">
         <span class="topic-kicker">Topic 5.0 • CLO1, CLO2 &amp; CLO3 • 17.5h SLT</span>
         <h2>IoT in Industries &amp; Arduino</h2>
-        <p>Explore the industrial IoT ecosystem, build a NodeMCU web server connected to a sensor database, compare MCU/MPU/SBC prototyping boards, program Arduino C projects with DHT temperature/humidity &amp; ultrasonic sensors, and deliver a technical project presentation.</p>
+        <p>Explore the industrial IoT ecosystem, build a NodeMCU web server connected to a sensor database, compare learning/prototyping boards against industrial PLC hardware &amp; components, program Arduino C projects with DHT temperature/humidity &amp; ultrasonic sensors, and deliver a technical project presentation.</p>
         <div class="hero-actions">
           <button type="button" id="btn-expand-all" class="btn-outline">Expand All Sections</button>
           <button type="button" id="btn-collapse-all" class="btn-outline">Collapse All</button>
@@ -93,13 +93,13 @@
       <div class="learning-roadmap-bar" aria-label="Topic 5 learning progression">
         <div class="learning-roadmap-title">
           <span>🚀 Topic 5 Learning Progression</span>
-          <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Virtual IoT Circuit &rarr; Wokwi Hands-On Task</span>
+          <span style="font-size:0.78rem;color:#BAE6FD;">Concept &rarr; Video Guide &rarr; Lab vs. Industry Visuals &rarr; Hands-On Tasks</span>
         </div>
         <div class="learning-roadmap-steps">
-          <div class="learning-step-chip"><strong>1. IoT &amp; MCU Architecture</strong>MQTT/HTTP, SQL/NoSQL, 3.3V GPIO safety &amp; bitwise masks.</div>
-          <div class="learning-step-chip"><strong>2. Watch Video</strong>4 guided lessons on MQTT, NodeMCU Web Server, DHT &amp; HC-SR04.</div>
-          <div class="learning-step-chip"><strong>3. Simulate IoT Node</strong>Live NodeMCU + DHT11 + HC-SR04 + Hysteresis + SQL Lab.</div>
-          <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>SQL telemetry, ISR timer &amp; Wokwi Ultrasonic Safety Guard.</div>
+          <div class="learning-step-chip"><strong>1. IoT &amp; Hardware Specs</strong>MQTT/HTTP, SQL/NoSQL, 3.3V GPIO vs. 24V Industrial PLC &amp; 4–20 mA.</div>
+          <div class="learning-step-chip"><strong>2. Watch Video</strong>6 guided lessons on MQTT, NodeMCU, PLC vs. MCU, 4–20 mA &amp; sensors.</div>
+          <div class="learning-step-chip"><strong>3. Visual Studios</strong>Lab vs. Factory Spec Comparator + Live NodeMCU/DHT/HC-SR04 Sim.</div>
+          <div class="learning-step-chip"><strong>4. Hands-On Tasks</strong>SQL telemetry, 4–20 mA fault scaling, ISR timer &amp; Wokwi Safety Guard.</div>
         </div>
       </div>
 
@@ -708,7 +708,7 @@ void loop() {
   <div class="section-header">
     <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t5-1-1-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>5.3 Arduino Prototyping Platform &amp; Development Boards (5.3.1 – 5.3.2)</span>
+      <span>5.3 Arduino Prototyping Platform, Development Boards &amp; Lab vs. Industrial Specs (5.3.1 – 5.3.3)</span>
     </button>
     <label class="section-done-label">
       <input type="checkbox" class="section-done-checkbox" data-section-id="t5-3">
@@ -757,7 +757,121 @@ void loop() {
             <p>Always confirm specifications in the official datasheet.</p>
           
 </aside>
-        
+
+        <h3 id="t5-3-industrial" style="margin-top:1.35rem;">5.3.3 Learning / Prototyping vs. Industrial-Grade Controllers &amp; Components</h3>
+        <p>In the polytechnic lab, we build prototypes using <strong>Arduino UNO, NodeMCU (ESP8266), ESP32, DHT11, and HC-SR04</strong>. As future mechanical and automation engineers, you must understand a critical industry rule: <strong>a classroom prototype proves the logic, but factory production lines require certified industrial-grade hardware.</strong></p>
+
+        <h4>1. Controller Board Comparison: Educational Prototyping vs. Industrial Automation</h4>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>Learning / Prototyping Boards<br><small>(Arduino UNO, NodeMCU, ESP32, Raspberry Pi)</small></th>
+                <th>Industrial-Grade Controllers<br><small>(Siemens S7-1200/1500, Mitsubishi FX5U, Allen-Bradley, Arduino Opta)</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Control Voltage &amp; Logic</strong></td>
+                <td><strong>3.3 V / 5 V DC</strong> TTL logic. Susceptible to voltage drop and electrical noise over cables &gt; 2 m.</td>
+                <td><strong>24 V DC</strong> standard industrial logic (plus <strong>4–20 mA</strong> / 0–10 V analog). High noise margin over long factory runs.</td>
+              </tr>
+              <tr>
+                <td><strong>I/O Protection &amp; Isolation</strong></td>
+                <td>Exposed MCU pins connected directly to headers. A single accidental 12 V / 24 V touch destroys the chip.</td>
+                <td><strong>Optically / galvanically isolated I/O</strong>, surge/TVS diodes, short-circuit &amp; reverse-polarity protection on every channel.</td>
+              </tr>
+              <tr>
+                <td><strong>Enclosure &amp; Mounting</strong></td>
+                <td>Bare open PCB (<code>IP00</code>), breadboard / pin headers; loosens quickly under machine vibration.</td>
+                <td>Rugged <strong>DIN-rail</strong> housing inside <strong>IP54 / IP65</strong> steel control cabinets with screw/spring clamp terminals.</td>
+              </tr>
+              <tr>
+                <td><strong>Environment &amp; EMI Immunity</strong></td>
+                <td>Consumer rating (<code>0 &deg;C to +50 &deg;C</code>); resets easily near 3-phase motors, welding arcs, or VFDs.</td>
+                <td>Industrial rating (<code>-20 &deg;C to +60 &deg;C</code> or <code>-40 &deg;C to +85 &deg;C</code>); tested to <strong>IEC 61131-2</strong> EMC/EMI &amp; vibration standards.</td>
+              </tr>
+              <tr>
+                <td><strong>Reliability, Watchdog &amp; Lifecycle</strong></td>
+                <td>Hobby/consumer components; no guaranteed 24/7 MTBF; board models may change every 2–4 years.</td>
+                <td>Built for <strong>24/7 continuous operation</strong> (MTBF &gt; 100,000 hrs), hardware watchdog timers, deterministic scan cycles, and <strong>10–20 year</strong> spare-part support.</td>
+              </tr>
+              <tr>
+                <td><strong>Programming &amp; Maintainability</strong></td>
+                <td>Arduino C/C++, MicroPython, PlatformIO — flexible for R&amp;D, but harder for night-shift plant technicians to debug live.</td>
+                <td><strong>IEC 61131-3</strong> languages (Ladder Logic, Function Block, Structured Text) &amp; Industrial C with live online monitoring, HMI/SCADA, and Modbus/PROFINET.</td>
+              </tr>
+              <tr>
+                <td><strong>Safety Certification &amp; Cost</strong></td>
+                <td><strong>RM 20 – RM 150</strong>. <strong>No safety certification</strong> — never legal for E-Stop or human-safety guarding.</td>
+                <td><strong>RM 800 – RM 15,000+</strong>. UL / CE / ATEX / <strong>SIL / ISO 13849</strong> certified options for production &amp; safety-critical machinery.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2. Electronic Components &amp; Sensors: Classroom Kit vs. Factory Floor</h4>
+        <div class="table-wrap">
+          <table class="notes-table">
+            <thead>
+              <tr>
+                <th>Subsystem</th>
+                <th>Classroom / Prototyping Component</th>
+                <th>Industrial-Grade Counterpart</th>
+                <th>Why Industry Upgrades</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Temperature &amp; Humidity</strong></td>
+                <td><code>DHT11 / DHT22</code> (plastic, &plusmn;2 &deg;C, slow 1 Hz, short wire)</td>
+                <td><strong>PT100 / PT1000 RTD</strong> or <strong>K-Type Thermocouple</strong> + 4–20 mA / Modbus RTU transmitter</td>
+                <td>Stainless-steel IP67/IP68 probe survives oil, steam &amp; high heat (&gt;200 &deg;C) with &plusmn;0.1 &deg;C accuracy over &gt;100 m cable.</td>
+              </tr>
+              <tr>
+                <td><strong>Distance &amp; Object Sensing</strong></td>
+                <td><code>HC-SR04</code> (open 5 V PCB, affected by dust/angled parts)</td>
+                <td><strong>M18/M30 IP67 Ultrasonic</strong>, <strong>Inductive Proximity</strong>, or <strong>IEC 61496 Safety Light Curtain</strong></td>
+                <td>Sealed metal/PBT body, 24 V PNP/NPN or IO-Link output; safety curtains have dual-channel redundancy to protect operator hands.</td>
+              </tr>
+              <tr>
+                <td><strong>Relays &amp; Motor Switching</strong></td>
+                <td><code>5 V Blue Hobby Relay (SRD-05VDC)</code> / breadboard MOSFET</td>
+                <td><strong>DIN-Rail Solid-State Relay (SSR)</strong>, <strong>Magnetic Contactor</strong>, &amp; <strong>VFD</strong></td>
+                <td>Handles high inductive inrush currents (AC-3 3-phase motors) without arc welding contacts shut.</td>
+              </tr>
+              <tr>
+                <td><strong>Wiring &amp; Signal Bus</strong></td>
+                <td>DuPont jumper wires &amp; solderless breadboard</td>
+                <td><strong>Crimped Ferrules + DIN Screw Terminals</strong>, Shielded Twisted-Pair (<strong>RS-485 / 4–20 mA</strong>)</td>
+                <td>Vibration-proof connections; <strong>4–20 mA Live-Zero</strong> instantly flags a broken wire when current drops to <code>0 mA</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Power Supply</strong></td>
+                <td>5 V USB charger / 9 V battery</td>
+                <td><strong>24 V DC DIN-Rail Industrial SMPS</strong> + MCB &amp; Surge Protection</td>
+                <td>Withstands factory mains dips/brownouts and isolates logic power from noisy motor supply lines.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="card card-notice" style="margin:0.85rem 0 1rem;">
+          <div class="card-label">🎯 Engineering Bridge • Why We Still Learn With Arduino / NodeMCU First</div>
+          <p><strong>Same brain, different armour:</strong> Inside every industrial PLC is a microcontroller or microprocessor executing the <em>exact same programming logic</em> you write in DJJ40352 — <code>if-else</code> interlocks, hysteresis deadbands, array filtering, timers, and fail-safe fault checks. Learning on Arduino/ESP32 lets you build real systems safely at 3.3 V / 5 V for a fraction of the cost, and modern hybrid bridges such as <strong>Arduino Opta (Micro-PLC)</strong> and <strong>Controllino</strong> even bring DIN-rail 24 V industrial I/O to Arduino C &amp; IEC 61131-3. In your Final Year Project or CLO3 presentation (Section 5.5), always state clearly that your kit is a <em>proof-of-concept prototype</em> and specify which industrial PLC/sensors would be used for real factory deployment!</p>
+        </aside>
+
+        <div data-djj-video="t5-plc-vs-mcu"></div>
+        <div data-djj-visual="t5-edu-vs-ind"></div>
+
+        <div class="card-task" data-task-id="t5-industrial-420ma">
+          <div class="card-task-title">Task 5.2 • Industrial 4–20 mA Transmitter Scaling &amp; Broken-Wire Fault Detector</div>
+          <p>Unlike a 5 V lab sensor where <code>0 V</code> could mean either <em>0 &deg;C</em> or a <em>cut wire</em>, an industrial <strong>4–20 mA PT100 transmitter</strong> uses a <strong>Live-Zero</strong> standard: <code>4.0 mA = 0.0 &deg;C</code> and <code>20.0 mA = 100.0 &deg;C</code>. Complete <code>check_transmitter(double mA)</code> in ISO C so that: (1) <code>mA &lt; 3.6</code> prints a wire-break fault, (2) <code>mA &gt; 20.5</code> prints an over-range/short-circuit fault, and (3) valid currents compute and print <code>tempC = ((mA - 4.0) / 16.0) * 100.0</code>.</p>
+          <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
+          <div class="task-hint-content">Click <strong>Load Starter Template</strong> below and implement: <code>if (mA &lt; 3.6) { printf("%.1f mA -&gt; FAULT: Wire Break\n", mA); } else if (mA &gt; 20.5) { printf("%.1f mA -&gt; FAULT: Over-Range\n", mA); } else { double tempC = ((mA - 4.0) / 16.0) * 100.0; printf("%.1f mA -&gt; Temp: %.1f C (OK)\n", mA, tempC); }</code></div>
+        </div>
+
 <aside class="card card-current-note">
   <div class="card-label">Current Note 2026</div> <span class="badge-board">Board-specific, not ISO C</span>
   <h4>The Interrupt Flag Pattern (Simulated)</h4>
@@ -809,7 +923,7 @@ int main(void)
 </div>
             
 <div class="card-task" data-task-id="t5-isr-15ms">
-  <div class="card-task-title">Task 5.2 • Interrupt Flag Timer Pattern</div>
+  <div class="card-task-title">Task 5.3 • Interrupt Flag Timer Pattern</div>
   <p>Change <code>10</code> to <code>15</code>. Predict the output, then run it.</p>
   <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
   <div class="task-hint-content">Check which values of <code>ms</code> from 1 to 30 satisfy <code>ms % 15 == 0</code>.</div>
@@ -926,7 +1040,7 @@ void loop() {
           </div>
 
           <div class="card-task" data-task-id="t5-ultrasonic-alarm">
-            <div class="card-task-title">Task 5.3 • Ultrasonic Machine Proximity Safety Guard <span class="badge-board">Board-specific, not ISO C</span></div>
+            <div class="card-task-title">Task 5.4 • Ultrasonic Machine Proximity Safety Guard <span class="badge-board">Board-specific, not ISO C</span></div>
             <p>Extend the HC-SR04 ultrasonic sketch so that whenever an operator's hand comes closer than <strong>15.0 cm</strong> (<code>distanceCm &gt; 0 &amp;&amp; distanceCm &lt; 15.0f</code>), the safety indicator pin <code>ALARM_PIN</code> is driven <code>HIGH</code> and <code>"SAFETY STOP!"</code> is printed; otherwise <code>ALARM_PIN</code> is driven <code>LOW</code>. Test your finished sketch in the free <strong>Wokwi ESP32 Simulator</strong>!</p>
             <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
             <div class="task-hint-content">Click <strong>Load Starter Template</strong> below, add an <code>if (distanceCm &gt; 0 &amp;&amp; distanceCm &lt; 15.0f) { digitalWrite(ALARM_PIN, HIGH); ... } else { digitalWrite(ALARM_PIN, LOW); ... }</code> block, verify with <strong>Check Solution</strong>, and click <strong>Copy &amp; Simulate in Wokwi</strong>.</div>
@@ -982,7 +1096,8 @@ void loop() {
             <li><strong>Official Syllabus:</strong> JPPKK / Politeknik Merlimau Melaka, <em>DJJ40352 – Computer Programming</em> Topic 5.0 (5.1–5.5, CLO1–CLO3, 17.5h SLT).</li>
             <li><strong>Arduino &amp; NodeMCU Documentation:</strong> <a href="https://docs.arduino.cc" target="_blank" rel="noopener noreferrer">docs.arduino.cc</a> &bull; Espressif ESP8266/ESP32 Technical Reference (<a href="https://docs.espressif.com" target="_blank" rel="noopener noreferrer">docs.espressif.com</a>).</li>
             <li><strong>Sensors &amp; Protocols:</strong> Aosong DHT11/DHT22 Datasheet, HC-SR04 Ultrasonic Module Datasheet, OASIS MQTT v5.0 Standard (<a href="https://mqtt.org" target="_blank" rel="noopener noreferrer">mqtt.org</a>).</li>
-            <li><strong>Supplemental Video &amp; Virtual Circuit Simulators:</strong> Rui Santos / Random Nerd Tutorials (<em>ESP8266 &amp; ESP32 Web Server with Arduino IDE</em>, <a href="https://randomnerdtutorials.com" target="_blank" rel="noopener noreferrer">randomnerdtutorials.com</a>), Circuit Magic (<em>HC-SR04 Ultrasonic Tutorial</em>), and <a href="https://wokwi.com" target="_blank" rel="noopener noreferrer">Wokwi Online ESP32/Arduino Simulator</a>.</li>
+            <li><strong>Industrial Automation &amp; Safety Standards:</strong> IEC 61131-2 &amp; IEC 61131-3 (PLC Hardware, EMC &amp; Programming Languages), IEC 60529 (IP Ingress Protection Code), IEC 61496 (Safety Light Curtains), NAMUR NE 43 (4–20 mA Live-Zero Fault Signalling), and Arduino Pro / Opta Micro-PLC Documentation (<a href="https://docs.arduino.cc/hardware/opta/" target="_blank" rel="noopener noreferrer">docs.arduino.cc/hardware/opta</a>).</li>
+            <li><strong>Supplemental Video &amp; Virtual Circuit Simulators:</strong> Rui Santos / Random Nerd Tutorials (<em>ESP8266 &amp; ESP32 Web Server with Arduino IDE</em>, <a href="https://randomnerdtutorials.com" target="_blank" rel="noopener noreferrer">randomnerdtutorials.com</a>), ALL ABOUT ELECTRONICS (<em>How PLC is Different from Microcontroller</em>), Instrumentation &amp; Control (<em>What is 4–20 mA?</em>), Circuit Magic (<em>HC-SR04 Ultrasonic Tutorial</em>), and <a href="https://wokwi.com" target="_blank" rel="noopener noreferrer">Wokwi Online ESP32/Arduino Simulator</a>.</li>
           </ul>
         </aside>
       </section>
@@ -1053,6 +1168,18 @@ void loop() {
         options: ["Relational Database (SQL)", "Plain text file only", "GPIO register", "HTML web server"],
         correct: 0,
         explanation: "Relational databases (MySQL, PostgreSQL, SQLite) store structured records in tables queried with SQL."
+      },
+      {
+        question: "Why do factories use 24 V DC PLCs with optically isolated I/O instead of bare 5 V Arduino boards on production lines?",
+        options: ["Arduino cannot run if-else statements", "PLCs provide EMI/noise immunity, galvanic isolation, DIN-rail ruggedness, and IEC 61131-2/3 industrial reliability", "PLCs are cheaper than Arduino UNO boards", "PLCs only work with DuPont breadboard wires"],
+        correct: 1,
+        explanation: "Industrial PLCs are engineered for 24/7 harsh factory environments with 24 V isolated I/O, surge/EMI protection, watchdog timers, and long-term industrial support."
+      },
+      {
+        question: "On an industrial 4–20 mA temperature transmitter loop (4 mA = 0 C, 20 mA = 100 C), what does a 0 mA reading indicate?",
+        options: ["Exactly 0 degrees Celsius", "Maximum temperature (100 C)", "A broken wire, open loop, or transmitter power loss (Live-Zero fault)", "Normal standby mode"],
+        correct: 2,
+        explanation: "Because 4 mA represents 0% (Live-Zero), a drop to 0 mA (or < 3.6 mA per NAMUR NE 43) immediately alerts the controller to a broken cable or dead sensor."
       }
     ]);
   });

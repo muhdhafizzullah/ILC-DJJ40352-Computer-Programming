@@ -374,6 +374,36 @@ VALUES ( /* TODO: fill values */ );`,
       ],
       simOutput: 'SQL Query OK, 1 row inserted into sensor_readings (id = 1, recorded_at = CURRENT_TIMESTAMP).'
     },
+    't5-industrial-420ma': {
+      sandbox: 'onlinegdb',
+      starter:
+`#include <stdio.h>
+
+/* Industrial PT100 4-20 mA Transmitter (0.0 C at 4 mA -> 100.0 C at 20 mA)
+   Live-Zero Fault Rule (NAMUR NE 43):
+     - mA < 3.6  -> "FAULT: Wire Break / Power Loss"
+     - mA > 20.5 -> "FAULT: Over-Range / Short Circuit"
+     - Otherwise -> tempC = ((mA - 4.0) / 16.0) * 100.0 */
+
+void check_transmitter(double mA) {
+    /* TODO: Add if (mA < 3.6) wire-break check, else if (mA > 20.5) over-range check,
+       else compute tempC = ((mA - 4.0) / 16.0) * 100.0 and print it with %.1f C */
+}
+
+int main(void) {
+    double readings[3] = { 12.0, 0.0, 22.4 };
+    for (int i = 0; i < 3; i++) {
+        check_transmitter(readings[i]);
+    }
+    return 0;
+}`,
+      checks: [
+        { label: 'Detects live-zero wire-break fault (mA < 3.6 or mA < 4.0)', test: c => /mA\s*<\s*(3\.6|4\.0|4)\b/.test(c) },
+        { label: 'Detects over-range / short-circuit fault (mA > 20.5 or mA > 20.0)', test: c => /mA\s*>\s*(20\.5|20\.0|20)\b/.test(c) },
+        { label: 'Applies linear 4-20 mA scaling formula ((mA - 4.0) / 16.0) * 100.0 and prints result', test: c => /mA\s*-\s*4(\.0)?/.test(c) && /16(\.0)?/.test(c) && /\bprintf\s*\(/.test(c) && !/\/\*\s*TODO/.test(c) }
+      ],
+      simOutput: '12.0 mA -> Temp: 50.0 C (OK)\n0.0 mA  -> FAULT: Wire Break / Power Loss\n22.4 mA -> FAULT: Over-Range / Short Circuit'
+    },
     't5-isr-15ms': {
       sandbox: 'onlinegdb',
       starter:

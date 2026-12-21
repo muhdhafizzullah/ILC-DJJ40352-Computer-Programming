@@ -263,6 +263,32 @@
         }
       ]
     },
+    't5-plc-vs-mcu': {
+      kicker: '🎬 Guided Video Lesson • Topic 5.3 (Lab vs. Industry)',
+      heading: 'Learning Boards (Arduino / MCU) vs. Industrial PLCs & 4–20 mA Signals',
+      videos: [
+        {
+          id: '_g9j94XPnpQ',
+          label: '1. How a PLC Differs from a Microcontroller (ALL ABOUT ELECTRONICS)',
+          channel: 'ALL ABOUT ELECTRONICS',
+          focus: [
+            'Compare 3.3 V / 5 V microcontroller GPIO pins against 24 V DC optically isolated PLC I/O modules.',
+            'Notice how PLCs are built for EMI noise immunity, vibration, wide temperatures, and 24/7 factory uptime.',
+            'Connect this directly to the Lab vs. Industrial Comparator Studio below.'
+          ]
+        },
+        {
+          id: 'o7a68z9jNjA',
+          label: '2. What is 4–20 mA? (Why Factories Don\'t Use 5 V Sensor Wires)',
+          channel: 'Instrumentation & Control',
+          focus: [
+            'Understand why 4 mA = 0% (Live Zero) allows instant broken-wire detection when current drops to 0 mA.',
+            'Observe why current loops survive hundreds of metres of factory cable without voltage-drop error.',
+            'After watching, code the 4–20 mA scaling & wire-break fault detector in Hands-On Task 5.3!'
+          ]
+        }
+      ]
+    },
     't5-sensors': {
       kicker: '🎬 Guided Video Lesson • Topic 5.4',
       heading: 'Hands-On Sensor Interfacing: DHT Temperature/Humidity & HC-SR04 Ultrasonic',
@@ -939,6 +965,184 @@
     render();
   }
 
+  // =========================================================================
+  // 7. TOPIC 5 VISUALIZER: Lab Prototyping vs. Industrial Automation Comparator
+  // =========================================================================
+  function mountT5EduVsInd(el) {
+    let tab = 'arch';
+    let envMode = 'lab';
+    let compIdx = 0;
+
+    const COMPONENTS = [
+      {
+        name: 'Controller Board',
+        labName: 'Arduino UNO / NodeMCU / ESP32 DevKit',
+        labSpecs: '3.3 V / 5 V TTL logic • Exposed PCB & pin headers • Powered via USB • 0 to +50 °C • RM 20–120',
+        indName: 'Industrial PLC (Siemens S7-1200, Mitsubishi FX5U) / Arduino Opta',
+        indSpecs: '24 V DC optically isolated I/O • DIN-rail rugged enclosure • -20 to +60 °C • Watchdog + deterministic scan • IEC 61131-2/3',
+        failure: 'Exposed MCU pins reset or fry when nearby 3-phase motors, welding arcs, or VFDs inject electromagnetic interference (EMI) or voltage spikes.',
+        standard: 'IEC 61131-2 (Hardware/EMC) & IEC 61131-3 (Ladder / Structured Text)'
+      },
+      {
+        name: 'Temp & Humidity',
+        labName: 'DHT11 / DHT22 Plastic Module',
+        labSpecs: '3.3–5 V single-wire digital • ±2 °C (DHT11) • Max ~1–2 m cable • Unsealed plastic (IP00)',
+        indName: 'PT100 / PT1000 RTD or K-Type Thermocouple + 4–20 mA Transmitter',
+        indSpecs: 'Stainless steel probe (IP67/IP68) • ±0.1 °C accuracy • 4–20 mA / Modbus RTU over >100 m shielded cable',
+        failure: 'DHT plastic housings degrade in oil mist, steam, or >60 °C heat, and their unshielded digital signal corrupts beyond ~2 metres.',
+        standard: 'IEC 60751 (PT100 RTD) & NAMUR NE 43 (4–20 mA Fault Signalling)'
+      },
+      {
+        name: 'Distance / Proximity',
+        labName: 'HC-SR04 Open Ultrasonic Module',
+        labSpecs: '5 V TRIG/ECHO pulse • Exposed piezo transducers • Affected by dust, oil, and angled surfaces • No safety rating',
+        indName: 'M18/M30 Industrial Ultrasonic, Inductive Proximity, or Safety Light Curtain',
+        indSpecs: '24 V DC PNP/NPN or IO-Link / 4–20 mA • IP67/IP69K washdown housing • Dual-channel redundant safety output',
+        failure: 'HC-SR04 cannot legally guard human hands on a press or CNC machine — a missed echo or single-wire failure would fail to stop the blade.',
+        standard: 'IEC 61496 (Safety Light Curtains) & ISO 13849-1 (Performance Level)'
+      },
+      {
+        name: 'Relay / Motor Switching',
+        labName: '5 V Blue Hobby Relay (SRD-05VDC) / Breadboard MOSFET',
+        labSpecs: '5 V coil • Exposed PCB traces • Light resistive load rating • Rapid contact welding on inductive motors',
+        indName: 'DIN-Rail Solid-State Relay (SSR), Magnetic Contactor & VFD',
+        indSpecs: '24 V DC isolated coil • Arc-chute suppression • Rated for 3-phase AC-3 inductive motor loads • >10 million cycles',
+        failure: 'Switching an industrial pump or compressor with a hobby relay causes arcing, welded contacts (stuck ON), or mains shock hazards.',
+        standard: 'IEC 60947-4-1 (Contactors & Motor Starters)'
+      },
+      {
+        name: 'Wiring & Signal Bus',
+        labName: 'DuPont Jumper Wires & Solderless Breadboard',
+        labSpecs: 'Friction-fit pins • Unshielded • High contact resistance • 0–5 V voltage signal drops over distance',
+        indName: 'DIN-Rail Screw/Spring Terminals + Shielded Twisted-Pair (RS-485 / 4–20 mA)',
+        indSpecs: 'Vibration-proof crimped ferrules • Grounded foil shield • Current loop unaffected by cable resistance',
+        failure: 'Machine vibration shakes jumper wires loose within hours; unshielded 5 V lines act as antennas picking up 50 Hz mains hum.',
+        standard: 'TIA/EIA-485 (RS-485 / Modbus RTU) & ANSI/ISA-50.00.01 (4–20 mA)'
+      },
+      {
+        name: 'Power Supply',
+        labName: '5 V USB Phone Charger / 9 V Snap Battery',
+        labSpecs: 'Unprotected consumer adapter • Drops out on brownouts • No surge/reverse-polarity protection',
+        indName: '24 V DC Regulated DIN-Rail Industrial SMPS + MCB & Surge Arrestor',
+        indSpecs: 'Wide 100–240 V AC input • Hold-up time for brownouts • Short-circuit, overload & over-voltage protection',
+        failure: 'Factory power dips from heavy motor startups cause consumer USB adapters to brown-out and reboot the controller mid-cycle.',
+        standard: 'IEC 61204 / UL 508 (Industrial Control Power Supplies)'
+      }
+    ];
+
+    function render() {
+      const isInd = envMode === 'ind';
+      const c = COMPONENTS[compIdx];
+
+      el.innerHTML = `
+        <div class="visual-studio-card">
+          <div class="visual-studio-header">
+            <div>
+              <strong style="color:#14304E;font-size:1.02rem;">🏭 Interactive Studio: Classroom Prototyping vs. Industrial Automation Specs</strong>
+            </div>
+            <span class="visual-studio-badge">Topic 5.3.3 Visual Comparator</span>
+          </div>
+          <div style="background:#EFF6FC;border-left:4px solid #1E69AA;padding:0.55rem 0.75rem;border-radius:4px;font-size:0.84rem;margin-bottom:0.75rem;">
+            <strong>🎯 Activity Instructions:</strong> In <strong>Tab 1</strong>, toggle between the <strong>Classroom Prototyping Rig</strong> and the <strong>Industrial Control Panel</strong> to inspect how voltage, isolation, wiring, and enclosures change. In <strong>Tab 2</strong>, click each component to see its factory-grade upgrade and why classroom parts fail on the shop floor.
+          </div>
+          <div class="vs-btn-row">
+            <button type="button" class="vs-pill-btn ${tab === 'arch' ? 'active' : ''}" data-evi-tab="arch">📐 Tab 1: Lab Rig vs. Factory Panel (SVG)</button>
+            <button type="button" class="vs-pill-btn ${tab === 'comp' ? 'active' : ''}" data-evi-tab="comp">🔧 Tab 2: Component Upgrade Explorer (6 Parts)</button>
+          </div>
+          ${tab === 'arch' ? `
+            <div class="vs-stage-panel">
+              <div class="vs-btn-row">
+                <button type="button" class="vs-pill-btn ${!isInd ? 'active' : ''}" data-evi-env="lab">🧪 Classroom Learning Rig (3.3V / 5V)</button>
+                <button type="button" class="vs-pill-btn ${isInd ? 'active' : ''}" data-evi-env="ind">🏭 Industrial Control Panel (24V DC / DIN-Rail)</button>
+              </div>
+              <svg viewBox="0 0 680 185" style="width:100%;height:auto;background:#0F172A;border-radius:8px;margin-bottom:0.7rem;" role="img" aria-label="Classroom Prototyping Rig vs Industrial Control Panel Diagram">
+                <!-- Outer Enclosure -->
+                <rect x="10" y="10" width="660" height="165" rx="10" fill="${isInd ? '#111827' : '#1E293B'}" stroke="${isInd ? '#F59E0B' : '#38BDF8'}" stroke-width="2" stroke-dasharray="${isInd ? 'none' : '6,4'}"/>
+                <text x="26" y="30" fill="${isInd ? '#FDE68A' : '#7DD3FC'}" font-size="11" font-weight="bold">${isInd ? 'IP65 STEEL CONTROL CABINET • DIN-RAIL • IEC 61131-2 EMC SHIELDED' : 'OPEN DESK / BREADBOARD PROTOTYPE • IP00 (NO ENCLOSURE / LAB BENCH ONLY)'}</text>
+
+                <!-- Power Block -->
+                <rect x="24" y="46" width="128" height="110" rx="7" fill="${isInd ? '#78350F' : '#1E3A8A'}" stroke="${isInd ? '#FBBF24' : '#60A5FA'}" stroke-width="2"/>
+                <text x="88" y="68" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">${isInd ? '24 V DC SMPS' : '5 V USB Power'}</text>
+                <text x="88" y="88" fill="#E2E8F0" font-size="10" text-anchor="middle">${isInd ? 'MCB + Surge Fuse' : 'Laptop USB / 9V'}</text>
+                <text x="88" y="108" fill="#CBD5E1" font-size="10" text-anchor="middle">${isInd ? 'Brownout Hold-up' : 'No Surge Guard'}</text>
+                <text x="88" y="138" fill="${isInd ? '#FDE68A' : '#BAE6FD'}" font-size="10" font-weight="bold" text-anchor="middle">${isInd ? 'UL 508 Rated' : 'Consumer Grade'}</text>
+
+                <!-- Arrow Power -> Controller -->
+                <line x1="152" y1="100" x2="184" y2="100" stroke="#FBBF24" stroke-width="2.5"/>
+                <polygon points="184,100 176,95 176,105" fill="#FBBF24"/>
+
+                <!-- Sensor + Signal -->
+                <rect x="186" y="46" width="142" height="110" rx="7" fill="${isInd ? '#064E3B' : '#0F4C5C'}" stroke="${isInd ? '#34D399' : '#38BDF8'}" stroke-width="2"/>
+                <text x="257" y="68" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">${isInd ? 'IP67 Field Sensor' : 'Lab Module'}</text>
+                <text x="257" y="88" fill="#D1FAE5" font-size="10" text-anchor="middle">${isInd ? 'PT100 / M18 Prox' : 'DHT11 / HC-SR04'}</text>
+                <text x="257" y="108" fill="#A7F3D0" font-size="10" text-anchor="middle">${isInd ? '4-20 mA / 24V PNP' : '3.3V-5V Direct Pin'}</text>
+                <text x="257" y="138" fill="#6EE7B7" font-size="10" font-weight="bold" text-anchor="middle">${isInd ? 'Shielded >100 m' : 'Jumper Wire <2 m'}</text>
+
+                <!-- Arrow Sensor -> Controller -->
+                <line x1="328" y1="100" x2="360" y2="100" stroke="#34D399" stroke-width="2.5"/>
+                <polygon points="360,100 352,95 352,105" fill="#34D399"/>
+
+                <!-- Controller -->
+                <rect x="362" y="46" width="146" height="110" rx="7" fill="${isInd ? '#312E81' : '#1E293B'}" stroke="${isInd ? '#A78BFA' : '#94A3B8'}" stroke-width="2.5"/>
+                <text x="435" y="68" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">${isInd ? 'Industrial PLC' : 'Arduino / ESP32'}</text>
+                <text x="435" y="88" fill="#E2E8F0" font-size="10" text-anchor="middle">${isInd ? 'Opto-Isolated I/O' : 'Exposed MCU GPIO'}</text>
+                <text x="435" y="108" fill="#C4B5FD" font-size="10" text-anchor="middle">${isInd ? 'Watchdog + RT Scan' : 'setup() / loop()'}</text>
+                <text x="435" y="138" fill="${isInd ? '#DDD6FE' : '#FDE68A'}" font-size="10" font-weight="bold" text-anchor="middle">${isInd ? 'IEC 61131-3 / C' : 'Arduino C/C++'}</text>
+
+                <!-- Arrow Controller -> Actuator -->
+                <line x1="508" y1="100" x2="538" y2="100" stroke="#F87171" stroke-width="2.5"/>
+                <polygon points="538,100 530,95 530,105" fill="#F87171"/>
+
+                <!-- Actuator -->
+                <rect x="540" y="46" width="118" height="110" rx="7" fill="${isInd ? '#7F1D1D' : '#334155'}" stroke="${isInd ? '#F87171' : '#94A3B8'}" stroke-width="2"/>
+                <text x="599" y="68" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">${isInd ? 'SSR / Contactor' : '5V Hobby Relay'}</text>
+                <text x="599" y="88" fill="#FECACA" font-size="10" text-anchor="middle">${isInd ? 'VFD / 3-Ph Motor' : 'LED / 5V Mini Fan'}</text>
+                <text x="599" y="108" fill="#FCA5A5" font-size="10" text-anchor="middle">${isInd ? 'Safety Interlock' : 'No E-Stop Rating'}</text>
+                <text x="599" y="138" fill="#FFFFFF" font-size="10" font-weight="bold" text-anchor="middle">${isInd ? '24/7 Production' : 'Safe Lab Demo'}</text>
+              </svg>
+              <div style="font-size:0.86rem;background:#FFFFFF;border:1px solid #CBD5E1;padding:0.6rem 0.8rem;border-radius:6px;color:#14304E;">
+                ${isInd
+                  ? '<strong>🏭 Industrial Panel Takeaway:</strong> Notice the <strong>three barriers</strong> protecting the factory CPU: (1) 24 V DC regulated power with surge/MCB protection, (2) 4–20 mA / 24 V optically isolated I/O that blocks motor EMI, and (3) DIN-rail screw terminals inside an IP65 steel cabinet rated for 10+ years of 24/7 uptime.'
+                  : '<strong>🧪 Classroom Rig Takeaway:</strong> Learning boards (Arduino UNO, NodeMCU, ESP32) remove cost and high-voltage danger so you can master <strong>C control logic, sensors, hysteresis, and IoT web servers</strong> safely on a desk — but they lack galvanic isolation, EMI shielding, and safety certification for real factories.'}
+              </div>
+            </div>
+          ` : `
+            <div class="vs-stage-panel">
+              <div class="vs-btn-row">
+                ${COMPONENTS.map((item, i) => `
+                  <button type="button" class="vs-pill-btn ${compIdx === i ? 'active' : ''}" data-evi-comp="${i}">${esc(item.name)}</button>
+                `).join('')}
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.75rem;margin-bottom:0.7rem;">
+                <div style="background:#EFF6FF;border:1.5px solid #93C5FD;border-radius:7px;padding:0.75rem;">
+                  <div style="font-size:0.76rem;font-weight:800;color:#1E40AF;text-transform:uppercase;margin-bottom:0.25rem;">🧪 Classroom / Prototyping Kit</div>
+                  <div style="font-weight:800;color:#0F172A;margin-bottom:0.3rem;">${esc(c.labName)}</div>
+                  <div style="font-size:0.84rem;color:#334155;">${esc(c.labSpecs)}</div>
+                </div>
+                <div style="background:#FFFBEB;border:1.5px solid #F59E0B;border-radius:7px;padding:0.75rem;">
+                  <div style="font-size:0.76rem;font-weight:800;color:#92400E;text-transform:uppercase;margin-bottom:0.25rem;">🏭 Industrial Factory Specification</div>
+                  <div style="font-weight:800;color:#0F172A;margin-bottom:0.3rem;">${esc(c.indName)}</div>
+                  <div style="font-size:0.84rem;color:#334155;">${esc(c.indSpecs)}</div>
+                </div>
+              </div>
+              <div style="background:#FEF2F2;border:1px solid #FCA5A5;border-radius:6px;padding:0.55rem 0.75rem;font-size:0.84rem;color:#7F1D1D;margin-bottom:0.45rem;">
+                <strong>⚠️ Why the Classroom Part Fails in Industry:</strong> ${esc(c.failure)}
+              </div>
+              <div style="background:#F0FDF4;border:1px solid #86EFAC;border-radius:6px;padding:0.5rem 0.75rem;font-size:0.83rem;color:#14532D;">
+                <strong>📜 Governing Industrial Standard:</strong> ${esc(c.standard)}
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+
+      el.querySelectorAll('[data-evi-tab]').forEach(b => b.addEventListener('click', () => { tab = b.getAttribute('data-evi-tab'); render(); }));
+      el.querySelectorAll('[data-evi-env]').forEach(b => b.addEventListener('click', () => { envMode = b.getAttribute('data-evi-env'); render(); }));
+      el.querySelectorAll('[data-evi-comp]').forEach(b => b.addEventListener('click', () => { compIdx = Number(b.getAttribute('data-evi-comp')); render(); }));
+    }
+    render();
+  }
+
   function initAll() {
     document.querySelectorAll('[data-djj-video]').forEach(mountVideoCard);
     document.querySelectorAll('[data-djj-visual]').forEach((el) => {
@@ -947,6 +1151,7 @@
       else if (kind === 't2-pipeline') mountT2Pipeline(el);
       else if (kind === 't3-streams') mountT3Streams(el);
       else if (kind === 't5-iot-sim') mountT5IotSim(el);
+      else if (kind === 't5-edu-vs-ind') mountT5EduVsInd(el);
       else if (kind === 'bonus-pointers') mountBonusPointers(el);
     });
   }

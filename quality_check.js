@@ -44,6 +44,7 @@ check(fs.readFileSync(path.join(root, 'topic3.html'), 'utf8').includes('fopen(')
 check(fs.readFileSync(path.join(root, 'topic4.html'), 'utf8').includes('id="t4-4"'), 'topic4.html includes official Syllabus 4.4 Multi-Dimensional 2D Arrays');
 const t5Txt = fs.readFileSync(path.join(root, 'topic5.html'), 'utf8');
 check(t5Txt.includes('ESP8266WebServer') && t5Txt.includes('DHT11') && t5Txt.includes('HC-SR04'), 'topic5.html includes official Syllabus 5.1-5.5 IoT, NodeMCU, DHT & Ultrasonic');
+check(t5Txt.includes('t5-edu-vs-ind') && t5Txt.includes('t5-plc-vs-mcu') && t5Txt.includes('t5-industrial-420ma'), 'topic5.html includes Lab vs. Industrial Controllers & Components comparator, video, and 4-20 mA task');
 for (const page of ['topic1.html', 'topic2.html', 'topic3.html', 'topic4.html', 'topic5.html', 'bonus-functions.html']) {
   const txt = fs.readFileSync(path.join(root, page), 'utf8');
   check(txt.includes('data-djj-lab='), `${page} includes Interactive Visual Lab`);
