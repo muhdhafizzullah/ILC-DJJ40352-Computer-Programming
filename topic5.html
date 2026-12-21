@@ -122,6 +122,90 @@
             <li><strong>Key Anatomy on Every Board:</strong> (1) <strong>Main Chip (MCU / MPU)</strong> — the "brain", (2) <strong>USB &amp; Power Circuit</strong> — uploads code and regulates 5 V / 3.3 V power, (3) <strong>GPIO / Analog Pins</strong> — connect sensors (DHT11, HC-SR04) and actuator drivers (relays, fans, motors), and (4) <strong>Wireless RF Module</strong> (on IoT boards like ESP32/NodeMCU) — sends live telemetry over Wi-Fi or Bluetooth.</li>
           </ul>
 
+          <h3 id="t5-mech-evolution">Why Mechanical Engineers Need Computer Control: From Manual &amp; NC Machines to AI-Powered Systems</h3>
+          <p>Today, almost every piece of modern mechanical equipment — from CNC machining centres, hydraulic presses, and industrial chillers to robotic welding cells and EV powertrains — is tightly integrated with <strong>computerized control systems</strong>. What began as purely mechanical gears and handwheels evolved through the <strong>NC (Numerical Control)</strong> revolution into computer-controlled <strong>CNC / PLC</strong> machinery, connected <strong>IoT</strong> factories, and now <strong>AI-assisted</strong> intelligent machines:</p>
+
+          <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.85rem;margin:0.75rem 0 1rem;">
+            <svg viewBox="0 0 980 215" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="Evolution of Mechanical Equipment Control: Manual to NC to CNC/PLC to IoT to AI-Assisted Systems">
+              <defs>
+                <marker id="evoArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E69AA"/>
+                </marker>
+              </defs>
+              <rect x="8" y="6" width="964" height="32" rx="7" fill="#14304E"/>
+              <text x="490" y="27" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">EVOLUTION OF MECHANICAL EQUIPMENT CONTROL — FROM MANUAL MACHINES TO AI-POWERED AUTOMATION</text>
+
+              <!-- Stage 1 -->
+              <rect x="12" y="50" width="174" height="150" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+              <rect x="12" y="50" width="174" height="26" rx="7" fill="#475569"/>
+              <text x="99" y="68" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">1. MANUAL MECHANICAL</text>
+              <text x="22" y="94" fill="#1E293B" font-size="9.8" font-weight="700">Pre-1950s Era</text>
+              <text x="22" y="112" fill="#334155" font-size="9.5">• Handwheels, cams &amp; gears</text>
+              <text x="22" y="128" fill="#334155" font-size="9.5">• Manual lathe &amp; milling</text>
+              <text x="22" y="144" fill="#334155" font-size="9.5">• Operator-driven accuracy</text>
+              <text x="22" y="160" fill="#334155" font-size="9.5">• No software or feedback</text>
+              <text x="22" y="186" fill="#64748B" font-size="9" font-weight="700">Pure Mechanical Power</text>
+
+              <line x1="186" y1="125" x2="205" y2="125" stroke="#1E69AA" stroke-width="2.5" marker-end="url(#evoArr)"/>
+
+              <!-- Stage 2 -->
+              <rect x="208" y="50" width="174" height="150" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+              <rect x="208" y="50" width="174" height="26" rx="7" fill="#D97706"/>
+              <text x="295" y="68" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">2. NC REVOLUTION</text>
+              <text x="218" y="94" fill="#78350F" font-size="9.8" font-weight="700">1950s Numerical Control</text>
+              <text x="218" y="112" fill="#334155" font-size="9.5">• Punched-tape coordinates</text>
+              <text x="218" y="128" fill="#334155" font-size="9.5">• Automated axis motion</text>
+              <text x="218" y="144" fill="#334155" font-size="9.5">• Hardwired logic circuits</text>
+              <text x="218" y="160" fill="#334155" font-size="9.5">• Repeatable part geometry</text>
+              <text x="218" y="186" fill="#B45309" font-size="9" font-weight="700">First Coded Motion</text>
+
+              <line x1="382" y1="125" x2="401" y2="125" stroke="#1E69AA" stroke-width="2.5" marker-end="url(#evoArr)"/>
+
+              <!-- Stage 3 -->
+              <rect x="404" y="50" width="174" height="150" rx="8" fill="#EFF6FC" stroke="#1E69AA" stroke-width="2"/>
+              <rect x="404" y="50" width="174" height="26" rx="7" fill="#1E69AA"/>
+              <text x="491" y="68" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">3. CNC &amp; PLC CONTROL</text>
+              <text x="414" y="94" fill="#14304E" font-size="9.8" font-weight="700">1970s–2000s Computerized</text>
+              <text x="414" y="112" fill="#334155" font-size="9.5">• Microprocessors &amp; G-code</text>
+              <text x="414" y="128" fill="#334155" font-size="9.5">• Closed-loop servo/encoder</text>
+              <text x="414" y="144" fill="#334155" font-size="9.5">• CAD/CAM + Industrial PLC</text>
+              <text x="414" y="160" fill="#334155" font-size="9.5">• Micron precision &amp; safety</text>
+              <text x="414" y="186" fill="#1E69AA" font-size="9" font-weight="700">Embedded Software Era</text>
+
+              <line x1="578" y1="125" x2="597" y2="125" stroke="#1E69AA" stroke-width="2.5" marker-end="url(#evoArr)"/>
+
+              <!-- Stage 4 -->
+              <rect x="600" y="50" width="174" height="150" rx="8" fill="#F0FDF4" stroke="#0F766E" stroke-width="2"/>
+              <rect x="600" y="50" width="174" height="26" rx="7" fill="#0F766E"/>
+              <text x="687" y="68" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">4. SMART IoT (IND. 4.0)</text>
+              <text x="610" y="94" fill="#065F46" font-size="9.8" font-weight="700">Connected Equipment</text>
+              <text x="610" y="112" fill="#334155" font-size="9.5">• Live temp/vib/load sensors</text>
+              <text x="610" y="128" fill="#334155" font-size="9.5">• MQTT / HTTP / SQL cloud</text>
+              <text x="610" y="144" fill="#334155" font-size="9.5">• Remote OEE dashboards</text>
+              <text x="610" y="160" fill="#334155" font-size="9.5">• Automated fault alerts</text>
+              <text x="610" y="186" fill="#0F766E" font-size="9" font-weight="700">Data-Driven Machinery</text>
+
+              <line x1="774" y1="125" x2="793" y2="125" stroke="#1E69AA" stroke-width="2.5" marker-end="url(#evoArr)"/>
+
+              <!-- Stage 5 -->
+              <rect x="796" y="50" width="172" height="150" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.5"/>
+              <rect x="796" y="50" width="172" height="26" rx="7" fill="#7C3AED"/>
+              <text x="882" y="68" fill="#FFFFFF" font-size="10.5" font-weight="800" text-anchor="middle">5. AI-POWERED CONTROL</text>
+              <text x="806" y="94" fill="#5B21B6" font-size="9.8" font-weight="700">Today &amp; Smart Future</text>
+              <text x="806" y="112" fill="#334155" font-size="9.5">• Adaptive CNC tool control</text>
+              <text x="806" y="128" fill="#334155" font-size="9.5">• AI bearing fault prediction</text>
+              <text x="806" y="144" fill="#334155" font-size="9.5">• Vision defect &amp; PPE check</text>
+              <text x="806" y="160" fill="#334155" font-size="9.5">• Autonomous cobots/Edge AI</text>
+              <text x="806" y="186" fill="#7C3AED" font-size="9" font-weight="700">Intelligent Self-Optimizing</text>
+            </svg>
+            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.5rem;text-align:center;"><strong>Figure 5.0:</strong> Evolution of mechanical engineering equipment from purely manual machines and the NC (Numerical Control) revolution to modern computerized CNC/PLC, connected IoT, and AI-assisted control systems.</figcaption>
+          </figure>
+
+          <aside class="card card-notice" style="margin:0.65rem 0 1.1rem;">
+            <div class="card-label">🤖 Engineering Takeaway • Why C Programming &amp; Controllers Matter for Mechanical Engineers</div>
+            <p>A mechanical engineer today cannot treat software and electronics as a "black box". Whether you are troubleshooting a <strong>CNC spindle overheat alarm</strong>, tuning a <strong>PLC-controlled hydraulic press</strong>, monitoring <strong>pump/bearing vibration</strong>, or deploying an <strong>AI vision camera</strong> on a conveyor line, every modern mechanical system relies on <strong>sensors &rarr; embedded controller code (C/C++/PLC) &rarr; actuators &rarr; data/AI analytics</strong>.</p>
+          </aside>
+
           <h3>Visual Guide: Common On-Board Controller &amp; Prototyping Boards</h3>
           <p style="font-size:0.88rem;color:#475569;margin-bottom:0.5rem;">Click <strong>⛶ Fullscreen</strong> on any board card below to inspect the PCB layout, chip, and pins up close.</p>
           <div class="board-gallery-grid">
@@ -232,7 +316,7 @@
                 <tr><td><strong>ESP32 DevKit</strong></td><td>Dual-Core IoT MCU</td><td>3.3 V</td><td>Wi-Fi + BLE</td><td>New Industry 4.0 IoT nodes, fast ADC vibration/temperature telemetry, MQTT.</td></tr>
                 <tr><td><strong>STM32 (Nucleo / Blue Pill)</strong></td><td>Industrial 32-bit Arm MCU</td><td>3.3 V (5V-tolerant on selected pins)</td><td>External module / CAN bus</td><td>Real-time motor drives, CNC/3D printer control, robotics, automotive &amp; bare-metal C firmware.</td></tr>
                 <tr><td><strong>Raspberry Pi</strong></td><td>Single-Board Computer (SBC)</td><td>3.3 V</td><td>Wi-Fi + BLE + LAN</td><td>Factory IoT Gateway, local SQL/Node-RED server, camera inspection.</td></tr>
-                <tr><td><strong>Edge AI Boards (ESP32-S3 / Jetson Orin Nano / RPi 5 + AI HAT+)</strong></td><td>AI MCU (TinyML) / Edge AI Computer</td><td>3.3 V</td><td>Wi-Fi + BLE + LAN</td><td><strong>DKM:</strong> Predictive motor/bearing vibration fault AI. <strong>DTP:</strong> Real-time conveyor camera defect &amp; PPE safety detection.</td></tr>
+                <tr><td><strong>Edge AI Boards (ESP32-S3 / Jetson Orin Nano / RPi 5 + AI HAT+)</strong></td><td>AI MCU (TinyML) / Edge AI Computer</td><td>3.3 V</td><td>Wi-Fi + BLE + LAN</td><td><strong>Machinery &amp; Maintenance:</strong> Predictive motor/bearing vibration fault AI. <strong>Production Line:</strong> Real-time conveyor camera defect &amp; PPE safety detection.</td></tr>
                 <tr><td><strong>Industrial PLC</strong></td><td>Rugged Factory Controller</td><td>24 V DC</td><td>Industrial Ethernet / Modbus</td><td>Heavy-duty 24/7 factory assembly lines (rugged industrial counterpart to MCU).</td></tr>
               </tbody>
             </table>
@@ -425,9 +509,9 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
             <div class="card-task-title">Task 5.0 (Virtual Lab Challenge) • Build &amp; Simulate a Complete Controller Circuit in Tinkercad or Wokwi <span class="badge-board">Board-specific, not ISO C</span></div>
             <p>Choose <strong>ONE</strong> engineering scenario below, wire and simulate it step-by-step in <strong>Tinkercad Circuits</strong> or <strong>Wokwi</strong>, then paste your working C/C++ sketch (plus your Tinkercad/Wokwi share link in a comment at line 1) into the workbench below:</p>
             <ul class="notes-list" style="margin:0.4rem 0 0.6rem;">
-              <li><strong>Option A (DKM — Smart Cooling System):</strong> TMP36/DHT22 sensor + Cooling Fan LED (ON &ge; 30 &deg;C, OFF &le; 27 &deg;C) + Red Overheat LED &amp; Buzzer (&ge; 38 &deg;C).</li>
-              <li><strong>Option B (DTP — Machine Safety Guard):</strong> HC-SR04 Ultrasonic + Yellow Caution LED (20–40 cm) + Red Danger LED &amp; Buzzer Alarm (&lt; 20 cm).</li>
-              <li><strong>Option C (DTP — Conveyor Batch Counter):</strong> Push button (IR sensor) + Servo reject pusher + Buzzer alert every 5 parts counted.</li>
+              <li><strong>Option A (Thermal &amp; Cooling Control):</strong> TMP36/DHT22 sensor + Cooling Fan LED (ON &ge; 30 &deg;C, OFF &le; 27 &deg;C) + Red Overheat LED &amp; Buzzer (&ge; 38 &deg;C).</li>
+              <li><strong>Option B (Machine Safety Guard):</strong> HC-SR04 Ultrasonic + Yellow Caution LED (20–40 cm) + Red Danger LED &amp; Buzzer Alarm (&lt; 20 cm).</li>
+              <li><strong>Option C (Conveyor Batch Counter):</strong> Push button (IR sensor) + Servo reject pusher + Buzzer alert every 5 parts counted.</li>
             </ul>
             <button type="button" class="btn-toggle-hint" aria-expanded="false">Show Hint</button>
             <div class="task-hint-content">Start by copying one of the 5 Guided Mini-Labs above into Tinkercad or Wokwi, verify it runs cleanly, then add the extra LED/Buzzer/condition required by your chosen option and verify the Serial Monitor output!</div>
@@ -458,10 +542,10 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
             <li><strong>People &amp; Process (5.1.4):</strong> Data only creates engineering value when engineers, technicians, and automated workflows act on dashboards, threshold alerts, and predictive maintenance schedules.</li>
           </ul>
 
-          <h3>End-to-End IoT Project Block Diagram — Mechanical (DKM) &amp; Manufacturing (DTP)</h3>
-          <p style="font-size:0.88rem;color:#475569;margin-bottom:0.55rem;">Use this 5-stage system block diagram as your blueprint when designing a <strong>Diploma in Mechanical Engineering (General / DKM)</strong> or <strong>Manufacturing (DTP)</strong> IoT prototype. Click <strong>⛶ Fullscreen</strong> to zoom in during class.</p>
+          <h3>End-to-End IoT Project Block Diagram — Mechanical Engineering Applications</h3>
+          <p style="font-size:0.88rem;color:#475569;margin-bottom:0.55rem;">Use this 5-stage system block diagram as your blueprint when designing a <strong>Mechanical Engineering</strong> IoT or automated equipment prototype (covering thermal/fluid machinery and CNC/workshop automation). Click <strong>⛶ Fullscreen</strong> to zoom in during class.</p>
           <figure class="diagram-frame" style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.9rem;margin:0.75rem 0 1rem;">
-            <svg viewBox="0 0 980 390" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="5-Stage Industrial IoT Project Block Diagram for Mechanical and Manufacturing Engineering">
+            <svg viewBox="0 0 980 390" style="width:100%;height:auto;display:block;font-family:system-ui,-apple-system,Segoe UI,sans-serif;" role="img" aria-label="5-Stage Industrial IoT Project Block Diagram for Mechanical Engineering Applications">
               <defs>
                 <marker id="iotArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E69AA"/>
@@ -476,18 +560,18 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
 
               <!-- Title Strip -->
               <rect x="10" y="8" width="960" height="36" rx="8" fill="#14304E"/>
-              <text x="490" y="31" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">END-TO-END IoT PROJECT ARCHITECTURE — MECHANICAL (DKM) &amp; MANUFACTURING (DTP)</text>
+              <text x="490" y="31" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">END-TO-END IoT PROJECT ARCHITECTURE — MECHANICAL ENGINEERING SYSTEMS</text>
 
               <!-- STAGE 1: SENSORS -->
               <rect x="14" y="60" width="198" height="205" rx="10" fill="#EFF6FC" stroke="#1E69AA" stroke-width="2"/>
               <rect x="14" y="60" width="198" height="28" rx="8" fill="#1E69AA"/>
               <text x="113" y="79" fill="#FFFFFF" font-size="11.5" font-weight="800" text-anchor="middle">1. SENSORS (INPUT)</text>
-              <text x="26" y="106" fill="#14304E" font-size="10.5" font-weight="800">Mechanical (DKM):</text>
+              <text x="26" y="106" fill="#14304E" font-size="10.5" font-weight="800">Thermal &amp; Machinery:</text>
               <text x="26" y="122" fill="#334155" font-size="10">• Temp/Humid (DHT22 / PT100)</text>
               <text x="26" y="137" fill="#334155" font-size="10">• Vibration (MPU6050 / Piezo)</text>
               <text x="26" y="152" fill="#334155" font-size="10">• Tank Level (HC-SR04) / Flow</text>
               <line x1="24" y1="165" x2="200" y2="165" stroke="#BFDBFE" stroke-width="1"/>
-              <text x="26" y="182" fill="#0F766E" font-size="10.5" font-weight="800">Manufacturing (DTP):</text>
+              <text x="26" y="182" fill="#0F766E" font-size="10.5" font-weight="800">CNC &amp; Workshop Line:</text>
               <text x="26" y="198" fill="#334155" font-size="10">• IR / Inductive Part Counter</text>
               <text x="26" y="213" fill="#334155" font-size="10">• Spindle Temp / Current (ACS712)</text>
               <text x="26" y="228" fill="#334155" font-size="10">• Safety Guard (HC-SR04 / Limit)</text>
@@ -554,15 +638,15 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
               <text x="833" y="200" fill="#334155" font-size="9.6">• Overheat Alerts</text>
               <text x="833" y="215" fill="#334155" font-size="9.6">• Production Count</text>
               <text x="833" y="230" fill="#334155" font-size="9.6">• OEE &amp; Downtime</text>
-              <text x="833" y="245" fill="#334155" font-size="9.6">• Predictive Maint.</text>
+              <text x="833" y="245" fill="#334155" font-size="9.6">• AI Predictive Maint.</text>
 
               <!-- LOCAL ACTUATOR LOOP (BOTTOM) -->
               <line x1="514" y1="265" x2="514" y2="294" stroke="#D97706" stroke-width="2.5" marker-end="url(#iotArrAmber)"/>
               <rect x="244" y="298" width="548" height="76" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
               <rect x="244" y="298" width="548" height="24" rx="8" fill="#DC2626"/>
               <text x="518" y="314" fill="#FFFFFF" font-size="11" font-weight="800" text-anchor="middle">LOCAL ACTUATORS &amp; SAFETY OUTPUTS (VIA RELAY / TRANSISTOR DRIVER)</text>
-              <text x="260" y="341" fill="#14304E" font-size="10.2" font-weight="700">DKM (Mechanical): Cooling Fan, Water Pump Relay, Solenoid Valve, Exhaust Damper Servo</text>
-              <text x="260" y="360" fill="#14304E" font-size="10.2" font-weight="700">DTP (Manufacturing): Conveyor Stop Relay, Reject Pusher Servo, Andon Tower Light &amp; Buzzer</text>
+              <text x="260" y="341" fill="#14304E" font-size="10.2" font-weight="700">Thermal &amp; Fluid Systems: Cooling Fan, Water Pump Relay, Solenoid Valve, Exhaust Damper Servo</text>
+              <text x="260" y="360" fill="#14304E" font-size="10.2" font-weight="700">CNC &amp; Automated Lines: Conveyor Stop Relay, Reject Pusher Servo, Andon Tower Light &amp; Buzzer</text>
 
               <!-- Power Supply Box (Bottom Left) -->
               <rect x="14" y="298" width="198" height="76" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.8"/>
@@ -572,38 +656,38 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
               <text x="26" y="369" fill="#64748B" font-size="9.2" font-weight="700">Common Ground (GND) required!</text>
               <line x1="212" y1="336" x2="240" y2="336" stroke="#64748B" stroke-width="2" stroke-dasharray="4,3"/>
             </svg>
-            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.55rem;text-align:center;"><strong>Figure 5.2:</strong> Standard 5-Stage IoT System Block Diagram bridging Mechanical (DKM) and Manufacturing (DTP) sensors, on-board C firmware, local actuator safety, and cloud analytics.</figcaption>
+            <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.55rem;text-align:center;"><strong>Figure 5.2:</strong> Standard 5-Stage IoT System Block Diagram for Mechanical Engineering applications — bridging sensors, on-board C firmware, local actuator safety, and cloud/AI analytics.</figcaption>
           </figure>
 
           <div class="table-wrap">
             <table class="notes-table">
               <thead>
-                <tr><th>Programme Track</th><th>Example IoT Mini-Project</th><th>Sensors &rarr; Controller &rarr; Actuators</th><th>Cloud / Database Output</th></tr>
+                <tr><th>Mechanical Application Area</th><th>Example IoT / Smart Control Project</th><th>Sensors &rarr; Controller &rarr; Actuators</th><th>Cloud / AI Engineering Value</th></tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Diploma in Mechanical Engineering (DKM — General)</strong></td>
+                  <td><strong>Thermal &amp; Rotating Machinery</strong></td>
                   <td><strong>Smart Motor / Compressor Overheat &amp; Cooling Monitor</strong></td>
                   <td>DHT22 + Vibration Sensor &rarr; <strong>ESP32 / NodeMCU</strong> &rarr; Relay + Cooling Fan (Hysteresis 30/27 &deg;C)</td>
-                  <td>Live Web Dashboard + SQL temperature &amp; fault log for preventive maintenance</td>
+                  <td>Live Web Dashboard + SQL temperature &amp; AI vibration trend log for predictive maintenance</td>
                 </tr>
                 <tr>
-                  <td><strong>Diploma in Mechanical Engineering (DKM — General)</strong></td>
+                  <td><strong>Fluid &amp; Hydraulic Systems</strong></td>
                   <td><strong>Automated Water / Coolant Tank Level Controller</strong></td>
                   <td>HC-SR04 Ultrasonic &rarr; <strong>Arduino UNO / ESP32</strong> &rarr; Pump Relay + Low-Level Buzzer</td>
                   <td>Real-time tank level (%) graph &amp; refill alert on smartphone</td>
                 </tr>
                 <tr>
-                  <td><strong>Diploma in Mechanical — Manufacturing (DTP)</strong></td>
+                  <td><strong>CNC &amp; Machine Tool Safety</strong></td>
                   <td><strong>CNC / Machine Guard Proximity Safety Interlock</strong></td>
                   <td>HC-SR04 Ultrasonic + Limit Switch &rarr; <strong>ESP32 / STM32</strong> &rarr; Machine Stop Relay + Red Andon Light</td>
                   <td>Timestamped safety-stop event log in SQL database</td>
                 </tr>
                 <tr>
-                  <td><strong>Diploma in Mechanical — Manufacturing (DTP)</strong></td>
+                  <td><strong>Automated Production Lines</strong></td>
                   <td><strong>Smart Conveyor Part Counter &amp; Reject Sorter (Industry 4.0)</strong></td>
                   <td>IR Proximity Sensor + Inductive Sensor &rarr; <strong>NodeMCU / ESP32</strong> &rarr; Reject Servo + Cycle Counter</td>
-                  <td>Live shift production count, defect rate (%) &amp; OEE dashboard</td>
+                  <td>Live shift production count, defect rate (%) &amp; OEE dashboard (upgradeable with Edge AI vision)</td>
                 </tr>
               </tbody>
             </table>

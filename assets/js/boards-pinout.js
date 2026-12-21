@@ -444,7 +444,7 @@ void loop() {
     },
     temp: {
       title: 'Lab 2: Smart Temperature & Cooling Fan Controller (Hysteresis 30/27 °C)',
-      badge: 'DKM Mechanical • Tinkercad (TMP36) / Wokwi (Pot/DHT)',
+      badge: 'Thermal & Machinery • Tinkercad (TMP36) / Wokwi (Pot/DHT)',
       simUrl: 'https://www.tinkercad.com/circuits',
       simLabel: '🟢 Try in Tinkercad Circuits',
       parts: 'Arduino UNO, TMP36 Temperature Sensor, DC Fan/LED (Fan Indicator), 220 Ω Resistor',
@@ -480,7 +480,7 @@ void loop() {
     },
     ultra: {
       title: 'Lab 3: Ultrasonic Machine Safety Guard + Buzzer Alarm (HC-SR04)',
-      badge: 'DTP Manufacturing • Tinkercad & Wokwi',
+      badge: 'Machine Safety • Tinkercad & Wokwi',
       simUrl: 'https://wokwi.com/projects/new/arduino-uno',
       simLabel: '⚡ Try in Wokwi (Add HC-SR04 + Buzzer)',
       parts: 'Arduino UNO, HC-SR04 Ultrasonic Sensor, Piezo Buzzer, Red LED + 220 Ω Resistor',
@@ -524,7 +524,7 @@ void loop() {
     },
     motor: {
       title: 'Lab 4: DC Motor / Fan PWM Speed Control (Potentiometer + Transistor)',
-      badge: 'DKM & DTP • Tinkercad Circuits',
+      badge: 'Mechanical Drive Control • Tinkercad Circuits',
       simUrl: 'https://www.tinkercad.com/circuits',
       simLabel: '🟢 Try in Tinkercad (Add DC Motor + NPN)',
       parts: 'Arduino UNO, 10 kΩ Potentiometer, NPN Transistor (2N2222 / TIP120), 1 kΩ Base Resistor, Flyback Diode (1N4007), DC Motor',
@@ -556,7 +556,7 @@ void loop() {
     },
     conveyor: {
       title: 'Lab 5: Conveyor Part Counter & Reject Pusher (Button + Servo + Buzzer)',
-      badge: 'DTP Manufacturing Automation • Tinkercad & Wokwi',
+      badge: 'Workshop & Line Automation • Tinkercad & Wokwi',
       simUrl: 'https://wokwi.com/projects/new/arduino-uno',
       simLabel: '⚡ Try in Wokwi (Add Servo + Button + Buzzer)',
       parts: 'Arduino UNO, Push Button (simulates IR Part Sensor), Micro Servo (SG90), Piezo Buzzer',
