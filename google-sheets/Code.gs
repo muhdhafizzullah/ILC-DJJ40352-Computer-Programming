@@ -99,7 +99,7 @@ function toYmd_(val) {
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
   var ms = Date.parse(s);
   if (!isNaN(ms)) return Utilities.formatDate(new Date(ms), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
-  return s.slice(0, 10);
+  return '';
 }
 
 function findSessionRow_(sessSheet, sessCode) {
@@ -123,8 +123,8 @@ function checkBatchSessionAccess_(s, accessCodeUsed) {
     var dEnd = toYmd_(directSess.row[3]);
     var dStatus = String(directSess.row[4] || 'active').trim().toLowerCase();
     if (dStatus !== 'active') return { ok: false, error: 'Academic Session ' + dLabel + ' is closed. Student access for this cohort has expired.' };
-    if (dStart && today < dStart) return { ok: false, error: 'Academic Session ' + dLabel + ' has not started yet (starts ' + dStart + ').' };
-    if (dEnd && today > dEnd) return { ok: false, error: 'Academic Session ' + dLabel + ' ended on ' + dEnd + '. Student access for this batch has expired.' };
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dStart) && today < dStart) return { ok: false, error: 'Academic Session ' + dLabel + ' has not started yet (starts ' + dStart + ').' };
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dEnd) && today > dEnd) return { ok: false, error: 'Academic Session ' + dLabel + ' ended on ' + dEnd + '. Student access for this batch has expired.' };
     return { ok: true, sessionCode: code, sessionEndDate: dEnd };
   }
   var cRows = s.c.getDataRange().getValues();
@@ -139,8 +139,8 @@ function checkBatchSessionAccess_(s, accessCodeUsed) {
       var sEnd = toYmd_(sObj.row[3]);
       var sStatus = String(sObj.row[4] || 'active').trim().toLowerCase();
       if (sStatus !== 'active') return { ok: false, error: 'Academic Session ' + sLabel + ' is closed. Student access for this cohort has expired.' };
-      if (sStart && today < sStart) return { ok: false, error: 'Academic Session ' + sLabel + ' has not started yet (starts ' + sStart + ').' };
-      if (sEnd && today > sEnd) return { ok: false, error: 'Academic Session ' + sLabel + ' ended on ' + sEnd + '. Student access for this batch has expired.' };
+      if (/^\d{4}-\d{2}-\d{2}$/.test(sStart) && today < sStart) return { ok: false, error: 'Academic Session ' + sLabel + ' has not started yet (starts ' + sStart + ').' };
+      if (/^\d{4}-\d{2}-\d{2}$/.test(sEnd) && today > sEnd) return { ok: false, error: 'Academic Session ' + sLabel + ' ended on ' + sEnd + '. Student access for this batch has expired.' };
       return { ok: true, sessionCode: linkedSess, sessionEndDate: sEnd };
     }
   }
@@ -836,11 +836,12 @@ function doPost(e) {
       var exS = findSessionRow_(s.sess, sc);
       if (exS) {
         s.sess.getRange(exS.rowIndex, 2).setValue(sl);
-        s.sess.getRange(exS.rowIndex, 3).setValue(sd);
-        s.sess.getRange(exS.rowIndex, 4).setValue(ed);
+        s.sess.getRange(exS.rowIndex, 3, 1, 2).setNumberFormat('@').setValues([[sd, ed]]);
         s.sess.getRange(exS.rowIndex, 5).setValue('active');
         return out_({ ok: true, message: 'Academic Session ' + sc + ' updated.' });
       }
+      var nextRowS = s.sess.getLastRow() + 1;
+      s.sess.getRange(nextRowS, 3, 1, 2).setNumberFormat('@');
       s.sess.appendRow([sc, sl, sd, ed, 'active', new Date().toISOString()]);
       return out_({ ok: true, message: 'Academic Session ' + sc + ' created.' });
     }
