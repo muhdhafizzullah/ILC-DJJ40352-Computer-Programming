@@ -1002,6 +1002,7 @@
           allSessions = sResp.sessions;
         } else {
           allSessions = [];
+          if (sResp && sResp.error) showSt('sessionStatus', 'error', sResp.error);
         }
 
         if (chResp && chResp.ok && Array.isArray(chResp.logs)) {
@@ -1051,11 +1052,15 @@
       // Section 1A: Create / Update Academic Session
       document.getElementById('formCreateSession').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const session_code = document.getElementById('inpSessCode').value.trim().toUpperCase();
-        const label = document.getElementById('inpSessLabel').value.trim() || session_code;
+        const rawCode = document.getElementById('inpSessCode').value.trim().toUpperCase();
+        const session_code = rawCode.replace(/\s+/g, '-').replace(/[^A-Z0-9_-]/g, '');
+        const label = document.getElementById('inpSessLabel').value.trim() || rawCode;
         const start_date = document.getElementById('inpSessStart').value;
         const end_date = document.getElementById('inpSessEnd').value;
-        if (!session_code || !end_date) return;
+        if (session_code.length < 3 || !end_date) {
+          showSt('sessionStatus', 'error', 'Please enter a Session Code (min 3 letters/digits, e.g. SESI-II-2026-2027) and an End Date.');
+          return;
+        }
         showSt('sessionStatus', 'info', `Saving Academic Session ${session_code}...`);
         const r = await window.DJJAuth.apiCall({
           action: 'admin_create_session',

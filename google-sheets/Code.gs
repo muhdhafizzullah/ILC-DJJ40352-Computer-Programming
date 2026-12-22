@@ -90,6 +90,18 @@ function todayMyDate_() {
   return Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
 }
 
+function toYmd_(val) {
+  if (!val) return '';
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+  }
+  var s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  var ms = Date.parse(s);
+  if (!isNaN(ms)) return Utilities.formatDate(new Date(ms), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+  return s.slice(0, 10);
+}
+
 function findSessionRow_(sessSheet, sessCode) {
   var target = String(sessCode || '').trim().toUpperCase();
   if (!target || !sessSheet) return null;
@@ -107,8 +119,8 @@ function checkBatchSessionAccess_(s, accessCodeUsed) {
   var directSess = findSessionRow_(s.sess, code);
   if (directSess) {
     var dLabel = String(directSess.row[1] || code);
-    var dStart = String(directSess.row[2] || '').slice(0, 10);
-    var dEnd = String(directSess.row[3] || '').slice(0, 10);
+    var dStart = toYmd_(directSess.row[2]);
+    var dEnd = toYmd_(directSess.row[3]);
     var dStatus = String(directSess.row[4] || 'active').trim().toLowerCase();
     if (dStatus !== 'active') return { ok: false, error: 'Academic Session ' + dLabel + ' is closed. Student access for this cohort has expired.' };
     if (dStart && today < dStart) return { ok: false, error: 'Academic Session ' + dLabel + ' has not started yet (starts ' + dStart + ').' };
@@ -123,8 +135,8 @@ function checkBatchSessionAccess_(s, accessCodeUsed) {
       var sObj = findSessionRow_(s.sess, linkedSess);
       if (!sObj) return { ok: true, sessionCode: linkedSess, sessionEndDate: '' };
       var sLabel = String(sObj.row[1] || linkedSess);
-      var sStart = String(sObj.row[2] || '').slice(0, 10);
-      var sEnd = String(sObj.row[3] || '').slice(0, 10);
+      var sStart = toYmd_(sObj.row[2]);
+      var sEnd = toYmd_(sObj.row[3]);
       var sStatus = String(sObj.row[4] || 'active').trim().toLowerCase();
       if (sStatus !== 'active') return { ok: false, error: 'Academic Session ' + sLabel + ' is closed. Student access for this cohort has expired.' };
       if (sStart && today < sStart) return { ok: false, error: 'Academic Session ' + sLabel + ' has not started yet (starts ' + sStart + ').' };
@@ -140,12 +152,12 @@ function listAllSessions_(sessSheet) {
   var list = [];
   var today = todayMyDate_();
   for (var i = 1; i < rows.length; i++) {
-    var endD = String(rows[i][3] || '').slice(0, 10);
+    var endD = toYmd_(rows[i][3]);
     var st = String(rows[i][4] || 'active').toLowerCase();
     list.push({
       session_code: String(rows[i][0] || ''),
       label: String(rows[i][1] || ''),
-      start_date: String(rows[i][2] || '').slice(0, 10),
+      start_date: toYmd_(rows[i][2]),
       end_date: endD,
       status: st,
       expired: !!endD && today > endD
