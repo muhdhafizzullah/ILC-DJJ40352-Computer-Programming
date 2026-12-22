@@ -826,24 +826,71 @@ function doPost(e) {
       return out_({ ok: true, sessions: listAllSessions_(s.sess) });
     }
 
-    if (act === 'admin_create_session') {
+    if (act === 'admin_create_session' || act === 'admin_edit_session') {
       if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
+      var origSc = String(b.original_session_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       var sc = String(b.session_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       var sl = String(b.label || sc).trim();
       var sd = String(b.start_date || '').trim().slice(0, 10);
       var ed = String(b.end_date || '').trim().slice(0, 10);
+      var stReq = String(b.status || 'active').trim().toLowerCase();
+      if (stReq !== 'active' && stReq !== 'closed') stReq = 'active';
       if (sc.length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(ed)) return out_({ ok: false, error: 'Valid session code and end date (YYYY-MM-DD) required.' });
-      var exS = findSessionRow_(s.sess, sc);
-      if (exS) {
-        s.sess.getRange(exS.rowIndex, 2).setValue(sl);
-        s.sess.getRange(exS.rowIndex, 3, 1, 2).setNumberFormat('@').setValues([[sd, ed]]);
-        s.sess.getRange(exS.rowIndex, 5).setValue('active');
+      if (sd && !/^\d{4}-\d{2}-\d{2}$/.test(sd)) return out_({ ok: false, error: 'Start date must be YYYY-MM-DD.' });
+      if (sd && ed && sd > ed) return out_({ ok: false, error: 'Start date cannot be after end date.' });
+      var targetRow = origSc ? findSessionRow_(s.sess, origSc) : findSessionRow_(s.sess, sc);
+      if (targetRow) {
+        if (origSc && origSc !== sc) {
+          if (findSessionRow_(s.sess, sc)) return out_({ ok: false, error: 'Target session code ' + sc + ' already exists.' });
+          s.sess.getRange(targetRow.rowIndex, 1).setValue(sc);
+          var cRowsRn = s.c.getDataRange().getValues();
+          for (var icR = 1; icR < cRowsRn.length; icR++) {
+            if (String(cRowsRn[icR][5] || '').trim().toUpperCase() === origSc) {
+              s.c.getRange(icR + 1, 6).setValue(sc);
+            }
+          }
+          var uRowsRn = s.u.getDataRange().getValues();
+          for (var iuR = 1; iuR < uRowsRn.length; iuR++) {
+            if (String(uRowsRn[iuR][11] || '').trim().toUpperCase() === origSc) {
+              s.u.getRange(iuR + 1, 12).setValue(sc);
+            }
+          }
+        }
+        s.sess.getRange(targetRow.rowIndex, 2).setValue(sl);
+        s.sess.getRange(targetRow.rowIndex, 3, 1, 2).setNumberFormat('@').setValues([[sd, ed]]);
+        s.sess.getRange(targetRow.rowIndex, 5).setValue(stReq);
         return out_({ ok: true, message: 'Academic Session ' + sc + ' updated.' });
       }
       var nextRowS = s.sess.getLastRow() + 1;
       s.sess.getRange(nextRowS, 3, 1, 2).setNumberFormat('@');
-      s.sess.appendRow([sc, sl, sd, ed, 'active', new Date().toISOString()]);
+      s.sess.appendRow([sc, sl, sd, ed, stReq, new Date().toISOString()]);
       return out_({ ok: true, message: 'Academic Session ' + sc + ' created.' });
+    }
+
+    if (act === 'admin_remove_session' || act === 'admin_delete_session') {
+      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
+      var scR = String(b.session_code || '').trim().toUpperCase();
+      if (!scR) return out_({ ok: false, error: 'Session code is required.' });
+      var exR = findSessionRow_(s.sess, scR);
+      if (!exR) return out_({ ok: false, error: 'Session not found.' });
+      s.sess.deleteRow(exR.rowIndex);
+      var unlinkedUsers = 0;
+      var uRowsDel = s.u.getDataRange().getValues();
+      for (var iuD = 1; iuD < uRowsDel.length; iuD++) {
+        if (String(uRowsDel[iuD][11] || '').trim().toUpperCase() === scR) {
+          s.u.getRange(iuD + 1, 12).setValue('');
+          unlinkedUsers++;
+        }
+      }
+      var unlinkedCodes = 0;
+      var cRowsDel = s.c.getDataRange().getValues();
+      for (var icD = 1; icD < cRowsDel.length; icD++) {
+        if (String(cRowsDel[icD][5] || '').trim().toUpperCase() === scR) {
+          s.c.getRange(icD + 1, 6).setValue('');
+          unlinkedCodes++;
+        }
+      }
+      return out_({ ok: true, message: 'Academic Session ' + scR + ' removed permanently (unlinked ' + unlinkedUsers + ' student(s) and ' + unlinkedCodes + ' access code(s)).' });
     }
 
     if (act === 'admin_toggle_session') {

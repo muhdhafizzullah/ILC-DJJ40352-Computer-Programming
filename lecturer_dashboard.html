@@ -173,6 +173,17 @@
       </div>
     </section>
 
+    <!-- QUICK DASHBOARD MENU -->
+    <nav aria-label="Dashboard sections" style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.15rem;padding:0.75rem 1rem;background:var(--color-white);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+      <a href="#sec-sessions" class="dash-btn dash-btn-sm" style="text-decoration:none;">📅 Student Sessions</a>
+      <a href="#sec-codes" class="dash-btn dash-btn-gold dash-btn-sm" style="text-decoration:none;">🔑 Access Codes</a>
+      <a href="#sec-students" class="dash-btn dash-btn-sm" style="text-decoration:none;background:#1E293B;">👥 Students</a>
+      <a href="#sec-staff" class="dash-btn dash-btn-sm" style="text-decoration:none;background:#475569;">🛡️ Staff &amp; Admin</a>
+      <a href="#sec-records" class="dash-btn dash-btn-sm" style="text-decoration:none;background:#0F766E;">📝 Progress Records</a>
+      <a href="#sec-chatlogs" class="dash-btn dash-btn-sm" style="text-decoration:none;background:#334155;">🤖 Chatbot Logs</a>
+      <a href="#sec-setup" class="dash-btn dash-btn-sm" style="text-decoration:none;background:#64748B;">⚙️ Setup Guide</a>
+    </nav>
+
     <!-- SECTION 1: GOOGLE SHEETS CONNECTION -->
     <section class="dash-section" id="sec-connection">
       <div class="dash-section-head">
@@ -193,11 +204,16 @@
     <!-- SECTION 1A: ACADEMIC SESSION & BATCH EXPIRY MANAGER -->
     <section class="dash-section" id="sec-sessions">
       <div class="dash-section-head">
-        <h3>1A. 📅 Academic Session &amp; Semester Batch Expiry (Tab: <code>Academic_Sessions</code>)</h3>
-        <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshSessions">🔄 Refresh Sessions</button>
+        <h3>1A. 📅 Student Academic Session Manager (Tab: <code>Academic_Sessions</code>)</h3>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="dash-btn dash-btn-ok admin-only-ctrl" id="btnNewSession" style="display:none;">➕ Add New Session</button>
+          <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshSessions">🔄 Refresh Sessions</button>
+        </div>
       </div>
-      <p style="font-size:0.86rem;color:#46586C;margin:0 0 0.8rem;">Control when a semester batch of students automatically loses portal access after the session ends. Staff and Admin accounts are always exempt from batch expiry.</p>
-      <form id="formCreateSession" style="background:var(--color-light);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--color-border);margin-bottom:1rem;">
+      <p style="font-size:0.86rem;color:#46586C;margin:0 0 0.8rem;">Add, edit, close, or remove academic sessions to control when each semester batch of students can access the portal. Staff and Admin accounts are always exempt from batch expiry.</p>
+      <form id="formCreateSession" class="admin-only-ctrl" style="display:none;background:var(--color-light);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--color-border);margin-bottom:1rem;">
+        <input type="hidden" id="inpSessOriginalCode" value="">
+        <div id="sessFormMode" style="font-size:0.86rem;font-weight:800;color:var(--color-navy);margin-bottom:0.75rem;">➕ Add New Academic Session</div>
         <div class="dash-form-grid">
           <div class="dash-field">
             <label for="inpSessCode">Session Code (UPPERCASE)</label>
@@ -215,10 +231,20 @@
             <label for="inpSessEnd">Batch Access End Date</label>
             <input type="date" id="inpSessEnd" required>
           </div>
+          <div class="dash-field">
+            <label for="inpSessStatus">Session Status</label>
+            <select id="inpSessStatus">
+              <option value="active">✅ Active</option>
+              <option value="closed">🚫 Closed</option>
+            </select>
+          </div>
         </div>
-        <button type="submit" class="dash-btn">➕ Create / Update Academic Session</button>
-        <div id="sessionStatus" class="dash-status" role="status"></div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <button type="submit" class="dash-btn" id="btnSaveSession">➕ Add Academic Session</button>
+          <button type="button" class="dash-btn" id="btnCancelSessEdit" style="display:none;background:#64748B;">✖️ Cancel Edit</button>
+        </div>
       </form>
+      <div id="sessionStatus" class="dash-status" role="status" style="margin-bottom:0.8rem;"></div>
       <div class="table-wrap">
         <table class="notes-table">
           <thead>
@@ -702,6 +728,46 @@
         document.getElementById('kpiCodes').textContent = String(activeCodeCount);
       }
 
+      function resetSessionForm(focusInput) {
+        const origEl = document.getElementById('inpSessOriginalCode');
+        const modeEl = document.getElementById('sessFormMode');
+        const saveBtn = document.getElementById('btnSaveSession');
+        const cancelBtn = document.getElementById('btnCancelSessEdit');
+        const codeEl = document.getElementById('inpSessCode');
+        const labelEl = document.getElementById('inpSessLabel');
+        const startEl = document.getElementById('inpSessStart');
+        const endEl = document.getElementById('inpSessEnd');
+        const stEl = document.getElementById('inpSessStatus');
+        if (origEl) origEl.value = '';
+        if (modeEl) modeEl.textContent = '➕ Add New Academic Session';
+        if (saveBtn) saveBtn.textContent = '➕ Add Academic Session';
+        if (cancelBtn) cancelBtn.style.display = 'none';
+        if (codeEl) codeEl.value = '';
+        if (labelEl) labelEl.value = '';
+        if (startEl) startEl.value = `${nowDate.getFullYear()}-${pad(nowDate.getMonth() + 1)}-${pad(nowDate.getDate())}`;
+        if (endEl) endEl.value = `${endDate.getFullYear()}-${pad(endDate.getMonth() + 1)}-${pad(endDate.getDate())}`;
+        if (stEl) stEl.value = 'active';
+        if (focusInput && codeEl) codeEl.focus();
+      }
+
+      function openEditSession(sessionCode) {
+        if (!isCurrentUserAdmin) return;
+        const s = allSessions.find(item => String(item.session_code || '').toUpperCase() === String(sessionCode || '').toUpperCase());
+        if (!s) return;
+        document.getElementById('inpSessOriginalCode').value = s.session_code;
+        document.getElementById('inpSessCode').value = s.session_code;
+        document.getElementById('inpSessLabel').value = s.label || s.session_code;
+        document.getElementById('inpSessStart').value = /^\d{4}-\d{2}-\d{2}$/.test(s.start_date || '') ? s.start_date : '';
+        document.getElementById('inpSessEnd').value = /^\d{4}-\d{2}-\d{2}$/.test(s.end_date || '') ? s.end_date : '';
+        document.getElementById('inpSessStatus').value = s.status === 'closed' ? 'closed' : 'active';
+        document.getElementById('sessFormMode').textContent = `✏️ Editing Academic Session: ${s.session_code}`;
+        document.getElementById('btnSaveSession').textContent = '💾 Save Session Changes';
+        document.getElementById('btnCancelSessEdit').style.display = '';
+        const formEl = document.getElementById('formCreateSession');
+        if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('inpSessLabel').focus();
+      }
+
       function renderSessions() {
         const tbody = document.getElementById('sessionsTbody');
         const sel = document.getElementById('inpCodeSession');
@@ -725,20 +791,29 @@
           const nextSt = isClosed ? 'active' : 'closed';
           const toggleCls = isClosed ? 'dash-btn dash-btn-ok dash-btn-sm' : 'dash-btn dash-btn-danger dash-btn-sm';
           const toggleTxt = isClosed ? '✅ Reopen' : '🚫 Close';
+          const actionsHtml = isCurrentUserAdmin
+            ? `<div class="action-btn-group">
+                <button type="button" class="dash-btn dash-btn-sm" data-sess-edit="${escHtml(s.session_code)}">✏️ Edit</button>
+                <button type="button" class="${toggleCls}" data-sess-toggle="${escHtml(s.session_code)}" data-sess-next="${nextSt}">${toggleTxt}</button>
+                <button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-sess-assign="${escHtml(s.session_code)}">⚡ Assign All</button>
+                <button type="button" class="dash-btn dash-btn-danger dash-btn-sm" data-sess-remove="${escHtml(s.session_code)}">🗑️ Remove</button>
+              </div>`
+            : '<span style="color:#64748B;font-size:0.8rem;">Admin only</span>';
           return `<tr>
             <td><strong><code>${escHtml(s.session_code)}</code></strong></td>
             <td>${escHtml(s.label || '-')}</td>
             <td>${escHtml(s.start_date || '-')}</td>
             <td><strong>${escHtml(s.end_date || '-')}</strong></td>
             <td>${badge}</td>
-            <td>
-              <div class="action-btn-group">
-                <button type="button" class="${toggleCls}" data-sess-toggle="${escHtml(s.session_code)}" data-sess-next="${nextSt}">${toggleTxt}</button>
-                <button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-sess-assign="${escHtml(s.session_code)}">⚡ Assign All Existing Students &amp; Codes</button>
-              </div>
-            </td>
+            <td>${actionsHtml}</td>
           </tr>`;
         }).join('');
+
+        tbody.querySelectorAll('[data-sess-edit]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openEditSession(btn.getAttribute('data-sess-edit'));
+          });
+        });
 
         tbody.querySelectorAll('[data-sess-toggle]').forEach(btn => {
           btn.addEventListener('click', async () => {
@@ -760,6 +835,19 @@
             const r = await window.DJJAuth.apiCall({ action: 'admin_assign_all_session', token, session_code: sc });
             if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to assign session.'); return; }
             showSt('sessionStatus', 'ok', '✅ ' + (r.message || 'Assigned successfully.'));
+            loadAllData();
+          });
+        });
+
+        tbody.querySelectorAll('[data-sess-remove]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const sc = btn.getAttribute('data-sess-remove');
+            if (!confirm(`Permanently REMOVE academic session "${sc}"? Any students and access codes linked to this session will be unlinked.`)) return;
+            showSt('sessionStatus', 'info', `Removing session ${sc}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_remove_session', token, session_code: sc });
+            if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to remove session. Deploy latest Code.gs first.'); return; }
+            if (document.getElementById('inpSessOriginalCode').value === sc) resetSessionForm(false);
+            showSt('sessionStatus', 'ok', '✅ ' + (r.message || `Session ${sc} removed.`));
             loadAllData();
           });
         });
@@ -1049,31 +1137,48 @@
       document.getElementById('btnRefreshSessions').addEventListener('click', loadAllData);
       document.getElementById('btnRefreshChatLogs').addEventListener('click', loadAllData);
 
-      // Section 1A: Create / Update Academic Session
+      document.getElementById('btnNewSession').addEventListener('click', () => {
+        resetSessionForm(true);
+        showSt('sessionStatus', 'info', 'Enter details below to add a new Academic Session.');
+      });
+      document.getElementById('btnCancelSessEdit').addEventListener('click', () => {
+        resetSessionForm(false);
+        showSt('sessionStatus', 'info', 'Session edit cancelled.');
+      });
+
+      // Section 1A: Add / Edit Academic Session
       document.getElementById('formCreateSession').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const original_session_code = document.getElementById('inpSessOriginalCode').value.trim().toUpperCase();
         const rawCode = document.getElementById('inpSessCode').value.trim().toUpperCase();
         const session_code = rawCode.replace(/\s+/g, '-').replace(/[^A-Z0-9_-]/g, '');
         const label = document.getElementById('inpSessLabel').value.trim() || rawCode;
         const start_date = document.getElementById('inpSessStart').value;
         const end_date = document.getElementById('inpSessEnd').value;
+        const status = document.getElementById('inpSessStatus').value || 'active';
         if (session_code.length < 3 || !end_date) {
           showSt('sessionStatus', 'error', 'Please enter a Session Code (min 3 letters/digits, e.g. SESI-II-2026-2027) and an End Date.');
           return;
         }
-        showSt('sessionStatus', 'info', `Saving Academic Session ${session_code}...`);
+        if (start_date && end_date && start_date > end_date) {
+          showSt('sessionStatus', 'error', 'Start Date cannot be later than Batch Access End Date.');
+          return;
+        }
+        const isEditing = Boolean(original_session_code);
+        showSt('sessionStatus', 'info', `${isEditing ? 'Updating' : 'Creating'} Academic Session ${session_code}...`);
         const r = await window.DJJAuth.apiCall({
-          action: 'admin_create_session',
+          action: isEditing ? 'admin_edit_session' : 'admin_create_session',
           token,
+          original_session_code,
           session_code,
           label,
           start_date,
-          end_date
+          end_date,
+          status
         });
         if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to save session. Deploy latest Code.gs first.'); return; }
         showSt('sessionStatus', 'ok', '✅ ' + (r.message || `Session ${session_code} saved.`));
-        document.getElementById('inpSessCode').value = '';
-        document.getElementById('inpSessLabel').value = '';
+        resetSessionForm(false);
         loadAllData();
       });
 
