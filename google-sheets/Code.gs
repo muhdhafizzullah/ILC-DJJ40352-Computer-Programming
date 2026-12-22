@@ -971,19 +971,21 @@ function doPost(e) {
         var clsArrA = normClassesA.split(',');
         for (var ci = 0; ci < clsArrA.length; ci++) classSetA[clsArrA[ci]] = true;
       }
-      var overwriteAllA = b.overwrite === true;
+      var overwriteAllA = b.overwrite !== false;
       var uRowsA = s.u.getDataRange().getValues();
       var updatedStudents = 0;
+      var alreadyOnSess = 0;
       for (var iu = 1; iu < uRowsA.length; iu++) {
         if (String(uRowsA[iu][3] || '').trim().toLowerCase() === 'student') {
           var stuClsNorm = normalizeStudentClass_(uRowsA[iu][6]);
-          var curCode = String(uRowsA[iu][11] || '').trim();
-          if (isAllClassesA) {
-            if (overwriteAllA || !curCode || curCode === 'ADMIN_ADDED') {
-              s.u.getRange(iu + 1, 12).setValue(targetSc);
-              updatedStudents++;
-            }
-          } else if (classSetA[stuClsNorm]) {
+          var curCodeU = String(uRowsA[iu][11] || '').trim().toUpperCase();
+          var inScope = isAllClassesA || Boolean(classSetA[stuClsNorm]);
+          if (!inScope) continue;
+          if (curCodeU === targetSc) {
+            alreadyOnSess++;
+            continue;
+          }
+          if (overwriteAllA || !curCodeU || curCodeU === 'ADMIN_ADDED') {
             s.u.getRange(iu + 1, 12).setValue(targetSc);
             updatedStudents++;
           }
@@ -992,24 +994,26 @@ function doPost(e) {
       var cRowsA = s.c.getDataRange().getValues();
       var updatedCodes = 0;
       for (var ic = 1; ic < cRowsA.length; ic++) {
-        if (!String(cRowsA[ic][5] || '').trim()) {
-          if (isAllClassesA) {
-            s.c.getRange(ic + 1, 6).setValue(targetSc);
-            updatedCodes++;
-          } else {
-            var codeLblNorm = normalizeStudentClass_(cRowsA[ic][1]);
-            for (var kCls in classSetA) {
-              if (codeLblNorm.indexOf(kCls) !== -1) {
-                s.c.getRange(ic + 1, 6).setValue(targetSc);
-                updatedCodes++;
-                break;
-              }
+        var curCodeSess = String(cRowsA[ic][5] || '').trim().toUpperCase();
+        if (curCodeSess === targetSc) continue;
+        if (!overwriteAllA && curCodeSess) continue;
+        if (isAllClassesA) {
+          s.c.getRange(ic + 1, 6).setValue(targetSc);
+          updatedCodes++;
+        } else {
+          var codeLblNorm = normalizeStudentClass_(cRowsA[ic][1]);
+          for (var kCls in classSetA) {
+            if (codeLblNorm.indexOf(kCls) !== -1) {
+              s.c.getRange(ic + 1, 6).setValue(targetSc);
+              updatedCodes++;
+              break;
             }
           }
         }
       }
       var scopeTxt = isAllClassesA ? 'ALL CLASSES' : normClassesA;
-      return out_({ ok: true, message: 'Assigned ' + updatedStudents + ' student(s) and ' + updatedCodes + ' access code(s) [Scope: ' + scopeTxt + '] to session ' + targetSc + '.' });
+      var alreadyNote = alreadyOnSess > 0 ? ' (' + alreadyOnSess + ' already in ' + targetSc + ')' : '';
+      return out_({ ok: true, message: 'Assigned ' + updatedStudents + ' student(s)' + alreadyNote + ' and ' + updatedCodes + ' access code(s) [Scope: ' + scopeTxt + '] to session ' + targetSc + '.' });
     }
 
     if (act === 'admin_list_chatbot_logs') {

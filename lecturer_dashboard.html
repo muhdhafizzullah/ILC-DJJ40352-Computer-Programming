@@ -1011,11 +1011,11 @@
             const sc = btn.getAttribute('data-sess-assign');
             const tc = btn.getAttribute('data-sess-classes') || 'ALL';
             const scopeMsg = tc === 'ALL'
-              ? `ALL existing unassigned Access Codes and Students`
+              ? `ALL existing Students and Access Codes`
               : `all students in class(es) [${tc}]`;
             if (!confirm(`Assign ${scopeMsg} to session "${sc}"?`)) return;
             showSt('sessionStatus', 'info', `Assigning ${scopeMsg} to ${sc}...`);
-            const r = await window.DJJAuth.apiCall({ action: 'admin_assign_all_session', token, session_code: sc, target_classes: tc });
+            const r = await window.DJJAuth.apiCall({ action: 'admin_assign_all_session', token, session_code: sc, target_classes: tc, overwrite: true });
             if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to assign session.'); return; }
             showSt('sessionStatus', 'ok', '✅ ' + (r.message || 'Assigned successfully.'));
             loadAllData();
@@ -1463,7 +1463,7 @@
             token,
             session_code: sc,
             target_classes,
-            overwrite: isOverwriteAll
+            overwrite: isOverwriteAll || target_classes !== 'ALL'
           });
           if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to assign session to class.'); return; }
           showSt('sessionStatus', 'ok', '✅ ' + (r.message || 'Assigned successfully.'));
