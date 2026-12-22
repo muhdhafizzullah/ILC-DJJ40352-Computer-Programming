@@ -111,7 +111,8 @@ for (const gsRel of ['google-sheets/Code.gs']) {
   check(gs.includes("act === 'get_settings'") && gs.includes("act === 'admin_set_idle_timeout'") && gs.includes('IDLE_LOGOUT_PROP'), `${gsRel} supports idle auto-logout settings (get_settings, admin_set_idle_timeout)`);
   check(gs.includes("act === 'request_tac'") && gs.includes("act === 'verify_register'") && gs.includes('checkTac_('), `${gsRel} supports 6-digit email TAC registration`);
   check(gs.includes("act === 'admin_add_user'") && gs.includes("act === 'admin_edit_user'") && gs.includes("act === 'admin_remove_user'"), `${gsRel} supports Admin user CRUD (add, edit/role, remove)`);
-  check(gs.includes("act === 'admin_create_session'") && gs.includes("act === 'admin_edit_session'") && gs.includes("act === 'admin_remove_session'"), `${gsRel} supports Admin session CRUD (add, edit, remove)`);
+  check(gs.includes("act === 'admin_create_session'") && gs.includes("act === 'admin_edit_session'") && gs.includes("act === 'admin_remove_session'") && gs.includes('normalizeTargetClasses_'), `${gsRel} supports Admin session CRUD + target_classes`);
+  check(gs.includes("act === 'admin_create_access_code'") && gs.includes("act === 'admin_edit_access_code'") && gs.includes("act === 'admin_remove_access_code'"), `${gsRel} supports Access Code CRUD (add, edit, remove)`);
 }
 
 // 4B. Idle auto-logout client gate, login notice & admin card
@@ -129,7 +130,8 @@ check(dashTxt.includes('id="kpiStudents"') && dashTxt.includes('id="kpiRecords"'
 check(dashTxt.includes('btnCopyInvite') && dashTxt.includes('codeGsPre'), 'lecturer_dashboard.html includes Invite Link and Code.gs copy panel');
 check(dashTxt.includes('id="sec-idle-logout"') && dashTxt.includes('admin_set_idle_timeout'), 'lecturer_dashboard.html includes admin-only Auto-Logout After Inactivity card');
 check(dashTxt.includes('id="userModal"') && dashTxt.includes('admin_add_user') && dashTxt.includes('admin_edit_user') && dashTxt.includes('admin_remove_user'), 'lecturer_dashboard.html includes Admin User CRUD modal');
-check(dashTxt.includes('id="sec-sessions"') && dashTxt.includes('admin_create_session') && dashTxt.includes('admin_edit_session') && dashTxt.includes('admin_remove_session') && dashTxt.includes('data-sess-edit') && dashTxt.includes('data-sess-remove') && dashTxt.includes('admin_assign_all_session'), 'lecturer_dashboard.html includes Academic Session Add/Edit/Remove Manager');
+check(dashTxt.includes('id="sec-sessions"') && dashTxt.includes('admin_create_session') && dashTxt.includes('admin_edit_session') && dashTxt.includes('admin_remove_session') && dashTxt.includes('data-sess-edit') && dashTxt.includes('data-sess-remove') && dashTxt.includes('sessClassCheckboxes') && dashTxt.includes('btnQuickAssignClass'), 'lecturer_dashboard.html includes Academic Session Add/Edit/Remove + Class Selector');
+check(dashTxt.includes('id="sec-codes"') && dashTxt.includes('admin_edit_access_code') && dashTxt.includes('admin_remove_access_code') && dashTxt.includes('data-code-edit') && dashTxt.includes('data-code-remove'), 'lecturer_dashboard.html includes Access Code Add/Edit/Remove Manager');
 check(dashTxt.includes('id="sec-chatbot-logs"') && dashTxt.includes('admin_list_chatbot_logs'), 'lecturer_dashboard.html includes AI Chatbot Logs table');
 
 // 6. Live Slides MQTT course isolation, zero-blur at 100%, PDF paths & .gitignore protection

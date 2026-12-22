@@ -73,8 +73,10 @@ function getSheets_() {
   var sess = ss.getSheetByName(SHEET_SESSIONS);
   if (!sess) {
     sess = ss.insertSheet(SHEET_SESSIONS);
-    sess.appendRow(['session_code','label','start_date','end_date','status','created_at']);
-    sess.getRange(1, 1, 1, 6).setFontWeight('bold');
+    sess.appendRow(['session_code','label','start_date','end_date','status','created_at','target_classes']);
+    sess.getRange(1, 1, 1, 7).setFontWeight('bold');
+  } else if (String(sess.getRange(1, 7).getValue() || '').trim() === '') {
+    sess.getRange(1, 7).setValue('target_classes').setFontWeight('bold');
   }
   var cb = ss.getSheetByName(SHEET_CHATBOT);
   if (!cb) {
@@ -100,6 +102,24 @@ function toYmd_(val) {
   var ms = Date.parse(s);
   if (!isNaN(ms)) return Utilities.formatDate(new Date(ms), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
   return '';
+}
+
+function normalizeTargetClasses_(raw) {
+  var s = String(raw || '').trim().toUpperCase();
+  if (!s || s === 'ALL' || s === 'ALL CLASSES') return 'ALL';
+  var parts = s.split(/[,;|\n]+/);
+  var seen = {};
+  var list = [];
+  for (var i = 0; i < parts.length; i++) {
+    var tok = normalizeStudentClass_(parts[i]);
+    if (!tok || tok === 'ALL') continue;
+    if (!seen[tok]) {
+      seen[tok] = true;
+      list.push(tok);
+    }
+  }
+  list.sort();
+  return list.length ? list.join(',') : 'ALL';
 }
 
 function findSessionRow_(sessSheet, sessCode) {
@@ -160,7 +180,8 @@ function listAllSessions_(sessSheet) {
       start_date: toYmd_(rows[i][2]),
       end_date: endD,
       status: st,
-      expired: !!endD && today > endD
+      expired: !!endD && today > endD,
+      target_classes: normalizeTargetClasses_(rows[i][6])
     });
   }
   return list;
@@ -802,24 +823,56 @@ function doPost(e) {
       return out_({ ok: true, codes: codes2 });
     }
 
-    if (act === 'create_code' || act === 'admin_create_access_code') {
+    if (act === 'create_code' || act === 'admin_create_access_code' || act === 'admin_edit_access_code') {
+      var origCodeN = String(b.original_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       var codeN = String(b.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
       var labelN = String(b.label || 'Class Code').trim();
       var expN = String(b.expires_at || '').trim();
       var sessCodeN = String(b.session_code || '').trim().toUpperCase();
+      var stCodeN = String(b.status || 'active').trim().toLowerCase();
+      if (stCodeN !== 'active' && stCodeN !== 'disabled') stCodeN = 'active';
       if (codeN.length < 4 || isNaN(Date.parse(expN))) return out_({ ok: false, error: 'Valid code (min 4 chars) and expiry date required.' });
       var rowsN = s.c.getDataRange().getValues();
+      var matchIdxN = -1;
+      var dupIdxN = -1;
       for (var iN = 1; iN < rowsN.length; iN++) {
-        if (String(rowsN[iN][0]).trim().toUpperCase() === codeN) {
-          s.c.getRange(iN + 1, 2).setValue(labelN);
-          s.c.getRange(iN + 1, 3).setValue(new Date(expN).toISOString());
-          s.c.getRange(iN + 1, 4).setValue('active');
-          s.c.getRange(iN + 1, 6).setValue(sessCodeN);
-          return out_({ ok: true, message: 'Access Code ' + codeN + ' updated.' });
+        var rowCodeU = String(rowsN[iN][0] || '').trim().toUpperCase();
+        if (origCodeN && rowCodeU === origCodeN) matchIdxN = iN;
+        if (rowCodeU === codeN) dupIdxN = iN;
+      }
+      if (origCodeN && matchIdxN > 0) {
+        if (origCodeN !== codeN && dupIdxN > 0) {
+          return out_({ ok: false, error: 'Target access code ' + codeN + ' already exists.' });
+        }
+        s.c.getRange(matchIdxN + 1, 1).setValue(codeN);
+        s.c.getRange(matchIdxN + 1, 2).setValue(labelN);
+        s.c.getRange(matchIdxN + 1, 3).setValue(new Date(expN).toISOString());
+        s.c.getRange(matchIdxN + 1, 4).setValue(stCodeN);
+        s.c.getRange(matchIdxN + 1, 6).setValue(sessCodeN);
+        return out_({ ok: true, message: 'Access Code ' + codeN + ' updated.' });
+      }
+      if (dupIdxN > 0) {
+        s.c.getRange(dupIdxN + 1, 2).setValue(labelN);
+        s.c.getRange(dupIdxN + 1, 3).setValue(new Date(expN).toISOString());
+        s.c.getRange(dupIdxN + 1, 4).setValue(stCodeN);
+        s.c.getRange(dupIdxN + 1, 6).setValue(sessCodeN);
+        return out_({ ok: true, message: 'Access Code ' + codeN + ' updated.' });
+      }
+      s.c.appendRow([codeN, labelN, new Date(expN).toISOString(), stCodeN, new Date().toISOString(), sessCodeN]);
+      return out_({ ok: true, message: 'Access Code ' + codeN + ' created.' });
+    }
+
+    if (act === 'admin_remove_access_code' || act === 'admin_delete_access_code') {
+      var codeDel = String(b.code || '').trim().toUpperCase();
+      if (!codeDel) return out_({ ok: false, error: 'Access code is required.' });
+      var rowsDelC = s.c.getDataRange().getValues();
+      for (var iDelC = 1; iDelC < rowsDelC.length; iDelC++) {
+        if (String(rowsDelC[iDelC][0] || '').trim().toUpperCase() === codeDel) {
+          s.c.deleteRow(iDelC + 1);
+          return out_({ ok: true, message: 'Access Code ' + codeDel + ' removed permanently.' });
         }
       }
-      s.c.appendRow([codeN, labelN, new Date(expN).toISOString(), 'active', new Date().toISOString(), sessCodeN]);
-      return out_({ ok: true, message: 'Access Code ' + codeN + ' created.' });
+      return out_({ ok: false, error: 'Access code not found.' });
     }
 
     if (act === 'admin_list_sessions') {
@@ -834,6 +887,7 @@ function doPost(e) {
       var sd = String(b.start_date || '').trim().slice(0, 10);
       var ed = String(b.end_date || '').trim().slice(0, 10);
       var stReq = String(b.status || 'active').trim().toLowerCase();
+      var tcReq = normalizeTargetClasses_(b.target_classes);
       if (stReq !== 'active' && stReq !== 'closed') stReq = 'active';
       if (sc.length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(ed)) return out_({ ok: false, error: 'Valid session code and end date (YYYY-MM-DD) required.' });
       if (sd && !/^\d{4}-\d{2}-\d{2}$/.test(sd)) return out_({ ok: false, error: 'Start date must be YYYY-MM-DD.' });
@@ -859,12 +913,13 @@ function doPost(e) {
         s.sess.getRange(targetRow.rowIndex, 2).setValue(sl);
         s.sess.getRange(targetRow.rowIndex, 3, 1, 2).setNumberFormat('@').setValues([[sd, ed]]);
         s.sess.getRange(targetRow.rowIndex, 5).setValue(stReq);
-        return out_({ ok: true, message: 'Academic Session ' + sc + ' updated.' });
+        s.sess.getRange(targetRow.rowIndex, 7).setValue(tcReq);
+        return out_({ ok: true, message: 'Academic Session ' + sc + ' updated (Classes: ' + tcReq + ').' });
       }
       var nextRowS = s.sess.getLastRow() + 1;
       s.sess.getRange(nextRowS, 3, 1, 2).setNumberFormat('@');
-      s.sess.appendRow([sc, sl, sd, ed, stReq, new Date().toISOString()]);
-      return out_({ ok: true, message: 'Academic Session ' + sc + ' created.' });
+      s.sess.appendRow([sc, sl, sd, ed, stReq, new Date().toISOString(), tcReq]);
+      return out_({ ok: true, message: 'Academic Session ' + sc + ' created (Classes: ' + tcReq + ').' });
     }
 
     if (act === 'admin_remove_session' || act === 'admin_delete_session') {
@@ -906,13 +961,29 @@ function doPost(e) {
     if (act === 'admin_assign_all_session') {
       if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
       var targetSc = String(b.session_code || '').trim().toUpperCase();
-      if (!findSessionRow_(s.sess, targetSc)) return out_({ ok: false, error: 'Target Academic Session not found.' });
+      var foundSessA = findSessionRow_(s.sess, targetSc);
+      if (!foundSessA) return out_({ ok: false, error: 'Target Academic Session not found.' });
+      var rawClassesA = b.target_classes !== undefined ? b.target_classes : foundSessA.row[6];
+      var normClassesA = normalizeTargetClasses_(rawClassesA);
+      var classSetA = {};
+      var isAllClassesA = (normClassesA === 'ALL');
+      if (!isAllClassesA) {
+        var clsArrA = normClassesA.split(',');
+        for (var ci = 0; ci < clsArrA.length; ci++) classSetA[clsArrA[ci]] = true;
+      }
+      var overwriteAllA = b.overwrite === true;
       var uRowsA = s.u.getDataRange().getValues();
       var updatedStudents = 0;
       for (var iu = 1; iu < uRowsA.length; iu++) {
         if (String(uRowsA[iu][3] || '').trim().toLowerCase() === 'student') {
+          var stuClsNorm = normalizeStudentClass_(uRowsA[iu][6]);
           var curCode = String(uRowsA[iu][11] || '').trim();
-          if (!curCode || curCode === 'ADMIN_ADDED') {
+          if (isAllClassesA) {
+            if (overwriteAllA || !curCode || curCode === 'ADMIN_ADDED') {
+              s.u.getRange(iu + 1, 12).setValue(targetSc);
+              updatedStudents++;
+            }
+          } else if (classSetA[stuClsNorm]) {
             s.u.getRange(iu + 1, 12).setValue(targetSc);
             updatedStudents++;
           }
@@ -922,11 +993,23 @@ function doPost(e) {
       var updatedCodes = 0;
       for (var ic = 1; ic < cRowsA.length; ic++) {
         if (!String(cRowsA[ic][5] || '').trim()) {
-          s.c.getRange(ic + 1, 6).setValue(targetSc);
-          updatedCodes++;
+          if (isAllClassesA) {
+            s.c.getRange(ic + 1, 6).setValue(targetSc);
+            updatedCodes++;
+          } else {
+            var codeLblNorm = normalizeStudentClass_(cRowsA[ic][1]);
+            for (var kCls in classSetA) {
+              if (codeLblNorm.indexOf(kCls) !== -1) {
+                s.c.getRange(ic + 1, 6).setValue(targetSc);
+                updatedCodes++;
+                break;
+              }
+            }
+          }
         }
       }
-      return out_({ ok: true, message: 'Assigned ' + updatedStudents + ' student(s) and ' + updatedCodes + ' access code(s) to session ' + targetSc + '.' });
+      var scopeTxt = isAllClassesA ? 'ALL CLASSES' : normClassesA;
+      return out_({ ok: true, message: 'Assigned ' + updatedStudents + ' student(s) and ' + updatedCodes + ' access code(s) [Scope: ' + scopeTxt + '] to session ' + targetSc + '.' });
     }
 
     if (act === 'admin_list_chatbot_logs') {

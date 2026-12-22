@@ -238,6 +238,18 @@
               <option value="closed">🚫 Closed</option>
             </select>
           </div>
+          <div class="dash-field">
+            <label for="inpSessCustomClasses">Add / Type Class Code(s) (Optional)</label>
+            <input type="text" id="inpSessCustomClasses" placeholder="e.g. DKM3A, DKM3B (leave blank for ALL)" style="text-transform:uppercase;">
+          </div>
+        </div>
+        <div class="dash-field" style="margin-bottom:0.85rem;">
+          <label>Select Target Class(es) for This Session</label>
+          <div id="sessClassCheckboxes" style="display:flex;flex-wrap:wrap;gap:0.45rem;padding:0.55rem 0.7rem;background:#FFFFFF;border:1px solid var(--color-border);border-radius:var(--radius-sm);">
+            <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.82rem;font-weight:700;cursor:pointer;margin:0;">
+              <input type="checkbox" id="chkSessAllClasses" value="ALL" checked> ALL CLASSES
+            </label>
+          </div>
         </div>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
           <button type="submit" class="dash-btn" id="btnSaveSession">➕ Add Academic Session</button>
@@ -248,10 +260,23 @@
       <div class="table-wrap">
         <table class="notes-table">
           <thead>
-            <tr><th>Session Code</th><th>Label</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Action</th></tr>
+            <tr><th>Session Code</th><th>Label</th><th>Target Class(es)</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Action</th></tr>
           </thead>
-          <tbody id="sessionsTbody"><tr><td colspan="6">Loading academic sessions...</td></tr></tbody>
+          <tbody id="sessionsTbody"><tr><td colspan="7">Loading academic sessions...</td></tr></tbody>
         </table>
+      </div>
+      <div class="admin-only-ctrl" style="display:none;margin-top:0.85rem;padding:0.85rem 1rem;background:#F8FAFC;border:1px solid var(--color-border);border-radius:var(--radius-sm);">
+        <div style="font-size:0.84rem;font-weight:800;color:var(--color-navy);margin-bottom:0.55rem;">🎯 Quick Assign Any Session to a Specific Class</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <select id="assignSessSelect" aria-label="Select session to assign" style="padding:0.48rem 0.65rem;border:1px solid #CBD5E1;border-radius:6px;font-size:0.86rem;min-width:200px;">
+            <option value="">-- Select Academic Session --</option>
+          </select>
+          <select id="assignClassSelect" aria-label="Select target class" style="padding:0.48rem 0.65rem;border:1px solid #CBD5E1;border-radius:6px;font-size:0.86rem;min-width:200px;">
+            <option value="ALL">ALL CLASSES (Unassigned Students)</option>
+            <option value="ALL_OVERWRITE">ALL CLASSES (All Students)</option>
+          </select>
+          <button type="button" class="dash-btn dash-btn-gold dash-btn-sm" id="btnQuickAssignClass">⚡ Apply Session to Selected Class</button>
+        </div>
       </div>
     </section>
 
@@ -259,9 +284,15 @@
     <section class="dash-section" id="sec-codes">
       <div class="dash-section-head">
         <h3>1B. 🔑 Student Access Code Manager (Tab: <code>Access_Codes</code>)</h3>
-        <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshCodes">🔄 Refresh Codes</button>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="dash-btn dash-btn-ok" id="btnNewCode">➕ Add New Code</button>
+          <button type="button" class="dash-btn dash-btn-gold" id="btnRefreshCodes">🔄 Refresh Codes</button>
+        </div>
       </div>
+      <p style="font-size:0.86rem;color:#46586C;margin:0 0 0.8rem;">Add, edit, disable, or remove timed registration access codes for student classes and bind them to an Academic Session.</p>
       <form id="formCreateCode" style="background:var(--color-light);padding:1rem;border-radius:var(--radius-sm);border:1px solid var(--color-border);margin-bottom:1rem;">
+        <input type="hidden" id="inpCodeOriginal" value="">
+        <div id="codeFormMode" style="font-size:0.86rem;font-weight:800;color:var(--color-navy);margin-bottom:0.75rem;">➕ Add New Student Access Code</div>
         <div class="dash-form-grid">
           <div class="dash-field">
             <label for="inpCode">Custom Access Code (UPPERCASE)</label>
@@ -269,7 +300,8 @@
           </div>
           <div class="dash-field">
             <label for="inpLabel">Label / Class</label>
-            <input type="text" id="inpLabel" placeholder="e.g. Session 2026/2027 - DKM3A">
+            <input type="text" id="inpLabel" list="classSuggestions" placeholder="e.g. Session 2026/2027 - DKM3A">
+            <datalist id="classSuggestions"></datalist>
           </div>
           <div class="dash-field">
             <label for="inpCodeSession">Academic Session (Batch Expiry)</label>
@@ -281,10 +313,20 @@
             <label for="inpExpiry">Expiry Date &amp; Time (Default +24 Hours)</label>
             <input type="datetime-local" id="inpExpiry" required>
           </div>
+          <div class="dash-field">
+            <label for="inpCodeStatus">Code Status</label>
+            <select id="inpCodeStatus">
+              <option value="active">✅ Active</option>
+              <option value="disabled">🚫 Disabled</option>
+            </select>
+          </div>
         </div>
-        <button type="submit" class="dash-btn">➕ Create / Update Access Code</button>
-        <div id="codeStatus" class="dash-status" role="status"></div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+          <button type="submit" class="dash-btn" id="btnSaveCode">➕ Add Access Code</button>
+          <button type="button" class="dash-btn" id="btnCancelCodeEdit" style="display:none;background:#64748B;">✖️ Cancel Edit</button>
+        </div>
       </form>
+      <div id="codeStatus" class="dash-status" role="status" style="margin-bottom:0.8rem;"></div>
       <div class="table-wrap">
         <table class="notes-table">
           <thead>
@@ -728,6 +770,126 @@
         document.getElementById('kpiCodes').textContent = String(activeCodeCount);
       }
 
+      function getDetectedStudentClasses() {
+        const counts = {};
+        studentUsers.forEach(u => {
+          const st = String(u.status || 'active').trim().toLowerCase();
+          if (st === 'suspended') return;
+          const cls = String(u.student_class || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+          if (!cls || cls === 'JKM' || cls === 'JKMPMM') return;
+          counts[cls] = (counts[cls] || 0) + 1;
+        });
+        allSessions.forEach(s => {
+          const tc = String(s.target_classes || 'ALL').toUpperCase();
+          if (tc && tc !== 'ALL') {
+            tc.split(',').forEach(c => {
+              const norm = c.replace(/[^A-Z0-9]/g, '');
+              if (norm && norm !== 'ALL' && !(norm in counts)) counts[norm] = 0;
+            });
+          }
+        });
+        const sorted = Object.keys(counts).sort();
+        return { sorted, counts };
+      }
+
+      function renderClassSelectors(selectedClassesStr) {
+        const { sorted, counts } = getDetectedStudentClasses();
+        const box = document.getElementById('sessClassCheckboxes');
+        const assignClassSel = document.getElementById('assignClassSelect');
+        const dataList = document.getElementById('classSuggestions');
+
+        if (assignClassSel) {
+          const prevVal = assignClassSel.value;
+          assignClassSel.innerHTML =
+            '<option value="ALL">ALL CLASSES (Unassigned Students)</option>' +
+            '<option value="ALL_OVERWRITE">ALL CLASSES (All Students)</option>' +
+            sorted.map(c => `<option value="${escHtml(c)}">${escHtml(c)} (${counts[c]} student${counts[c] === 1 ? '' : 's'})</option>`).join('');
+          if (prevVal && Array.from(assignClassSel.options).some(o => o.value === prevVal)) {
+            assignClassSel.value = prevVal;
+          }
+        }
+
+        if (dataList) {
+          dataList.innerHTML = sorted.map(c => `<option value="${escHtml(c)}"></option>`).join('');
+        }
+
+        if (!box) return;
+        const currentSelected = selectedClassesStr !== undefined ? selectedClassesStr : getSelectedSessionClasses();
+        const isAll = !currentSelected || currentSelected === 'ALL';
+        const selSet = new Set(isAll ? [] : currentSelected.split(',').map(x => x.trim().toUpperCase()).filter(Boolean));
+
+        box.innerHTML =
+          `<label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.82rem;font-weight:700;cursor:pointer;margin:0;padding:0.2rem 0.45rem;background:#E2E8F0;border-radius:4px;">
+            <input type="checkbox" id="chkSessAllClasses" value="ALL" ${isAll ? 'checked' : ''}> ALL CLASSES
+          </label>` +
+          (sorted.length
+            ? sorted.map(c => `<label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.82rem;font-weight:600;cursor:pointer;margin:0;padding:0.2rem 0.45rem;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:4px;">
+                <input type="checkbox" class="chk-sess-class" value="${escHtml(c)}" ${selSet.has(c) ? 'checked' : ''}> ${escHtml(c)} <span style="color:#64748B;font-weight:500;">(${counts[c]})</span>
+              </label>`).join('')
+            : '<span style="font-size:0.8rem;color:#64748B;align-self:center;">No student classes detected yet (you can type class codes above).</span>');
+
+        const chkAll = document.getElementById('chkSessAllClasses');
+        const clsChecks = Array.from(box.querySelectorAll('.chk-sess-class'));
+        if (chkAll) {
+          chkAll.addEventListener('change', () => {
+            if (chkAll.checked) {
+              clsChecks.forEach(cb => { cb.checked = false; });
+              const customEl = document.getElementById('inpSessCustomClasses');
+              if (customEl) customEl.value = '';
+            }
+          });
+        }
+        clsChecks.forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked && chkAll) chkAll.checked = false;
+            const anyChecked = clsChecks.some(x => x.checked);
+            const customVal = (document.getElementById('inpSessCustomClasses') || {}).value || '';
+            if (!anyChecked && !customVal.trim() && chkAll) chkAll.checked = true;
+          });
+        });
+      }
+
+      function getSelectedSessionClasses() {
+        const box = document.getElementById('sessClassCheckboxes');
+        const customEl = document.getElementById('inpSessCustomClasses');
+        const chkAll = document.getElementById('chkSessAllClasses');
+        const picked = [];
+        if (box) {
+          box.querySelectorAll('.chk-sess-class:checked').forEach(cb => picked.push(cb.value));
+        }
+        if (customEl && customEl.value.trim()) {
+          customEl.value.toUpperCase().split(/[,;|\s]+/).forEach(tok => {
+            const norm = tok.replace(/[^A-Z0-9]/g, '');
+            if (norm && norm !== 'ALL') picked.push(norm);
+          });
+        }
+        const unique = Array.from(new Set(picked)).sort();
+        if (unique.length) return unique.join(',');
+        if (chkAll && chkAll.checked) return 'ALL';
+        return 'ALL';
+      }
+
+      function setSelectedSessionClasses(targetClassesStr) {
+        const raw = String(targetClassesStr || 'ALL').trim().toUpperCase();
+        const customEl = document.getElementById('inpSessCustomClasses');
+        if (customEl) customEl.value = '';
+        if (!raw || raw === 'ALL') {
+          renderClassSelectors('ALL');
+          return;
+        }
+        renderClassSelectors(raw);
+        const box = document.getElementById('sessClassCheckboxes');
+        const available = new Set(Array.from(box ? box.querySelectorAll('.chk-sess-class') : []).map(cb => cb.value));
+        const extra = raw.split(',').map(x => x.trim().toUpperCase()).filter(x => x && x !== 'ALL' && !available.has(x));
+        if (customEl && extra.length) customEl.value = extra.join(', ');
+      }
+
+      function formatLocalDateTimeInput(isoStr) {
+        const dt = isoStr ? new Date(isoStr) : new Date(Date.now() + 24 * 60 * 60 * 1000);
+        if (isNaN(dt.getTime())) return '';
+        return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+      }
+
       function resetSessionForm(focusInput) {
         const origEl = document.getElementById('inpSessOriginalCode');
         const modeEl = document.getElementById('sessFormMode');
@@ -747,6 +909,7 @@
         if (startEl) startEl.value = `${nowDate.getFullYear()}-${pad(nowDate.getMonth() + 1)}-${pad(nowDate.getDate())}`;
         if (endEl) endEl.value = `${endDate.getFullYear()}-${pad(endDate.getMonth() + 1)}-${pad(endDate.getDate())}`;
         if (stEl) stEl.value = 'active';
+        setSelectedSessionClasses('ALL');
         if (focusInput && codeEl) codeEl.focus();
       }
 
@@ -760,6 +923,7 @@
         document.getElementById('inpSessStart').value = /^\d{4}-\d{2}-\d{2}$/.test(s.start_date || '') ? s.start_date : '';
         document.getElementById('inpSessEnd').value = /^\d{4}-\d{2}-\d{2}$/.test(s.end_date || '') ? s.end_date : '';
         document.getElementById('inpSessStatus').value = s.status === 'closed' ? 'closed' : 'active';
+        setSelectedSessionClasses(s.target_classes || 'ALL');
         document.getElementById('sessFormMode').textContent = `✏️ Editing Academic Session: ${s.session_code}`;
         document.getElementById('btnSaveSession').textContent = '💾 Save Session Changes';
         document.getElementById('btnCancelSessEdit').style.display = '';
@@ -771,16 +935,25 @@
       function renderSessions() {
         const tbody = document.getElementById('sessionsTbody');
         const sel = document.getElementById('inpCodeSession');
+        const assignSessSel = document.getElementById('assignSessSelect');
         const prevSel = sel ? sel.value : '';
+        const prevAssign = assignSessSel ? assignSessSel.value : '';
+        const sessionOptionsHtml = allSessions.map(s => {
+          const tag = s.status === 'active' && !s.expired ? '' : ' [Closed/Expired]';
+          const clsTag = s.target_classes && s.target_classes !== 'ALL' ? ` [${s.target_classes}]` : '';
+          return `<option value="${escHtml(s.session_code)}">${escHtml(s.session_code)}: ${escHtml(s.label || s.session_code)}${escHtml(clsTag)} (Ends ${escHtml(s.end_date || '-')})${tag}</option>`;
+        }).join('');
         if (sel) {
-          sel.innerHTML = '<option value="">-- No Session Bound --</option>' + allSessions.map(s => {
-            const tag = s.status === 'active' && !s.expired ? '' : ' [Closed/Expired]';
-            return `<option value="${escHtml(s.session_code)}">${escHtml(s.session_code)}: ${escHtml(s.label || s.session_code)} (Ends ${escHtml(s.end_date || '-')})${tag}</option>`;
-          }).join('');
+          sel.innerHTML = '<option value="">-- No Session Bound --</option>' + sessionOptionsHtml;
           if (prevSel) sel.value = prevSel;
         }
+        if (assignSessSel) {
+          assignSessSel.innerHTML = '<option value="">-- Select Academic Session --</option>' + sessionOptionsHtml;
+          if (prevAssign) assignSessSel.value = prevAssign;
+        }
+        renderClassSelectors();
         if (!allSessions.length) {
-          tbody.innerHTML = '<tr><td colspan="6">No academic sessions configured yet. Create your active semester session above.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="7">No academic sessions configured yet. Create your active semester session above.</td></tr>';
           return;
         }
         tbody.innerHTML = allSessions.map(s => {
@@ -791,17 +964,23 @@
           const nextSt = isClosed ? 'active' : 'closed';
           const toggleCls = isClosed ? 'dash-btn dash-btn-ok dash-btn-sm' : 'dash-btn dash-btn-danger dash-btn-sm';
           const toggleTxt = isClosed ? '✅ Reopen' : '🚫 Close';
+          const tcRaw = String(s.target_classes || 'ALL').trim().toUpperCase();
+          const classesHtml = tcRaw === 'ALL'
+            ? '<span class="pill-staff">ALL CLASSES</span>'
+            : tcRaw.split(',').map(c => `<span class="pill-active" style="margin:0.1rem 0.2rem 0.1rem 0;">${escHtml(c)}</span>`).join('');
+          const assignLbl = tcRaw === 'ALL' ? '⚡ Assign All' : '⚡ Assign Class';
           const actionsHtml = isCurrentUserAdmin
             ? `<div class="action-btn-group">
                 <button type="button" class="dash-btn dash-btn-sm" data-sess-edit="${escHtml(s.session_code)}">✏️ Edit</button>
                 <button type="button" class="${toggleCls}" data-sess-toggle="${escHtml(s.session_code)}" data-sess-next="${nextSt}">${toggleTxt}</button>
-                <button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-sess-assign="${escHtml(s.session_code)}">⚡ Assign All</button>
+                <button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-sess-assign="${escHtml(s.session_code)}" data-sess-classes="${escHtml(tcRaw)}">${assignLbl}</button>
                 <button type="button" class="dash-btn dash-btn-danger dash-btn-sm" data-sess-remove="${escHtml(s.session_code)}">🗑️ Remove</button>
               </div>`
             : '<span style="color:#64748B;font-size:0.8rem;">Admin only</span>';
           return `<tr>
             <td><strong><code>${escHtml(s.session_code)}</code></strong></td>
             <td>${escHtml(s.label || '-')}</td>
+            <td>${classesHtml}</td>
             <td>${escHtml(s.start_date || '-')}</td>
             <td><strong>${escHtml(s.end_date || '-')}</strong></td>
             <td>${badge}</td>
@@ -830,9 +1009,13 @@
         tbody.querySelectorAll('[data-sess-assign]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const sc = btn.getAttribute('data-sess-assign');
-            if (!confirm(`Assign ALL existing unassigned Access Codes and Students to session "${sc}"?`)) return;
-            showSt('sessionStatus', 'info', `Assigning existing students & codes to ${sc}...`);
-            const r = await window.DJJAuth.apiCall({ action: 'admin_assign_all_session', token, session_code: sc });
+            const tc = btn.getAttribute('data-sess-classes') || 'ALL';
+            const scopeMsg = tc === 'ALL'
+              ? `ALL existing unassigned Access Codes and Students`
+              : `all students in class(es) [${tc}]`;
+            if (!confirm(`Assign ${scopeMsg} to session "${sc}"?`)) return;
+            showSt('sessionStatus', 'info', `Assigning ${scopeMsg} to ${sc}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_assign_all_session', token, session_code: sc, target_classes: tc });
             if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to assign session.'); return; }
             showSt('sessionStatus', 'ok', '✅ ' + (r.message || 'Assigned successfully.'));
             loadAllData();
@@ -853,6 +1036,45 @@
         });
       }
 
+      function resetCodeForm(focusInput) {
+        const origEl = document.getElementById('inpCodeOriginal');
+        const modeEl = document.getElementById('codeFormMode');
+        const saveBtn = document.getElementById('btnSaveCode');
+        const cancelBtn = document.getElementById('btnCancelCodeEdit');
+        const codeEl = document.getElementById('inpCode');
+        const labelEl = document.getElementById('inpLabel');
+        const sessEl = document.getElementById('inpCodeSession');
+        const expEl = document.getElementById('inpExpiry');
+        const stEl = document.getElementById('inpCodeStatus');
+        if (origEl) origEl.value = '';
+        if (modeEl) modeEl.textContent = '➕ Add New Student Access Code';
+        if (saveBtn) saveBtn.textContent = '➕ Add Access Code';
+        if (cancelBtn) cancelBtn.style.display = 'none';
+        if (codeEl) codeEl.value = '';
+        if (labelEl) labelEl.value = '';
+        if (sessEl) sessEl.value = '';
+        if (expEl) expEl.value = formatLocalDateTimeInput();
+        if (stEl) stEl.value = 'active';
+        if (focusInput && codeEl) codeEl.focus();
+      }
+
+      function openEditCode(codeVal) {
+        const c = allCodes.find(item => String(item.code || '').toUpperCase() === String(codeVal || '').toUpperCase());
+        if (!c) return;
+        document.getElementById('inpCodeOriginal').value = c.code;
+        document.getElementById('inpCode').value = c.code;
+        document.getElementById('inpLabel').value = c.label || '';
+        document.getElementById('inpCodeSession').value = c.session_code || '';
+        document.getElementById('inpExpiry').value = formatLocalDateTimeInput(c.expires_at);
+        document.getElementById('inpCodeStatus').value = c.status === 'disabled' ? 'disabled' : 'active';
+        document.getElementById('codeFormMode').textContent = `✏️ Editing Access Code: ${c.code}`;
+        document.getElementById('btnSaveCode').textContent = '💾 Save Code Changes';
+        document.getElementById('btnCancelCodeEdit').style.display = '';
+        const formEl = document.getElementById('formCreateCode');
+        if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('inpLabel').focus();
+      }
+
       function renderCodes() {
         const tbody = document.getElementById('codesTbody');
         if (!allCodes.length) {
@@ -865,7 +1087,7 @@
             ? '<span class="pill-off">DISABLED</span>'
             : (c.expired ? '<span class="pill-expired">EXPIRED</span>' : '<span class="pill-active">ACTIVE</span>');
           const nextSt = isOff ? 'active' : 'disabled';
-          const btnCls = isOff ? 'dash-btn dash-btn-ok' : 'dash-btn dash-btn-danger';
+          const btnCls = isOff ? 'dash-btn dash-btn-ok dash-btn-sm' : 'dash-btn dash-btn-danger dash-btn-sm';
           const btnTxt = isOff ? '✅ Enable' : '🚫 Disable';
           const expStr = c.expires_at ? new Date(c.expires_at).toLocaleString() : '-';
           const sessPill = c.session_code
@@ -877,9 +1099,21 @@
             <td>${sessPill}</td>
             <td>${escHtml(expStr)}</td>
             <td>${badge}</td>
-            <td><button type="button" class="${btnCls}" data-toggle="${escHtml(c.code)}" data-next="${nextSt}">${btnTxt}</button></td>
+            <td>
+              <div class="action-btn-group">
+                <button type="button" class="dash-btn dash-btn-sm" data-code-edit="${escHtml(c.code)}">✏️ Edit</button>
+                <button type="button" class="${btnCls}" data-toggle="${escHtml(c.code)}" data-next="${nextSt}">${btnTxt}</button>
+                <button type="button" class="dash-btn dash-btn-danger dash-btn-sm" data-code-remove="${escHtml(c.code)}">🗑️ Remove</button>
+              </div>
+            </td>
           </tr>`;
         }).join('');
+
+        tbody.querySelectorAll('[data-code-edit]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openEditCode(btn.getAttribute('data-code-edit'));
+          });
+        });
 
         tbody.querySelectorAll('[data-toggle]').forEach(btn => {
           btn.addEventListener('click', async () => {
@@ -888,7 +1122,20 @@
             showSt('codeStatus', 'info', `Updating ${code}...`);
             const r = await window.DJJAuth.apiCall({ action: 'admin_toggle_access_code', token, code, status: nextSt });
             if (!r.ok) { showSt('codeStatus', 'error', r.error || 'Failed to update code status.'); return; }
-            showSt('codeStatus', 'ok', r.message || 'Access code status updated.');
+            showSt('codeStatus', 'ok', '✅ ' + (r.message || 'Access code status updated.'));
+            loadAllData();
+          });
+        });
+
+        tbody.querySelectorAll('[data-code-remove]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const code = btn.getAttribute('data-code-remove');
+            if (!confirm(`Permanently REMOVE access code "${code}"?`)) return;
+            showSt('codeStatus', 'info', `Removing access code ${code}...`);
+            const r = await window.DJJAuth.apiCall({ action: 'admin_remove_access_code', token, code });
+            if (!r.ok) { showSt('codeStatus', 'error', r.error || 'Failed to remove access code. Deploy latest Code.gs first.'); return; }
+            if (document.getElementById('inpCodeOriginal').value === code) resetCodeForm(false);
+            showSt('codeStatus', 'ok', '✅ ' + (r.message || `Access code ${code} removed.`));
             loadAllData();
           });
         });
@@ -1146,6 +1393,16 @@
         showSt('sessionStatus', 'info', 'Session edit cancelled.');
       });
 
+      const inpSessCustomClasses = document.getElementById('inpSessCustomClasses');
+      if (inpSessCustomClasses) {
+        inpSessCustomClasses.addEventListener('input', () => {
+          const chkAll = document.getElementById('chkSessAllClasses');
+          if (inpSessCustomClasses.value.trim() && chkAll) {
+            chkAll.checked = false;
+          }
+        });
+      }
+
       // Section 1A: Add / Edit Academic Session
       document.getElementById('formCreateSession').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -1156,6 +1413,7 @@
         const start_date = document.getElementById('inpSessStart').value;
         const end_date = document.getElementById('inpSessEnd').value;
         const status = document.getElementById('inpSessStatus').value || 'active';
+        const target_classes = getSelectedSessionClasses();
         if (session_code.length < 3 || !end_date) {
           showSt('sessionStatus', 'error', 'Please enter a Session Code (min 3 letters/digits, e.g. SESI-II-2026-2027) and an End Date.');
           return;
@@ -1165,7 +1423,7 @@
           return;
         }
         const isEditing = Boolean(original_session_code);
-        showSt('sessionStatus', 'info', `${isEditing ? 'Updating' : 'Creating'} Academic Session ${session_code}...`);
+        showSt('sessionStatus', 'info', `${isEditing ? 'Updating' : 'Creating'} Academic Session ${session_code} (${target_classes})...`);
         const r = await window.DJJAuth.apiCall({
           action: isEditing ? 'admin_edit_session' : 'admin_create_session',
           token,
@@ -1174,7 +1432,8 @@
           label,
           start_date,
           end_date,
-          status
+          status,
+          target_classes
         });
         if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to save session. Deploy latest Code.gs first.'); return; }
         showSt('sessionStatus', 'ok', '✅ ' + (r.message || `Session ${session_code} saved.`));
@@ -1182,26 +1441,74 @@
         loadAllData();
       });
 
-      // Section 1B: Create / Update Access Code
+      // Quick Assign Any Session to Specific Class
+      const btnQuickAssignClass = document.getElementById('btnQuickAssignClass');
+      if (btnQuickAssignClass) {
+        btnQuickAssignClass.addEventListener('click', async () => {
+          const sc = document.getElementById('assignSessSelect').value.trim().toUpperCase();
+          const clsChoice = document.getElementById('assignClassSelect').value.trim().toUpperCase();
+          if (!sc) {
+            showSt('sessionStatus', 'error', 'Please select an Academic Session first.');
+            return;
+          }
+          const isOverwriteAll = clsChoice === 'ALL_OVERWRITE';
+          const target_classes = isOverwriteAll ? 'ALL' : clsChoice;
+          const desc = isOverwriteAll
+            ? 'ALL students (overwrite existing session assignments)'
+            : (target_classes === 'ALL' ? 'all unassigned students & codes' : `all students in class ${target_classes}`);
+          if (!confirm(`Assign ${desc} to Academic Session "${sc}"?`)) return;
+          showSt('sessionStatus', 'info', `Assigning ${desc} to ${sc}...`);
+          const r = await window.DJJAuth.apiCall({
+            action: 'admin_assign_all_session',
+            token,
+            session_code: sc,
+            target_classes,
+            overwrite: isOverwriteAll
+          });
+          if (!r.ok) { showSt('sessionStatus', 'error', r.error || 'Failed to assign session to class.'); return; }
+          showSt('sessionStatus', 'ok', '✅ ' + (r.message || 'Assigned successfully.'));
+          loadAllData();
+        });
+      }
+
+      document.getElementById('btnNewCode').addEventListener('click', () => {
+        resetCodeForm(true);
+        showSt('codeStatus', 'info', 'Enter details below to add a new Student Access Code.');
+      });
+      document.getElementById('btnCancelCodeEdit').addEventListener('click', () => {
+        resetCodeForm(false);
+        showSt('codeStatus', 'info', 'Access code edit cancelled.');
+      });
+
+      // Section 1B: Add / Edit Access Code
       document.getElementById('formCreateCode').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const code = document.getElementById('inpCode').value.trim().toUpperCase();
+        const original_code = document.getElementById('inpCodeOriginal').value.trim().toUpperCase();
+        const rawCode = document.getElementById('inpCode').value.trim().toUpperCase();
+        const code = rawCode.replace(/\s+/g, '-').replace(/[^A-Z0-9_-]/g, '');
         const label = document.getElementById('inpLabel').value.trim() || 'Class Code';
         const session_code = document.getElementById('inpCodeSession').value.trim().toUpperCase();
         const expLocal = document.getElementById('inpExpiry').value;
-        if (!code || !expLocal) return;
-        showSt('codeStatus', 'info', `Saving Access Code ${code}...`);
+        const status = document.getElementById('inpCodeStatus').value || 'active';
+        if (code.length < 4 || !expLocal) {
+          showSt('codeStatus', 'error', 'Please enter a valid Access Code (min 4 characters) and Expiry Date & Time.');
+          return;
+        }
+        const isEditing = Boolean(original_code);
+        showSt('codeStatus', 'info', `${isEditing ? 'Updating' : 'Creating'} Access Code ${code}...`);
         const r = await window.DJJAuth.apiCall({
-          action: 'admin_create_access_code',
+          action: isEditing ? 'admin_edit_access_code' : 'admin_create_access_code',
           token,
+          original_code,
           code,
           label,
           session_code,
+          status,
           expires_at: new Date(expLocal).toISOString()
         });
         if (!r.ok) { showSt('codeStatus', 'error', r.error || 'Failed to save access code.'); return; }
-        showSt('codeStatus', 'ok', r.message || `Access Code ${code} saved.`);
-        document.getElementById('inpCode').value = '';
+        showSt('codeStatus', 'ok', '✅ ' + (r.message || `Access Code ${code} saved.`));
+        resetCodeForm(false);
         loadAllData();
       });
 
