@@ -173,7 +173,7 @@
   - **Diuji** dengan Google Sheet tiruan (131 permintaan x 2 susun atur rekod, `Code.gs` lama lawan baharu) dan pelayar Chrome headless. **Belum diuji pada Apps Script sebenar. WAJIB: tampal `Code.gs` & Deploy sebagai New version.**
 - [x] **Penambahan Header Files 2.1 & Seksyen Perbandingan Sintaks C vs. C++, Python, C# & Java (`topic2.html`, 23 Dis 2026):**
   - Jadual **Essential C Standard Library Header Files (`#include`)** dalam subtopik 2.1 ditambah 6 header ISO C baharu (`<ctype.h>`, `<stdint.h>`, `<time.h>`, `<assert.h>`, `<errno.h>`, `<stddef.h>`) menjadikan 12 baris kesemuanya.
-  - Menambah seksyen baharu `#t2-c-vs-cpp` (**C vs. C++, Python, C# & Java Syntax Comparison: Avoiding AI Chat Traps**) lengkap dengan pautan TOC, perbandingan kod bersebelahan bagi program kejuruteraan yang sama (Hydraulic Pump Power dalam `pump.c`, `pump.cpp`, `pump.py`, `Program.cs`, dan `Pump.java`), jadual perbandingan C vs. C++ (10 ciri), jadual ringkas 5 bahasa, dan **5-Second AI Chat Sanity Checklist** (6 tanda merah bukan-C) + tip prompt AI. Tiada perubahan `Code.gs`.
+  - Menambah seksyen baharu `#t2-c-vs-cpp` (**C vs. C++, Python, C# & Java Syntax Comparison: Avoiding AI Chat Traps**) lengkap dengan pautan TOC, perbandingan kod bersebelahan bagi program kejuruteraan yang sama (Hydraulic Pump Power dalam `pump.c`, `pump.cpp`, `pump.py`, `Program.cs`, dan `Pump.java`), jadual perbandingan C vs. C++ (10 ciri), jadual ringkas 5 bahasa, **Figure 2.2 SVG Visual Comparison** (Sequential vs. Modular/Procedural vs. Object-Oriented Programming + jadual paradigma), dan **5-Second AI Chat Sanity Checklist** (6 tanda merah bukan-C) + tip prompt AI. Tiada perubahan `Code.gs`.
 
 ---
 
