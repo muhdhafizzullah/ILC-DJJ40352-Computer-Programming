@@ -7,6 +7,7 @@
   <script src="assets/js/auth-config.js"></script>
   <script src="assets/js/api-client.js"></script>
   <script src="assets/js/auth.js"></script>
+  <script src="assets/js/live-channel.js"></script>
   <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
@@ -615,7 +616,6 @@
     const sendFocusBtn = document.getElementById('sendFocusBtn');
 
     // Slide & Tool State (Role-gated Lecturer Broadcast, zero plaintext PIN)
-    const MQTT_BROKER = 'wss://broker.emqx.io:8084/mqtt';
     function isAuthenticatedLecturer() {
       return !!(window.DJJAuth && window.DJJAuth.hasStaffAccess(window.DJJ_AUTH_USER));
     }
@@ -643,7 +643,8 @@
     let toastTimer = null;
 
     // Live Sync State
-    let mqttClient = null;
+    let liveConn = null; // secure room connection, see assets/js/live-channel.js
+    let liveError = '';
     let liveRole = null;
     let roomCode = 'DJJ40352';
     let followLecturer = true;
@@ -657,10 +658,6 @@
     let pendingRemoteStrokes = null;
     let studentPeers = new Map();
     const myClientId = 'djj_' + Math.random().toString(36).slice(2, 10);
-
-    function topicPrefix() {
-      return `pmm/djj40352/live/${roomCode.toUpperCase()}`;
-    }
 
     // Vector PDF.js Engine (renders razor-sharp up to 8K on 48" TVs & 500% zoom)
     const pdfDocCache = {};
@@ -927,8 +924,8 @@
     function clearDrawings(localOnly = false) {
       strokeHistory = [];
       drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-      if (!localOnly && liveRole === 'lecturer' && mqttClient && mqttClient.connected) {
-        mqttClient.publish(`${topicPrefix()}/clear`, JSON.stringify({ ts: Date.now() }));
+      if (!localOnly && canBroadcast()) {
+        liveConn.publish('clear', { ts: Date.now() });
         publishStrokesSnapshot();
       }
     }
@@ -948,8 +945,11 @@
     }
 
     // ==================== MQTT LIVE SYNC ====================
+    function isLiveConnected() { return !!(liveConn && liveConn.isConnected()); }
+    function canBroadcast() { return liveRole === 'lecturer' && isLiveConnected(); }
+
     function publishState(extraFocus) {
-      if (liveRole !== 'lecturer' || !mqttClient || !mqttClient.connected) return;
+      if (!canBroadcast()) return;
       const payload = {
         topic: currentTopic,
         slide: currentSlide,
@@ -958,43 +958,43 @@
         ts: Date.now()
       };
       latestLecturerState = payload;
-      mqttClient.publish(`${topicPrefix()}/state`, JSON.stringify(payload), { retain: true, qos: 0 });
+      liveConn.publish('state', payload, true);
     }
 
     function publishStrokesSnapshot() {
-      if (liveRole !== 'lecturer' || !mqttClient || !mqttClient.connected) return;
+      if (!canBroadcast()) return;
       const snapshot = {
         topic: currentTopic,
         slide: currentSlide,
         strokes: strokeHistory.slice(-1200),
         ts: Date.now()
       };
-      mqttClient.publish(`${topicPrefix()}/strokes`, JSON.stringify(snapshot), { retain: true, qos: 0 });
+      liveConn.publish('strokes', snapshot, true);
     }
 
     function sendLaser(visible, nx, ny) {
-      if (liveRole !== 'lecturer' || !mqttClient || !mqttClient.connected) return;
+      if (!canBroadcast()) return;
       const now = Date.now();
       if (visible && now - lastLaserSent < 30) return;
       lastLaserSent = now;
-      mqttClient.publish(`${topicPrefix()}/laser`, JSON.stringify({ visible, x: nx, y: ny, ts: now }));
+      liveConn.publish('laser', { visible, x: nx, y: ny, ts: now });
     }
 
     function sendCursor(visible, nx, ny, mode) {
-      if (liveRole !== 'lecturer' || !mqttClient || !mqttClient.connected) return;
+      if (!canBroadcast()) return;
       const now = Date.now();
       if (visible && now - lastCursorSent < 35) return;
       lastCursorSent = now;
-      mqttClient.publish(`${topicPrefix()}/cursor`, JSON.stringify({ visible, x: nx, y: ny, mode: mode || 'normal', ts: now }));
+      liveConn.publish('cursor', { visible, x: nx, y: ny, mode: mode || 'normal', ts: now });
     }
 
     function sendStroke(x1, y1, x2, y2, color) {
-      if (liveRole !== 'lecturer' || !mqttClient || !mqttClient.connected) return;
-      mqttClient.publish(`${topicPrefix()}/draw`, JSON.stringify({
+      if (!canBroadcast()) return;
+      liveConn.publish('draw', {
         topic: currentTopic,
         slide: currentSlide,
         x1, y1, x2, y2, color
-      }));
+      });
     }
 
     function renderFocusBanner(focus) {
@@ -1003,8 +1003,9 @@
         focusChip.innerHTML = '';
         return;
       }
-      const href = (ASSET_BASE || '') + focus.page;
-      const safeText = (focus.text || 'Open notes page').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const page = /^[a-z0-9_-]+\.html$/i.test(focus.page || '') ? focus.page : 'index.html';
+      const href = (ASSET_BASE || '') + page;
+      const safeText = String(focus.text || 'Open notes page').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       focusChip.innerHTML = `📌 ${safeText} <a href="${href}" target="_blank" rel="noopener noreferrer">Open Page ↗</a>`;
       focusChip.classList.remove('hidden');
       setTimeout(fitSlideToStage, 50);
@@ -1012,11 +1013,11 @@
 
     function updateLiveStatusLabel() {
       if (!liveRole) return;
-      const connected = mqttClient && mqttClient.connected;
+      const connected = isLiveConnected();
       liveDot.classList.toggle('offline', !connected);
       const tLabel = currentTopic.replace('topic', 'T');
       if (!connected) {
-        liveStatusText.textContent = `Connecting (${roomCode})...`;
+        liveStatusText.textContent = liveError || `Connecting (${roomCode})...`;
         return;
       }
       if (liveRole === 'lecturer') {
@@ -1035,8 +1036,8 @@
     let presenceTimer = null;
     function connectLive(role, room) {
       disconnectLive();
-      if (typeof mqtt === 'undefined') {
-        alert('Live sync library could not load (check internet connection).');
+      if (!window.DJJLiveChannel) {
+        alert('Live sync could not load. Please refresh this page (Ctrl+F5).');
         return;
       }
       liveRole = role;
@@ -1051,43 +1052,45 @@
       updateLiveStatusLabel();
       setTimeout(fitSlideToStage, 50);
 
-      mqttClient = mqtt.connect(MQTT_BROKER, {
-        clientId: myClientId + '_' + Date.now().toString(36),
-        clean: true,
-        reconnectPeriod: 3000
+      liveConn = window.DJJLiveChannel.open({
+        channel: 'slides',
+        role,
+        room: roomCode,
+        subs: role === 'lecturer' ? ['presence'] : ['state', 'laser', 'cursor', 'draw', 'strokes', 'clear'],
+        onStatus: updateLiveStatusLabel,
+        onConnect: () => {
+          liveError = '';
+          updateLiveStatusLabel();
+          if (role === 'lecturer') {
+            publishState();
+            publishStrokesSnapshot();
+          } else {
+            const beat = () => { if (liveConn) liveConn.publish('presence', { id: myClientId, ts: Date.now() }); };
+            beat();
+            if (presenceTimer) clearInterval(presenceTimer);
+            presenceTimer = setInterval(beat, 12000);
+          }
+        },
+        onError: (text, willRetry) => {
+          if (willRetry) {
+            liveError = 'Live server not reachable. Retrying...';
+            updateLiveStatusLabel();
+            return;
+          }
+          disconnectLive();
+          modalError.textContent = text;
+          liveModal.classList.add('open');
+        },
+        onSuperseded: () => {
+          disconnectLive();
+          modalError.textContent = `Your broadcast ended because a newer broadcast started in room ${roomCode}. Use another room code if this was not you.`;
+          liveModal.classList.add('open');
+        },
+        onMessage: handleLiveMessage
       });
 
-      mqttClient.on('connect', () => {
-        updateLiveStatusLabel();
-        if (role === 'lecturer') {
-          mqttClient.subscribe(`${topicPrefix()}/presence`);
-          publishState();
-          publishStrokesSnapshot();
-        } else {
-          mqttClient.subscribe(`${topicPrefix()}/state`);
-          mqttClient.subscribe(`${topicPrefix()}/laser`);
-          mqttClient.subscribe(`${topicPrefix()}/cursor`);
-          mqttClient.subscribe(`${topicPrefix()}/draw`);
-          mqttClient.subscribe(`${topicPrefix()}/strokes`);
-          mqttClient.subscribe(`${topicPrefix()}/clear`);
-          const beat = () => {
-            if (mqttClient && mqttClient.connected) {
-              mqttClient.publish(`${topicPrefix()}/presence`, JSON.stringify({ id: myClientId, ts: Date.now() }));
-            }
-          };
-          beat();
-          presenceTimer = setInterval(beat, 12000);
-        }
-      });
-
-      mqttClient.on('reconnect', updateLiveStatusLabel);
-      mqttClient.on('offline', updateLiveStatusLabel);
-
-      mqttClient.on('message', (topic, message) => {
-        let data;
-        try { data = JSON.parse(message.toString()); } catch (e) { return; }
-
-        if (role === 'lecturer' && topic.endsWith('/presence')) {
+      function handleLiveMessage(sub, data) {
+        if (role === 'lecturer' && sub === 'presence') {
           const isNewPeer = data.id && !studentPeers.has(data.id);
           if (data.id) studentPeers.set(data.id, Date.now());
           if (isNewPeer) {
@@ -1099,7 +1102,7 @@
         }
 
         if (role === 'student') {
-          if (topic.endsWith('/state')) {
+          if (sub === 'state') {
             latestLecturerState = data;
             renderFocusBanner(data.focus);
             if (followLecturer) {
@@ -1109,7 +1112,7 @@
                 updateSlide(data.slide, true);
               }
             }
-          } else if (topic.endsWith('/laser') && followLecturer) {
+          } else if (sub === 'laser' && followLecturer) {
             if (laserHideTimer) { clearTimeout(laserHideTimer); laserHideTimer = null; }
             if (data.visible) {
               lecturerCursor.style.display = 'none';
@@ -1119,7 +1122,7 @@
             } else {
               laser.style.display = 'none';
             }
-          } else if (topic.endsWith('/cursor') && followLecturer) {
+          } else if (sub === 'cursor' && followLecturer) {
             if (cursorHideTimer) { clearTimeout(cursorHideTimer); cursorHideTimer = null; }
             if (data.visible) {
               lecturerCursor.style.display = 'block';
@@ -1130,7 +1133,7 @@
             } else {
               lecturerCursor.style.display = 'none';
             }
-          } else if (topic.endsWith('/draw') && followLecturer) {
+          } else if (sub === 'draw' && followLecturer) {
             if (data.topic && data.topic !== currentTopic) {
               setTopicByValue(data.topic);
               if (data.slide) updateSlide(data.slide, true);
@@ -1140,7 +1143,7 @@
             const seg = { x1: data.x1, y1: data.y1, x2: data.x2, y2: data.y2, color: data.color || '#EF4444' };
             strokeHistory.push(seg);
             drawSegment(seg);
-          } else if (topic.endsWith('/strokes') && followLecturer) {
+          } else if (sub === 'strokes' && followLecturer) {
             if (Array.isArray(data.strokes)) {
               pendingRemoteStrokes = { topic: data.topic, slide: data.slide, strokes: data.strokes };
               if (data.topic === currentTopic && data.slide === currentSlide) {
@@ -1148,19 +1151,20 @@
                 redrawAllStrokes();
               }
             }
-          } else if (topic.endsWith('/clear') && followLecturer) {
+          } else if (sub === 'clear' && followLecturer) {
             pendingRemoteStrokes = null;
             clearDrawings(true);
           }
         }
-      });
+      }
     }
 
     function disconnectLive() {
       if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
       if (cursorHideTimer) { clearTimeout(cursorHideTimer); cursorHideTimer = null; }
       if (laserHideTimer) { clearTimeout(laserHideTimer); laserHideTimer = null; }
-      if (mqttClient) { try { mqttClient.end(true); } catch (e) {} mqttClient = null; }
+      if (liveConn) { liveConn.close(true); liveConn = null; }
+      liveError = '';
       liveRole = null;
       pendingRemoteStrokes = null;
       studentPeers.clear();
