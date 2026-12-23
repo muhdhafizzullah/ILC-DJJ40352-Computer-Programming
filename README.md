@@ -54,6 +54,22 @@ This repository delivers an interactive, mobile-first **Interactive Learning Cou
 
 ---
 
+## Architecture (Three-Tier)
+The system follows the [three-tier / multitier model](https://en.wikipedia.org/wiki/Multitier_architecture). Each layer only calls the layer directly below it.
+
+| Tier | Layer | Where | Responsibility |
+|---|---|---|---|
+| **Presentation** (browser, GitHub Pages) | Pages & UI | `*.html`, `assets/js/*.js` | Display, input, local progress. Never calls the server directly. |
+| | API client | `assets/js/api-client.js` (`window.DJJApi`) | The only file that sends requests to the Web App. |
+| **Logic** (Google Apps Script) | Layer 1: API | `Code.gs`: `GET_ROUTES`, `POST_ROUTES` | Routing, permission check (`public` / `user` / `staff` / `admin`), JSON output. |
+| | Layer 2: Services | `Code.gs`: `svc...` functions | Business rules: login, TAC, sessions, access codes, progress, chatbot guardrails. |
+| **Data** (Google Sheet) | Layer 3: Data access | `Code.gs`: `TABLES`, `db...` functions | The only code that reads or writes the sheet, Script Properties, email and Gemini. |
+
+- **Adding a server action:** add one line to `POST_ROUTES` with its `access` level, then write its `svc...` function. Use `dbAll_`, `dbInsert_`, `dbUpdate_` and `dbDelete_` for data.
+- **Permissions are decided on the server.** The token only identifies the caller; role and status are read from the `Users` sheet on every request. Hiding a button in the browser is for convenience only.
+- `node quality_check.js` (section 4C) fails if a layer is bypassed.
+- **Exception:** Live Slides and Live Page Sync send cursor, laser and annotations between browsers through a public MQTT broker, without the logic tier. Never send marks or personal data through it.
+
 ## How to Host & Embed
 ### GitHub Pages
 1. Run QA and push to `https://github.com/muhdhafizzullah/ILC-DJJ40352-Computer-Programming.git`:

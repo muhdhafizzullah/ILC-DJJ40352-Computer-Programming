@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/api-client.js"></script>
   <script src="assets/js/auth.js"></script>
   <style>
     .kpi-grid {
@@ -1148,7 +1149,10 @@
         if (isCurrentUserAdmin) {
           btns.push(`<button type="button" class="dash-btn dash-btn-sm" data-edit="${escHtml(u.email)}">✏️ Edit / Role</button>`);
         }
-        btns.push(`<button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-reset="${escHtml(u.email)}">🔑 Reset PW</button>`);
+        // Same rule as Code.gs: Staff may reset student passwords only
+        if (isCurrentUserAdmin || isStudentRole(u)) {
+          btns.push(`<button type="button" class="dash-btn dash-btn-gold dash-btn-sm" data-reset="${escHtml(u.email)}">🔑 Reset PW</button>`);
+        }
         if (isCurrentUserAdmin && !isProtected) {
           btns.push(`<button type="button" class="dash-btn dash-btn-danger dash-btn-sm" data-remove="${escHtml(u.email)}">🗑️ Remove</button>`);
         }

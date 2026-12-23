@@ -7,12 +7,15 @@
  * - Idle auto-logout: signs the user out after N minutes of inactivity (default 30,
  *   admin-adjustable 5-1440 via Code.gs get_settings / admin_set_idle_timeout).
  *   last_active lives in localStorage, so activity in any open tab counts.
+ * - Server calls go through api-client.js (window.DJJApi); this file adds only the login rules.
  * - Closing the browser logs the user out (session-cookie marker, shared across open tabs).
  */
 (function () {
   const STORAGE_KEY = 'djj40352_auth_session_v1';
-  const API_URL_KEY = 'djj40352_api_url_v1';
   const cfg = window.DJJ_AUTH_CONFIG || {};
+  // A cached older page may not load api-client.js yet: keep the access gate working and ask for a refresh.
+  const needRefresh = async () => ({ ok: false, error: 'Please refresh this page (Ctrl+F5) to load the latest version.' });
+  const api = window.DJJApi || { getUrl: () => '', setUrl: () => '', get: needRefresh, post: needRefresh };
   const SESSION_MS = (cfg.SESSION_HOURS || 12) * 60 * 60 * 1000;
   const LAST_ACTIVE_KEY = 'djj40352_last_active';
   const IDLE_MIN_KEY = 'djj40352_idle_logout_min';
@@ -60,33 +63,6 @@
     const last = getLastActive();
     return last > 0 && (Date.now() - last) > getIdleMinutes() * 60 * 1000;
   }
-
-  function getApiUrl() {
-    try {
-      const saved = window.localStorage.getItem(API_URL_KEY);
-      if (saved && /^https:\/\/script\.google\.com\/macros\/s\//i.test(saved.trim())) {
-        return saved.trim();
-      }
-    } catch (e) {}
-    return String(cfg.AUTH_API_URL || '').trim();
-  }
-
-  function setApiUrl(url) {
-    const clean = String(url || '').trim();
-    try {
-      if (clean) window.localStorage.setItem(API_URL_KEY, clean);
-      else window.localStorage.removeItem(API_URL_KEY);
-    } catch (e) {}
-    return clean || String(cfg.AUTH_API_URL || '').trim();
-  }
-
-  // Auto-sync ?api=<WEB_APP_URL> from invite links into localStorage
-  try {
-    const pApi = new URLSearchParams(window.location.search).get('api');
-    if (pApi && /^https:\/\/script\.google\.com\/macros\/s\//i.test(pApi.trim())) {
-      setApiUrl(pApi.trim());
-    }
-  } catch (e) {}
 
   // Helpers exposed globally for login.html, lecturer_dashboard.html, interactive_slides.html, tracker.js
   async function sha256Hex(text) {
@@ -172,7 +148,7 @@
       window.localStorage.setItem(IDLE_FETCHED_KEY, String(Date.now()));
     } catch (e) {}
     try {
-      const r = await apiGet({ action: 'get_settings' });
+      const r = await api.get({ action: 'get_settings' });
       if (r && r.ok && clampIdleMinutes(r.idle_logout_min)) return setIdleMinutes(r.idle_logout_min);
     } catch (e) {}
     return getIdleMinutes();
@@ -197,58 +173,34 @@
     return today > endDate;
   }
 
-  async function apiGet(params) {
-    const url = getApiUrl();
-    if (!url) return { ok: false, error: 'Auth API URL not configured.' };
-    try {
-      const qs = new URLSearchParams(params || {}).toString();
-      const res = await fetch(url + (url.includes('?') ? '&' : '?') + qs, { method: 'GET' });
-      const text = await res.text();
-      return JSON.parse(text);
-    } catch (err) {
-      return { ok: false, error: 'Connection error: ' + err.message };
-    }
+  // Offline login ONLY for Admin/Staff verified via precomputed SHA-256 hashes. It unlocks the
+  // pages, not the data: the server rejects this token on every request.
+  async function offlineAdminLogin(payload) {
+    const id = String(payload.email || payload.identifier || '').trim().toLowerCase();
+    const idHashes = Array.isArray(cfg.ADMIN_ID_SHA256) ? cfg.ADMIN_ID_SHA256 : [];
+    if (!id || !cfg.ADMIN_SHA256 || !(window.crypto && crypto.subtle)) return null;
+    if (!idHashes.includes(await sha256Hex(id))) return null;
+    if (await sha256Hex(payload.password || '') !== cfg.ADMIN_SHA256) return null;
+    const reqRole = String(payload.requested_role || 'admin,staff').toLowerCase();
+    return {
+      ok: true,
+      token: 'offline_sha256_admin',
+      user: {
+        email: id.includes('@') ? id : '',
+        role: reqRole === 'staff' ? 'staff' : 'admin,staff',
+        name: 'Administrator (offline)',
+        matric: id.includes('@') ? '' : id.toUpperCase(),
+        student_class: 'JKM PMM'
+      }
+    };
   }
 
+  // Lecturer/staff codes are resolved by the server (Users sheet, matric column), so no
+  // ID-to-email mapping is kept in this public file.
   async function apiCall(payload) {
-    const url = getApiUrl();
-    if (!url) return { ok: false, error: 'Auth API URL not configured.' };
-    // Lecturer/staff codes are resolved by the server (Users sheet, matric column), so no
-    // ID-to-email mapping is kept in this public file.
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      const text = await res.text();
-      return JSON.parse(text);
-    } catch (err) {
-      // Offline / network fallback ONLY for Admin/Staff verified via precomputed SHA-256 hash
-      if (payload.action === 'login') {
-        const id = String(payload.email || payload.identifier || '').trim().toLowerCase();
-        const idHashes = Array.isArray(cfg.ADMIN_ID_SHA256) ? cfg.ADMIN_ID_SHA256 : [];
-        const isAdminId = !!id && window.crypto && crypto.subtle && idHashes.includes(await sha256Hex(id));
-        if (isAdminId && cfg.ADMIN_SHA256) {
-          const hashed = await sha256Hex(payload.password || '');
-          if (hashed === cfg.ADMIN_SHA256) {
-            const reqRole = String(payload.requested_role || 'admin,staff').toLowerCase();
-            return {
-              ok: true,
-              token: 'offline_sha256_admin',
-              user: {
-                email: id.includes('@') ? id : '',
-                role: reqRole === 'staff' ? 'staff' : 'admin,staff',
-                name: 'Administrator (offline)',
-                matric: id.includes('@') ? '' : id.toUpperCase(),
-                student_class: 'JKM PMM'
-              }
-            };
-          }
-        }
-      }
-      return { ok: false, error: 'Connection error: ' + err.message };
-    }
+    const r = await api.post(payload);
+    if (r.offline && payload.action === 'login') return (await offlineAdminLogin(payload)) || r;
+    return r;
   }
 
   window.DJJAuth = {
@@ -258,9 +210,9 @@
     hasStaffAccess,
     isStaffOrAdmin,
     isStudentSessionExpired,
-    getApiUrl,
-    setApiUrl,
-    apiGet,
+    getApiUrl: api.getUrl,
+    setApiUrl: api.setUrl,
+    apiGet: api.get,
     apiCall,
     sha256Hex,
     getIdleMinutes,
