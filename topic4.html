@@ -619,12 +619,12 @@ int main(void)
 
             <!-- RIGHT: LIVE ANIMATED ANSI FLOWCHART SVG + CONSOLE -->
             <div style="display:flex;flex-direction:column;gap:0.7rem;">
-              <div style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.65rem;display:flex;flex-direction:column;align-items:center;">
-                <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
-                  <strong style="font-size:0.82rem;color:#14304E;">🧭 Live Execution ANSI Flowchart</strong>
-                  <span id="t4pp-fc-label" style="font-size:0.72rem;font-weight:800;color:#1E40AF;background:#EFF6FF;padding:0.12rem 0.5rem;border-radius:999px;">Pre-Test Flow</span>
+              <div style="background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;padding:0.9rem 1rem;display:flex;flex-direction:column;align-items:center;">
+                <div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+                  <strong style="font-size:0.86rem;color:#14304E;">🧭 Live Execution ANSI Flowchart</strong>
+                  <span id="t4pp-fc-label" style="font-size:0.74rem;font-weight:800;color:#1E40AF;background:#EFF6FF;padding:0.15rem 0.55rem;border-radius:999px;">Pre-Test Flow</span>
                 </div>
-                <div id="t4pp-flowchart" style="width:100%;"></div>
+                <div id="t4pp-flowchart" style="width:100%;padding:0.2rem 0;"></div>
               </div>
 
               <div id="t4pp-status" style="padding:0.55rem 0.75rem;border-radius:8px;font-size:0.83rem;font-weight:700;"></div>
@@ -703,12 +703,12 @@ int main(void)
 
             function renderFlowchart(isPost, activeNode, activeEdge, activeBranch, start, op, limit, upd) {
               const hi = (id, baseFill, baseStroke) => {
-                if (activeNode === id) return `fill="#FEF08A" stroke="#D97706" stroke-width="3"`;
-                return `fill="${baseFill}" stroke="${baseStroke}" stroke-width="1.6"`;
+                if (activeNode === id) return `fill="#FEF08A" stroke="#D97706" stroke-width="3.2"`;
+                return `fill="${baseFill}" stroke="${baseStroke}" stroke-width="1.8"`;
               };
               const edgeAttr = (id, color, markerId) => {
-                if (activeEdge === id) return `stroke="${color}" stroke-width="3.6" marker-end="url(#${markerId})"`;
-                return `stroke="#CBD5E1" stroke-width="1.7" marker-end="url(#t4fc-dim)"`;
+                if (activeEdge === id) return `stroke="${color}" stroke-width="4" marker-end="url(#${markerId})"`;
+                return `stroke="#CBD5E1" stroke-width="2" marker-end="url(#t4fc-dim)"`;
               };
               const trueOn = activeBranch === 'true' || activeEdge === 'e-true';
               const falseOn = activeBranch === 'false' || activeEdge === 'e-false';
@@ -717,7 +717,7 @@ int main(void)
               const updTxt = escHtml(upd);
               const defs = `
                 <defs>
-                  <marker id="t4fc-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#CBD5E1"/></marker>
+                  <marker id="t4fc-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#CBD5E1"/></marker>
                   <marker id="t4fc-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#D97706"/></marker>
                   <marker id="t4fc-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#16A34A"/></marker>
                   <marker id="t4fc-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#DC2626"/></marker>
@@ -725,71 +725,72 @@ int main(void)
                 </defs>`;
               if (!isPost) {
                 fcWrap.innerHTML = `
-                  <svg viewBox="0 0 360 285" width="100%" style="display:block;max-width:360px;margin:0 auto;font-family:system-ui,sans-serif;" role="img" aria-label="Live Pre-Test Loop ANSI Flowchart">
+                  <svg viewBox="0 0 480 400" width="100%" style="display:block;max-width:520px;margin:0 auto;font-family:system-ui,sans-serif;" role="img" aria-label="Live Pre-Test Loop ANSI Flowchart">
                     ${defs}
-                    <rect x="115" y="6" width="100" height="26" rx="13" ${hi('start', '#DCFCE7', '#16A34A')}/>
-                    <text x="165" y="23" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">START</text>
-                    <line x1="165" y1="32" x2="165" y2="48" ${edgeAttr('e-start-init', '#D97706', 't4fc-amb')}/>
+                    <rect x="165" y="10" width="120" height="34" rx="17" ${hi('start', '#DCFCE7', '#16A34A')}/>
+                    <text x="225" y="31.5" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">START</text>
+                    <line x1="225" y1="44" x2="225" y2="74" ${edgeAttr('e-start-init', '#D97706', 't4fc-amb')}/>
 
-                    <rect x="95" y="50" width="140" height="28" rx="4" ${hi('init', '#EFF6FF', '#2563EB')}/>
-                    <text x="165" y="68" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas,monospace" fill="#1E3A8A">i = ${start}</text>
-                    <line x1="165" y1="78" x2="165" y2="96" ${edgeAttr('e-init-check', '#D97706', 't4fc-amb')}/>
+                    <rect x="140" y="78" width="170" height="36" rx="5" ${hi('init', '#EFF6FF', '#2563EB')}/>
+                    <text x="225" y="100.5" text-anchor="middle" font-size="13" font-weight="700" font-family="Consolas,monospace" fill="#1E3A8A">i = ${start}</text>
+                    <line x1="225" y1="114" x2="225" y2="146" ${edgeAttr('e-init-check', '#D97706', 't4fc-amb')}/>
 
-                    <polygon points="165,98 232,128 165,158 98,128" ${hi('check', '#EFF6FF', '#2563EB')}/>
-                    <text x="165" y="132" text-anchor="middle" font-size="10.5" font-weight="800" font-family="Consolas,monospace" fill="#1E3A8A">${condTxt}</text>
+                    <polygon points="225,150 310,190 225,230 140,190" ${hi('check', '#EFF6FF', '#2563EB')}/>
+                    <text x="225" y="195" text-anchor="middle" font-size="13" font-weight="800" font-family="Consolas,monospace" fill="#1E3A8A">${condTxt}</text>
 
-                    <line x1="165" y1="158" x2="165" y2="178" ${trueOn ? 'stroke="#16A34A" stroke-width="3.8" marker-end="url(#t4fc-grn)"' : 'stroke="#CBD5E1" stroke-width="1.7" marker-end="url(#t4fc-dim)"'}/>
-                    <rect x="174" y="159" width="42" height="16" rx="8" fill="${trueOn ? '#16A34A' : '#F1F5F9'}" stroke="${trueOn ? '#14532D' : '#CBD5E1'}" stroke-width="1.2"/>
-                    <text x="195" y="170.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="${trueOn ? '#FFFFFF' : '#94A3B8'}">TRUE</text>
+                    <line x1="225" y1="230" x2="225" y2="270" ${trueOn ? 'stroke="#16A34A" stroke-width="4" marker-end="url(#t4fc-grn)"' : 'stroke="#CBD5E1" stroke-width="2" marker-end="url(#t4fc-dim)"'}/>
+                    <rect x="238" y="239" width="54" height="21" rx="10.5" fill="${trueOn ? '#16A34A' : '#F1F5F9'}" stroke="${trueOn ? '#14532D' : '#CBD5E1'}" stroke-width="1.3"/>
+                    <text x="265" y="253" text-anchor="middle" font-size="10.5" font-weight="800" fill="${trueOn ? '#FFFFFF' : '#64748B'}">TRUE</text>
 
-                    <polygon points="104,180 238,180 226,208 92,208" ${hi('body', '#DCFCE7', '#16A34A')}/>
-                    <text x="165" y="198" text-anchor="middle" font-size="10" font-weight="700" font-family="Consolas,monospace" fill="#14532D">PRINT i</text>
-                    <line x1="165" y1="208" x2="165" y2="226" ${edgeAttr('e-body-update', '#D97706', 't4fc-amb')}/>
+                    <polygon points="148,274 314,274 300,310 134,310" ${hi('body', '#DCFCE7', '#16A34A')}/>
+                    <text x="225" y="296.5" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Consolas,monospace" fill="#14532D">PRINT i</text>
+                    <line x1="225" y1="310" x2="225" y2="342" ${edgeAttr('e-body-update', '#D97706', 't4fc-amb')}/>
 
-                    <rect x="95" y="228" width="140" height="28" rx="4" ${hi('update', '#FEFCE8', '#D97706')}/>
-                    <text x="165" y="246" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas,monospace" fill="#92400E">${updTxt}</text>
+                    <rect x="140" y="346" width="170" height="36" rx="5" ${hi('update', '#FEFCE8', '#D97706')}/>
+                    <text x="225" y="368.5" text-anchor="middle" font-size="13" font-weight="700" font-family="Consolas,monospace" fill="#92400E">${updTxt}</text>
 
-                    <path d="M 95 242 L 42 242 L 42 128 L 94 128" fill="none" ${loopOn ? 'stroke="#2563EB" stroke-width="3.8" marker-end="url(#t4fc-blu)"' : 'stroke="#CBD5E1" stroke-width="1.7" marker-end="url(#t4fc-dim)"'}/>
-                    <text x="30" y="188" text-anchor="middle" font-size="8.5" font-weight="800" fill="${loopOn ? '#1D4ED8' : '#94A3B8'}" transform="rotate(-90 30 188)">LOOP BACK</text>
+                    <path d="M 140 364 L 62 364 L 62 190 L 134 190" fill="none" ${loopOn ? 'stroke="#2563EB" stroke-width="4" marker-end="url(#t4fc-blu)"' : 'stroke="#CBD5E1" stroke-width="2" marker-end="url(#t4fc-dim)"'}/>
+                    <rect x="14" y="266" width="96" height="22" rx="11" fill="${loopOn ? '#2563EB' : '#F1F5F9'}" stroke="${loopOn ? '#1E3A8A' : '#CBD5E1'}" stroke-width="1.3"/>
+                    <text x="62" y="280.5" text-anchor="middle" font-size="10" font-weight="800" fill="${loopOn ? '#FFFFFF' : '#64748B'}">LOOP BACK</text>
 
-                    <line x1="232" y1="128" x2="266" y2="128" ${falseOn ? 'stroke="#DC2626" stroke-width="3.8" marker-end="url(#t4fc-red)"' : 'stroke="#CBD5E1" stroke-width="1.7" marker-end="url(#t4fc-dim)"'}/>
-                    <rect x="228" y="103" width="44" height="16" rx="8" fill="${falseOn ? '#DC2626' : '#F1F5F9'}" stroke="${falseOn ? '#991B1B' : '#CBD5E1'}" stroke-width="1.2"/>
-                    <text x="250" y="114.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="${falseOn ? '#FFFFFF' : '#94A3B8'}">FALSE</text>
-                    <rect x="270" y="114" width="80" height="28" rx="14" ${hi('end', '#FEE2E2', '#DC2626')}/>
-                    <text x="310" y="132" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">END</text>
+                    <line x1="310" y1="190" x2="374" y2="190" ${falseOn ? 'stroke="#DC2626" stroke-width="4" marker-end="url(#t4fc-red)"' : 'stroke="#CBD5E1" stroke-width="2" marker-end="url(#t4fc-dim)"'}/>
+                    <rect x="314" y="160" width="58" height="21" rx="10.5" fill="${falseOn ? '#DC2626' : '#F1F5F9'}" stroke="${falseOn ? '#991B1B' : '#CBD5E1'}" stroke-width="1.3"/>
+                    <text x="343" y="174" text-anchor="middle" font-size="10.5" font-weight="800" fill="${falseOn ? '#FFFFFF' : '#64748B'}">FALSE</text>
+                    <rect x="380" y="172" width="88" height="36" rx="18" ${hi('end', '#FEE2E2', '#DC2626')}/>
+                    <text x="424" y="194.5" text-anchor="middle" font-size="13" font-weight="800" fill="#991B1B">END</text>
                   </svg>`;
               } else {
                 fcWrap.innerHTML = `
-                  <svg viewBox="0 0 360 285" width="100%" style="display:block;max-width:360px;margin:0 auto;font-family:system-ui,sans-serif;" role="img" aria-label="Live Post-Test Loop ANSI Flowchart">
+                  <svg viewBox="0 0 480 400" width="100%" style="display:block;max-width:520px;margin:0 auto;font-family:system-ui,sans-serif;" role="img" aria-label="Live Post-Test Loop ANSI Flowchart">
                     ${defs}
-                    <rect x="115" y="6" width="100" height="26" rx="13" ${hi('start', '#DCFCE7', '#16A34A')}/>
-                    <text x="165" y="23" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">START</text>
-                    <line x1="165" y1="32" x2="165" y2="48" ${edgeAttr('e-start-init', '#D97706', 't4fc-amb')}/>
+                    <rect x="165" y="10" width="120" height="34" rx="17" ${hi('start', '#DCFCE7', '#16A34A')}/>
+                    <text x="225" y="31.5" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">START</text>
+                    <line x1="225" y1="44" x2="225" y2="72" ${edgeAttr('e-start-init', '#D97706', 't4fc-amb')}/>
 
-                    <rect x="95" y="50" width="140" height="28" rx="4" ${hi('init', '#EFF6FF', '#2563EB')}/>
-                    <text x="165" y="68" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas,monospace" fill="#1E3A8A">i = ${start}</text>
-                    <line x1="165" y1="78" x2="165" y2="96" ${edgeAttr('e-init-body', '#D97706', 't4fc-amb')}/>
+                    <rect x="140" y="76" width="170" height="36" rx="5" ${hi('init', '#EFF6FF', '#2563EB')}/>
+                    <text x="225" y="98.5" text-anchor="middle" font-size="13" font-weight="700" font-family="Consolas,monospace" fill="#1E3A8A">i = ${start}</text>
+                    <line x1="225" y1="112" x2="225" y2="142" ${edgeAttr('e-init-body', '#D97706', 't4fc-amb')}/>
 
-                    <polygon points="104,98 238,98 226,126 92,126" ${hi('body', '#DCFCE7', '#16A34A')}/>
-                    <text x="165" y="116" text-anchor="middle" font-size="10" font-weight="700" font-family="Consolas,monospace" fill="#14532D">PRINT i (FIRST)</text>
-                    <line x1="165" y1="126" x2="165" y2="144" ${edgeAttr('e-body-update', '#D97706', 't4fc-amb')}/>
+                    <polygon points="148,146 314,146 300,182 134,182" ${hi('body', '#DCFCE7', '#16A34A')}/>
+                    <text x="225" y="168.5" text-anchor="middle" font-size="12" font-weight="700" font-family="Consolas,monospace" fill="#14532D">PRINT i (FIRST)</text>
+                    <line x1="225" y1="182" x2="225" y2="212" ${edgeAttr('e-body-update', '#D97706', 't4fc-amb')}/>
 
-                    <rect x="95" y="146" width="140" height="28" rx="4" ${hi('update', '#FEFCE8', '#D97706')}/>
-                    <text x="165" y="164" text-anchor="middle" font-size="10.5" font-weight="700" font-family="Consolas,monospace" fill="#92400E">${updTxt}</text>
-                    <line x1="165" y1="174" x2="165" y2="192" ${edgeAttr('e-update-check', '#D97706', 't4fc-amb')}/>
+                    <rect x="140" y="216" width="170" height="36" rx="5" ${hi('update', '#FEFCE8', '#D97706')}/>
+                    <text x="225" y="238.5" text-anchor="middle" font-size="13" font-weight="700" font-family="Consolas,monospace" fill="#92400E">${updTxt}</text>
+                    <line x1="225" y1="252" x2="225" y2="284" ${edgeAttr('e-update-check', '#D97706', 't4fc-amb')}/>
 
-                    <polygon points="165,194 232,224 165,254 98,224" ${hi('check', '#FEFCE8', '#D97706')}/>
-                    <text x="165" y="228" text-anchor="middle" font-size="10.5" font-weight="800" font-family="Consolas,monospace" fill="#92400E">${condTxt}</text>
+                    <polygon points="225,288 310,328 225,368 140,328" ${hi('check', '#FEFCE8', '#D97706')}/>
+                    <text x="225" y="333" text-anchor="middle" font-size="13" font-weight="800" font-family="Consolas,monospace" fill="#92400E">${condTxt}</text>
 
-                    <path d="M 98 224 L 42 224 L 42 112 L 94 112" fill="none" ${trueOn ? 'stroke="#16A34A" stroke-width="3.8" marker-end="url(#t4fc-grn)"' : 'stroke="#CBD5E1" stroke-width="1.7" marker-end="url(#t4fc-dim)"'}/>
-                    <rect x="8" y="159" width="68" height="16" rx="8" fill="${trueOn ? '#16A34A' : '#F1F5F9'}" stroke="${trueOn ? '#14532D' : '#CBD5E1'}" stroke-width="1.2"/>
-                    <text x="42" y="170.5" text-anchor="middle" font-size="8" font-weight="800" fill="${trueOn ? '#FFFFFF' : '#94A3B8'}">TRUE: LOOP</text>
+                    <path d="M 140 328 L 62 328 L 62 164 L 134 164" fill="none" ${trueOn ? 'stroke="#16A34A" stroke-width="4" marker-end="url(#t4fc-grn)"' : 'stroke="#CBD5E1" stroke-width="2" marker-end="url(#t4fc-dim)"'}/>
+                    <rect x="14" y="235" width="96" height="22" rx="11" fill="${trueOn ? '#16A34A' : '#F1F5F9'}" stroke="${trueOn ? '#14532D' : '#CBD5E1'}" stroke-width="1.3"/>
+                    <text x="62" y="249.5" text-anchor="middle" font-size="10" font-weight="800" fill="${trueOn ? '#FFFFFF' : '#64748B'}">TRUE: LOOP</text>
 
-                    <line x1="232" y1="224" x2="266" y2="224" ${falseOn ? 'stroke="#DC2626" stroke-width="3.8" marker-end="url(#t4fc-red)"' : 'stroke="#CBD5E1" stroke-width="1.7" marker-end="url(#t4fc-dim)"'}/>
-                    <rect x="228" y="199" width="44" height="16" rx="8" fill="${falseOn ? '#DC2626' : '#F1F5F9'}" stroke="${falseOn ? '#991B1B' : '#CBD5E1'}" stroke-width="1.2"/>
-                    <text x="250" y="210.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="${falseOn ? '#FFFFFF' : '#94A3B8'}">FALSE</text>
-                    <rect x="270" y="210" width="80" height="28" rx="14" ${hi('end', '#FEE2E2', '#DC2626')}/>
-                    <text x="310" y="228" text-anchor="middle" font-size="10.5" font-weight="800" fill="#991B1B">END</text>
+                    <line x1="310" y1="328" x2="374" y2="328" ${falseOn ? 'stroke="#DC2626" stroke-width="4" marker-end="url(#t4fc-red)"' : 'stroke="#CBD5E1" stroke-width="2" marker-end="url(#t4fc-dim)"'}/>
+                    <rect x="314" y="298" width="58" height="21" rx="10.5" fill="${falseOn ? '#DC2626' : '#F1F5F9'}" stroke="${falseOn ? '#991B1B' : '#CBD5E1'}" stroke-width="1.3"/>
+                    <text x="343" y="312" text-anchor="middle" font-size="10.5" font-weight="800" fill="${falseOn ? '#FFFFFF' : '#64748B'}">FALSE</text>
+                    <rect x="380" y="310" width="88" height="36" rx="18" ${hi('end', '#FEE2E2', '#DC2626')}/>
+                    <text x="424" y="332.5" text-anchor="middle" font-size="13" font-weight="800" fill="#991B1B">END</text>
                   </svg>`;
               }
             }
