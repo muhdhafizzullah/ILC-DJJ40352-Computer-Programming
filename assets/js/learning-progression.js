@@ -591,25 +591,37 @@
         label: 'Missing Semicolon (;)',
         stage: 'Stage 2: Compiler (Syntax Error)',
         msg: "main.c:6:5: error: expected ';' before 'return'",
-        fix: 'Look at the line ABOVE line 6 (line 5) and add the missing semicolon at the end of the statement.'
+        buggyCode: '1 | #include <stdio.h>\n2 |\n3 | int main(void) {\n4 |     int rpm = 1450;\n5 |     printf("Motor Speed = %d RPM\\n", rpm)   // <-- Missing ;\n6 |     return 0;\n7 | }',
+        fixedCode: '#include <stdio.h>\n\nint main(void) {\n    int rpm = 1450;\n    printf("Motor Speed = %d RPM\\n", rpm);\n    return 0;\n}',
+        expectedOut: 'Motor Speed = 1450 RPM',
+        fix: 'GCC reports line 6 (where it got confused), so always check the line ABOVE it (line 5) and add the missing semicolon at the end of the printf() statement.'
       },
       {
         label: 'Misspelled Variable (totl)',
         stage: 'Stage 2: Compiler (Semantic Error)',
-        msg: "main.c:5:20: error: 'totl' undeclared (first use in this function); did you mean 'total'?",
-        fix: 'Match exact spelling and uppercase/lowercase letters, because C identifiers are strictly case-sensitive.'
+        msg: "main.c:5:35: error: 'totl' undeclared (first use in this function); did you mean 'total'?",
+        buggyCode: '1 | #include <stdio.h>\n2 |\n3 | int main(void) {\n4 |     int total = 120;\n5 |     printf("Total Load = %d N\\n", totl);    // <-- Typo: totl\n6 |     return 0;\n7 | }',
+        fixedCode: '#include <stdio.h>\n\nint main(void) {\n    int total = 120;\n    printf("Total Load = %d N\\n", total);\n    return 0;\n}',
+        expectedOut: 'Total Load = 120 N',
+        fix: 'Fix the spelling on line 5 from totl to total. C identifiers are strictly case-sensitive (Total and total are treated as different variables).'
       },
       {
-        label: 'Type Mismatch in printf (%d vs double)',
+        label: 'Type Mismatch (%d vs double)',
         stage: 'Stage 2: Compiler Warning (-Wall)',
-        msg: "main.c:5:14: warning: format '%d' expects argument of type 'int', but argument 2 has type 'double'",
-        fix: 'Use %.2f (in printf) and %lf (in scanf) for double variables instead of %d.'
+        msg: "main.c:5:25: warning: format '%d' expects argument of type 'int', but argument 2 has type 'double'",
+        buggyCode: '1 | #include <stdio.h>\n2 |\n3 | int main(void) {\n4 |     double pressure = 4.75;\n5 |     printf("Pressure = %d bar\\n", pressure); // <-- Wrong %d\n6 |     return 0;\n7 | }',
+        fixedCode: '#include <stdio.h>\n\nint main(void) {\n    double pressure = 4.75;\n    printf("Pressure = %.2f bar\\n", pressure);\n    return 0;\n}',
+        expectedOut: 'Pressure = 4.75 bar',
+        fix: 'Use %.2f (in printf) and %lf (in scanf) for double variables instead of %d. Using %d prints garbage numbers on screen.'
       },
       {
-        label: 'Undefined Reference to sqrt / Main',
+        label: 'Undefined Reference to sqrt (-lm)',
         stage: 'Stage 4: Linker (ld)',
-        msg: "/usr/bin/ld: main.o: undefined reference to `sqrt'  (or `WinMain' / `main')",
-        fix: 'Your syntax compiled fine, but the Linker could not find the function body! Link the math library with -lm or verify int main(void) spelling.'
+        msg: "$ gcc main.c -o main\n/usr/bin/ld: main.o: in function `main':\nmain.c:6: undefined reference to `sqrt'",
+        buggyCode: '1 | #include <stdio.h>\n2 | #include <math.h>\n3 |\n4 | int main(void) {\n5 |     double area = 25.0;\n6 |     double side = sqrt(area); // Compiled OK, but missing -lm!\n7 |     printf("Square Side = %.2f mm\\n", side);\n8 |     return 0;\n9 | }',
+        fixedCode: '// Code is valid! Link the math library with -lm:\n// $ gcc -Wall -Wextra main.c -o main -lm\n#include <stdio.h>\n#include <math.h>\n\nint main(void) {\n    double area = 25.0;\n    double side = sqrt(area);\n    printf("Square Side = %.2f mm\\n", side);\n    return 0;\n}',
+        expectedOut: 'Square Side = 5.00 mm',
+        fix: 'Your C syntax compiled fine, but the Linker could not find the math library body for sqrt(). Add -lm at the end of your gcc command (or check that int main(void) is spelled accurately).'
       }
     ];
 
@@ -623,7 +635,7 @@
             <span class="visual-studio-badge">Topic 2.1 &amp; 2.2 Visual Studio</span>
           </div>
           <div style="background:#EFF6FC;border-left:4px solid #1E69AA;padding:0.55rem 0.75rem;border-radius:4px;font-size:0.84rem;margin-bottom:0.75rem;">
-            <strong>🎯 Activity Instructions:</strong> Step through each stage from <code>main.c</code> to execution to see what happens inside GCC, then switch to <strong>GCC Error Decoder</strong> to practice reading real compiler diagnostics.
+            <strong>🎯 Activity Instructions:</strong> Step through each stage from <code>main.c</code> to execution to see what happens inside GCC, then switch to <strong>GCC Error Decoder</strong> to compare complete buggy vs. fixed C programs with real compiler diagnostics.
           </div>
           <div class="vs-btn-row">
             <button type="button" class="vs-pill-btn ${tab === 'pipeline' ? 'active' : ''}" data-t2tab="pipeline">🔬 4-Stage GCC Build Pipeline</button>
@@ -653,9 +665,20 @@
                 `).join('')}
               </div>
               <div style="font-size:0.83rem;font-weight:700;color:#991B1B;margin-bottom:0.35rem;">Caught by: ${esc(bg.stage)}</div>
-              <pre style="background:#18222E;color:#FCA5A5;padding:0.65rem 0.8rem;border-radius:6px;font-family:Consolas,monospace;font-size:0.84rem;overflow-x:auto;margin:0 0 0.6rem;">${esc(bg.msg)}</pre>
-              <div style="background:#F0FDF4;border:1px solid #86EFAC;color:#14532D;padding:0.6rem 0.75rem;border-radius:6px;font-size:0.87rem;">
-                <strong>✅ How to Fix It Systematically:</strong> ${esc(bg.fix)}
+              <pre style="background:#18222E;color:#FCA5A5;padding:0.65rem 0.8rem;border-radius:6px;font-family:Consolas,monospace;font-size:0.82rem;overflow-x:auto;margin:0 0 0.75rem;">${esc(bg.msg)}</pre>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0.8rem;margin-bottom:0.75rem;">
+                <div style="border:1.5px solid #DC2626;border-radius:8px;overflow:hidden;background:#0F172A;display:flex;flex-direction:column;">
+                  <div style="background:#991B1B;color:#FFFFFF;padding:0.42rem 0.75rem;font-size:0.8rem;font-weight:700;">❌ Full Buggy Program (main.c)</div>
+                  <pre style="margin:0;padding:0.65rem 0.75rem;color:#FEE2E2;font-family:Consolas,monospace;font-size:0.79rem;overflow-x:auto;flex:1;">${esc(bg.buggyCode)}</pre>
+                </div>
+                <div style="border:1.5px solid #16A34A;border-radius:8px;overflow:hidden;background:#0F172A;display:flex;flex-direction:column;">
+                  <div style="background:#166534;color:#FFFFFF;padding:0.42rem 0.75rem;font-size:0.8rem;font-weight:700;">✅ Full Fixed &amp; Runnable Program (main.c)</div>
+                  <pre style="margin:0;padding:0.65rem 0.75rem;color:#DCFCE7;font-family:Consolas,monospace;font-size:0.79rem;overflow-x:auto;flex:1;">${esc(bg.fixedCode)}</pre>
+                </div>
+              </div>
+              <div style="background:#F0FDF4;border:1px solid #86EFAC;color:#14532D;padding:0.6rem 0.75rem;border-radius:6px;font-size:0.86rem;">
+                <strong>✅ How to Fix It Systematically:</strong> ${esc(bg.fix)}<br>
+                <span style="display:inline-block;margin-top:0.35rem;"><strong>Expected Console Output After Fix:</strong> <code>${esc(bg.expectedOut)}</code></span>
               </div>
             </div>
           `}
