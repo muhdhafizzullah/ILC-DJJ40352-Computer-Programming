@@ -448,46 +448,158 @@ int main(void)
       <p><strong>DJJ40352 teaches pure ISO C (<code>.c</code>), NOT C++ (<code>.cpp</code>).</strong> Although C++ was built on top of C, a standard C compiler (such as <code>gcc</code> or OnlineGDB set to <strong>C</strong>) will immediately reject C++ headers like <code>&lt;iostream&gt;</code>, namespaces like <code>using namespace std;</code>, and stream operators like <code>cout &lt;&lt;</code> and <code>cin &gt;&gt;</code>. Always inspect AI-generated code line by line before compiling or submitting.</p>
     </aside>
 
-    <h4>Side-by-Side Structure: Same Engineering Program in C vs. C++</h4>
-    <p>Compare how the exact same <strong>Hydraulic Pump Power Calculator</strong> is written in standard ISO C versus C++. Notice how the header files, input/output statements, and decimal formatting differ completely:</p>
+    <h4>Interactive Side-by-Side Comparison: ISO C vs. C++, Python, C# &amp; Java</h4>
+    <p>Select a tab below to compare the exact same <strong>Hydraulic Pump Power Calculator</strong> side by side in standard <strong>ISO C (<code>pump.c</code>)</strong> against <strong>C++</strong>, <strong>Python</strong>, <strong>C#</strong>, or <strong>Java</strong>:</p>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin:0.85rem 0 1.2rem;">
-      <div style="border:2px solid #16A34A;border-radius:10px;overflow:hidden;background:#F8FAFC;">
-        <div style="background:#166534;color:#FFFFFF;padding:0.5rem 0.85rem;font-weight:700;font-size:0.86rem;">✅ Standard ISO C (<code>pump.c</code>) • Required in DJJ40352</div>
-        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;"><code>#include &lt;stdio.h&gt;
+    <div id="t2-lang-studio" style="margin:0.85rem 0 1.35rem;border:1.5px solid #CBD5E1;border-radius:12px;background:#FFFFFF;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,0.06);">
+      <div role="tablist" aria-label="Language comparison tabs" style="display:flex;flex-wrap:wrap;gap:0.45rem;padding:0.7rem 0.85rem;background:#F1F5F9;border-bottom:1.5px solid #CBD5E1;">
+        <button type="button" role="tab" class="t2-cmp-tab" data-lang="cpp" aria-selected="true" style="padding:0.48rem 0.95rem;border-radius:8px;border:1.5px solid #991B1B;background:#991B1B;color:#FFFFFF;font-weight:700;font-size:0.84rem;cursor:pointer;">⚡ C vs. C++</button>
+        <button type="button" role="tab" class="t2-cmp-tab" data-lang="python" aria-selected="false" style="padding:0.48rem 0.95rem;border-radius:8px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-weight:700;font-size:0.84rem;cursor:pointer;">🐍 C vs. Python</button>
+        <button type="button" role="tab" class="t2-cmp-tab" data-lang="csharp" aria-selected="false" style="padding:0.48rem 0.95rem;border-radius:8px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-weight:700;font-size:0.84rem;cursor:pointer;">🔷 C vs. C#</button>
+        <button type="button" role="tab" class="t2-cmp-tab" data-lang="java" aria-selected="false" style="padding:0.48rem 0.95rem;border-radius:8px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-weight:700;font-size:0.84rem;cursor:pointer;">☕ C vs. Java</button>
+      </div>
+
+      <div style="padding:0.9rem;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:stretch;">
+          <!-- LEFT: ALWAYS STANDARD ISO C -->
+          <div style="display:flex;flex-direction:column;border:2px solid #16A34A;border-radius:10px;overflow:hidden;background:#0F172A;">
+            <div style="background:#166534;color:#FFFFFF;padding:0.55rem 0.9rem;font-weight:700;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span>✅ Standard ISO C (pump.c)</span>
+              <span style="background:rgba(255,255,255,0.18);padding:0.15rem 0.5rem;border-radius:999px;font-size:0.74rem;">Required in DJJ40352</span>
+            </div>
+            <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;flex:1;"><code>#include &lt;stdio.h&gt;
 
 int main(void) {
-    double pressure_bar, flow_lpm;
+    double p, q;
 
-    printf("Enter pressure (bar) and flow (L/min): ");
-    scanf("%lf %lf", &amp;pressure_bar, &amp;flow_lpm);
+    printf("Pressure (bar) &amp; Flow (L/min): ");
+    scanf("%lf %lf", &amp;p, &amp;q);
 
-    double power_kw = (pressure_bar * flow_lpm) / 600.0;
-    printf("Hydraulic Power = %.2f kW\n", power_kw);
+    double kw = (p * q) / 600.0;
+    printf("Hydraulic Power = %.2f kW\n", kw);
 
     return 0;
 }</code></pre>
-      </div>
+          </div>
 
-      <div style="border:2px solid #DC2626;border-radius:10px;overflow:hidden;background:#F8FAFC;">
-        <div style="background:#991B1B;color:#FFFFFF;padding:0.5rem 0.85rem;font-weight:700;font-size:0.86rem;">❌ C++ (<code>pump.cpp</code>) • Common AI Output, Fails in C</div>
-        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;"><code>#include &lt;iostream&gt;
+          <!-- RIGHT PANEL 1: C++ -->
+          <div class="t2-cmp-pane" data-lang="cpp" style="display:flex;flex-direction:column;border:2px solid #DC2626;border-radius:10px;overflow:hidden;background:#0F172A;">
+            <div style="background:#991B1B;color:#FFFFFF;padding:0.55rem 0.9rem;font-weight:700;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span>❌ C++ (pump.cpp)</span>
+              <span style="background:rgba(255,255,255,0.18);padding:0.15rem 0.5rem;border-radius:999px;font-size:0.74rem;">Fails in C Compiler</span>
+            </div>
+            <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;flex:1;"><code>#include &lt;iostream&gt;
 #include &lt;iomanip&gt;
 using namespace std;
 
 int main() {
-    double pressure_bar, flow_lpm;
+    double p, q;
+    cout &lt;&lt; "Pressure (bar) &amp; Flow (L/min): ";
+    cin &gt;&gt; p &gt;&gt; q;
 
-    cout &lt;&lt; "Enter pressure (bar) and flow (L/min): ";
-    cin &gt;&gt; pressure_bar &gt;&gt; flow_lpm;
-
-    double power_kw = (pressure_bar * flow_lpm) / 600.0;
+    double kw = (p * q) / 600.0;
     cout &lt;&lt; fixed &lt;&lt; setprecision(2)
-         &lt;&lt; "Hydraulic Power = " &lt;&lt; power_kw &lt;&lt; " kW" &lt;&lt; endl;
+         &lt;&lt; "Hydraulic Power = " &lt;&lt; kw &lt;&lt; " kW" &lt;&lt; endl;
     return 0;
 }</code></pre>
+          </div>
+
+          <!-- RIGHT PANEL 2: PYTHON -->
+          <div class="t2-cmp-pane" data-lang="python" style="display:none;flex-direction:column;border:2px solid #2563EB;border-radius:10px;overflow:hidden;background:#0F172A;">
+            <div style="background:#1E40AF;color:#FFFFFF;padding:0.55rem 0.9rem;font-weight:700;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span>🐍 Python (pump.py)</span>
+              <span style="background:rgba(255,255,255,0.18);padding:0.15rem 0.5rem;border-radius:999px;font-size:0.74rem;">Interpreted Script</span>
+            </div>
+            <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;flex:1;"><code># No header files, no main(), no { } or ;
+
+p = float(input("Pressure (bar): "))
+q = float(input("Flow (L/min): "))
+
+kw = (p * q) / 600.0
+print(f"Hydraulic Power = {kw:.2f} kW")</code></pre>
+          </div>
+
+          <!-- RIGHT PANEL 3: C# -->
+          <div class="t2-cmp-pane" data-lang="csharp" style="display:none;flex-direction:column;border:2px solid #7C3AED;border-radius:10px;overflow:hidden;background:#0F172A;">
+            <div style="background:#5B21B6;color:#FFFFFF;padding:0.55rem 0.9rem;font-weight:700;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span>🔷 C# (Program.cs)</span>
+              <span style="background:rgba(255,255,255,0.18);padding:0.15rem 0.5rem;border-radius:999px;font-size:0.74rem;">.NET OOP Language</span>
+            </div>
+            <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;flex:1;"><code>using System;
+
+class Program {
+    static void Main() {
+        double p = double.Parse(Console.ReadLine());
+        double q = double.Parse(Console.ReadLine());
+
+        double kw = (p * q) / 600.0;
+        Console.WriteLine($"Hydraulic Power = {kw:F2} kW");
+    }
+}</code></pre>
+          </div>
+
+          <!-- RIGHT PANEL 4: JAVA -->
+          <div class="t2-cmp-pane" data-lang="java" style="display:none;flex-direction:column;border:2px solid #D97706;border-radius:10px;overflow:hidden;background:#0F172A;">
+            <div style="background:#92400E;color:#FFFFFF;padding:0.55rem 0.9rem;font-weight:700;font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+              <span>☕ Java (Pump.java)</span>
+              <span style="background:rgba(255,255,255,0.18);padding:0.15rem 0.5rem;border-radius:999px;font-size:0.74rem;">JVM OOP Language</span>
+            </div>
+            <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;flex:1;"><code>import java.util.Scanner;
+
+public class Pump {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double p = sc.nextDouble();
+        double q = sc.nextDouble();
+
+        double kw = (p * q) / 600.0;
+        System.out.printf("Hydraulic Power = %.2f kW%n", kw);
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <!-- TAB-SPECIFIC KEY DIFFERENCES SUMMARY -->
+        <div class="t2-cmp-note" data-lang="cpp" style="margin-top:0.85rem;padding:0.7rem 0.9rem;background:#FEF2F2;border-left:4px solid #DC2626;border-radius:6px;font-size:0.86rem;color:#1E293B;">
+          <strong>Key Spotters (C vs. C++):</strong> C uses <code>#include &lt;stdio.h&gt;</code>, <code>printf()</code>, and <code>scanf("%lf", &amp;p)</code>. C++ replaces them with <code>&lt;iostream&gt;</code>, <code>using namespace std;</code>, <code>cout &lt;&lt;</code>, and <code>cin &gt;&gt;</code>.
+        </div>
+        <div class="t2-cmp-note" data-lang="python" style="display:none;margin-top:0.85rem;padding:0.7rem 0.9rem;background:#EFF6FF;border-left:4px solid #2563EB;border-radius:6px;font-size:0.86rem;color:#1E293B;">
+          <strong>Key Spotters (C vs. Python):</strong> Python needs no <code>#include</code>, no <code>int main(void)</code>, no curly braces <code>{ }</code>, no semicolons <code>;</code>, and no type declarations (<code>double</code>), using <code>input()</code> and <code>print()</code> instead.
+        </div>
+        <div class="t2-cmp-note" data-lang="csharp" style="display:none;margin-top:0.85rem;padding:0.7rem 0.9rem;background:#F5F3FF;border-left:4px solid #7C3AED;border-radius:6px;font-size:0.86rem;color:#1E293B;">
+          <strong>Key Spotters (C vs. C#):</strong> C# wraps code inside a <code>class</code>, imports namespaces with <code>using System;</code>, uses capitalised <code>static void Main()</code>, and performs I/O through <code>Console.ReadLine()</code> and <code>Console.WriteLine()</code>.
+        </div>
+        <div class="t2-cmp-note" data-lang="java" style="display:none;margin-top:0.85rem;padding:0.7rem 0.9rem;background:#FFFBEB;border-left:4px solid #D97706;border-radius:6px;font-size:0.86rem;color:#1E293B;">
+          <strong>Key Spotters (C vs. Java):</strong> Java requires every file to declare a matching <code>public class</code>, starts at <code>public static void main(String[] args)</code>, and uses <code>Scanner</code> plus <code>System.out.printf()</code> for I/O.
+        </div>
       </div>
     </div>
+
+    <script>
+      (function () {
+        const studio = document.getElementById('t2-lang-studio');
+        if (!studio) return;
+        const colors = { cpp: '#991B1B', python: '#1E40AF', csharp: '#5B21B6', java: '#92400E' };
+        const tabs = studio.querySelectorAll('.t2-cmp-tab');
+        const panes = studio.querySelectorAll('.t2-cmp-pane');
+        const notes = studio.querySelectorAll('.t2-cmp-note');
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const lang = btn.getAttribute('data-lang');
+            tabs.forEach((t) => {
+              const active = t === btn;
+              const col = colors[t.getAttribute('data-lang')] || '#1E40AF';
+              t.setAttribute('aria-selected', active ? 'true' : 'false');
+              t.style.background = active ? col : '#FFFFFF';
+              t.style.borderColor = active ? col : '#CBD5E1';
+              t.style.color = active ? '#FFFFFF' : '#1E293B';
+            });
+            panes.forEach((p) => { p.style.display = p.getAttribute('data-lang') === lang ? 'flex' : 'none'; });
+            notes.forEach((n) => { n.style.display = n.getAttribute('data-lang') === lang ? 'block' : 'none'; });
+          });
+        });
+      })();
+    </script>
 
     <h4>Complete C vs. C++ Syntax &amp; Structure Comparison</h4>
     <div class="table-wrap">
@@ -508,48 +620,6 @@ int main() {
           <tr><td><strong>Programming Style</strong></td><td>Procedural / Structured (functions and <code>struct</code>)</td><td>Multi-paradigm / Object-Oriented (<code>class</code>, <code>public:</code>, <code>private:</code>, methods)</td></tr>
         </tbody>
       </table>
-    </div>
-
-    <h4>How the Same Hydraulic Pump Program Looks in Python, C# &amp; Java</h4>
-    <p>When AI chat tools answer a general coding prompt without a specified language, they often output <strong>Python</strong>, <strong>C#</strong>, or <strong>Java</strong>. Recognising their distinct syntax immediately prevents you from pasting the wrong language into a C compiler:</p>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0.9rem;margin:0.85rem 0 1.2rem;">
-      <div style="border:2px solid #2563EB;border-radius:10px;overflow:hidden;background:#F8FAFC;">
-        <div style="background:#1E40AF;color:#FFFFFF;padding:0.45rem 0.8rem;font-weight:700;font-size:0.84rem;">🐍 Python (<code>pump.py</code>) • No Braces or Semicolons</div>
-        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.8rem;"><code>pressure_bar = float(input("Pressure (bar): "))
-flow_lpm = float(input("Flow (L/min): "))
-
-power_kw = (pressure_bar * flow_lpm) / 600.0
-print(f"Hydraulic Power = {power_kw:.2f} kW")</code></pre>
-      </div>
-
-      <div style="border:2px solid #7C3AED;border-radius:10px;overflow:hidden;background:#F8FAFC;">
-        <div style="background:#5B21B6;color:#FFFFFF;padding:0.45rem 0.8rem;font-weight:700;font-size:0.84rem;">🔷 C# (<code>Program.cs</code>) • <code>using System;</code> &amp; <code>Console</code></div>
-        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.8rem;"><code>using System;
-
-class Program {
-    static void Main() {
-        double p = double.Parse(Console.ReadLine());
-        double q = double.Parse(Console.ReadLine());
-        double kw = (p * q) / 600.0;
-        Console.WriteLine($"Hydraulic Power = {kw:F2} kW");
-    }
-}</code></pre>
-      </div>
-
-      <div style="border:2px solid #D97706;border-radius:10px;overflow:hidden;background:#F8FAFC;">
-        <div style="background:#92400E;color:#FFFFFF;padding:0.45rem 0.8rem;font-weight:700;font-size:0.84rem;">☕ Java (<code>Pump.java</code>) • <code>public class</code> &amp; <code>System.out</code></div>
-        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.8rem;"><code>import java.util.Scanner;
-
-public class Pump {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        double p = sc.nextDouble(), q = sc.nextDouble();
-        double kw = (p * q) / 600.0;
-        System.out.printf("Hydraulic Power = %.2f kW%n", kw);
-    }
-}</code></pre>
-      </div>
     </div>
 
     <h4>Quick 5-Language Comparison: C vs. C++ vs. Python vs. C# vs. Java</h4>
