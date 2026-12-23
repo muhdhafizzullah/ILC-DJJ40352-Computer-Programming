@@ -171,6 +171,9 @@
   - **Laman web:** `tracker.js` tidak lagi memanggil pelayan sendiri atau menyimpan salinan URL Web App. `my_achievements.html` membaca progres melalui `DJMTracker` (pembaikan: `window.DJMTracker` dahulu tidak wujud, jadi peratus topik di halaman itu sentiasa 0%).
   - **Kesan pada `embeds/*.html` lama:** fail ini menghantar rekod tanpa log masuk, jadi rekodnya kini ditolak. Guna URL halaman biasa untuk Google Sites (lihat README).
   - **Diuji** dengan Google Sheet tiruan (131 permintaan x 2 susun atur rekod, `Code.gs` lama lawan baharu) dan pelayar Chrome headless. **Belum diuji pada Apps Script sebenar. WAJIB: tampal `Code.gs` & Deploy sebagai New version.**
+- [x] **Penambahan Header Files 2.1 & Seksyen Perbandingan Sintaks C vs. C++ (`topic2.html`, 23 Dis 2026):**
+  - Jadual **Essential C Standard Library Header Files (`#include`)** dalam subtopik 2.1 ditambah 6 header ISO C baharu (`<ctype.h>`, `<stdint.h>`, `<time.h>`, `<assert.h>`, `<errno.h>`, `<stddef.h>`) menjadikan 12 baris kesemuanya.
+  - Menambah seksyen baharu `#t2-c-vs-cpp` (**C vs. C++ Programming Syntax Comparison: Avoiding AI Chat Traps**) lengkap dengan pautan TOC, perbandingan kod bersebelahan bagi program kejuruteraan yang sama (Hydraulic Pump Power dalam `pump.c` vs `pump.cpp`), jadual perbandingan struktur 10 ciri utama, dan **5-Second AI Chat Sanity Checklist** + tip prompt AI supaya pelajar tidak tertipu menampal kod C++ ke dalam pengkompil C. Tiada perubahan `Code.gs`.
 
 ---
 

@@ -68,6 +68,7 @@
         <ul class="toc-list">
           <li><a href="#t2-orientation"><span class="toc-status-dot" aria-hidden="true"></span><span>Orientation: C Fundamentals in Engineering</span></a></li>
           <li><a href="#t2-1-structure"><span class="toc-status-dot" aria-hidden="true"></span><span>2.1 Structure of C Program (2.1.1 – 2.1.5)</span></a></li>
+          <li><a href="#t2-c-vs-cpp"><span class="toc-status-dot" aria-hidden="true"></span><span>C vs. C++ Syntax Comparison (AI Trap Guard)</span></a></li>
           <li><a href="#t2-1-debugging"><span class="toc-status-dot" aria-hidden="true"></span><span>2.2 Debugging: Definition, Purpose and Workflow</span></a></li>
           <li><a href="#topic2-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
           <li><a href="#topic2-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
@@ -425,6 +426,102 @@ int main(void)
           <div class="task-hint-content">Click <strong>Load Starter Template</strong> below, add <code>#include &lt;math.h&gt;</code> at the top, compute <code>double diagonal = sqrt(width_mm * width_mm + height_mm * height_mm);</code>, and display it with <code>printf("Plate Diagonal = %.2f mm\n", diagonal);</code>.</div>
         </div>
       
+  </div>
+</section>
+
+<section class="topic-section" id="t2-c-vs-cpp">
+  <div class="section-header">
+    <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t2-c-vs-cpp-body">
+      <span class="section-chevron" aria-hidden="true">&#9654;</span>
+      <span>C vs. C++ Programming Syntax Comparison (Avoiding AI Chat Traps)</span>
+    </button>
+    <label class="section-done-label">
+      <input type="checkbox" class="section-done-checkbox" data-section-id="t2-c-vs-cpp">
+      <span>Mark as done</span>
+    </label>
+  </div>
+  <div class="section-body" id="t2-c-vs-cpp-body">
+    <p>Many students today ask AI chat assistants (ChatGPT, Gemini, Copilot) to help draft or explain code without noticing whether the output is <strong>ISO C (<code>.c</code>)</strong> or <strong>C++ (<code>.cpp</code>)</strong>. Because C and C++ share similar keywords (<code>int</code>, <code>double</code>, <code>if</code>, <code>for</code>), beginners often paste C++ code into a C compiler and get immediate compilation errors, or submit C++ syntax in a C assessment.</p>
+
+    <aside class="card-callout" style="border-left-color:#DC2626;background:#FEF2F2;">
+      <div class="card-label" style="color:#991B1B;">⚠️ Why This Matters in DJJ40352</div>
+      <p><strong>DJJ40352 teaches pure ISO C (<code>.c</code>), NOT C++ (<code>.cpp</code>).</strong> Although C++ was built on top of C, a standard C compiler (such as <code>gcc</code> or OnlineGDB set to <strong>C</strong>) will immediately reject C++ headers like <code>&lt;iostream&gt;</code>, namespaces like <code>using namespace std;</code>, and stream operators like <code>cout &lt;&lt;</code> and <code>cin &gt;&gt;</code>. Always inspect AI-generated code line by line before compiling or submitting.</p>
+    </aside>
+
+    <h4>Side-by-Side Structure: Same Engineering Program in C vs. C++</h4>
+    <p>Compare how the exact same <strong>Hydraulic Pump Power Calculator</strong> is written in standard ISO C versus C++. Notice how the header files, input/output statements, and decimal formatting differ completely:</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin:0.85rem 0 1.2rem;">
+      <div style="border:2px solid #16A34A;border-radius:10px;overflow:hidden;background:#F8FAFC;">
+        <div style="background:#166534;color:#FFFFFF;padding:0.5rem 0.85rem;font-weight:700;font-size:0.86rem;">✅ Standard ISO C (<code>pump.c</code>) • Required in DJJ40352</div>
+        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double pressure_bar, flow_lpm;
+
+    printf("Enter pressure (bar) and flow (L/min): ");
+    scanf("%lf %lf", &amp;pressure_bar, &amp;flow_lpm);
+
+    double power_kw = (pressure_bar * flow_lpm) / 600.0;
+    printf("Hydraulic Power = %.2f kW\n", power_kw);
+
+    return 0;
+}</code></pre>
+      </div>
+
+      <div style="border:2px solid #DC2626;border-radius:10px;overflow:hidden;background:#F8FAFC;">
+        <div style="background:#991B1B;color:#FFFFFF;padding:0.5rem 0.85rem;font-weight:700;font-size:0.86rem;">❌ C++ (<code>pump.cpp</code>) • Common AI Output, Fails in C</div>
+        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.82rem;"><code>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    double pressure_bar, flow_lpm;
+
+    cout &lt;&lt; "Enter pressure (bar) and flow (L/min): ";
+    cin &gt;&gt; pressure_bar &gt;&gt; flow_lpm;
+
+    double power_kw = (pressure_bar * flow_lpm) / 600.0;
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2)
+         &lt;&lt; "Hydraulic Power = " &lt;&lt; power_kw &lt;&lt; " kW" &lt;&lt; endl;
+    return 0;
+}</code></pre>
+      </div>
+    </div>
+
+    <h4>Complete C vs. C++ Syntax &amp; Structure Comparison</h4>
+    <div class="table-wrap">
+      <table class="notes-table">
+        <thead>
+          <tr><th>Feature</th><th>ISO C (<code>.c</code>) • Used in DJJ40352</th><th>C++ (<code>.cpp</code>) • Do Not Mix Into <code>.c</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>File Extension &amp; Compiler</strong></td><td><code>.c</code> compiled with <code>gcc</code> (OnlineGDB language: <strong>C</strong>)</td><td><code>.cpp</code> compiled with <code>g++</code> (OnlineGDB language: <strong>C++</strong>)</td></tr>
+          <tr><td><strong>Console I/O Header</strong></td><td><code>#include &lt;stdio.h&gt;</code></td><td><code>#include &lt;iostream&gt;</code></td></tr>
+          <tr><td><strong>Standard Library Headers</strong></td><td>End with <code>.h</code>: <code>&lt;math.h&gt;</code>, <code>&lt;stdlib.h&gt;</code>, <code>&lt;string.h&gt;</code>, <code>&lt;ctype.h&gt;</code></td><td>Prefix <code>c</code> without <code>.h</code>: <code>&lt;cmath&gt;</code>, <code>&lt;cstdlib&gt;</code>, <code>&lt;cstring&gt;</code>, <code>&lt;cctype&gt;</code></td></tr>
+          <tr><td><strong>Namespace Directive</strong></td><td>Not supported (never write <code>using namespace</code> in C)</td><td><code>using namespace std;</code> or <code>std::cout</code>, <code>std::cin</code></td></tr>
+          <tr><td><strong>Output Statement</strong></td><td><code>printf("Temp = %.1f C\n", t);</code> (uses format specifiers like <code>%d</code>, <code>%f</code>, <code>%s</code>)</td><td><code>cout &lt;&lt; "Temp = " &lt;&lt; t &lt;&lt; " C" &lt;&lt; endl;</code> (uses insertion operator <code>&lt;&lt;</code>)</td></tr>
+          <tr><td><strong>Input Statement</strong></td><td><code>scanf("%lf", &amp;t);</code> (requires <code>&amp;</code> address-of operator for numeric variables)</td><td><code>cin &gt;&gt; t;</code> (uses extraction operator <code>&gt;&gt;</code>, no <code>&amp;</code> needed)</td></tr>
+          <tr><td><strong>Text Strings</strong></td><td>Character array <code>char id[20];</code> with <code>&lt;string.h&gt;</code> (<code>strcpy</code>, <code>strcmp</code>)</td><td>Built-in <code>std::string id;</code> (supports <code>+</code> and <code>==</code> directly)</td></tr>
+          <tr><td><strong>Dynamic Memory</strong></td><td><code>malloc()</code>, <code>calloc()</code>, <code>free()</code> from <code>&lt;stdlib.h&gt;</code></td><td><code>new</code> and <code>delete</code> operators</td></tr>
+          <tr><td><strong>Empty Parameter List</strong></td><td><code>int main(void)</code> (explicit <code>void</code> means zero parameters)</td><td><code>int main()</code></td></tr>
+          <tr><td><strong>Programming Style</strong></td><td>Procedural / Structured (functions and <code>struct</code>)</td><td>Multi-paradigm / Object-Oriented (<code>class</code>, <code>public:</code>, <code>private:</code>, methods)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="card-callout">
+      <div class="card-label">🔍 5-Second AI Chat Sanity Checklist (Before You Compile or Submit)</div>
+      <p>If you used an AI chat to study a problem, scan your code for these <strong>5 instant C++ red flags</strong>. If any of them appear, your code is C++ and must be rewritten in ISO C:</p>
+      <ol>
+        <li><code>#include &lt;iostream&gt;</code>, <code>&lt;iomanip&gt;</code>, <code>&lt;cmath&gt;</code>, or <code>&lt;vector&gt;</code> (missing <code>.h</code>).</li>
+        <li><code>using namespace std;</code> or the scope prefix <code>std::</code>.</li>
+        <li><code>cout &lt;&lt;</code>, <code>cin &gt;&gt;</code>, or <code>endl</code> instead of <code>printf()</code> and <code>scanf()</code>.</li>
+        <li><code>string name;</code> or <code>vector&lt;int&gt;</code> instead of <code>char name[30];</code> and standard C arrays.</li>
+        <li><code>class</code>, <code>public:</code>, <code>private:</code>, <code>new</code>, or <code>delete</code>.</li>
+      </ol>
+      <p style="margin-top:0.5rem;"><strong>Smart Prompt Tip:</strong> Whenever you ask an AI assistant for an explanation or practice problem, explicitly tell it: <em>"Use pure ISO C (C17/C23) with &lt;stdio.h&gt;, printf(), and scanf() only. Do not use C++ syntax."</em></p>
+    </aside>
   </div>
 </section>
 
