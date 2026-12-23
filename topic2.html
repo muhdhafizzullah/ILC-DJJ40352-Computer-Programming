@@ -898,15 +898,15 @@ public class Pump {
         </div>
         <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
           <button type="button" class="t2-key-btn" data-key="A" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #1E40AF;background:#1E40AF;color:#FFFFFF;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key 'A'</button>
-          <button type="button" class="t2-key-btn" data-key="M" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key 'M'</button>
+          <button type="button" class="t2-key-btn" data-key="a" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key 'a'</button>
           <button type="button" class="t2-key-btn" data-key="5" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key '5'</button>
           <button type="button" class="t2-key-btn" data-key="@" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key '@'</button>
-          <input type="text" id="t2-key-custom" maxlength="1" placeholder="Type key" aria-label="Type any single keyboard character" style="width:78px;padding:0.35rem 0.5rem;border-radius:6px;border:1.5px solid #94A3B8;font-family:Consolas,monospace;font-weight:700;text-align:center;">
+          <input type="text" id="t2-key-custom" placeholder="Press any key..." aria-label="Click here and press any keyboard key to detect its ASCII, Hex, Binary, and Machine Code" autocomplete="off" style="width:142px;padding:0.35rem 0.6rem;border-radius:6px;border:2px solid #2563EB;background:#EFF6FF;color:#1E3A8A;font-family:Consolas,monospace;font-weight:800;text-align:center;">
         </div>
       </div>
 
       <figure style="margin:0.4rem 0 0.75rem;padding:0.75rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;">
-        <svg viewBox="0 0 880 395" width="100%" role="img" aria-label="Infographic 2.1: 6-stage Keyboard-to-Screen journey across Hardware, Binary/ASCII, Assembly, ISO C, OS/GPU, and Monitor" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+        <svg viewBox="0 0 880 395" width="100%" role="img" aria-label="Infographic 2.1: 6-stage Keyboard-to-Screen journey across Hardware, Binary/ASCII, Assembly/Machine Code, ISO C, OS/GPU, and Monitor" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
           <defs>
             <marker id="inf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E40AF"/>
@@ -931,9 +931,9 @@ public class Pump {
           <text x="29" y="72" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="900">1</text>
           <text x="45" y="72" fill="#FFFFFF" font-size="11" font-weight="800">HARDWARE: Keyboard Switch</text>
           <!-- Keycap illustration -->
-          <rect x="30" y="96" width="54" height="52" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
-          <rect x="36" y="101" width="42" height="38" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-          <text x="57" y="127" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="900" font-family="Consolas,monospace" class="t2k-raw">A</text>
+          <rect x="26" y="96" width="58" height="52" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+          <rect x="32" y="101" width="46" height="38" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="55" y="126" text-anchor="middle" fill="#0F172A" font-size="16" font-weight="900" font-family="Consolas,monospace" class="t2k-raw">A</text>
           <!-- Voltage pulse -->
           <polyline points="96,128 110,128 110,108 128,108 128,128 144,128 144,108 162,108 162,128 178,128" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
           <text x="137" y="102" text-anchor="middle" fill="#7DD3FC" font-size="9" font-weight="700">3.3 V / 0 V Pulse</text>
@@ -944,13 +944,13 @@ public class Pump {
           <!-- Arrow 1 -> 2 -->
           <line x1="268" y1="125" x2="304" y2="125" stroke="#1E40AF" stroke-width="2.6" marker-end="url(#inf-arr)"/>
 
-          <!-- STAGE 2: MACHINE CODE / BINARY & ASCII -->
+          <!-- STAGE 2: DATA ENCODING (BINARY, ASCII & HEX) -->
           <rect x="312" y="54" width="256" height="142" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
           <rect x="312" y="54" width="256" height="28" rx="12" fill="#475569"/>
           <rect x="312" y="70" width="256" height="12" fill="#475569"/>
           <circle cx="329" cy="68" r="9" fill="#FFFFFF"/>
           <text x="329" y="72" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="900">2</text>
-          <text x="345" y="72" fill="#FFFFFF" font-size="11" font-weight="800">MACHINE CODE: Binary &amp; ASCII</text>
+          <text x="345" y="72" fill="#FFFFFF" font-size="11" font-weight="800">BINARY DATA: ASCII &amp; Hex</text>
           <!-- Binary pill -->
           <rect x="330" y="96" width="220" height="32" rx="6" fill="#0F172A"/>
           <text x="440" y="117" text-anchor="middle" fill="#4ADE80" font-size="15" font-weight="800" font-family="Consolas,monospace" class="t2k-bin">01000001</text>
@@ -959,24 +959,25 @@ public class Pump {
           <text x="382" y="152" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">ASCII: <tspan class="t2k-dec">65</tspan></text>
           <rect x="446" y="136" width="104" height="24" rx="5" fill="#E2E8F0"/>
           <text x="498" y="152" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">Hex: <tspan class="t2k-hex">0x41</tspan></text>
-          <text x="440" y="182" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">OS driver stores byte in stdin RAM buffer</text>
+          <text x="440" y="182" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">OS driver maps key to 8-bit ASCII in RAM</text>
 
           <!-- Arrow 2 -> 3 -->
           <line x1="568" y1="125" x2="604" y2="125" stroke="#1E40AF" stroke-width="2.6" marker-end="url(#inf-arr)"/>
 
-          <!-- STAGE 3: LOW-LEVEL CPU & ASSEMBLY -->
+          <!-- STAGE 3: LOW-LEVEL ASSEMBLY & REAL MACHINE CODE -->
           <rect x="612" y="54" width="256" height="142" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
           <rect x="612" y="54" width="256" height="28" rx="12" fill="#C2410C"/>
           <rect x="612" y="70" width="256" height="12" fill="#C2410C"/>
           <circle cx="629" cy="68" r="9" fill="#FFEDD5"/>
           <text x="629" y="72" text-anchor="middle" fill="#9A3412" font-size="10.5" font-weight="900">3</text>
-          <text x="645" y="72" fill="#FFFFFF" font-size="11" font-weight="800">LOW-LEVEL: CPU &amp; Assembly</text>
+          <text x="645" y="72" fill="#FFFFFF" font-size="11" font-weight="800">LOW-LEVEL: Assembly &amp; Opcode</text>
           <!-- CPU box -->
-          <rect x="630" y="96" width="220" height="46" rx="6" fill="#431407"/>
-          <text x="642" y="114" fill="#FDBA74" font-size="10.5" font-family="Consolas,monospace" font-weight="700" class="t2k-asm">MOV AL, 0x41</text>
-          <text x="642" y="131" fill="#FED7AA" font-size="10" font-family="Consolas,monospace">CALL _read_stdin</text>
-          <text x="740" y="160" text-anchor="middle" fill="#7C2D12" font-size="9.8">Hardware interrupt wakes CPU;</text>
-          <text x="740" y="176" text-anchor="middle" fill="#9A3412" font-size="9.5" font-weight="700">byte loaded into CPU register AL</text>
+          <rect x="626" y="94" width="228" height="52" rx="6" fill="#431407"/>
+          <text x="636" y="112" fill="#FDBA74" font-size="10.2" font-family="Consolas,monospace" font-weight="700" class="t2k-asm">ASM: MOV AL, 0x41</text>
+          <text x="636" y="128" fill="#4ADE80" font-size="9.8" font-family="Consolas,monospace" font-weight="700" class="t2k-mc-hex">Machine Code: B0 41</text>
+          <text x="636" y="141" fill="#FED7AA" font-size="8.6" font-family="Consolas,monospace" class="t2k-mc-bin">10110000 01000001</text>
+          <text x="740" y="164" text-anchor="middle" fill="#7C2D12" font-size="9.5">B0 = MOV AL opcode; 2nd byte = key Hex</text>
+          <text x="740" y="180" text-anchor="middle" fill="#9A3412" font-size="9.4" font-weight="700">CPU loads byte into register AL</text>
 
           <!-- S-CURVE CONNECTOR 3 -> 4 -->
           <path d="M 740 196 L 740 214 L 140 214 L 140 230" fill="none" stroke="#1E40AF" stroke-width="2.6" marker-end="url(#inf-arr)"/>
@@ -1010,7 +1011,7 @@ public class Pump {
           <text x="345" y="256" fill="#FFFFFF" font-size="11" font-weight="800">HIGH-LEVEL: OS Font &amp; GPU</text>
           <!-- Font raster box -->
           <rect x="330" y="278" width="60" height="54" rx="6" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.5"/>
-          <text x="360" y="314" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="900" font-family="Consolas,monospace" class="t2k-raw">A</text>
+          <text x="360" y="312" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="900" font-family="Consolas,monospace" class="t2k-raw">A</text>
           <text x="472" y="294" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="800">Font Lookup (ASCII <tspan class="t2k-dec">65</tspan>)</text>
           <text x="472" y="310" text-anchor="middle" fill="#334155" font-size="9.5">GPU draws pixel grid</text>
           <text x="472" y="325" text-anchor="middle" fill="#334155" font-size="9.5">into Video RAM (RGB)</text>
@@ -1029,7 +1030,7 @@ public class Pump {
           <text x="645" y="256" fill="#FFFFFF" font-size="11" font-weight="800">HARDWARE: Monitor Pixels</text>
           <!-- Monitor bezel & stand -->
           <rect x="630" y="276" width="220" height="58" rx="6" fill="#020617" stroke="#475569" stroke-width="2"/>
-          <text x="642" y="299" fill="#4ADE80" font-size="11" font-family="Consolas,monospace" font-weight="700" id="t2k-screen">&gt; Key: A (ASCII 65)</text>
+          <text x="642" y="299" fill="#4ADE80" font-size="10.8" font-family="Consolas,monospace" font-weight="700" id="t2k-screen">&gt; Key: A (ASCII 65)</text>
           <text x="642" y="319" fill="#64748B" font-size="9.5" font-family="Consolas,monospace">RGB sub-pixels lit on LCD/OLED</text>
           <rect x="724" y="334" width="32" height="8" fill="#475569"/>
           <rect x="706" y="342" width="68" height="4" rx="2" fill="#64748B"/>
@@ -1057,34 +1058,69 @@ int main(void) {
         if (!box) return;
         const btns = box.querySelectorAll('.t2-key-btn');
         const custom = document.getElementById('t2-key-custom');
-        function updateKey(ch) {
-          if (!ch || ch.length === 0) return;
-          const c = ch.charAt(0);
-          const code = c.charCodeAt(0);
-          const bin = code.toString(2).padStart(8, '0');
-          const hex = '0x' + code.toString(16).toUpperCase().padStart(2, '0');
-          box.querySelectorAll('.t2k-raw').forEach((el) => { el.textContent = c; });
-          box.querySelectorAll('.t2k-char').forEach((el) => { el.textContent = "'" + c + "'"; });
-          box.querySelectorAll('.t2k-dec').forEach((el) => { el.textContent = String(code); });
+        const SPECIAL = {
+          'Enter': { code: 13, raw: 'ENT', label: "'\\n'" },
+          ' ': { code: 32, raw: 'SPC', label: "' '" },
+          'Tab': { code: 9, raw: 'TAB', label: "'\\t'" },
+          'Backspace': { code: 8, raw: 'BS', label: "'\\b'" },
+          'Escape': { code: 27, raw: 'ESC', label: 'ESC' }
+        };
+        function renderByte(code, rawText, charLabel, matchBtnKey) {
+          const byteVal = code & 0xFF;
+          const bin = byteVal.toString(2).padStart(8, '0');
+          const hexByte = byteVal.toString(16).toUpperCase().padStart(2, '0');
+          const hex = '0x' + hexByte;
+          box.querySelectorAll('.t2k-raw').forEach((el) => { el.textContent = rawText; });
+          box.querySelectorAll('.t2k-char').forEach((el) => { el.textContent = charLabel; });
+          box.querySelectorAll('.t2k-dec').forEach((el) => { el.textContent = String(byteVal); });
           box.querySelectorAll('.t2k-bin').forEach((el) => { el.textContent = bin; });
           box.querySelectorAll('.t2k-hex').forEach((el) => { el.textContent = hex; });
-          box.querySelectorAll('.t2k-asm').forEach((el) => { el.textContent = 'MOV AL, ' + hex; });
+          box.querySelectorAll('.t2k-asm').forEach((el) => { el.textContent = 'ASM: MOV AL, ' + hex; });
+          box.querySelectorAll('.t2k-mc-hex').forEach((el) => { el.textContent = 'Machine Code: B0 ' + hexByte; });
+          box.querySelectorAll('.t2k-mc-bin').forEach((el) => { el.textContent = '10110000 ' + bin; });
           const scr = document.getElementById('t2k-screen');
-          if (scr) scr.textContent = '> Key: ' + c + ' (ASCII ' + code + ')';
+          if (scr) scr.textContent = '> Key: ' + rawText + ' (ASCII ' + byteVal + ', ' + hex + ')';
           btns.forEach((b) => {
-            const active = b.getAttribute('data-key') === c;
+            const active = b.getAttribute('data-key') === matchBtnKey;
             b.style.background = active ? '#1E40AF' : '#FFFFFF';
             b.style.borderColor = active ? '#1E40AF' : '#CBD5E1';
             b.style.color = active ? '#FFFFFF' : '#0F172A';
           });
         }
+        function updateKey(ch) {
+          if (!ch || ch.length === 0) return;
+          const c = ch.charAt(ch.length - 1);
+          const code = c.charCodeAt(0);
+          if (code === 32) renderByte(32, 'SPC', "' '", ' ');
+          else renderByte(code, c, "'" + c + "'", c);
+        }
         btns.forEach((b) => b.addEventListener('click', () => {
-          if (custom) custom.value = '';
-          updateKey(b.getAttribute('data-key'));
+          const k = b.getAttribute('data-key');
+          if (custom) custom.value = k;
+          updateKey(k);
         }));
         if (custom) {
+          custom.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (SPECIAL[e.key]) {
+              e.preventDefault();
+              const sp = SPECIAL[e.key];
+              custom.value = sp.raw;
+              renderByte(sp.code, sp.raw, sp.label, e.key);
+              return;
+            }
+            if (e.key && e.key.length === 1) {
+              e.preventDefault();
+              custom.value = e.key;
+              updateKey(e.key);
+            }
+          });
           custom.addEventListener('input', () => {
-            if (custom.value.length > 0) updateKey(custom.value);
+            if (custom.value.length > 0) {
+              const last = custom.value.charAt(custom.value.length - 1);
+              custom.value = last;
+              updateKey(last);
+            }
           });
         }
       })();
