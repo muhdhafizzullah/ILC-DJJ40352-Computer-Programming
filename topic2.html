@@ -890,6 +890,106 @@ public class Pump {
       </table>
     </div>
 
+    <div id="t2-keypress-demo" style="margin:1rem 0 1.25rem;padding:1rem;background:#F8FAFC;border:1.5px solid #93C5FD;border-radius:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.75rem;">
+        <div>
+          <strong style="color:#14304E;font-size:0.98rem;">⌨️ Real-World Example: Pressing a Key on Your Keyboard Until It Appears on Screen</strong>
+          <p style="margin:0.2rem 0 0;font-size:0.85rem;color:#475569;">Click a key below (or type any single character) to trace how hardware and software layers work together in under 15 milliseconds:</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+          <button type="button" class="t2-key-btn" data-key="A" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #1E40AF;background:#1E40AF;color:#FFFFFF;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key 'A'</button>
+          <button type="button" class="t2-key-btn" data-key="M" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key 'M'</button>
+          <button type="button" class="t2-key-btn" data-key="5" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key '5'</button>
+          <button type="button" class="t2-key-btn" data-key="@" style="padding:0.35rem 0.7rem;border-radius:6px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-family:Consolas,monospace;font-weight:800;cursor:pointer;">Key '@'</button>
+          <input type="text" id="t2-key-custom" maxlength="1" placeholder="Type key" aria-label="Type any single keyboard character" style="width:78px;padding:0.35rem 0.5rem;border-radius:6px;border:1.5px solid #94A3B8;font-family:Consolas,monospace;font-weight:700;text-align:center;">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.75rem;">
+        <div style="background:#0F172A;color:#F8FAFC;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #64748B;">
+          <div style="font-size:0.76rem;font-weight:800;color:#FDE68A;">1. HARDWARE (Keyboard Switch)</div>
+          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#E2E8F0;">Pressing <strong class="t2k-char">'A'</strong> closes a physical switch. The keyboard MCU detects the row/column voltage drop (0 V / 3.3 V) and sends a USB HID scan code to the motherboard.</p>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #334155;">
+          <div style="font-size:0.76rem;font-weight:800;color:#334155;">2. MACHINE CODE (Binary &amp; ASCII)</div>
+          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#1E293B;">The OS keyboard driver maps the scan code to ASCII decimal <strong class="t2k-dec">65</strong>, stored in RAM as 8-bit binary <code class="t2k-bin" style="font-weight:700;">01000001</code> (hex <code class="t2k-hex">0x41</code>).</p>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #EA580C;">
+          <div style="font-size:0.76rem;font-weight:800;color:#C2410C;">3. LOW-LEVEL (CPU &amp; Assembly)</div>
+          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#1E293B;">A hardware interrupt alerts the CPU. Low-level instructions (<code class="t2k-asm">MOV AL, 0x41</code>) move that byte from the keyboard buffer (<code>stdin</code>) into a CPU register.</p>
+        </div>
+
+        <div style="background:#FEFCE8;border:1px solid #F59E0B;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #B45309;">
+          <div style="font-size:0.76rem;font-weight:800;color:#92400E;">4. MIDDLE-LEVEL (Your ISO C Program)</div>
+          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#451A03;">Your C program executes <code>scanf(" %c", &amp;ch);</code> (storing <strong class="t2k-dec">65</strong> in <code>ch</code>) and calls <code>printf("You pressed: %c\n", ch);</code>.</p>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #2563EB;">
+          <div style="font-size:0.76rem;font-weight:800;color:#1D4ED8;">5. HIGH-LEVEL (OS Terminal &amp; GPU)</div>
+          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#1E293B;">The OS terminal and GPU look up the font pixel shape for ASCII <strong class="t2k-dec">65</strong> and write RGB colour values into video RAM (framebuffer).</p>
+        </div>
+
+        <div style="background:#0F172A;color:#F8FAFC;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #16A34A;">
+          <div style="font-size:0.76rem;font-weight:800;color:#86EFAC;">6. HARDWARE (Monitor Display)</div>
+          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#E2E8F0;">The screen controller lights up LCD/OLED RGB sub-pixels, displaying:</p>
+          <div id="t2k-screen" style="margin-top:0.4rem;background:#020617;border:1px solid #334155;border-radius:5px;padding:0.35rem 0.55rem;font-family:Consolas,monospace;font-size:0.82rem;color:#4ADE80;">&gt; You pressed: A (ASCII 65)</div>
+        </div>
+      </div>
+
+      <details style="margin-top:0.75rem;">
+        <summary style="cursor:pointer;font-weight:700;font-size:0.85rem;color:#1E40AF;">▶ Try the Complete Runnable ISO C Program Yourself (OnlineGDB / GCC)</summary>
+        <pre class="code-pre" style="margin:0.5rem 0 0;font-size:0.82rem;"><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    char ch;
+    printf("Press any key then Enter: ");
+    scanf(" %c", &amp;ch);
+    printf("You pressed: %c (ASCII %d, Hex 0x%X)\n", ch, ch, (unsigned char)ch);
+    return 0;
+}</code></pre>
+      </details>
+    </div>
+
+    <script>
+      (function () {
+        const box = document.getElementById('t2-keypress-demo');
+        if (!box) return;
+        const btns = box.querySelectorAll('.t2-key-btn');
+        const custom = document.getElementById('t2-key-custom');
+        function updateKey(ch) {
+          if (!ch || ch.length === 0) return;
+          const c = ch.charAt(0);
+          const code = c.charCodeAt(0);
+          const bin = code.toString(2).padStart(8, '0');
+          const hex = '0x' + code.toString(16).toUpperCase().padStart(2, '0');
+          box.querySelectorAll('.t2k-char').forEach((el) => { el.textContent = "'" + c + "'"; });
+          box.querySelectorAll('.t2k-dec').forEach((el) => { el.textContent = String(code); });
+          box.querySelectorAll('.t2k-bin').forEach((el) => { el.textContent = bin; });
+          box.querySelectorAll('.t2k-hex').forEach((el) => { el.textContent = hex; });
+          box.querySelectorAll('.t2k-asm').forEach((el) => { el.textContent = 'MOV AL, ' + hex; });
+          const scr = document.getElementById('t2k-screen');
+          if (scr) scr.textContent = '> You pressed: ' + c + ' (ASCII ' + code + ')';
+          btns.forEach((b) => {
+            const active = b.getAttribute('data-key') === c;
+            b.style.background = active ? '#1E40AF' : '#FFFFFF';
+            b.style.borderColor = active ? '#1E40AF' : '#CBD5E1';
+            b.style.color = active ? '#FFFFFF' : '#0F172A';
+          });
+        }
+        btns.forEach((b) => b.addEventListener('click', () => {
+          if (custom) custom.value = '';
+          updateKey(b.getAttribute('data-key'));
+        }));
+        if (custom) {
+          custom.addEventListener('input', () => {
+            if (custom.value.length > 0) updateKey(custom.value);
+          });
+        }
+      })();
+    </script>
+
     <aside class="card-callout">
       <div class="card-label">🔍 5-Second AI Chat Sanity Checklist (Before You Compile or Submit)</div>
       <p>If you used an AI chat to study a problem, scan your code for these <strong>6 instant non-C red flags</strong>. If any of them appear, your code is not ISO C and must be rewritten:</p>
