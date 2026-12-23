@@ -1,6 +1,6 @@
 # HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
 > **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
-> **Kemas Kini Terakhir:** 21 Disember 2026
+> **Kemas Kini Terakhir:** 23 Disember 2026
 
 ---
 
@@ -180,6 +180,9 @@
   - **Topic 4:** `Infographic 4.1` (4 Corak Cabang Pemilihan), `Infographic 4.2` (Gelung Pre-Test vs Post-Test), `Infographic 4.3` (Susunan Memori RAM Tatasusunan 1D & 2D + amaran *out-of-bounds*).
   - **Topic 5:** `Infographic 5.3` (Seni Bina IoT Hujung-ke-Hujung: Sensor → NodeMCU → Wi-Fi HTTP/MQTT → Server/DB → Dashboard).
   - **Bonus Functions:** `Infographic B.1` (Call by Value vs Call by Reference / Pointer `&x` & `*p` dalam RAM). Tiada perubahan `Code.gs`.
+- [x] **Naik Taraf `Infographic 2.1` (`topic2.html`) & Aktiviti Interaktif *Pre-Test vs. Post-Test Live Counter & Flowchart Tracer* (`topic4.html`, 23 Dis 2026):**
+  - `topic2.html` (`#t2-keypress-demo`): Menangkap sebarang kekunci papan kekunci secara langsung (termasuk `Space`, `Enter`, `Tab`, `Backspace`, `Esc` tanpa sekatan `maxlength="1"`), memaparkan ASCII, Hex, 8-bit Binary, Assembly `MOV AL, 0xXX`, dan kod mesin x86 sebenar (`B0 XX`).
+  - `topic4.html` (`#t4-prepost-lab`): Aktiviti interaktif gelung `for` / `while` (*Pre-Test*) dan `do-while` (*Post-Test*) dengan mod *Count Up*, *Count Down*, *False-on-Start*, dan *Infinite Trap*, kawalan *Run / Next Step / Pause / Reset / Speed*, paparan kaunter digital langsung, narasi langkah demi langkah, kod C penuh, output konsol, jadual jejak, dan **Carta Alir ANSI Animasi** yang menyerlahkan blok aktif, anak panah aliran aktif (amber/biru), serta lencana cabang **`TRUE`** (hijau) dan **`FALSE`** (merah) secara langsung. Tiada perubahan `Code.gs`.
 
 ---
 
