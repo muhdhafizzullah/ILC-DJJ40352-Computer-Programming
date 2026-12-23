@@ -14,7 +14,7 @@
   `https://script.google.com/macros/s/AKfycbx6p--7C3YQPqq-xWuReqtsXH2wakBqeDMakslCBOZwTh5GeHtluDKp8qEki_m0qNaD/exec`
 - **MQTT Live Slides Broker & Topik Terasing:**
   - Broker: `wss://broker.emqx.io:8084/mqtt`
-  - Topik: `pmm/djj40352/live/<ROOM_CODE>` (terasing daripada `pmm/djj20263/...`)
+  - Topik: `pmm/djj40352/secure/<ID rawak daripada pelayan>/...` (terasing daripada `pmm/djj20263/...`; kod bilik tidak lagi kelihatan). Hanya `assets/js/live-channel.js` berhubung dengan broker.
 
 ---
 
@@ -39,6 +39,7 @@
 | `interactive_slides.html` | Live Slides 8K PDF.js (`transform: none` pada 100%), zoom 100%–500%, responsif 4" telefon ke 48" TV (`100dvh`), Immersive Fullscreen, & MQTT Sync (`pmm/djj40352/live/...`). |
 | `assets/js/auth-config.js`, `assets/js/api-client.js` & `assets/js/auth.js` | Konfigurasi API & SHA-256 admin hash (tiada e-mel/kod admin); **`api-client.js` = satu-satunya fail yang memanggil pelayan** (`DJJApi.get`/`post`/`getUrl`/`setUrl`); `auth.js` = Zero-Flash Gate, sesi, status bar pengguna (`DJJAuth.apiGet`/`apiCall` kekal). Muat ikut turutan ini. |
 | `assets/js/tracker.js` | Penjejak kemajuan berturutan (*sequential section gate* — wajib selesai bahagian terdahulu), pengasingan progres ikut pelajar, simpanan progres ke tab `Progress_State` (dipulihkan selepas log masuk di mana-mana peranti), masa ulangkaji aktif, & log automatik bukti pembelajaran kendiri ke `Rekod_Kemajuan_Kuiz`. |
+| `assets/js/live-channel.js` | Saluran selamat *Live Slides* & *Live Page Sync*: mesej disulitkan (AES-GCM) dan ditandatangani pensyarah (ECDSA P-256), kunci diurus `Code.gs` (`live_start`, `live_join`, `live_stop`). |
 | `assets/js/labs-canvas.js` | 6 Makmal Visual HTML5 Canvas interaktif (Topik 1–6) dengan diagnostik ralat Bahasa Inggeris. |
 | `assets/js/topic1-builders.js` | 3 Pembina Interaktif Topik 1.2 (*IPO Chart Builder*, *ANSI Flowchart Drag-and-Drop + Arrows + Parameter Builder + Live SVG*, & *Pseudocode Builder*) dengan bank 6 soalan kejuruteraan rawak & log `DJMTracker`. |
 | `assets/js/functions-lab.js` | Studio Visual & Interaktif **Fungsi C** (Topik 2.1.6: *Live Call/Return* dengan carta alir ANSI `START → END`, `void` vs `return`, kegunaan merentas Topik 2–5, & kuiz latihan). |
@@ -174,6 +175,13 @@
 - [x] **Penambahan Header Files 2.1 & Seksyen Perbandingan Sintaks C vs. C++, Python, C# & Java (`topic2.html`, 23 Dis 2026):**
   - Jadual **Essential C Standard Library Header Files (`#include`)** dalam subtopik 2.1 ditambah 6 header ISO C baharu (`<ctype.h>`, `<stdint.h>`, `<time.h>`, `<assert.h>`, `<errno.h>`, `<stddef.h>`) menjadikan 12 baris kesemuanya.
   - Menambah seksyen baharu `#t2-c-vs-cpp` (**C vs. C++, Python, C# & Java Syntax Comparison: Avoiding AI Chat Traps**) lengkap dengan pautan TOC, perbandingan kod bersebelahan bagi program kejuruteraan yang sama (Hydraulic Pump Power dalam `pump.c`, `pump.cpp`, `pump.py`, `Program.cs`, dan `Pump.java`), jadual perbandingan C vs. C++ (10 ciri), jadual ringkas 5 bahasa, **Figure 2.2 SVG Visual Comparison** (Sequential vs. Modular/Procedural vs. Object-Oriented Programming + jadual paradigma), dan **5-Second AI Chat Sanity Checklist** (6 tanda merah bukan-C) + tip prompt AI. Tiada perubahan `Code.gs`.
+
+- [x] **Siaran Live Selamat (`assets/js/live-channel.js` baharu, `interactive_slides.html`, `live-page-sync.js`, `google-sheets/Code.gs`, 24 Dis 2026):**
+  - **Masalah:** broker MQTT adalah awam dan topik boleh diteka daripada kod bilik, jadi sesiapa sahaja (termasuk tanpa akaun) boleh membaca siaran atau menghantar slaid, laser, coretan dan pautan palsu kepada pelajar. Semakan "pensyarah sahaja" dahulu hanya dibuat dalam pelayar.
+  - **Pembaikan:** hanya Staff/Admin boleh mendaftar siaran (`live_start`), hanya akaun aktif boleh menerima kunci bilik (`live_join`), semua mesej disulitkan, dan pelajar menolak mesej yang tidak ditandatangani pensyarah, mesej lama yang diulang, atau mesej yang diubah. Kunci bilik bertukar setiap hari.
+  - **Perubahan tingkah laku:** satu siaran bagi setiap bilik. Siaran terbaharu mengambil alih dan pensyarah terdahulu diberitahu, jadi guna kod bilik berbeza untuk kelas serentak. Log masuk *offline* tidak boleh membuat siaran.
+  - **Had:** orang luar masih boleh mengganggu broker awam (lambat atau terputus), tetapi tidak boleh membaca atau memalsukan siaran.
+  - **Diuji** dengan pelayar Chrome headless, broker tempatan dan Google Sheet tiruan. **Belum diuji pada Apps Script dan broker sebenar. WAJIB: tampal `Code.gs` & Deploy sebagai New version.** Sebelum itu, Live memaparkan mesej bahawa `Code.gs` perlu dikemas kini.
 
 ---
 

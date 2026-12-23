@@ -7,6 +7,8 @@ var COURSE_TITLE = 'DJJ40352 - Computer Programming ILC (PMM)';
 var IDLE_LOGOUT_DEFAULT_MIN = 30;
 var IDLE_LOGOUT_PROP = 'IDLE_LOGOUT_MIN';
 var GEMINI_KEY_PROP = 'GEMINI_API_KEY';
+var LIVE_ROOM_PROP = 'LIVE_ROOM_';
+var LIVE_MAX_AGE_MS = 43200000;
 
 // ARCHITECTURE (three-tier, see README "Architecture"):
 //   Presentation tier = the GitHub Pages site (HTML + assets/js, server calls via api-client.js)
@@ -42,7 +44,10 @@ var POST_ROUTES = {
   'save_progress': { access: 'user', run: svcSaveProgress_ },
   'log_progress': { access: 'user', run: svcLogProgress_ },
   'save_record': { access: 'user', run: svcLogProgress_ },
+  'live_join': { access: 'user', run: svcLiveJoin_ },
 
+  'live_start': { access: 'staff', run: svcLiveStart_ },
+  'live_stop': { access: 'staff', run: svcLiveStop_ },
   'admin_list_users': { access: 'staff', run: svcListUsers_ },
   'admin_list_records': { access: 'staff', run: svcListRecords_ },
   'admin_list_access_codes': { access: 'staff', run: svcListAccessCodes_ },
@@ -484,6 +489,65 @@ function svcLogProgress_(b, actor) {
 
 function svcListRecords_() {
   return { ok: true, records: dbRecords_() };
+}
+
+// ---- Live Class (Live Slides and Live Page Sync) ----
+// The live messages travel through a public MQTT broker, never through this server. This server only
+// decides who may take part: Staff/Admin register the public signing key of their broadcast, and
+// active accounts receive that key plus the room's topic ID and encryption key. See live-channel.js.
+function liveRoomId_(b) {
+  var channel = lower_(b.channel);
+  var room = cleanCode_(b.room);
+  if ((channel !== 'slides' && channel !== 'page') || !room || room.length > 40) return '';
+  return channel + '_' + room;
+}
+
+function liveBroadcast_(roomId) {
+  var rec = null;
+  try { rec = JSON.parse(dbGetProp_(LIVE_ROOM_PROP + roomId) || 'null'); } catch (e) {}
+  return rec && Date.now() - Number(rec.started_at) < LIVE_MAX_AGE_MS ? rec : null;
+}
+
+function liveSecret_(purpose, roomId, day) {
+  return Utilities.computeHmacSha256Signature(['live', purpose, roomId, day].join('|'), dbTokenSecret_());
+}
+
+// Topic ID and room key change every day. A broadcast keeps the ones of the day it started.
+function liveAccess_(roomId, rec) {
+  var day = rec ? rec.day : todayMyDate_();
+  return {
+    ok: true,
+    topic: Utilities.base64EncodeWebSafe(liveSecret_('topic', roomId, day)).slice(0, 32),
+    key: Utilities.base64EncodeWebSafe(liveSecret_('key', roomId, day)).replace(/=+$/, ''),
+    public_key: rec ? rec.public_key : '',
+    expires_at: (rec ? Number(rec.started_at) : Date.now()) + LIVE_MAX_AGE_MS
+  };
+}
+
+// The latest broadcast in a room replaces the one before it.
+function svcLiveStart_(b) {
+  var roomId = liveRoomId_(b);
+  if (!roomId) return fail_('Invalid live room code.');
+  var publicKey = String(b.public_key || '');
+  if (!/^[A-Za-z0-9_-]{87}$/.test(publicKey)) return fail_('Invalid broadcast key.');
+  var rec = { public_key: publicKey, day: todayMyDate_(), started_at: Date.now() };
+  dbSetProp_(LIVE_ROOM_PROP + roomId, JSON.stringify(rec));
+  return liveAccess_(roomId, rec);
+}
+
+function svcLiveJoin_(b) {
+  var roomId = liveRoomId_(b);
+  if (!roomId) return fail_('Invalid live room code.');
+  return liveAccess_(roomId, liveBroadcast_(roomId));
+}
+
+// Only ends the broadcast it names, so a late stop never ends another lecturer's class.
+function svcLiveStop_(b) {
+  var roomId = liveRoomId_(b);
+  if (!roomId) return fail_('Invalid live room code.');
+  var rec = liveBroadcast_(roomId);
+  if (rec && rec.public_key === String(b.public_key || '')) dbDeleteProp_(LIVE_ROOM_PROP + roomId);
+  return { ok: true, message: 'Broadcast ended.' };
 }
 
 // ---- AI Study Assistant ----
@@ -955,6 +1019,11 @@ function dbGetProp_(key) {
 
 function dbSetProp_(key, value) {
   PropertiesService.getScriptProperties().setProperty(key, value);
+  PROPS_CACHE_ = null;
+}
+
+function dbDeleteProp_(key) {
+  PropertiesService.getScriptProperties().deleteProperty(key);
   PROPS_CACHE_ = null;
 }
 

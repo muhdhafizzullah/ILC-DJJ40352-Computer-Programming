@@ -73,7 +73,7 @@ const jsFiles = [
   'assets/js/auth-config.js', 'assets/js/api-client.js', 'assets/js/auth.js', 'assets/js/tracker.js',
   'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js', 'assets/js/boards-pinout.js', 'assets/js/c-chatbot.js',
   'assets/js/topic1-builders.js', 'assets/js/functions-lab.js', 'assets/js/selection-lab.js', 'assets/js/loops-lab.js', 'assets/js/arrays-lab.js', 'assets/js/learning-progression.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js',
-  'assets/js/task-telemetry.js'
+  'assets/js/task-telemetry.js', 'assets/js/live-channel.js', 'assets/js/live-page-sync.js'
 ];
 check(fs.readFileSync(path.join(root, 'topic1.html'), 'utf8').includes('data-djj-t12-builders'), 'topic1.html includes Topic 1.2 Interactive Builders (IPO, Flowchart, Pseudocode)');
 for (const jf of jsFiles) {
@@ -160,7 +160,14 @@ check(dashTxt.includes('id="sec-chatbot-logs"') && dashTxt.includes('admin_list_
 
 // 6. Live Slides MQTT course isolation, zero-blur at 100%, PDF paths & .gitignore protection
 const slidesTxt = fs.readFileSync(path.join(root, 'interactive_slides.html'), 'utf8');
-check(slidesTxt.includes('pmm/djj40352/'), 'interactive_slides.html uses isolated pmm/djj40352/ MQTT topic');
+const channelTxt = fs.readFileSync(path.join(root, 'assets/js/live-channel.js'), 'utf8');
+const pageSyncTxt = fs.readFileSync(path.join(root, 'assets/js/live-page-sync.js'), 'utf8');
+check(channelTxt.includes("'pmm/djj40352/"), 'live-channel.js uses isolated pmm/djj40352/ MQTT topic');
+check(channelTxt.includes('crypto.subtle.verify(') && channelTxt.includes('crypto.subtle.decrypt('), 'live-channel.js verifies the lecturer signature and decrypts every message');
+for (const [name, txt] of [['interactive_slides.html', slidesTxt], ['live-page-sync.js', pageSyncTxt]]) {
+  check(txt.includes('DJJLiveChannel.open(') && !/mqtt\.connect\(|wss:\/\//.test(txt), `${name} uses the public MQTT broker only through live-channel.js`);
+}
+check(gsTxt.includes("'live_start': { access: 'staff'") && gsTxt.includes("'live_stop': { access: 'staff'") && gsTxt.includes("'live_join': { access: 'user'"), 'Code.gs: only Staff/Admin can broadcast, only active accounts can join');
 check(slidesTxt.includes("transform = 'none'"), 'interactive_slides.html enforces zero-blur transform: none at 100%');
 const slidePdfs = [1, 2, 3, 4, 5].map(t => `Materials/01-slide/DJJ40352_Topic${t}_UPDATED_V2027-E2.pdf`)
   .concat(['Materials/01-slide/DJJ40352_Bonus_Functions_V2027-E2.pdf', 'Materials/01-slide/DJJ40352_Topic6_UPDATED_V2027-E1.pdf']);

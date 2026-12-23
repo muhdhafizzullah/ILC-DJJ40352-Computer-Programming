@@ -10,8 +10,8 @@
  * - Coordinates are anchor-relative: every point is stored as a fraction
  *   (0..1) of a content element's box, so positions stay correct on any
  *   screen size, zoom level or sidebar layout.
- * - MQTT over secure WebSocket (same broker as Live Slides).
- *   Topic prefix: pmm/djj40352/page/<ROOM>
+ * - Sent through assets/js/live-channel.js (same secure channel as Live Slides): only messages signed
+ *   by the lecturer's broadcast are accepted. Topics inside a room:
  *     /state    retained  {live, page, focus, open[], ts}
  *     /strokes  retained  {page, strokes[], ts}
  *     /ink      transient {page, stroke|null}
@@ -26,8 +26,7 @@
   var EXCLUDED = ['login.html', 'interactive_slides.html', 'lecturer_dashboard.html', 'student_analytics.html'];
   if (EXCLUDED.indexOf(PAGE) !== -1) return;
 
-  var BROKER = 'wss://broker.emqx.io:8084/mqtt';
-  var MQTT_SRC = 'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
+  var CHANNEL_SRC = 'assets/js/live-channel.js';
   var STAFF_KEY = 'djj40352_livepage_staff_v1';
   var STUDENT_KEY = 'djj40352_livepage_student_v1';
   var DEFAULT_ROOM = 'DJJ40352';
@@ -39,15 +38,14 @@
   var isStaff = !!(auth && typeof auth.isStaffOrAdmin === 'function' && auth.isStaffOrAdmin());
   var myId = 'p_' + Math.random().toString(36).slice(2, 10);
 
-  var client = null;
+  var conn = null;
   var room = DEFAULT_ROOM;
-  var connected = false;
 
   // ---------------------------------------------------------------- utils
   function sanitizeRoom(r) {
     return String(r || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || DEFAULT_ROOM;
   }
-  function prefix() { return 'pmm/djj40352/page/' + room; }
+  function isConnected() { return !!(conn && conn.isConnected()); }
   function readStore(key) {
     try { return JSON.parse(window.sessionStorage.getItem(key) || 'null'); } catch (e) { return null; }
   }
@@ -61,22 +59,17 @@
   function sx() { return window.scrollX || window.pageXOffset || 0; }
   function sy() { return window.scrollY || window.pageYOffset || 0; }
 
-  function loadMqtt(cb) {
-    if (window.mqtt && typeof window.mqtt.connect === 'function') { cb(); return; }
-    var existing = document.querySelector('script[data-djj-mqtt]');
-    if (existing) { existing.addEventListener('load', cb); return; }
+  function loadChannel(cb) {
+    if (window.DJJLiveChannel) { cb(); return; }
     var s = document.createElement('script');
-    s.src = MQTT_SRC;
-    s.async = true;
-    s.setAttribute('data-djj-mqtt', '1');
+    s.src = CHANNEL_SRC;
     s.onload = cb;
-    s.onerror = function () { setStatusText('Live connection library failed to load. Check your internet connection.'); };
+    s.onerror = function () { setStatusText('Live Class failed to load. Please refresh this page.'); };
     document.head.appendChild(s);
   }
 
   function publish(sub, obj, retain) {
-    if (!client || !connected) return;
-    try { client.publish(prefix() + '/' + sub, JSON.stringify(obj), { retain: !!retain, qos: 0 }); } catch (e) { /* ignore */ }
+    if (conn) conn.publish(sub, obj, retain);
   }
 
   // ------------------------------------------------------ anchor encoding
@@ -278,25 +271,35 @@
     publish('strokes', { page: PAGE, strokes: enc, ts: Date.now() }, true);
   }
   function connectStaff() {
-    loadMqtt(function () {
-      if (client) { try { client.end(true); } catch (e) { /* ignore */ } }
-      client = window.mqtt.connect(BROKER, { clientId: 'djjpg_l_' + myId + '_' + Date.now().toString(36), clean: true, reconnectPeriod: 3000, connectTimeout: 10000 });
-      client.on('connect', function () {
-        connected = true;
-        client.subscribe(prefix() + '/presence');
-        publishStaffState();
-        publishStrokes();
-        refreshStaffButton();
-      });
-      client.on('close', function () { connected = false; });
-      client.on('message', function (topic, payload) {
-        if (!topic.endsWith('/presence')) return;
-        var d; try { d = JSON.parse(payload.toString()); } catch (e) { return; }
-        if (!d || !d.id) return;
-        var isNew = !staff.peers[d.id];
-        staff.peers[d.id] = Date.now();
-        if (isNew) { publishStaffState(); publishStrokes(); }
-        refreshStaffButton();
+    loadChannel(function () {
+      if (!staff.live) return;
+      if (conn) conn.close(false);
+      conn = window.DJJLiveChannel.open({
+        channel: 'page',
+        role: 'lecturer',
+        room: room,
+        subs: ['presence'],
+        onConnect: function () {
+          publishStaffState();
+          publishStrokes();
+          refreshStaffButton();
+        },
+        onError: function (text, willRetry) {
+          if (willRetry) return;
+          endStaffLive();
+          window.alert('Live broadcast did not start. ' + text);
+        },
+        onSuperseded: function () {
+          endStaffLive();
+          window.alert('Your broadcast ended because a newer broadcast started in room ' + room + '. Use another room code if this was not you.');
+        },
+        onMessage: function (sub, d) {
+          if (sub !== 'presence' || !d.id) return;
+          var isNew = !staff.peers[d.id];
+          staff.peers[d.id] = Date.now();
+          if (isNew) { publishStaffState(); publishStrokes(); }
+          refreshStaffButton();
+        }
       });
     });
     if (staff.beatTimer) clearInterval(staff.beatTimer);
@@ -310,18 +313,18 @@
     refreshStaffButton();
   }
   function stopBroadcast() {
-    if (connected) {
+    if (isConnected()) {
       publish('state', { live: false, page: PAGE, ts: Date.now() }, true);
       publish('strokes', { page: PAGE, strokes: [], ts: Date.now() }, true);
       publish('pointer', { page: PAGE, visible: false, ts: Date.now() }, false);
     }
+    endStaffLive();
+  }
+  function endStaffLive() {
     staff.live = false;
     writeStore(STAFF_KEY, { room: room, live: false });
     if (staff.beatTimer) { clearInterval(staff.beatTimer); staff.beatTimer = null; }
-    var c = client;
-    setTimeout(function () { if (c) { try { c.end(); } catch (e) { /* ignore */ } } }, 400);
-    client = null;
-    connected = false;
+    if (conn) { conn.close(true); conn = null; }
     staff.peers = {};
     refreshStaffButton();
   }
@@ -351,7 +354,7 @@
     registerStrokeSource: function (fn) { staff.getStrokes = fn; },
     anchorFor: function (cx, cy) { return pathFor(anchorAt(cx, cy)); },
     pointer: function (cx, cy, tool) {
-      if (!staff.live || !connected) return;
+      if (!staff.live || !isConnected()) return;
       var now = Date.now();
       if (now - staff.lastPointer < 40) return;
       staff.lastPointer = now;
@@ -359,16 +362,16 @@
       publish('pointer', { page: PAGE, visible: true, tool: tool || 'cursor', a: p.a, x: p.x, y: p.y, ts: now }, false);
     },
     pointerClick: function (cx, cy, tool) {
-      if (!staff.live || !connected) return;
+      if (!staff.live || !isConnected()) return;
       var p = encodeClient(cx, cy);
       publish('pointer', { page: PAGE, visible: true, click: true, tool: tool || 'laser', a: p.a, x: p.x, y: p.y, ts: Date.now() }, false);
     },
     pointerHide: function () {
-      if (!staff.live || !connected) return;
+      if (!staff.live || !isConnected()) return;
       publish('pointer', { page: PAGE, visible: false, ts: Date.now() }, false);
     },
     ink: function (stroke) {
-      if (!staff.live || !connected) return;
+      if (!staff.live || !isConnected()) return;
       var send = function () {
         staff.lastInk = Date.now();
         publish('ink', { page: PAGE, stroke: stroke ? encodeStroke(stroke) : null }, false);
@@ -564,7 +567,7 @@
     var online = lecturerOnline();
     var label;
     if (statusOverride) label = statusOverride;
-    else if (!connected) label = 'Connecting to ' + room + '...';
+    else if (!isConnected()) label = 'Connecting to ' + room + '...';
     else if (!online) label = room + ' | Waiting for lecturer';
     else if (!samePage()) label = room + ' | Lecturer is on ' + stu.state.page;
     else label = 'LIVE ' + room + ' | ' + (stu.follow ? 'Following' : 'Free Browse');
@@ -600,10 +603,8 @@
     }
   }
 
-  function handleStudentMessage(topic, payload) {
-    var d; try { d = JSON.parse(payload.toString()); } catch (e) { return; }
-    if (!d) return;
-    if (topic.endsWith('/state')) {
+  function handleStudentMessage(sub, d) {
+    if (sub === 'state') {
       if (d.ts && Math.abs(Date.now() - d.ts) > STALE_MS && !d.live) { stu.state = d; refreshPill(); return; }
       if (d.ts && (Date.now() - d.ts) > STALE_MS) { refreshPill(); return; }
       stu.state = d;
@@ -613,16 +614,16 @@
       applyFollow();
       refreshPill();
       scheduleRender();
-    } else if (topic.endsWith('/strokes')) {
+    } else if (sub === 'strokes') {
       if (d.page !== PAGE) { stu.strokes = []; scheduleRender(); return; }
       stu.strokes = Array.isArray(d.strokes) ? d.strokes : [];
       stu.ink = null;
       scheduleRender();
-    } else if (topic.endsWith('/ink')) {
+    } else if (sub === 'ink') {
       stu.lastHeard = Date.now();
       stu.ink = (d.page === PAGE) ? d.stroke : null;
       scheduleRender();
-    } else if (topic.endsWith('/pointer')) {
+    } else if (sub === 'pointer') {
       stu.lastHeard = Date.now();
       if (d.page !== PAGE) { stu.pointer = null; scheduleRender(); return; }
       stu.pointer = d;
@@ -640,17 +641,23 @@
     writeStore(STUDENT_KEY, { room: room, joined: true, follow: stu.follow });
     buildLayer();
     refreshPill();
-    loadMqtt(function () {
-      if (client) { try { client.end(true); } catch (e) { /* ignore */ } }
-      client = window.mqtt.connect(BROKER, { clientId: 'djjpg_s_' + myId + '_' + Date.now().toString(36), clean: true, reconnectPeriod: 3000, connectTimeout: 10000 });
-      client.on('connect', function () {
-        connected = true;
-        ['state', 'strokes', 'ink', 'pointer'].forEach(function (t) { client.subscribe(prefix() + '/' + t); });
-        publish('presence', { id: myId, ts: Date.now() }, false);
-        refreshPill();
+    loadChannel(function () {
+      if (!stu.joined) return;
+      if (conn) conn.close(false);
+      conn = window.DJJLiveChannel.open({
+        channel: 'page',
+        role: 'student',
+        room: room,
+        subs: ['state', 'strokes', 'ink', 'pointer'],
+        onConnect: function () {
+          statusOverride = '';
+          publish('presence', { id: myId, ts: Date.now() }, false);
+          refreshPill();
+        },
+        onStatus: refreshPill,
+        onError: function (text, willRetry) { setStatusText(willRetry ? 'Live server not reachable. Retrying...' : text); },
+        onMessage: handleStudentMessage
       });
-      client.on('close', function () { connected = false; refreshPill(); });
-      client.on('message', handleStudentMessage);
     });
     if (stu.beatTimer) clearInterval(stu.beatTimer);
     stu.beatTimer = setInterval(function () { publish('presence', { id: myId, ts: Date.now() }, false); }, 15000);
@@ -666,9 +673,7 @@
     writeStore(STUDENT_KEY, { room: room, joined: false, follow: true });
     if (stu.beatTimer) { clearInterval(stu.beatTimer); stu.beatTimer = null; }
     if (stu.watchTimer) { clearInterval(stu.watchTimer); stu.watchTimer = null; }
-    if (client) { try { client.end(true); } catch (e) { /* ignore */ } }
-    client = null;
-    connected = false;
+    if (conn) { conn.close(true); conn = null; }
     statusOverride = '';
     refreshPill();
     scheduleRender();
