@@ -556,8 +556,8 @@ int main(void)
               </select>
             </label>
             <label style="font-size:0.78rem;font-weight:700;color:#334155;display:flex;flex-direction:column;gap:0.25rem;">
-              Stop Limit
-              <input type="number" id="t4pp-limit" value="5" step="1" style="padding:0.4rem 0.5rem;border:1.5px solid #94A3B8;border-radius:6px;font-family:Consolas,monospace;font-weight:700;">
+              Stop Limit (1 to 100)
+              <input type="number" id="t4pp-limit" value="5" min="1" max="100" step="1" style="padding:0.4rem 0.5rem;border:1.5px solid #94A3B8;border-radius:6px;font-family:Consolas,monospace;font-weight:700;">
             </label>
             <label style="font-size:0.78rem;font-weight:700;color:#334155;display:flex;flex-direction:column;gap:0.25rem;">
               Update Step (i += step)
@@ -570,6 +570,7 @@ int main(void)
             <button type="button" id="t4pp-run" style="padding:0.42rem 0.95rem;border-radius:7px;border:none;background:#16A34A;color:#FFFFFF;font-weight:800;font-size:0.83rem;cursor:pointer;">▶ Run Counter</button>
             <button type="button" id="t4pp-step-btn" style="padding:0.42rem 0.85rem;border-radius:7px;border:1px solid #60A5FA;background:#1E3A8A;color:#FFFFFF;font-weight:700;font-size:0.82rem;cursor:pointer;">⏭ Next Step</button>
             <button type="button" id="t4pp-pause" style="padding:0.42rem 0.8rem;border-radius:7px;border:1px solid #94A3B8;background:#334155;color:#FFFFFF;font-weight:700;font-size:0.82rem;cursor:pointer;">⏸ Pause</button>
+            <button type="button" id="t4pp-stop" style="padding:0.42rem 0.85rem;border-radius:7px;border:1px solid #FCA5A5;background:#DC2626;color:#FFFFFF;font-weight:800;font-size:0.82rem;cursor:pointer;">⏹ Stop</button>
             <button type="button" id="t4pp-reset" style="padding:0.42rem 0.8rem;border-radius:7px;border:1px solid #94A3B8;background:#1E293B;color:#E2E8F0;font-weight:700;font-size:0.82rem;cursor:pointer;">↺ Reset</button>
             <label style="margin-left:auto;display:inline-flex;align-items:center;gap:0.4rem;font-size:0.78rem;color:#CBD5E1;font-weight:700;">
               Speed:
@@ -577,6 +578,7 @@ int main(void)
                 <option value="1100">Slow (1.1 s)</option>
                 <option value="700" selected>Normal (0.7 s)</option>
                 <option value="350">Fast (0.35 s)</option>
+                <option value="120">Turbo (0.12 s)</option>
               </select>
             </label>
           </div>
@@ -637,7 +639,7 @@ int main(void)
           <!-- STEP-BY-STEP TRACE TABLE -->
           <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;">
             <div style="background:#F1F5F9;padding:0.45rem 0.8rem;font-size:0.8rem;font-weight:800;color:#14304E;border-bottom:1px solid #CBD5E1;">🔍 Step-by-Step Execution Trace (Active Step Highlighted Live)</div>
-            <div style="overflow-x:auto;">
+            <div id="t4pp-trace-wrap" style="overflow:auto;max-height:280px;">
               <table class="notes-table" style="margin:0;font-size:0.79rem;">
                 <thead>
                   <tr><th>Step</th><th>Stage</th><th>Value of <code>i</code></th><th>Condition Check</th><th>What Happens Next</th></tr>
@@ -657,6 +659,7 @@ int main(void)
             let frames = [];
             let curIdx = -1;
             let timer = null;
+            let stoppedByUser = false;
 
             const startEl = document.getElementById('t4pp-start');
             const opEl = document.getElementById('t4pp-op');
@@ -675,6 +678,7 @@ int main(void)
             const consoleEl = document.getElementById('t4pp-console');
             const explainEl = document.getElementById('t4pp-explain');
             const traceEl = document.getElementById('t4pp-trace');
+            const traceWrap = document.getElementById('t4pp-trace-wrap');
             const typeBtns = root.querySelectorAll('.t4pp-type');
 
             function evalCond(i, op, lim) {
@@ -793,11 +797,12 @@ int main(void)
             let meta = {};
             function buildSimulation() {
               stopTimer();
+              stoppedByUser = false;
               const startVal = parseInt(startEl.value, 10);
               const limitVal = parseInt(limitEl.value, 10);
               const stepVal = parseInt(stepEl.value, 10);
               const start = Number.isFinite(startVal) ? startVal : 1;
-              const limit = Number.isFinite(limitVal) ? limitVal : 5;
+              const limit = Math.max(1, Math.min(100, Number.isFinite(limitVal) ? limitVal : 5));
               const step = Number.isFinite(stepVal) ? stepVal : 1;
               const op = opEl.value;
               const upd = stepCode(step);
@@ -829,7 +834,7 @@ int main(void)
               fcLabel.textContent = isPost ? 'Post-Test Flow (do-while)' : 'Pre-Test Flow (' + loopType + ')';
 
               // Build frame-by-frame simulation
-              const MAX_ITER = 12;
+              const MAX_ITER = 100;
               frames = [];
               let i = start;
               let cyc = 0;
@@ -906,7 +911,7 @@ int main(void)
                 outSoFar.push(`Done! Final i = ${i}`);
                 frames.push({ step: stepNo++, node: 'end', edge: 'e-false', branch: 'false', stage: 'Finished (END)', iVal: i, cyc, cond: 'FALSE -> Exit', msg: `Loop finished after ${cyc} cycle(s). Final value of i is ${i}.`, out: outSoFar.slice() });
               } else {
-                outSoFar.push('... [STOPPED AT 12 CYCLES: INFINITE LOOP GUARD] ...');
+                outSoFar.push(`... [STOPPED AT ${MAX_ITER} CYCLES: INFINITE LOOP GUARD] ...`);
                 frames.push({ step: stepNo++, node: 'end', edge: '', branch: '', stage: 'Safety Stop', iVal: i, cyc, cond: 'INFINITE!', msg: `Infinite loop guard triggered after ${MAX_ITER} cycles! Fix step or operator.`, out: outSoFar.slice() });
               }
 
@@ -955,11 +960,15 @@ int main(void)
               bigCyc.textContent = String(f.cyc);
               nowBox.innerHTML = `<strong style="color:#FDE68A;">⚡ Step ${f.step} (${escHtml(f.stage)}):</strong> ${escHtml(f.msg)}`;
               consoleEl.textContent = f.out.length ? f.out.join('\n') : '(Waiting for first printf...)';
+              consoleEl.scrollTop = consoleEl.scrollHeight;
               renderFlowchart(meta.isPost, f.node, f.edge, f.branch, meta.start, meta.op, meta.limit, meta.upd);
               traceEl.querySelectorAll('tr').forEach((tr) => {
                 const active = Number(tr.getAttribute('data-fidx')) === curIdx;
                 tr.style.background = active ? '#FEF9C3' : '';
                 tr.style.fontWeight = active ? '700' : '';
+                if (active && traceWrap) {
+                  traceWrap.scrollTop = Math.max(0, tr.offsetTop - traceWrap.clientHeight / 2);
+                }
               });
             }
 
@@ -974,7 +983,10 @@ int main(void)
             document.getElementById('t4pp-run').addEventListener('click', () => {
               logTry();
               stopTimer();
-              if (curIdx >= frames.length - 1) showFrame(0);
+              if (stoppedByUser || curIdx >= frames.length - 1) {
+                stoppedByUser = false;
+                showFrame(0);
+              }
               const delay = parseInt(speedEl.value, 10) || 700;
               timer = setInterval(() => {
                 if (curIdx < frames.length - 1) showFrame(curIdx + 1);
@@ -984,14 +996,41 @@ int main(void)
             document.getElementById('t4pp-step-btn').addEventListener('click', () => {
               logTry();
               stopTimer();
+              stoppedByUser = false;
               if (curIdx < frames.length - 1) showFrame(curIdx + 1);
               else showFrame(0);
             });
-            document.getElementById('t4pp-pause').addEventListener('click', stopTimer);
-            document.getElementById('t4pp-reset').addEventListener('click', () => { stopTimer(); showFrame(0); });
+            document.getElementById('t4pp-pause').addEventListener('click', () => {
+              stopTimer();
+              if (frames[curIdx]) {
+                const f = frames[curIdx];
+                nowBox.innerHTML = `<strong style="color:#93C5FD;">⏸ Paused at Step ${f.step} (i = ${escHtml(f.iVal)}, ${f.cyc} cycle(s)):</strong> Click <strong>▶ Run Counter</strong> to resume from here, or <strong>⏭ Next Step</strong> to step manually.`;
+              }
+            });
+            document.getElementById('t4pp-stop').addEventListener('click', () => {
+              stopTimer();
+              stoppedByUser = true;
+              if (frames[curIdx]) {
+                const f = frames[curIdx];
+                nowBox.innerHTML = `<strong style="color:#FCA5A5;">⏹ Stopped by User at Step ${f.step} (i = ${escHtml(f.iVal)}, ${f.cyc} completed cycle(s)):</strong> Counter halted early. Click <strong>▶ Run Counter</strong> to restart from Step 1, or <strong>↺ Reset</strong> to clear.`;
+              }
+            });
+            document.getElementById('t4pp-reset').addEventListener('click', () => {
+              stopTimer();
+              stoppedByUser = false;
+              showFrame(0);
+            });
 
             typeBtns.forEach((b) => b.addEventListener('click', () => { loopType = b.getAttribute('data-loop'); buildSimulation(); logTry(); }));
             [startEl, opEl, limitEl, stepEl].forEach((el) => el.addEventListener('input', () => { buildSimulation(); logTry(); }));
+            limitEl.addEventListener('change', () => {
+              const v = parseInt(limitEl.value, 10);
+              const clamped = Math.max(1, Math.min(100, Number.isFinite(v) ? v : 5));
+              if (String(clamped) !== String(limitEl.value)) {
+                limitEl.value = clamped;
+                buildSimulation();
+              }
+            });
             root.querySelectorAll('.t4pp-preset').forEach((p) => p.addEventListener('click', () => {
               const mode = p.getAttribute('data-preset');
               if (mode === 'countup') { startEl.value = 1; opEl.value = '<='; limitEl.value = 5; stepEl.value = 1; }
