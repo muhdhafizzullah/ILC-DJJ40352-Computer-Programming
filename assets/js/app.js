@@ -43,6 +43,18 @@ document.addEventListener('DOMContentLoaded', () => {
     cbSc.src = 'assets/js/c-chatbot.js';
     document.body.appendChild(cbSc);
   }
+  // 0C. Live Page Sync (lecturer cursor, laser and annotations broadcast to students in real time)
+  if (
+    curPageName !== 'login.html' &&
+    curPageName !== 'lecturer_dashboard.html' &&
+    curPageName !== 'student_analytics.html' &&
+    curPageName !== 'interactive_slides.html' &&
+    !document.querySelector('script[src*="live-page-sync.js"]')
+  ) {
+    const lpSync = document.createElement('script');
+    lpSync.src = 'assets/js/live-page-sync.js';
+    document.body.appendChild(lpSync);
+  }
 
   // 1. Collapsible sections
   document.querySelectorAll('.section-toggle-btn').forEach((btn) => {
@@ -466,6 +478,9 @@ document.addEventListener('DOMContentLoaded', () => {
       <button type="button" class="djj-ann-btn" id="djj-ann-undo" title="Undo Last Stroke (Ctrl+Z)">↩️ Undo</button>
       <button type="button" class="djj-ann-btn" id="djj-ann-vis" title="Hide or Show Drawings">👁️ Hide</button>
       <button type="button" class="djj-ann-btn danger" id="djj-ann-clear" title="Clear All Drawings">🗑️ Clear</button>
+      <span class="djj-ann-sep"></span>
+      <button type="button" class="djj-ann-btn" id="djj-ann-live" title="Broadcast cursor, laser, annotations and scrolling to students in real time">📡 Go Live</button>
+      <button type="button" class="djj-ann-btn" id="djj-ann-live-link" title="Copy the student join link for this live room" style="display:none;">🔗 Student Link</button>
       <button type="button" class="djj-ann-btn" id="djj-ann-collapse" title="Collapse Toolbar">✕</button>
     `;
 
@@ -556,6 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
       });
       if (removed) redrawAnnotations();
+      return removed;
     }
 
     function renderLaserFrame() {
@@ -627,6 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (tool === 'laser') ensureLaserLoop();
       else laserActivePos = null;
+      if (tool === 'cursor' && window.DJJLivePage) window.DJJLivePage.pointerHide();
     }
 
     function openDock() { dock.classList.add('open'); fab.style.display = 'none'; }
@@ -650,10 +667,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const sizeBtn = dock.querySelector('#djj-ann-size');
     sizeBtn.addEventListener('click', () => { sizeIdx = (sizeIdx + 1) % SIZES.length; sizeBtn.textContent = 'Size: ' + SIZES[sizeIdx].label; });
-    dock.querySelector('#djj-ann-undo').addEventListener('click', () => { if (strokes.length) { strokes.pop(); redrawAnnotations(); } });
+    // Live Page Sync bridge (assets/js/live-page-sync.js loads asynchronously)
+    function live(method, ...args) {
+      const api = window.DJJLivePage;
+      if (api && typeof api[method] === 'function') return api[method](...args);
+      return undefined;
+    }
+    function notifyStrokes() { live('strokesChanged', inkVisible); }
+    function bindLiveSource() { live('registerStrokeSource', () => strokes); }
+    bindLiveSource();
+    window.addEventListener('load', bindLiveSource);
+    setTimeout(bindLiveSource, 1500);
+    dock.querySelector('#djj-ann-live').addEventListener('click', () => { bindLiveSource(); live('toggleBroadcast'); });
+    dock.querySelector('#djj-ann-live-link').addEventListener('click', () => live('copyStudentLink'));
+
+    dock.querySelector('#djj-ann-undo').addEventListener('click', () => { if (strokes.length) { strokes.pop(); redrawAnnotations(); notifyStrokes(); } });
     const visBtn = dock.querySelector('#djj-ann-vis');
-    visBtn.addEventListener('click', () => { inkVisible = !inkVisible; visBtn.textContent = inkVisible ? '👁️ Hide' : '👁️ Show'; redrawAnnotations(); });
-    dock.querySelector('#djj-ann-clear').addEventListener('click', () => { strokes = []; activeStroke = null; redrawAnnotations(); });
+    visBtn.addEventListener('click', () => { inkVisible = !inkVisible; visBtn.textContent = inkVisible ? '👁️ Hide' : '👁️ Show'; redrawAnnotations(); notifyStrokes(); });
+    dock.querySelector('#djj-ann-clear').addEventListener('click', () => { strokes = []; activeStroke = null; redrawAnnotations(); notifyStrokes(); });
 
     annCanvas.addEventListener('pointerdown', (e) => {
       if (tool !== 'pen' && tool !== 'highlighter' && tool !== 'eraser') return;
@@ -662,33 +693,39 @@ document.addEventListener('DOMContentLoaded', () => {
       annCanvas.setPointerCapture(e.pointerId);
       const px = e.clientX + (window.scrollX || 0);
       const py = e.clientY + (window.scrollY || 0);
-      if (tool === 'eraser') { eraseNear(px, py); return; }
+      if (tool === 'eraser') { if (eraseNear(px, py)) notifyStrokes(); return; }
+      const wasHidden = !inkVisible;
       if (!inkVisible) { inkVisible = true; visBtn.textContent = '👁️ Hide'; }
       const cfg = SIZES[sizeIdx];
       activeStroke = { type: tool, color, width: tool === 'highlighter' ? cfg.hl : cfg.pen, alpha: tool === 'highlighter' ? 0.32 : 0.95, points: [{ x: px, y: py }] };
+      activeStroke._liveAnchor = live('anchorFor', e.clientX, e.clientY) || '/';
       redrawAnnotations();
+      if (wasHidden) notifyStrokes();
+      live('ink', activeStroke);
     });
     annCanvas.addEventListener('pointermove', (e) => {
       if (!isPointerDown) return;
       const px = e.clientX + (window.scrollX || 0);
       const py = e.clientY + (window.scrollY || 0);
-      if (tool === 'eraser') { eraseNear(px, py); return; }
+      if (tool === 'eraser') { if (eraseNear(px, py)) notifyStrokes(); return; }
       if (!activeStroke) return;
       const last = activeStroke.points[activeStroke.points.length - 1];
       if ((px - last.x) * (px - last.x) + (py - last.y) * (py - last.y) >= 4) {
         activeStroke.points.push({ x: px, y: py });
         redrawAnnotations();
+        live('ink', activeStroke);
       }
     });
     function finishStroke() {
       if (!isPointerDown) return;
       isPointerDown = false;
-      if (activeStroke) { strokes.push(activeStroke); activeStroke = null; redrawAnnotations(); }
+      if (activeStroke) { strokes.push(activeStroke); activeStroke = null; redrawAnnotations(); notifyStrokes(); }
     }
     annCanvas.addEventListener('pointerup', finishStroke);
     annCanvas.addEventListener('pointercancel', finishStroke);
 
     window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse' || tool !== 'cursor') live('pointer', e.clientX, e.clientY, tool);
       if (tool !== 'laser') return;
       laserActivePos = { x: e.clientX, y: e.clientY };
       laserTrail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
@@ -699,6 +736,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target.closest('#djj-ann-dock') || e.target.closest('#djj-ann-fab')) return;
       laserRipples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
       ensureLaserLoop();
+      live('pointerClick', e.clientX, e.clientY, 'laser');
     }, { passive: true });
     window.addEventListener('scroll', () => {
       if (strokes.length === 0 && !activeStroke) return;
@@ -712,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable)) return;
       if (searchModal && searchModal.classList.contains('active')) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && strokes.length > 0 && dock.classList.contains('open')) {
-        e.preventDefault(); strokes.pop(); redrawAnnotations(); return;
+        e.preventDefault(); strokes.pop(); redrawAnnotations(); if (window.DJJLivePage) window.DJJLivePage.strokesChanged(inkVisible); return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toLowerCase();
