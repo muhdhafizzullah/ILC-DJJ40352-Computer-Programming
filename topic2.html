@@ -256,6 +256,12 @@
               <tr><td><code>&lt;stdlib.h&gt;</code></td><td><code>abs()</code>, <code>strtol()</code>, <code>exit()</code>, <code>EXIT_SUCCESS</code></td><td>Safe string-to-number conversion, absolute integer differences, and clean program exit codes.</td></tr>
               <tr><td><code>&lt;string.h&gt;</code></td><td><code>strlen()</code>, <code>strcmp()</code>, <code>strcpy()</code></td><td>Comparing sensor IDs, checking command strings, and measuring text buffer lengths.</td></tr>
               <tr><td><code>&lt;limits.h&gt;</code> / <code>&lt;float.h&gt;</code></td><td><code>INT_MAX</code>, <code>INT_MIN</code>, <code>DBL_MAX</code></td><td>Inspecting exact numeric limits of integer and floating-point types on your target CPU.</td></tr>
+              <tr><td><code>&lt;ctype.h&gt;</code></td><td><code>toupper()</code>, <code>tolower()</code>, <code>isdigit()</code>, <code>isalpha()</code>, <code>isspace()</code></td><td>Normalizing operator menu inputs (for example <code>'y'</code> to <code>'Y'</code>) and validating numeric serial characters.</td></tr>
+              <tr><td><code>&lt;stdint.h&gt;</code></td><td><code>int8_t</code>, <code>uint8_t</code>, <code>int16_t</code>, <code>uint16_t</code>, <code>uint32_t</code></td><td>Exact fixed-width integer types for 10-bit/12-bit ADC readings, CAN bus frames, and microcontroller registers (ISO C99/C23).</td></tr>
+              <tr><td><code>&lt;time.h&gt;</code></td><td><code>time()</code>, <code>clock()</code>, <code>difftime()</code>, <code>localtime()</code></td><td>Timestamping sensor log files, timing control loops, and seeding random tests with <code>srand((unsigned)time(NULL))</code>.</td></tr>
+              <tr><td><code>&lt;assert.h&gt;</code></td><td><code>assert()</code>, <code>static_assert()</code></td><td>Catching invalid engineering assumptions (such as negative pressure or zero divisor) early during testing.</td></tr>
+              <tr><td><code>&lt;errno.h&gt;</code></td><td><code>errno</code>, <code>EDOM</code>, <code>ERANGE</code></td><td>Detecting file-open errors or math domain/range faults (such as <code>sqrt(-1.0)</code> or numeric overflow).</td></tr>
+              <tr><td><code>&lt;stddef.h&gt;</code></td><td><code>size_t</code>, <code>NULL</code>, <code>ptrdiff_t</code>, <code>offsetof()</code></td><td>Standard unsigned type <code>size_t</code> for array lengths, buffer sizes, and <code>sizeof</code> results.</td></tr>
             </tbody>
           </table>
         </div>
