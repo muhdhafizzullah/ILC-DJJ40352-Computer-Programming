@@ -697,6 +697,129 @@ public class Pump {
       </table>
     </div>
 
+    <h4 id="t2-sw-hw-levels">From Software to Hardware: High-Level vs. Low-Level Languages</h4>
+    <p>Every computer program acts as a translator between <strong>human ideas (Software)</strong> and <strong>electrical voltage signals (Hardware)</strong>. The diagram below shows why <strong>ISO C</strong> is called a <em>middle-level systems language</em>: it stays readable for engineers while compiling directly to fast machine code that can control microcontroller pins, sensors, and actuators.</p>
+
+    <figure style="margin:0.85rem 0 1.15rem;padding:0.9rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+      <svg viewBox="0 0 880 395" width="100%" role="img" aria-label="Software to Hardware abstraction layers showing High-Level, Middle-Level C, Assembly, Machine Code, and Physical Hardware" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+        <defs>
+          <linearGradient id="lvl-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="50%" stop-color="#D97706"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <marker id="arr-up" viewBox="0 0 10 10" refX="5" refY="2" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 9 L 5 1 L 9 9 z" fill="#2563EB"/>
+          </marker>
+          <marker id="arr-dn" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 1 1 L 5 9 L 9 1 z" fill="#0F172A"/>
+          </marker>
+          <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+          </marker>
+        </defs>
+
+        <!-- LEFT SPECTRUM BAR -->
+        <text x="72" y="24" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="800">SOFTWARE</text>
+        <text x="72" y="38" text-anchor="middle" fill="#3B82F6" font-size="9.5" font-weight="700">Human-Friendly</text>
+        <rect x="64" y="54" width="16" height="278" rx="8" fill="url(#lvl-grad)"/>
+        <polygon points="72,44 62,58 82,58" fill="#2563EB"/>
+        <polygon points="72,342 62,328 82,328" fill="#0F172A"/>
+        <text x="72" y="362" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">HARDWARE</text>
+        <text x="72" y="376" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">Fast &amp; Direct</text>
+
+        <!-- LAYER 1: HIGH-LEVEL -->
+        <rect x="148" y="14" width="520" height="60" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <rect x="148" y="14" width="142" height="60" rx="10" fill="#1D4ED8"/>
+        <rect x="276" y="14" width="14" height="60" fill="#1D4ED8"/>
+        <text x="219" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">HIGH-LEVEL</text>
+        <text x="219" y="57" text-anchor="middle" fill="#BFDBFE" font-size="10" font-weight="600">Python, Java, C#</text>
+        <text x="306" y="37" fill="#1E3A8A" font-size="11.5" font-weight="700">English-like syntax, automatic memory, very portable</text>
+        <text x="306" y="57" fill="#334155" font-size="10.5" font-family="Consolas,monospace">print("Pump ON")   |   Console.WriteLine("OK");</text>
+
+        <!-- Arrow 1->2 -->
+        <line x1="408" y1="74" x2="408" y2="90" stroke="#64748B" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+        <!-- LAYER 2: MIDDLE-LEVEL (ISO C / C++) -->
+        <rect x="148" y="92" width="520" height="64" rx="10" fill="#FEFCE8" stroke="#D97706" stroke-width="2.6"/>
+        <rect x="148" y="92" width="142" height="64" rx="10" fill="#B45309"/>
+        <rect x="276" y="92" width="14" height="64" fill="#B45309"/>
+        <text x="219" y="117" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">MIDDLE-LEVEL</text>
+        <text x="219" y="133" text-anchor="middle" fill="#FEF3C7" font-size="10" font-weight="700">ISO C / C++</text>
+        <text x="219" y="147" text-anchor="middle" fill="#FDE68A" font-size="9" font-weight="800">★ DJJ40352 FOCUS</text>
+        <text x="306" y="116" fill="#92400E" font-size="11.5" font-weight="800">Bridges high-level logic with direct hardware &amp; memory access</text>
+        <text x="306" y="138" fill="#451A03" font-size="10.5" font-family="Consolas,monospace">printf("RPM=%d", n);  |  PORTB |= (1 &lt;&lt; 3);</text>
+
+        <!-- Arrow 2->3 -->
+        <line x1="408" y1="156" x2="408" y2="172" stroke="#64748B" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+        <!-- LAYER 3: LOW-LEVEL (ASSEMBLY) -->
+        <rect x="148" y="174" width="520" height="58" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+        <rect x="148" y="174" width="142" height="58" rx="10" fill="#C2410C"/>
+        <rect x="276" y="174" width="14" height="58" fill="#C2410C"/>
+        <text x="219" y="199" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">LOW-LEVEL</text>
+        <text x="219" y="216" text-anchor="middle" fill="#FFEDD5" font-size="10" font-weight="600">Assembly Language</text>
+        <text x="306" y="198" fill="#9A3412" font-size="11.5" font-weight="700">CPU-specific mnemonics (1-to-1 with hardware instructions)</text>
+        <text x="306" y="217" fill="#431407" font-size="10.5" font-family="Consolas,monospace">MOV R0, #1    |   ADD R1, R0, #5   |   OUT 0x05, R1</text>
+
+        <!-- Arrow 3->4 -->
+        <line x1="408" y1="232" x2="408" y2="248" stroke="#64748B" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+        <!-- LAYER 4: MACHINE CODE -->
+        <rect x="148" y="250" width="520" height="56" rx="10" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+        <rect x="148" y="250" width="142" height="56" rx="10" fill="#334155"/>
+        <rect x="276" y="250" width="14" height="56" fill="#334155"/>
+        <text x="219" y="274" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">MACHINE CODE</text>
+        <text x="219" y="291" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="600">Binary (1s &amp; 0s)</text>
+        <text x="306" y="273" fill="#0F172A" font-size="11.5" font-weight="700">Only language the CPU executes directly (HIGH / LOW voltages)</text>
+        <text x="306" y="292" fill="#334155" font-size="10.5" font-family="Consolas,monospace">10110000 01100001 00000101 11001010</text>
+
+        <!-- Arrow 4->5 -->
+        <line x1="408" y1="306" x2="408" y2="322" stroke="#0F172A" stroke-width="2.2" marker-end="url(#arr-gray)"/>
+
+        <!-- LAYER 5: PHYSICAL HARDWARE -->
+        <rect x="148" y="324" width="520" height="58" rx="10" fill="#0F172A" stroke="#020617" stroke-width="2"/>
+        <text x="408" y="348" text-anchor="middle" fill="#FDE68A" font-size="12.5" font-weight="800">PHYSICAL HARDWARE (Silicon &amp; Electromechanical Layer)</text>
+        <text x="408" y="368" text-anchor="middle" fill="#E2E8F0" font-size="10.5">CPU / Microcontroller (STM32, Arduino) • RAM &amp; Registers • Sensors, Relays, Motors &amp; Valves</text>
+
+        <!-- RIGHT TRANSLATOR COLUMN -->
+        <rect x="688" y="18" width="180" height="52" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+        <text x="778" y="39" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="800">Interpreter / VM</text>
+        <text x="778" y="56" text-anchor="middle" fill="#475569" font-size="9.5">Python, JVM, .NET CLR</text>
+
+        <rect x="688" y="98" width="180" height="52" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.8"/>
+        <text x="778" y="119" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="800">Compiler (gcc)</text>
+        <text x="778" y="136" text-anchor="middle" fill="#78350F" font-size="9.5">Translates .c to native code</text>
+
+        <rect x="688" y="178" width="180" height="50" rx="8" fill="#FFFFFF" stroke="#FB923C" stroke-width="1.5"/>
+        <text x="778" y="199" text-anchor="middle" fill="#9A3412" font-size="10.5" font-weight="800">Assembler (as)</text>
+        <text x="778" y="216" text-anchor="middle" fill="#475569" font-size="9.5">Mnemonics to opcodes</text>
+
+        <rect x="688" y="254" width="180" height="48" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5"/>
+        <text x="778" y="275" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">CPU Fetch-Execute</text>
+        <text x="778" y="291" text-anchor="middle" fill="#475569" font-size="9.5">Logic gates &amp; clock pulses</text>
+
+        <rect x="688" y="328" width="180" height="50" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+        <text x="778" y="349" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800">Real-World Action</text>
+        <text x="778" y="366" text-anchor="middle" fill="#CBD5E1" font-size="9.5">PWM, 3.3V/5V GPIO, Motion</text>
+      </svg>
+      <figcaption style="text-align:center;font-size:0.86rem;color:#475569;margin-top:0.55rem;"><strong>Figure 2.3:</strong> The Software-to-Hardware abstraction stack showing how High-Level, Middle-Level (ISO C), Low-Level (Assembly), and Machine Code bridge human instructions to physical engineering hardware.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="notes-table">
+        <thead>
+          <tr><th>Abstraction Level</th><th>Examples</th><th>Translator Needed</th><th>Speed &amp; Hardware Control</th><th>Portability Across CPUs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>High-Level</strong></td><td>Python, Java, C#, MATLAB</td><td>Interpreter or Virtual Machine (VM)</td><td>Slower runtime; hardware access is heavily abstracted</td><td>Very high (runs almost anywhere)</td></tr>
+          <tr><td><strong>Middle-Level (Systems)</strong></td><td><strong>ISO C (DJJ40352)</strong>, C++</td><td>Compiler (<code>gcc</code> / <code>g++</code>)</td><td>Very fast native code; direct memory, bitwise &amp; register access</td><td>High (recompile for target CPU)</td></tr>
+          <tr><td><strong>Low-Level (Assembly)</strong></td><td>ARM, AVR, x86 Assembly</td><td>Assembler (<code>as</code>)</td><td>Maximum control over every CPU cycle and register</td><td>Low (tied to one CPU architecture)</td></tr>
+          <tr><td><strong>Machine Code</strong></td><td>Binary (<code>10110000...</code>)</td><td>None (executed directly by CPU)</td><td>Direct electrical signals (0 V / 3.3 V / 5 V)</td><td>None (CPU-specific opcodes)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <aside class="card-callout">
       <div class="card-label">🔍 5-Second AI Chat Sanity Checklist (Before You Compile or Submit)</div>
       <p>If you used an AI chat to study a problem, scan your code for these <strong>6 instant non-C red flags</strong>. If any of them appear, your code is not ISO C and must be rewritten:</p>
