@@ -905,40 +905,139 @@ public class Pump {
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0.75rem;">
-        <div style="background:#0F172A;color:#F8FAFC;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #64748B;">
-          <div style="font-size:0.76rem;font-weight:800;color:#FDE68A;">1. HARDWARE (Keyboard Switch)</div>
-          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#E2E8F0;">Pressing <strong class="t2k-char">'A'</strong> closes a physical switch. The keyboard MCU detects the row/column voltage drop (0 V / 3.3 V) and sends a USB HID scan code to the motherboard.</p>
-        </div>
+      <figure style="margin:0.4rem 0 0.75rem;padding:0.75rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;">
+        <svg viewBox="0 0 880 395" width="100%" role="img" aria-label="Infographic 2.1: 6-stage Keyboard-to-Screen journey across Hardware, Binary/ASCII, Assembly, ISO C, OS/GPU, and Monitor" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+          <defs>
+            <marker id="inf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E40AF"/>
+            </marker>
+            <marker id="inf-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+            </marker>
+          </defs>
 
-        <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #334155;">
-          <div style="font-size:0.76rem;font-weight:800;color:#334155;">2. MACHINE CODE (Binary &amp; ASCII)</div>
-          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#1E293B;">The OS keyboard driver maps the scan code to ASCII decimal <strong class="t2k-dec">65</strong>, stored in RAM as 8-bit binary <code class="t2k-bin" style="font-weight:700;">01000001</code> (hex <code class="t2k-hex">0x41</code>).</p>
-        </div>
+          <!-- TITLE STRIP -->
+          <rect x="8" y="6" width="864" height="32" rx="8" fill="#0F172A"/>
+          <text x="24" y="27" fill="#FDE68A" font-size="12" font-weight="800">INFOGRAPHIC 2.1  |  KEYBOARD KEYPRESS TO MONITOR DISPLAY (&lt; 15 ms)</text>
+          <text x="856" y="27" text-anchor="end" fill="#93C5FD" font-size="10.5" font-weight="700">Hardware &rarr; Software &rarr; Hardware</text>
 
-        <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #EA580C;">
-          <div style="font-size:0.76rem;font-weight:800;color:#C2410C;">3. LOW-LEVEL (CPU &amp; Assembly)</div>
-          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#1E293B;">A hardware interrupt alerts the CPU. Low-level instructions (<code class="t2k-asm">MOV AL, 0x41</code>) move that byte from the keyboard buffer (<code>stdin</code>) into a CPU register.</p>
-        </div>
+          <!-- ==================== ROW 1: STAGES 1 -> 2 -> 3 ==================== -->
 
-        <div style="background:#FEFCE8;border:1px solid #F59E0B;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #B45309;">
-          <div style="font-size:0.76rem;font-weight:800;color:#92400E;">4. MIDDLE-LEVEL (Your ISO C Program)</div>
-          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#451A03;">Your C program executes <code>scanf(" %c", &amp;ch);</code> (storing <strong class="t2k-dec">65</strong> in <code>ch</code>) and calls <code>printf("You pressed: %c\n", ch);</code>.</p>
-        </div>
+          <!-- STAGE 1: KEYBOARD SWITCH (HARDWARE) -->
+          <rect x="12" y="54" width="256" height="142" rx="12" fill="#0F172A" stroke="#64748B" stroke-width="2"/>
+          <rect x="12" y="54" width="256" height="28" rx="12" fill="#334155"/>
+          <rect x="12" y="70" width="256" height="12" fill="#334155"/>
+          <circle cx="29" cy="68" r="9" fill="#FDE68A"/>
+          <text x="29" y="72" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="900">1</text>
+          <text x="45" y="72" fill="#FFFFFF" font-size="11" font-weight="800">HARDWARE: Keyboard Switch</text>
+          <!-- Keycap illustration -->
+          <rect x="30" y="96" width="54" height="52" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+          <rect x="36" y="101" width="42" height="38" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="57" y="127" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="900" font-family="Consolas,monospace" class="t2k-raw">A</text>
+          <!-- Voltage pulse -->
+          <polyline points="96,128 110,128 110,108 128,108 128,128 144,128 144,108 162,108 162,128 178,128" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+          <text x="137" y="102" text-anchor="middle" fill="#7DD3FC" font-size="9" font-weight="700">3.3 V / 0 V Pulse</text>
+          <text x="174" y="144" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Matrix switch closes;</text>
+          <text x="174" y="158" text-anchor="middle" fill="#CBD5E1" font-size="9.5">MCU sends USB scan code</text>
+          <text x="140" y="182" text-anchor="middle" fill="#FDE68A" font-size="9.5" font-weight="700">Physical Press &rarr; Electrical Signal</text>
 
-        <div style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #2563EB;">
-          <div style="font-size:0.76rem;font-weight:800;color:#1D4ED8;">5. HIGH-LEVEL (OS Terminal &amp; GPU)</div>
-          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#1E293B;">The OS terminal and GPU look up the font pixel shape for ASCII <strong class="t2k-dec">65</strong> and write RGB colour values into video RAM (framebuffer).</p>
-        </div>
+          <!-- Arrow 1 -> 2 -->
+          <line x1="268" y1="125" x2="304" y2="125" stroke="#1E40AF" stroke-width="2.6" marker-end="url(#inf-arr)"/>
 
-        <div style="background:#0F172A;color:#F8FAFC;border-radius:8px;padding:0.7rem 0.8rem;border-top:4px solid #16A34A;">
-          <div style="font-size:0.76rem;font-weight:800;color:#86EFAC;">6. HARDWARE (Monitor Display)</div>
-          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:#E2E8F0;">The screen controller lights up LCD/OLED RGB sub-pixels, displaying:</p>
-          <div id="t2k-screen" style="margin-top:0.4rem;background:#020617;border:1px solid #334155;border-radius:5px;padding:0.35rem 0.55rem;font-family:Consolas,monospace;font-size:0.82rem;color:#4ADE80;">&gt; You pressed: A (ASCII 65)</div>
-        </div>
-      </div>
+          <!-- STAGE 2: MACHINE CODE / BINARY & ASCII -->
+          <rect x="312" y="54" width="256" height="142" rx="12" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+          <rect x="312" y="54" width="256" height="28" rx="12" fill="#475569"/>
+          <rect x="312" y="70" width="256" height="12" fill="#475569"/>
+          <circle cx="329" cy="68" r="9" fill="#FFFFFF"/>
+          <text x="329" y="72" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="900">2</text>
+          <text x="345" y="72" fill="#FFFFFF" font-size="11" font-weight="800">MACHINE CODE: Binary &amp; ASCII</text>
+          <!-- Binary pill -->
+          <rect x="330" y="96" width="220" height="32" rx="6" fill="#0F172A"/>
+          <text x="440" y="117" text-anchor="middle" fill="#4ADE80" font-size="15" font-weight="800" font-family="Consolas,monospace" class="t2k-bin">01000001</text>
+          <!-- ASCII & Hex badges -->
+          <rect x="330" y="136" width="104" height="24" rx="5" fill="#E2E8F0"/>
+          <text x="382" y="152" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">ASCII: <tspan class="t2k-dec">65</tspan></text>
+          <rect x="446" y="136" width="104" height="24" rx="5" fill="#E2E8F0"/>
+          <text x="498" y="152" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="800">Hex: <tspan class="t2k-hex">0x41</tspan></text>
+          <text x="440" y="182" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">OS driver stores byte in stdin RAM buffer</text>
 
-      <details style="margin-top:0.75rem;">
+          <!-- Arrow 2 -> 3 -->
+          <line x1="568" y1="125" x2="604" y2="125" stroke="#1E40AF" stroke-width="2.6" marker-end="url(#inf-arr)"/>
+
+          <!-- STAGE 3: LOW-LEVEL CPU & ASSEMBLY -->
+          <rect x="612" y="54" width="256" height="142" rx="12" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+          <rect x="612" y="54" width="256" height="28" rx="12" fill="#C2410C"/>
+          <rect x="612" y="70" width="256" height="12" fill="#C2410C"/>
+          <circle cx="629" cy="68" r="9" fill="#FFEDD5"/>
+          <text x="629" y="72" text-anchor="middle" fill="#9A3412" font-size="10.5" font-weight="900">3</text>
+          <text x="645" y="72" fill="#FFFFFF" font-size="11" font-weight="800">LOW-LEVEL: CPU &amp; Assembly</text>
+          <!-- CPU box -->
+          <rect x="630" y="96" width="220" height="46" rx="6" fill="#431407"/>
+          <text x="642" y="114" fill="#FDBA74" font-size="10.5" font-family="Consolas,monospace" font-weight="700" class="t2k-asm">MOV AL, 0x41</text>
+          <text x="642" y="131" fill="#FED7AA" font-size="10" font-family="Consolas,monospace">CALL _read_stdin</text>
+          <text x="740" y="160" text-anchor="middle" fill="#7C2D12" font-size="9.8">Hardware interrupt wakes CPU;</text>
+          <text x="740" y="176" text-anchor="middle" fill="#9A3412" font-size="9.5" font-weight="700">byte loaded into CPU register AL</text>
+
+          <!-- S-CURVE CONNECTOR 3 -> 4 -->
+          <path d="M 740 196 L 740 214 L 140 214 L 140 230" fill="none" stroke="#1E40AF" stroke-width="2.6" marker-end="url(#inf-arr)"/>
+
+          <!-- ==================== ROW 2: STAGES 4 -> 5 -> 6 ==================== -->
+
+          <!-- STAGE 4: MIDDLE-LEVEL ISO C (DJJ40352 FOCUS) -->
+          <rect x="12" y="238" width="256" height="146" rx="12" fill="#FEFCE8" stroke="#D97706" stroke-width="2.6"/>
+          <rect x="12" y="238" width="256" height="28" rx="12" fill="#B45309"/>
+          <rect x="12" y="254" width="256" height="12" fill="#B45309"/>
+          <circle cx="29" cy="252" r="9" fill="#FEF3C7"/>
+          <text x="29" y="256" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="900">4</text>
+          <text x="45" y="256" fill="#FFFFFF" font-size="11" font-weight="800">MIDDLE-LEVEL: ISO C ★</text>
+          <!-- C Code snippet -->
+          <rect x="26" y="276" width="228" height="58" rx="6" fill="#1E293B"/>
+          <text x="36" y="294" fill="#93C5FD" font-size="10" font-family="Consolas,monospace">scanf(" %c", &amp;ch);</text>
+          <text x="36" y="310" fill="#FDE68A" font-size="10" font-family="Consolas,monospace">// ch = <tspan class="t2k-char">'A'</tspan> (<tspan class="t2k-dec">65</tspan>)</text>
+          <text x="36" y="326" fill="#86EFAC" font-size="10" font-family="Consolas,monospace">printf("Key: %c\n", ch);</text>
+          <text x="140" y="352" text-anchor="middle" fill="#78350F" font-size="9.5" font-weight="700">Your compiled C code processes</text>
+          <text x="140" y="366" text-anchor="middle" fill="#92400E" font-size="9.5">the byte &amp; sends it to stdout</text>
+
+          <!-- Arrow 4 -> 5 -->
+          <line x1="268" y1="311" x2="304" y2="311" stroke="#1E40AF" stroke-width="2.6" marker-end="url(#inf-arr)"/>
+
+          <!-- STAGE 5: HIGH-LEVEL OS & GPU -->
+          <rect x="312" y="238" width="256" height="146" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+          <rect x="312" y="238" width="256" height="28" rx="12" fill="#1D4ED8"/>
+          <rect x="312" y="254" width="256" height="12" fill="#1D4ED8"/>
+          <circle cx="329" cy="252" r="9" fill="#DBEAFE"/>
+          <text x="329" y="256" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="900">5</text>
+          <text x="345" y="256" fill="#FFFFFF" font-size="11" font-weight="800">HIGH-LEVEL: OS Font &amp; GPU</text>
+          <!-- Font raster box -->
+          <rect x="330" y="278" width="60" height="54" rx="6" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.5"/>
+          <text x="360" y="314" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="900" font-family="Consolas,monospace" class="t2k-raw">A</text>
+          <text x="472" y="294" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="800">Font Lookup (ASCII <tspan class="t2k-dec">65</tspan>)</text>
+          <text x="472" y="310" text-anchor="middle" fill="#334155" font-size="9.5">GPU draws pixel grid</text>
+          <text x="472" y="325" text-anchor="middle" fill="#334155" font-size="9.5">into Video RAM (RGB)</text>
+          <text x="440" y="352" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="700">Character Code &rarr; Pixel Framebuffer</text>
+          <text x="440" y="366" text-anchor="middle" fill="#475569" font-size="9.5">Handled by OS graphics &amp; display driver</text>
+
+          <!-- Arrow 5 -> 6 -->
+          <line x1="568" y1="311" x2="604" y2="311" stroke="#16A34A" stroke-width="2.6" marker-end="url(#inf-arr-g)"/>
+
+          <!-- STAGE 6: HARDWARE MONITOR DISPLAY -->
+          <rect x="612" y="238" width="256" height="146" rx="12" fill="#0F172A" stroke="#16A34A" stroke-width="2.4"/>
+          <rect x="612" y="238" width="256" height="28" rx="12" fill="#166534"/>
+          <rect x="612" y="254" width="256" height="12" fill="#166534"/>
+          <circle cx="629" cy="252" r="9" fill="#DCFCE7"/>
+          <text x="629" y="256" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="900">6</text>
+          <text x="645" y="256" fill="#FFFFFF" font-size="11" font-weight="800">HARDWARE: Monitor Pixels</text>
+          <!-- Monitor bezel & stand -->
+          <rect x="630" y="276" width="220" height="58" rx="6" fill="#020617" stroke="#475569" stroke-width="2"/>
+          <text x="642" y="299" fill="#4ADE80" font-size="11" font-family="Consolas,monospace" font-weight="700" id="t2k-screen">&gt; Key: A (ASCII 65)</text>
+          <text x="642" y="319" fill="#64748B" font-size="9.5" font-family="Consolas,monospace">RGB sub-pixels lit on LCD/OLED</text>
+          <rect x="724" y="334" width="32" height="8" fill="#475569"/>
+          <rect x="706" y="342" width="68" height="4" rx="2" fill="#64748B"/>
+          <text x="740" y="366" text-anchor="middle" fill="#86EFAC" font-size="9.5" font-weight="700">Visible Output on Screen Instantly!</text>
+        </svg>
+      </figure>
+
+      <details style="margin-top:0.5rem;">
         <summary style="cursor:pointer;font-weight:700;font-size:0.85rem;color:#1E40AF;">▶ Try the Complete Runnable ISO C Program Yourself (OnlineGDB / GCC)</summary>
         <pre class="code-pre" style="margin:0.5rem 0 0;font-size:0.82rem;"><code>#include &lt;stdio.h&gt;
 
@@ -946,7 +1045,7 @@ int main(void) {
     char ch;
     printf("Press any key then Enter: ");
     scanf(" %c", &amp;ch);
-    printf("You pressed: %c (ASCII %d, Hex 0x%X)\n", ch, ch, (unsigned char)ch);
+    printf("Key: %c (ASCII %d, Hex 0x%X)\n", ch, ch, (unsigned char)ch);
     return 0;
 }</code></pre>
       </details>
@@ -964,13 +1063,14 @@ int main(void) {
           const code = c.charCodeAt(0);
           const bin = code.toString(2).padStart(8, '0');
           const hex = '0x' + code.toString(16).toUpperCase().padStart(2, '0');
+          box.querySelectorAll('.t2k-raw').forEach((el) => { el.textContent = c; });
           box.querySelectorAll('.t2k-char').forEach((el) => { el.textContent = "'" + c + "'"; });
           box.querySelectorAll('.t2k-dec').forEach((el) => { el.textContent = String(code); });
           box.querySelectorAll('.t2k-bin').forEach((el) => { el.textContent = bin; });
           box.querySelectorAll('.t2k-hex').forEach((el) => { el.textContent = hex; });
           box.querySelectorAll('.t2k-asm').forEach((el) => { el.textContent = 'MOV AL, ' + hex; });
           const scr = document.getElementById('t2k-screen');
-          if (scr) scr.textContent = '> You pressed: ' + c + ' (ASCII ' + code + ')';
+          if (scr) scr.textContent = '> Key: ' + c + ' (ASCII ' + code + ')';
           btns.forEach((b) => {
             const active = b.getAttribute('data-key') === c;
             b.style.background = active ? '#1E40AF' : '#FFFFFF';
