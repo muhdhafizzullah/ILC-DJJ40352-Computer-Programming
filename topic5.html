@@ -1141,6 +1141,68 @@ if (!(PIND &amp; (1 &lt;&lt; PD2))) {  <span class="code-comment">// 6. Read Inp
         <div class="section-body" id="body-t5-2">
           <h3>5.2.1 Creating a NodeMCU (ESP8266 / ESP32) Web Server</h3>
           <p><span class="badge-board">Board-specific, not ISO C</span> A NodeMCU connects to local Wi-Fi and serves a live HTML dashboard on port <code>80</code> so technicians can inspect sensor data or toggle relays from any phone browser.</p>
+
+          <figure style="margin:0.85rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+            <svg viewBox="0 0 880 235" width="100%" role="img" aria-label="Infographic 5.3: End-to-End IoT Architecture from Sensor and NodeMCU over Wi-Fi to Web Server, Database, and User Dashboard" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+              <defs>
+                <marker id="t5i-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E40AF"/>
+                </marker>
+              </defs>
+              <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+              <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 5.3  |  END-TO-END IoT ARCHITECTURE: SENSOR TO LIVE DASHBOARD</text>
+
+              <!-- 1. SENSOR -->
+              <rect x="12" y="50" width="146" height="122" rx="10" fill="#FEFCE8" stroke="#D97706" stroke-width="1.8"/>
+              <text x="85" y="72" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="800">1. Field Sensors</text>
+              <text x="85" y="96" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">DHT11 / DS18B20</text>
+              <text x="85" y="114" text-anchor="middle" fill="#475569" font-size="9.2">Temp, Pressure,</text>
+              <text x="85" y="128" text-anchor="middle" fill="#475569" font-size="9.2">Vibration, Relays</text>
+              <text x="85" y="156" text-anchor="middle" fill="#B45309" font-size="9" font-weight="700">Physical World</text>
+              <line x1="158" y1="111" x2="180" y2="111" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#t5i-arr)"/>
+
+              <!-- 2. NODEMCU -->
+              <rect x="184" y="50" width="154" height="122" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+              <text x="261" y="72" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="800">2. NodeMCU / ESP</text>
+              <text x="261" y="96" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">ESP8266 / ESP32</text>
+              <text x="261" y="114" text-anchor="middle" fill="#334155" font-size="9.2">Reads GPIO / ADC,</text>
+              <text x="261" y="128" text-anchor="middle" fill="#334155" font-size="9.2">runs C/C++ control</text>
+              <text x="261" y="156" text-anchor="middle" fill="#1D4ED8" font-size="9" font-weight="700">Edge Controller</text>
+              <line x1="338" y1="111" x2="360" y2="111" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#t5i-arr)"/>
+
+              <!-- 3. WI-FI / PROTOCOL -->
+              <rect x="364" y="50" width="148" height="122" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+              <text x="438" y="72" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">3. Wi-Fi Network</text>
+              <text x="438" y="96" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">HTTP / MQTT</text>
+              <text x="438" y="114" text-anchor="middle" fill="#475569" font-size="9.2">JSON packets over</text>
+              <text x="438" y="128" text-anchor="middle" fill="#475569" font-size="9.2">local Wi-Fi / Internet</text>
+              <text x="438" y="156" text-anchor="middle" fill="#6D28D9" font-size="9" font-weight="700">Transport Layer</text>
+              <line x1="512" y1="111" x2="534" y2="111" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#t5i-arr)"/>
+
+              <!-- 4. SERVER & DB -->
+              <rect x="538" y="50" width="154" height="122" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+              <text x="615" y="72" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800">4. Server &amp; DB</text>
+              <text x="615" y="96" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">Web Server / Cloud</text>
+              <text x="615" y="114" text-anchor="middle" fill="#334155" font-size="9.2">Logs timestamped</text>
+              <text x="615" y="128" text-anchor="middle" fill="#334155" font-size="9.2">readings &amp; alerts</text>
+              <text x="615" y="156" text-anchor="middle" fill="#15803D" font-size="9" font-weight="700">Storage &amp; API</text>
+              <line x1="692" y1="111" x2="714" y2="111" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#t5i-arr)"/>
+
+              <!-- 5. DASHBOARD -->
+              <rect x="718" y="50" width="150" height="122" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+              <text x="793" y="72" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800">5. Live Dashboard</text>
+              <text x="793" y="96" text-anchor="middle" fill="#4ADE80" font-size="10" font-weight="700">Phone / PC Browser</text>
+              <text x="793" y="114" text-anchor="middle" fill="#CBD5E1" font-size="9.2">Live gauges, graphs</text>
+              <text x="793" y="128" text-anchor="middle" fill="#CBD5E1" font-size="9.2">&amp; remote ON/OFF</text>
+              <text x="793" y="156" text-anchor="middle" fill="#93C5FD" font-size="9" font-weight="700">Engineer View</text>
+
+              <!-- RETURN COMMAND LINE -->
+              <path d="M 793 172 L 793 206 L 261 206 L 261 176" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#t5i-arr)"/>
+              <rect x="396" y="193" width="268" height="24" rx="12" fill="#FEF2F2" stroke="#FCA5A5"/>
+              <text x="530" y="209" text-anchor="middle" fill="#991B1B" font-size="9.5" font-weight="800">Remote Control Command (e.g. Fan ON / Reset)</text>
+            </svg>
+            <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 5.3:</strong> End-to-end IoT data flow from mechanical sensors through a Wi-Fi microcontroller (NodeMCU/ESP) to a web server, database, and live technician dashboard.</figcaption>
+          </figure>
           <div class="code-block-wrapper">
             <div class="code-block-header">
               <span class="code-lang">Arduino C/C++ (NodeMCU ESP8266)</span>

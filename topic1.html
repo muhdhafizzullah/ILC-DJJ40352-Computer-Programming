@@ -405,6 +405,103 @@ int main(void)
             </tbody>
           </table>
         </div>
+
+        <figure style="margin:0.9rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 325" width="100%" role="img" aria-label="Infographic 1.1: From Problem to Working C Code across IPO Chart, Pseudocode, ANSI Flowchart, and ISO C" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <defs>
+              <marker id="t1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E40AF"/>
+              </marker>
+            </defs>
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 1.1  |  PROBLEM-SOLVING PIPELINE: ENERGY E = P x t</text>
+            <text x="856" y="25" text-anchor="end" fill="#93C5FD" font-size="10" font-weight="700">1 Problem &rarr; 4 Representations</text>
+
+            <!-- PANEL 1: IPO CHART -->
+            <rect x="10" y="48" width="196" height="266" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+            <rect x="10" y="48" width="196" height="30" rx="10" fill="#1E40AF"/>
+            <rect x="10" y="66" width="196" height="12" fill="#1E40AF"/>
+            <text x="108" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1. IPO Chart</text>
+            <rect x="22" y="90" width="172" height="58" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+            <text x="32" y="108" fill="#1E40AF" font-size="10" font-weight="800">INPUT</text>
+            <text x="32" y="125" fill="#1E293B" font-size="9.8">Power P (Watts)</text>
+            <text x="32" y="140" fill="#1E293B" font-size="9.8">Time t (hours)</text>
+            <rect x="22" y="158" width="172" height="62" rx="6" fill="#FEFCE8" stroke="#FCD34D"/>
+            <text x="32" y="176" fill="#92400E" font-size="10" font-weight="800">PROCESS</text>
+            <text x="32" y="194" fill="#451A03" font-size="10" font-family="Consolas,monospace">E_kWh = (P * t) / 1000</text>
+            <text x="32" y="210" fill="#78350F" font-size="9.2">Convert Wh to kWh</text>
+            <rect x="22" y="230" width="172" height="52" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+            <text x="32" y="248" fill="#166534" font-size="10" font-weight="800">OUTPUT</text>
+            <text x="32" y="266" fill="#14532D" font-size="9.8">Display Energy E_kWh</text>
+            <text x="108" y="302" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">Plan data before coding</text>
+
+            <line x1="206" y1="181" x2="226" y2="181" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#t1-arr)"/>
+
+            <!-- PANEL 2: PSEUDOCODE -->
+            <rect x="232" y="48" width="196" height="266" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.8"/>
+            <rect x="232" y="48" width="196" height="30" rx="10" fill="#0E7490"/>
+            <rect x="232" y="66" width="196" height="12" fill="#0E7490"/>
+            <text x="330" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2. Pseudocode</text>
+            <rect x="244" y="90" width="172" height="192" rx="6" fill="#0F172A"/>
+            <text x="254" y="114" fill="#FDE68A" font-size="10.5" font-weight="800" font-family="Consolas,monospace">BEGIN</text>
+            <text x="262" y="138" fill="#93C5FD" font-size="10" font-family="Consolas,monospace">INPUT P, t</text>
+            <text x="262" y="164" fill="#86EFAC" font-size="10" font-family="Consolas,monospace">SET E = (P * t)</text>
+            <text x="278" y="180" fill="#86EFAC" font-size="10" font-family="Consolas,monospace">/ 1000.0</text>
+            <text x="262" y="206" fill="#93C5FD" font-size="10" font-family="Consolas,monospace">OUTPUT E</text>
+            <text x="254" y="232" fill="#FDE68A" font-size="10.5" font-weight="800" font-family="Consolas,monospace">END</text>
+            <text x="254" y="264" fill="#94A3B8" font-size="9" font-family="Consolas,monospace">// Plain English logic</text>
+            <text x="330" y="302" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">1 action per indented line</text>
+
+            <line x1="428" y1="181" x2="448" y2="181" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#t1-arr)"/>
+
+            <!-- PANEL 3: ANSI FLOWCHART -->
+            <rect x="454" y="48" width="184" height="266" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="454" y="48" width="184" height="30" rx="10" fill="#6D28D9"/>
+            <rect x="454" y="66" width="184" height="12" fill="#6D28D9"/>
+            <text x="546" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">3. ANSI Flowchart</text>
+            <!-- START oval -->
+            <rect x="502" y="88" width="88" height="24" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+            <text x="546" y="104" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">START</text>
+            <line x1="546" y1="112" x2="546" y2="124" stroke="#475569" stroke-width="1.6" marker-end="url(#t1-arr)"/>
+            <!-- INPUT parallelogram -->
+            <polygon points="494,126 606,126 596,154 484,154" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="545" y="144" text-anchor="middle" fill="#1E3A8A" font-size="9.8" font-weight="700">INPUT P, t</text>
+            <line x1="546" y1="154" x2="546" y2="168" stroke="#475569" stroke-width="1.6" marker-end="url(#t1-arr)"/>
+            <!-- PROCESS rectangle -->
+            <rect x="480" y="170" width="132" height="30" rx="3" fill="#FEFCE8" stroke="#D97706" stroke-width="1.6"/>
+            <text x="546" y="189" text-anchor="middle" fill="#92400E" font-size="9.8" font-weight="700">E = (P * t) / 1000</text>
+            <line x1="546" y1="200" x2="546" y2="214" stroke="#475569" stroke-width="1.6" marker-end="url(#t1-arr)"/>
+            <!-- OUTPUT parallelogram -->
+            <polygon points="494,216 606,216 596,244 484,244" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="545" y="234" text-anchor="middle" fill="#1E3A8A" font-size="9.8" font-weight="700">OUTPUT E</text>
+            <line x1="546" y1="244" x2="546" y2="258" stroke="#475569" stroke-width="1.6" marker-end="url(#t1-arr)"/>
+            <!-- END oval -->
+            <rect x="502" y="260" width="88" height="24" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+            <text x="546" y="276" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="800">END</text>
+            <text x="546" y="302" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">Oval START &amp; END</text>
+
+            <line x1="638" y1="181" x2="658" y2="181" stroke="#1E40AF" stroke-width="2.2" marker-end="url(#t1-arr)"/>
+
+            <!-- PANEL 4: ISO C CODE -->
+            <rect x="664" y="48" width="206" height="266" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+            <rect x="664" y="48" width="206" height="30" rx="10" fill="#166534"/>
+            <rect x="664" y="66" width="206" height="12" fill="#166534"/>
+            <text x="767" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4. Working ISO C</text>
+            <rect x="674" y="90" width="186" height="192" rx="6" fill="#0F172A"/>
+            <text x="682" y="110" fill="#93C5FD" font-size="9.4" font-family="Consolas,monospace">#include &lt;stdio.h&gt;</text>
+            <text x="682" y="130" fill="#FDE68A" font-size="9.4" font-family="Consolas,monospace">int main(void) {</text>
+            <text x="690" y="148" fill="#E2E8F0" font-size="9.4" font-family="Consolas,monospace">double P = 1500.0;</text>
+            <text x="690" y="164" fill="#E2E8F0" font-size="9.4" font-family="Consolas,monospace">double t = 2.0;</text>
+            <text x="690" y="182" fill="#86EFAC" font-size="9.4" font-family="Consolas,monospace">double E = (P*t)/1000.0;</text>
+            <text x="690" y="200" fill="#93C5FD" font-size="9.4" font-family="Consolas,monospace">printf("%.2f kWh\n", E);</text>
+            <text x="690" y="218" fill="#FDE68A" font-size="9.4" font-family="Consolas,monospace">return 0;</text>
+            <text x="682" y="234" fill="#FDE68A" font-size="9.4" font-family="Consolas,monospace">}</text>
+            <text x="682" y="264" fill="#4ADE80" font-size="9.2" font-family="Consolas,monospace">&gt; Output: 3.00 kWh</text>
+            <text x="767" y="302" text-anchor="middle" fill="#166534" font-size="9.2" font-weight="700">Compiles &amp; runs in GCC</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 1.1:</strong> How one engineering calculation (Electrical Energy <code>E = P &times; t</code>) progresses cleanly from IPO Chart to Pseudocode, ANSI Flowchart, and Working ISO C code.</figcaption>
+        </figure>
+
         <h3>1.2.6 Source Code, Testing &amp; Debugging • 1.2.7 Error Types</h3>
         <p><strong>Development &amp; Debugging Cycle:</strong> <code>Write code &rarr; Compile &rarr; Run &rarr; Inspect &rarr; Correct</code>. <strong>Testing</strong> verifies output against known hand-calculated test cases; <strong>Debugging</strong> locates and fixes defects by reading compiler messages and tracing variable values step-by-step.</p>
         <ul>
@@ -551,6 +648,73 @@ int main(void)
         </div>
         <p><strong>Implementation &amp; Precision Note:</strong> Exact memory size and numeric range depend on the compiler and target processor, so use the <code>sizeof</code> operator to inspect object size on your system. Floating-point values (<code>float</code> / <code>double</code>) are approximate representations.</p>
 
+        <figure style="margin:0.85rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 265" width="100%" role="img" aria-label="Infographic 1.2: Visual RAM Memory Footprint of bool, char, int, float, and double in C" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 1.2  |  C BASIC DATA TYPES: RAM BYTE FOOTPRINT &amp; FORMAT SPECIFIERS</text>
+            <text x="856" y="25" text-anchor="end" fill="#93C5FD" font-size="10" font-weight="700">1 Box = 1 Byte (8 bits)</text>
+
+            <!-- ROW 1: bool / char (1 Byte) -->
+            <text x="22" y="66" fill="#0F172A" font-size="12" font-weight="800" font-family="Consolas,monospace">char / bool</text>
+            <text x="22" y="81" fill="#64748B" font-size="9.5">1 Byte (8 bits)</text>
+            <rect x="150" y="48" width="54" height="38" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+            <text x="177" y="71" text-anchor="middle" fill="#1E3A8A" font-size="11" font-weight="800">B0</text>
+            <text x="615" y="65" fill="#1E293B" font-size="10.5" font-weight="700">Single character ('A') or true/false flag</text>
+            <text x="615" y="81" fill="#1D4ED8" font-size="10" font-family="Consolas,monospace">printf: %c (char) | %d (bool)</text>
+
+            <!-- ROW 2: int (4 Bytes) -->
+            <text x="22" y="118" fill="#0F172A" font-size="12" font-weight="800" font-family="Consolas,monospace">int</text>
+            <text x="22" y="133" fill="#64748B" font-size="9.5">4 Bytes (32 bits)</text>
+            <rect x="150" y="100" width="54" height="38" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+            <rect x="208" y="100" width="54" height="38" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+            <rect x="266" y="100" width="54" height="38" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+            <rect x="324" y="100" width="54" height="38" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+            <text x="177" y="123" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">B0</text>
+            <text x="235" y="123" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">B1</text>
+            <text x="293" y="123" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">B2</text>
+            <text x="351" y="123" text-anchor="middle" fill="#166534" font-size="11" font-weight="800">B3</text>
+            <text x="615" y="117" fill="#1E293B" font-size="10.5" font-weight="700">Whole numbers (-2.1B to +2.1B)</text>
+            <text x="615" y="133" fill="#166534" font-size="10" font-family="Consolas,monospace">printf: %d  |  scanf: %d</text>
+
+            <!-- ROW 3: float (4 Bytes) -->
+            <text x="22" y="170" fill="#0F172A" font-size="12" font-weight="800" font-family="Consolas,monospace">float</text>
+            <text x="22" y="185" fill="#64748B" font-size="9.5">4 Bytes (32 bits)</text>
+            <rect x="150" y="152" width="54" height="38" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+            <rect x="208" y="152" width="54" height="38" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+            <rect x="266" y="152" width="54" height="38" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+            <rect x="324" y="152" width="54" height="38" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+            <text x="177" y="175" text-anchor="middle" fill="#92400E" font-size="11" font-weight="800">B0</text>
+            <text x="235" y="175" text-anchor="middle" fill="#92400E" font-size="11" font-weight="800">B1</text>
+            <text x="293" y="175" text-anchor="middle" fill="#92400E" font-size="11" font-weight="800">B2</text>
+            <text x="351" y="175" text-anchor="middle" fill="#92400E" font-size="11" font-weight="800">B3</text>
+            <text x="615" y="169" fill="#1E293B" font-size="10.5" font-weight="700">Decimals (~6-7 significant digits)</text>
+            <text x="615" y="185" fill="#92400E" font-size="10" font-family="Consolas,monospace">printf: %.2f  |  scanf: %f</text>
+
+            <!-- ROW 4: double (8 Bytes) -->
+            <text x="22" y="222" fill="#0F172A" font-size="12" font-weight="800" font-family="Consolas,monospace">double</text>
+            <text x="22" y="237" fill="#64748B" font-size="9.5">8 Bytes (64 bits)</text>
+            <rect x="150" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="204" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="258" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="312" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="366" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="420" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="474" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="528" y="204" width="50" height="38" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.8"/>
+            <text x="175" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B0</text>
+            <text x="229" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B1</text>
+            <text x="283" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B2</text>
+            <text x="337" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B3</text>
+            <text x="391" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B4</text>
+            <text x="445" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B5</text>
+            <text x="499" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B6</text>
+            <text x="553" y="227" text-anchor="middle" fill="#5B21B6" font-size="10.5" font-weight="800">B7</text>
+            <text x="615" y="221" fill="#1E293B" font-size="10.5" font-weight="700">Engineering default (~15-17 digits)</text>
+            <text x="615" y="237" fill="#5B21B6" font-size="10" font-family="Consolas,monospace">printf: %.2f  |  scanf: %lf</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 1.2:</strong> Typical 64-bit desktop RAM footprint of C basic data types and their matching <code>printf()</code> / <code>scanf()</code> format specifiers.</figcaption>
+        </figure>
+
         <h3>1.4.1 Booleans in C (<code>bool</code>, <code>true</code> and <code>false</code>)</h3>
         <ul>
           <li><strong>How C represents truth:</strong> In C, <code>0</code> means <strong>false</strong> and <strong>any non-zero value</strong> (typically <code>1</code>) means <strong>true</strong>.</li>
@@ -669,6 +833,52 @@ int main(void)
           <div class="card-label">⚠️ Classic C Trap • Assignment (<code>=</code>) vs. Equality (<code>==</code>)</div>
           <p>A single <code>=</code> <strong>assigns</strong> a value (<code>speed = 100;</code> stores 100 into <code>speed</code>). A double <code>==</code> <strong>compares</strong> two values (<code>speed == 100</code> checks whether <code>speed</code> equals 100 and returns <code>1</code> or <code>0</code>). Accidentally writing <code>if (speed = 100)</code> overwrites <code>speed</code> instead of testing it!</p>
         </aside>
+
+        <figure style="margin:0.9rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 285" width="100%" role="img" aria-label="Infographic 1.3: C Operator Precedence Pyramid from highest to lowest with worked example" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 1.3  |  C OPERATOR PRECEDENCE PYRAMID (HIGHEST TO LOWEST)</text>
+            <text x="856" y="25" text-anchor="end" fill="#93C5FD" font-size="10" font-weight="700">When in doubt, use ( )</text>
+
+            <!-- PYRAMID TIERS (LEFT) -->
+            <rect x="148" y="48" width="244" height="30" rx="6" fill="#1E40AF"/>
+            <text x="270" y="67" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1. Parentheses &amp; Postfix:  ( )  [ ]  ++  --</text>
+
+            <rect x="122" y="84" width="296" height="30" rx="6" fill="#2563EB"/>
+            <text x="270" y="103" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2. Unary:  !  -x  (type)  sizeof</text>
+
+            <rect x="96" y="120" width="348" height="30" rx="6" fill="#0891B2"/>
+            <text x="270" y="139" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">3. Multiply / Divide / Modulo:  *   /   %</text>
+
+            <rect x="70" y="156" width="400" height="30" rx="6" fill="#0D9488"/>
+            <text x="270" y="175" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4. Add / Subtract:  +   -</text>
+
+            <rect x="44" y="192" width="452" height="30" rx="6" fill="#D97706"/>
+            <text x="270" y="211" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">5. Relational &amp; Equality:  &lt;  &lt;=  &gt;  &gt;=  ==  !=</text>
+
+            <rect x="18" y="228" width="504" height="30" rx="6" fill="#475569"/>
+            <text x="270" y="247" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">6. Logical (&amp;&amp;  ||)   &rarr;   7. Assignment (=  +=  -=  *=)</text>
+
+            <!-- WORKED EXAMPLE CARD (RIGHT) -->
+            <rect x="544" y="48" width="324" height="210" rx="10" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8"/>
+            <rect x="544" y="48" width="324" height="30" rx="10" fill="#14304E"/>
+            <rect x="544" y="66" width="324" height="12" fill="#14304E"/>
+            <text x="706" y="68" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800">Worked Trace:  int r = 10 + 4 * 2;</text>
+
+            <text x="560" y="102" fill="#0F172A" font-size="10.5" font-weight="700">Step 1: Evaluate * first (Tier 3 &gt; Tier 4)</text>
+            <rect x="560" y="110" width="292" height="26" rx="5" fill="#EFF6FF"/>
+            <text x="572" y="127" fill="#1E40AF" font-size="10.5" font-family="Consolas,monospace">10 + (4 * 2)  &rarr;  10 + 8</text>
+
+            <text x="560" y="156" fill="#0F172A" font-size="10.5" font-weight="700">Step 2: Evaluate + next (Tier 4)</text>
+            <rect x="560" y="164" width="292" height="26" rx="5" fill="#F0FDF4"/>
+            <text x="572" y="181" fill="#166534" font-size="10.5" font-family="Consolas,monospace">10 + 8  &rarr;  18   (NOT 28!)</text>
+
+            <text x="560" y="210" fill="#0F172A" font-size="10.5" font-weight="700">Step 3: Assign = last (Tier 7)</text>
+            <rect x="560" y="218" width="292" height="26" rx="5" fill="#FEFCE8"/>
+            <text x="572" y="235" fill="#92400E" font-size="10.5" font-family="Consolas,monospace">r = 18;  // Want 28? Write (10 + 4) * 2</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 1.3:</strong> C Operator Precedence Pyramid from highest priority (Tier 1) to lowest (Tier 7), with a step-by-step evaluation trace.</figcaption>
+        </figure>
         <ul>
           <li><strong>Precedence (Highest &rarr; Lowest):</strong> <code>()</code> Parentheses &rarr; Unary (<code>++</code>, <code>--</code>, <code>!</code>, <code>(type)</code>, <code>sizeof</code>) &rarr; Multiplicative (<code>*</code>, <code>/</code>, <code>%</code>) &rarr; Additive (<code>+</code>, <code>-</code>) &rarr; Relational (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) &rarr; Equality (<code>==</code>, <code>!=</code>) &rarr; Logical AND (<code>&amp;&amp;</code>) &rarr; Logical OR (<code>||</code>) &rarr; Assignment (<code>=</code>, <code>+=</code>, etc.). Always use parentheses when in doubt!</li>
           <li><strong>Integer vs. floating-point division:</strong> Dividing two integers truncates the fractional part (e.g. <code>7 / 2</code> gives <code>3</code>, whereas <code>7.0 / 2</code> or <code>(double)7 / 2</code> gives <code>3.5</code>).</li>

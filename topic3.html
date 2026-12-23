@@ -211,6 +211,72 @@ status = 00000101</pre>
           <li><strong><code>fgets()</code> (Safer Line Input):</strong> Use <code>fgets(buffer, sizeof buffer, stdin)</code> for bounded line input (including spaces). It may retain a newline if read; mixing <code>scanf()</code> and <code>fgets()</code> requires attention to leftover newlines.</li>
         </ul>
 
+        <figure style="margin:0.9rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 285" width="100%" role="img" aria-label="Infographic 3.1: Visual Anatomy of scanf and printf showing why scanf requires the & address-of operator" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <defs>
+              <marker id="t3-arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+              </marker>
+              <marker id="t3-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+              </marker>
+            </defs>
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 3.1  |  CONSOLE I/O ANATOMY: WHY scanf() NEEDS &amp; (ADDRESS) BUT printf() DOES NOT</text>
+
+            <!-- LEFT PANEL: scanf() -->
+            <rect x="12" y="48" width="420" height="226" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="12" y="48" width="420" height="30" rx="10" fill="#1E40AF"/>
+            <rect x="12" y="66" width="420" height="12" fill="#1E40AF"/>
+            <text x="222" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">INPUT: scanf()  (Keyboard &rarr; RAM Address)</text>
+
+            <rect x="26" y="90" width="392" height="36" rx="6" fill="#0F172A"/>
+            <text x="222" y="113" text-anchor="middle" fill="#E2E8F0" font-size="12" font-weight="700" font-family="Consolas,monospace">scanf("<tspan fill="#93C5FD">%d %lf</tspan>", <tspan fill="#FDE68A">&amp;rpm</tspan>, <tspan fill="#86EFAC">&amp;bar</tspan>);</text>
+
+            <line x1="158" y1="126" x2="112" y2="154" stroke="#1D4ED8" stroke-width="2" marker-end="url(#t3-arr-b)"/>
+            <line x1="274" y1="126" x2="322" y2="154" stroke="#16A34A" stroke-width="2" marker-end="url(#t3-arr-g)"/>
+
+            <!-- RAM boxes -->
+            <rect x="34" y="158" width="166" height="58" rx="7" fill="#FEFCE8" stroke="#D97706" stroke-width="1.6"/>
+            <text x="117" y="176" text-anchor="middle" fill="#92400E" font-size="10" font-weight="800">RAM Box: rpm (int)</text>
+            <text x="117" y="193" text-anchor="middle" fill="#0F172A" font-size="10.5" font-family="Consolas,monospace">Addr: 0x7FF0 &larr; 1500</text>
+            <text x="117" y="209" text-anchor="middle" fill="#B45309" font-size="9">&amp;rpm tells scanf WHERE to store</text>
+
+            <rect x="234" y="158" width="182" height="58" rx="7" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+            <text x="325" y="176" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">RAM Box: bar (double)</text>
+            <text x="325" y="193" text-anchor="middle" fill="#0F172A" font-size="10.5" font-family="Consolas,monospace">Addr: 0x7FF8 &larr; 4.50</text>
+            <text x="325" y="209" text-anchor="middle" fill="#15803D" font-size="9">Must use %lf for double!</text>
+
+            <rect x="26" y="228" width="392" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+            <text x="222" y="249" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="700">Missing &amp; causes a crash! (Except char arrays / strings)</text>
+
+            <!-- RIGHT PANEL: printf() -->
+            <rect x="448" y="48" width="420" height="226" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+            <rect x="448" y="48" width="420" height="30" rx="10" fill="#166534"/>
+            <rect x="448" y="66" width="420" height="12" fill="#166534"/>
+            <text x="658" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">OUTPUT: printf()  (RAM Value &rarr; Screen)</text>
+
+            <rect x="462" y="90" width="392" height="36" rx="6" fill="#0F172A"/>
+            <text x="658" y="113" text-anchor="middle" fill="#E2E8F0" font-size="11.5" font-weight="700" font-family="Consolas,monospace">printf("Spd=<tspan fill="#93C5FD">%d</tspan>, P=<tspan fill="#86EFAC">%.2f</tspan>\n", <tspan fill="#FDE68A">rpm</tspan>, <tspan fill="#86EFAC">bar</tspan>);</text>
+
+            <line x1="696" y1="154" x2="600" y2="128" stroke="#1D4ED8" stroke-width="2" marker-end="url(#t3-arr-b)"/>
+            <line x1="772" y1="154" x2="652" y2="128" stroke="#16A34A" stroke-width="2" marker-end="url(#t3-arr-g)"/>
+
+            <rect x="462" y="158" width="184" height="58" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+            <text x="554" y="177" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="800">Reads Value Only</text>
+            <text x="554" y="194" text-anchor="middle" fill="#0F172A" font-size="10" font-family="Consolas,monospace">rpm = 1500  (no &amp;)</text>
+            <text x="554" y="209" text-anchor="middle" fill="#334155" font-size="9">bar = 4.50  (%.2f formats it)</text>
+
+            <rect x="662" y="158" width="192" height="58" rx="7" fill="#020617" stroke="#475569" stroke-width="1.6"/>
+            <text x="758" y="177" text-anchor="middle" fill="#94A3B8" font-size="9.5" font-weight="700">CONSOLE SCREEN</text>
+            <text x="758" y="198" text-anchor="middle" fill="#4ADE80" font-size="11.5" font-weight="800" font-family="Consolas,monospace">Spd=1500, P=4.50</text>
+
+            <rect x="462" y="228" width="392" height="34" rx="6" fill="#F0FDF4" stroke="#86EFAC"/>
+            <text x="658" y="249" text-anchor="middle" fill="#166534" font-size="10" font-weight="700">Order matters: 1st specifier matches 1st variable, 2nd matches 2nd</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 3.1:</strong> Visual comparison of <code>scanf()</code> (writes into a RAM address via <code>&amp;</code>) and <code>printf()</code> (reads variable values and formats them to console).</figcaption>
+        </figure>
+
         <div data-djj-video="t3-console-io"></div>
         
 <aside class="card card-current-note">
@@ -374,6 +440,65 @@ int main(void)
               </tbody>
             </table>
           </div>
+
+          <figure style="margin:0.9rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+            <svg viewBox="0 0 880 250" width="100%" role="img" aria-label="Infographic 3.2: 5-Step C File I/O Lifecycle and comparison of r, w, and a modes" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+              <defs>
+                <marker id="t3f-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E40AF"/>
+                </marker>
+              </defs>
+              <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+              <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 3.2  |  5-STEP C FILE I/O LIFECYCLE &amp; FILE MODES ("r", "w", "a")</text>
+
+              <!-- 5 LIFECYCLE STEPS -->
+              <rect x="12" y="50" width="152" height="86" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+              <text x="88" y="70" text-anchor="middle" fill="#1E40AF" font-size="10.5" font-weight="800">1. Declare Handle</text>
+              <text x="88" y="92" text-anchor="middle" fill="#0F172A" font-size="10.5" font-weight="700" font-family="Consolas,monospace">FILE *fp;</text>
+              <text x="88" y="116" text-anchor="middle" fill="#475569" font-size="9">Pointer to disk stream</text>
+              <line x1="164" y1="93" x2="184" y2="93" stroke="#1E40AF" stroke-width="2" marker-end="url(#t3f-arr)"/>
+
+              <rect x="188" y="50" width="152" height="86" rx="8" fill="#FEFCE8" stroke="#D97706" stroke-width="1.8"/>
+              <text x="264" y="70" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="800">2. Open File</text>
+              <text x="264" y="92" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700" font-family="Consolas,monospace">fopen("log.txt","w")</text>
+              <text x="264" y="116" text-anchor="middle" fill="#78350F" font-size="9">Connects code to disk</text>
+              <line x1="340" y1="93" x2="360" y2="93" stroke="#1E40AF" stroke-width="2" marker-end="url(#t3f-arr)"/>
+
+              <rect x="364" y="50" width="152" height="86" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+              <text x="440" y="70" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="800">3. Check NULL!</text>
+              <text x="440" y="92" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700" font-family="Consolas,monospace">if (fp == NULL)</text>
+              <text x="440" y="116" text-anchor="middle" fill="#991B1B" font-size="9">Prevents crash if missing</text>
+              <line x1="516" y1="93" x2="536" y2="93" stroke="#1E40AF" stroke-width="2" marker-end="url(#t3f-arr)"/>
+
+              <rect x="540" y="50" width="152" height="86" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.8"/>
+              <text x="616" y="70" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="800">4. Read / Write</text>
+              <text x="616" y="92" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="700" font-family="Consolas,monospace">fprintf / fscanf</text>
+              <text x="616" y="116" text-anchor="middle" fill="#15803D" font-size="9">Transfers sensor data</text>
+              <line x1="692" y1="93" x2="712" y2="93" stroke="#1E40AF" stroke-width="2" marker-end="url(#t3f-arr)"/>
+
+              <rect x="716" y="50" width="152" height="86" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.8"/>
+              <text x="792" y="70" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800">5. Close &amp; Flush</text>
+              <text x="792" y="92" text-anchor="middle" fill="#4ADE80" font-size="10.5" font-weight="700" font-family="Consolas,monospace">fclose(fp);</text>
+              <text x="792" y="116" text-anchor="middle" fill="#CBD5E1" font-size="9">Saves buffer safely to disk</text>
+
+              <!-- 3 MODE CARDS -->
+              <rect x="12" y="154" width="274" height="84" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+              <text x="26" y="176" fill="#1E40AF" font-size="11" font-weight="800">Mode "r" (Read Only)</text>
+              <text x="26" y="196" fill="#334155" font-size="9.8">Reads existing file from line 1.</text>
+              <text x="26" y="214" fill="#DC2626" font-size="9.5" font-weight="700">Returns NULL if file does not exist.</text>
+
+              <rect x="303" y="154" width="274" height="84" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+              <text x="317" y="176" fill="#991B1B" font-size="11" font-weight="800">Mode "w" (Write / Overwrite)</text>
+              <text x="317" y="196" fill="#334155" font-size="9.8">Creates new file if missing.</text>
+              <text x="317" y="214" fill="#DC2626" font-size="9.5" font-weight="700">WARNING: Erases old data if file exists!</text>
+
+              <rect x="594" y="154" width="274" height="84" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
+              <text x="608" y="176" fill="#166534" font-size="11" font-weight="800">Mode "a" (Append Safely)</text>
+              <text x="608" y="196" fill="#334155" font-size="9.8">Creates new file if missing.</text>
+              <text x="608" y="214" fill="#166534" font-size="9.5" font-weight="700">Keeps old logs; adds new lines at end.</text>
+            </svg>
+            <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 3.2:</strong> Mandatory 5-step C file handling lifecycle and how <code>"r"</code>, <code>"w"</code>, and <code>"a"</code> modes behave on disk.</figcaption>
+          </figure>
 
           <div data-djj-video="t3-file-io"></div>
           <div data-djj-visual="t3-streams"></div>

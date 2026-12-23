@@ -173,7 +173,13 @@
   - **Diuji** dengan Google Sheet tiruan (131 permintaan x 2 susun atur rekod, `Code.gs` lama lawan baharu) dan pelayar Chrome headless. **Belum diuji pada Apps Script sebenar. WAJIB: tampal `Code.gs` & Deploy sebagai New version.**
 - [x] **Penambahan Header Files 2.1 & Seksyen Perbandingan Sintaks C vs. C++, Python, C# & Java (`topic2.html`, 23 Dis 2026):**
   - Jadual **Essential C Standard Library Header Files (`#include`)** dalam subtopik 2.1 ditambah 6 header ISO C baharu (`<ctype.h>`, `<stdint.h>`, `<time.h>`, `<assert.h>`, `<errno.h>`, `<stddef.h>`) menjadikan 12 baris kesemuanya.
-  - Menambah seksyen baharu `#t2-c-vs-cpp` (**C vs. C++, Python, C# & Java Syntax Comparison: Avoiding AI Chat Traps**) lengkap dengan pautan TOC, perbandingan kod bersebelahan bagi program kejuruteraan yang sama (Hydraulic Pump Power dalam `pump.c`, `pump.cpp`, `pump.py`, `Program.cs`, dan `Pump.java`), jadual perbandingan C vs. C++ (10 ciri), jadual ringkas 5 bahasa, **Figure 2.2 SVG Visual Comparison** (Sequential vs. Modular/Procedural vs. Object-Oriented Programming + jadual paradigma), **Figure 2.3 SVG Software-to-Hardware Abstraction Stack** (High-Level, Middle-Level ISO C, Low-Level Assembly, Machine Code & Physical Hardware + jadual perbandingan), dan **5-Second AI Chat Sanity Checklist** (6 tanda merah bukan-C) + tip prompt AI. Tiada perubahan `Code.gs`.
+  - Menambah seksyen baharu `#t2-c-vs-cpp` (**C vs. C++, Python, C# & Java Syntax Comparison: Avoiding AI Chat Traps**) lengkap dengan pautan TOC, **4-Tab Side-by-Side Comparison Studio**, jadual perbandingan C vs. C++ (10 ciri), jadual ringkas 5 bahasa, **Figure 2.2** (Sequential vs. Modular vs. OOP), **Figure 2.3** (Software-to-Hardware Abstraction Stack), **Infographic 2.1** (interaktif Keyboard-to-Screen 6-peringkat), **5-Second AI Chat Sanity Checklist**, serta aturcara C penuh dalam **GCC Error Decoder** (`assets/js/learning-progression.js`). Tiada perubahan `Code.gs`.
+- [x] **10 Infografik SVG Baharu Merentas Semua Topik (`topic1.html`, `topic3.html`, `topic4.html`, `topic5.html`, `bonus-functions.html`, 23 Dis 2026):**
+  - **Topic 1:** `Infographic 1.1` (IPO → Pseudocode → ANSI Flowchart → ISO C), `Infographic 1.2` (Saiz Bait RAM & Format Specifier), `Infographic 1.3` (Piramid Keutamaan Operator + jejak langkah).
+  - **Topic 3:** `Infographic 3.1` (Anatomi `scanf()` dengan `&` vs `printf()`), `Infographic 3.2` (Kitaran Hayat 5-Langkah Fail C & mod `"r"`, `"w"`, `"a"`).
+  - **Topic 4:** `Infographic 4.1` (4 Corak Cabang Pemilihan), `Infographic 4.2` (Gelung Pre-Test vs Post-Test), `Infographic 4.3` (Susunan Memori RAM Tatasusunan 1D & 2D + amaran *out-of-bounds*).
+  - **Topic 5:** `Infographic 5.3` (Seni Bina IoT Hujung-ke-Hujung: Sensor → NodeMCU → Wi-Fi HTTP/MQTT → Server/DB → Dashboard).
+  - **Bonus Functions:** `Infographic B.1` (Call by Value vs Call by Reference / Pointer `&x` & `*p` dalam RAM). Tiada perubahan `Code.gs`.
 
 ---
 

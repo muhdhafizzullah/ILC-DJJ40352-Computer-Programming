@@ -181,6 +181,85 @@
           </table>
         </div>
 
+        <figure style="margin:0.9rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 290" width="100%" role="img" aria-label="Infographic 4.1: Visual comparison of if, if-else, if-else if, and switch-case branching flows" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <defs>
+              <marker id="t4s-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+            </defs>
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 4.1  |  C SELECTION STATEMENTS: 4 DECISION BRANCHING PATTERNS</text>
+
+            <!-- PANEL 1: if -->
+            <rect x="10" y="48" width="204" height="232" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+            <rect x="10" y="48" width="204" height="28" rx="10" fill="#1E40AF"/>
+            <rect x="10" y="64" width="204" height="12" fill="#1E40AF"/>
+            <text x="112" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1. if (1-Way Gate)</text>
+            <polygon points="112,90 164,120 112,150 60,120" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="112" y="124" text-anchor="middle" fill="#1E3A8A" font-size="9.8" font-weight="800">t &gt; 80?</text>
+            <line x1="112" y1="150" x2="112" y2="176" stroke="#16A34A" stroke-width="1.8" marker-end="url(#t4s-arr)"/>
+            <text x="122" y="167" fill="#166534" font-size="9" font-weight="800">TRUE</text>
+            <rect x="46" y="180" width="132" height="30" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+            <text x="112" y="199" text-anchor="middle" fill="#14532D" font-size="9.5" font-weight="700">Trigger Alarm</text>
+            <path d="M 164 120 L 194 120 L 194 232 L 112 232" fill="none" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="3,2"/>
+            <text x="179" y="114" text-anchor="middle" fill="#DC2626" font-size="8.5" font-weight="800">FALSE</text>
+            <line x1="112" y1="210" x2="112" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#t4s-arr)"/>
+            <text x="112" y="266" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">Run action OR skip</text>
+
+            <!-- PANEL 2: if-else -->
+            <rect x="228" y="48" width="204" height="232" rx="10" fill="#FFFFFF" stroke="#0891B2" stroke-width="1.8"/>
+            <rect x="228" y="48" width="204" height="28" rx="10" fill="#0E7490"/>
+            <rect x="228" y="64" width="204" height="12" fill="#0E7490"/>
+            <text x="330" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2. if-else (2-Way Fork)</text>
+            <polygon points="330,90 382,120 330,150 278,120" fill="#ECFEFF" stroke="#0891B2" stroke-width="1.6"/>
+            <text x="330" y="124" text-anchor="middle" fill="#155E75" font-size="9.8" font-weight="800">t &gt;= 30?</text>
+            <path d="M 278 120 L 266 120 L 266 176" fill="none" stroke="#16A34A" stroke-width="1.8" marker-end="url(#t4s-arr)"/>
+            <text x="255" y="152" fill="#166534" font-size="8.5" font-weight="800">TRUE</text>
+            <path d="M 382 120 L 394 120 L 394 176" fill="none" stroke="#DC2626" stroke-width="1.8" marker-end="url(#t4s-arr)"/>
+            <text x="404" y="152" fill="#DC2626" font-size="8.5" font-weight="800">FALSE</text>
+            <rect x="236" y="180" width="84" height="32" rx="5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4"/>
+            <text x="278" y="200" text-anchor="middle" fill="#14532D" font-size="9.5" font-weight="700">Fan ON</text>
+            <rect x="340" y="180" width="84" height="32" rx="5" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4"/>
+            <text x="382" y="200" text-anchor="middle" fill="#991B1B" font-size="9.5" font-weight="700">Fan OFF</text>
+            <text x="330" y="266" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">Always executes 1 of 2</text>
+
+            <!-- PANEL 3: if-else if -->
+            <rect x="446" y="48" width="204" height="232" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+            <rect x="446" y="48" width="204" height="28" rx="10" fill="#B45309"/>
+            <rect x="446" y="64" width="204" height="12" fill="#B45309"/>
+            <text x="548" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">3. if-else if Ladder</text>
+            <rect x="462" y="90" width="172" height="28" rx="5" fill="#FEE2E2" stroke="#DC2626"/>
+            <text x="548" y="108" text-anchor="middle" fill="#991B1B" font-size="9.5" font-weight="700">if (t &gt;= 80) &rarr; CRITICAL</text>
+            <line x1="548" y1="118" x2="548" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#t4s-arr)"/>
+            <rect x="462" y="135" width="172" height="28" rx="5" fill="#FEF3C7" stroke="#D97706"/>
+            <text x="548" y="153" text-anchor="middle" fill="#92400E" font-size="9.5" font-weight="700">else if (t &gt;= 60) &rarr; WARN</text>
+            <line x1="548" y1="163" x2="548" y2="177" stroke="#475569" stroke-width="1.5" marker-end="url(#t4s-arr)"/>
+            <rect x="462" y="180" width="172" height="28" rx="5" fill="#DCFCE7" stroke="#16A34A"/>
+            <text x="548" y="198" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="700">else &rarr; NORMAL</text>
+            <text x="548" y="236" text-anchor="middle" fill="#B45309" font-size="9.2" font-weight="700">Stops at FIRST true test!</text>
+            <text x="548" y="266" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">Best for numeric ranges</text>
+
+            <!-- PANEL 4: switch-case -->
+            <rect x="664" y="48" width="206" height="232" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+            <rect x="664" y="48" width="206" height="28" rx="10" fill="#6D28D9"/>
+            <rect x="664" y="64" width="206" height="12" fill="#6D28D9"/>
+            <text x="767" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4. switch-case Menu</text>
+            <rect x="682" y="88" width="170" height="26" rx="5" fill="#EDE9FE" stroke="#7C3AED"/>
+            <text x="767" y="105" text-anchor="middle" fill="#4C1D95" font-size="9.8" font-weight="800" font-family="Consolas,monospace">switch (mode)</text>
+            <rect x="682" y="122" width="170" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="767" y="138" text-anchor="middle" fill="#1E293B" font-size="9.2" font-family="Consolas,monospace">case 1: Start; break;</text>
+            <rect x="682" y="152" width="170" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="767" y="168" text-anchor="middle" fill="#1E293B" font-size="9.2" font-family="Consolas,monospace">case 2: Stop;  break;</text>
+            <rect x="682" y="182" width="170" height="24" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+            <text x="767" y="198" text-anchor="middle" fill="#1E293B" font-size="9.2" font-family="Consolas,monospace">default: Invalid;</text>
+            <rect x="678" y="216" width="178" height="28" rx="5" fill="#FEF2F2" stroke="#FCA5A5"/>
+            <text x="767" y="234" text-anchor="middle" fill="#991B1B" font-size="8.8" font-weight="800">No break; = Fall-Through Bug!</text>
+            <text x="767" y="266" text-anchor="middle" fill="#475569" font-size="9.2" font-weight="700">Exact int / char options only</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 4.1:</strong> Visual comparison of the four C selection statements (<code>if</code>, <code>if-else</code>, <code>if-else if</code>, and <code>switch-case</code>).</figcaption>
+        </figure>
+
         <div data-djj-selection-lab="4"></div>
         <div data-djj-video="t4-selection"></div>
         
@@ -370,6 +449,74 @@ int main(void)
             </tbody>
           </table>
         </div>
+
+        <figure style="margin:0.9rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 270" width="100%" role="img" aria-label="Infographic 4.2: Pre-Test (for and while) vs Post-Test (do-while) loop execution flow" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <defs>
+              <marker id="t4l-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E40AF"/>
+              </marker>
+            </defs>
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 4.2  |  PRE-TEST LOOPS (for / while) vs. POST-TEST LOOP (do-while)</text>
+
+            <!-- LEFT: PRE-TEST -->
+            <rect x="12" y="48" width="420" height="212" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="12" y="48" width="420" height="30" rx="10" fill="#1E40AF"/>
+            <rect x="12" y="66" width="420" height="12" fill="#1E40AF"/>
+            <text x="222" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">PRE-TEST (Entry-Controlled): for / while</text>
+
+            <polygon points="154,94 226,126 154,158 82,126" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+            <text x="154" y="123" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="800">Test Condition</text>
+            <text x="154" y="137" text-anchor="middle" fill="#1D4ED8" font-size="9" font-weight="700">FIRST (Top)</text>
+
+            <line x1="154" y1="158" x2="154" y2="184" stroke="#16A34A" stroke-width="2" marker-end="url(#t4l-arr)"/>
+            <text x="174" y="175" fill="#166534" font-size="9" font-weight="800">TRUE</text>
+
+            <rect x="82" y="188" width="144" height="34" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+            <text x="154" y="209" text-anchor="middle" fill="#14532D" font-size="10.5" font-weight="800">Run Loop Body</text>
+
+            <!-- Loop back -->
+            <path d="M 82 205 L 44 205 L 44 126 L 78 126" fill="none" stroke="#1E40AF" stroke-width="1.8" marker-end="url(#t4l-arr)"/>
+            <text x="34" y="168" text-anchor="middle" fill="#1E40AF" font-size="8.5" font-weight="800" transform="rotate(-90 34 168)">REPEAT</text>
+
+            <!-- FALSE exit -->
+            <line x1="226" y1="126" x2="290" y2="126" stroke="#DC2626" stroke-width="2" marker-end="url(#t4l-arr)"/>
+            <text x="256" y="118" text-anchor="middle" fill="#DC2626" font-size="9" font-weight="800">FALSE</text>
+            <rect x="294" y="110" width="122" height="32" rx="16" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+            <text x="355" y="130" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="800">EXIT LOOP</text>
+
+            <text x="222" y="246" text-anchor="middle" fill="#1E3A8A" font-size="10" font-weight="700">If initially FALSE &rarr; body runs 0 times</text>
+
+            <!-- RIGHT: POST-TEST -->
+            <rect x="448" y="48" width="420" height="212" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+            <rect x="448" y="48" width="420" height="30" rx="10" fill="#B45309"/>
+            <rect x="448" y="66" width="420" height="12" fill="#B45309"/>
+            <text x="658" y="68" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">POST-TEST (Exit-Controlled): do-while</text>
+
+            <rect x="518" y="96" width="144" height="34" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
+            <text x="590" y="117" text-anchor="middle" fill="#14532D" font-size="10.5" font-weight="800">Run Loop Body FIRST</text>
+
+            <line x1="590" y1="130" x2="590" y2="154" stroke="#1E40AF" stroke-width="2" marker-end="url(#t4l-arr)"/>
+
+            <polygon points="590,158 662,190 590,222 518,190" fill="#FEFCE8" stroke="#D97706" stroke-width="1.8"/>
+            <text x="590" y="187" text-anchor="middle" fill="#92400E" font-size="10" font-weight="800">Test Condition</text>
+            <text x="590" y="201" text-anchor="middle" fill="#B45309" font-size="9" font-weight="700">AFTER (Bottom)</text>
+
+            <!-- Loop back TRUE -->
+            <path d="M 518 190 L 480 190 L 480 113 L 514 113" fill="none" stroke="#16A34A" stroke-width="1.8" marker-end="url(#t4l-arr)"/>
+            <text x="470" y="154" text-anchor="middle" fill="#166534" font-size="8.5" font-weight="800" transform="rotate(-90 470 154)">TRUE</text>
+
+            <!-- FALSE exit -->
+            <line x1="662" y1="190" x2="726" y2="190" stroke="#DC2626" stroke-width="2" marker-end="url(#t4l-arr)"/>
+            <text x="692" y="182" text-anchor="middle" fill="#DC2626" font-size="9" font-weight="800">FALSE</text>
+            <rect x="730" y="174" width="122" height="32" rx="16" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.6"/>
+            <text x="791" y="194" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="800">EXIT LOOP</text>
+
+            <text x="658" y="246" text-anchor="middle" fill="#92400E" font-size="10" font-weight="700">Always runs AT LEAST 1 time (ends with ; )</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 4.2:</strong> Why Pre-Test loops (<code>for</code>, <code>while</code>) can run 0 times while Post-Test loops (<code>do-while</code>) always execute at least once.</figcaption>
+        </figure>
 
         <h4>Pre-Increment (<code>++i</code>) vs. Post-Increment (<code>i++</code>)</h4>
         <ul>
@@ -625,6 +772,83 @@ again: <span class="code-comment">// Destination label</span>
             </ul>
           </li>
         </ul>
+
+        <figure style="margin:0.9rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 270" width="100%" role="img" aria-label="Infographic 4.3: 1D and 2D Array contiguous memory layout and out-of-bounds warning" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC 4.3  |  1D &amp; 2D ARRAY MEMORY LAYOUT IN RAM (ZERO-BASED INDEXING)</text>
+
+            <!-- LEFT: 1D ARRAY -->
+            <rect x="12" y="48" width="470" height="212" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="12" y="48" width="470" height="28" rx="10" fill="#1E40AF"/>
+            <rect x="12" y="64" width="470" height="12" fill="#1E40AF"/>
+            <text x="247" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1D Array: int temp[5] = {61, 64, 70, 68, 66};</text>
+
+            <text x="58" y="96" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800">temp[0]</text>
+            <text x="130" y="96" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800">temp[1]</text>
+            <text x="202" y="96" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800">temp[2]</text>
+            <text x="274" y="96" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800">temp[3]</text>
+            <text x="346" y="96" text-anchor="middle" fill="#1E40AF" font-size="9.5" font-weight="800">temp[4]</text>
+            <text x="430" y="96" text-anchor="middle" fill="#DC2626" font-size="9.5" font-weight="800">temp[5] ❌</text>
+
+            <rect x="24" y="102" width="68" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <rect x="96" y="102" width="68" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <rect x="168" y="102" width="68" height="44" rx="5" fill="#FEFCE8" stroke="#D97706" stroke-width="2"/>
+            <rect x="240" y="102" width="68" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <rect x="312" y="102" width="68" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <rect x="394" y="102" width="72" height="44" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="4,2"/>
+
+            <text x="58" y="130" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-family="Consolas,monospace">61</text>
+            <text x="130" y="130" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-family="Consolas,monospace">64</text>
+            <text x="202" y="130" text-anchor="middle" fill="#92400E" font-size="15" font-weight="800" font-family="Consolas,monospace">70</text>
+            <text x="274" y="130" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-family="Consolas,monospace">68</text>
+            <text x="346" y="130" text-anchor="middle" fill="#0F172A" font-size="15" font-weight="800" font-family="Consolas,monospace">66</text>
+            <text x="430" y="128" text-anchor="middle" fill="#991B1B" font-size="10" font-weight="800">OUT OF</text>
+            <text x="430" y="140" text-anchor="middle" fill="#991B1B" font-size="9" font-weight="800">BOUNDS!</text>
+
+            <text x="58" y="162" text-anchor="middle" fill="#64748B" font-size="8.5" font-family="Consolas,monospace">0x1000</text>
+            <text x="130" y="162" text-anchor="middle" fill="#64748B" font-size="8.5" font-family="Consolas,monospace">0x1004</text>
+            <text x="202" y="162" text-anchor="middle" fill="#64748B" font-size="8.5" font-family="Consolas,monospace">0x1008</text>
+            <text x="274" y="162" text-anchor="middle" fill="#64748B" font-size="8.5" font-family="Consolas,monospace">0x100C</text>
+            <text x="346" y="162" text-anchor="middle" fill="#64748B" font-size="8.5" font-family="Consolas,monospace">0x1010</text>
+
+            <rect x="24" y="180" width="444" height="66" rx="6" fill="#F1F5F9"/>
+            <text x="36" y="200" fill="#0F172A" font-size="9.8" font-weight="700">Total RAM = 5 elements x 4 bytes (int) = 20 contiguous bytes</text>
+            <text x="36" y="218" fill="#1E40AF" font-size="9.5" font-family="Consolas,monospace">Valid indices: 0 to 4  |  Safe loop: for (int i = 0; i &lt; 5; i++)</text>
+            <text x="36" y="236" fill="#991B1B" font-size="9.5" font-weight="700">Never access temp[5] (undefined behaviour / memory corruption)</text>
+
+            <!-- RIGHT: 2D ARRAY -->
+            <rect x="498" y="48" width="370" height="212" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+            <rect x="498" y="48" width="370" height="28" rx="10" fill="#6D28D9"/>
+            <rect x="498" y="64" width="370" height="12" fill="#6D28D9"/>
+            <text x="683" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2D Array: int grid[2][3] (Rows x Cols)</text>
+
+            <text x="626" y="96" text-anchor="middle" fill="#5B21B6" font-size="9.5" font-weight="800">Col 0</text>
+            <text x="706" y="96" text-anchor="middle" fill="#5B21B6" font-size="9.5" font-weight="800">Col 1</text>
+            <text x="786" y="96" text-anchor="middle" fill="#5B21B6" font-size="9.5" font-weight="800">Col 2</text>
+
+            <text x="546" y="128" text-anchor="middle" fill="#5B21B6" font-size="9.5" font-weight="800">Row 0</text>
+            <rect x="590" y="104" width="72" height="38" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+            <rect x="670" y="104" width="72" height="38" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+            <rect x="750" y="104" width="72" height="38" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+            <text x="626" y="127" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700" font-family="Consolas,monospace">[0][0]</text>
+            <text x="706" y="127" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700" font-family="Consolas,monospace">[0][1]</text>
+            <text x="786" y="127" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700" font-family="Consolas,monospace">[0][2]</text>
+
+            <text x="546" y="176" text-anchor="middle" fill="#5B21B6" font-size="9.5" font-weight="800">Row 1</text>
+            <rect x="590" y="152" width="72" height="38" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+            <rect x="670" y="152" width="72" height="38" rx="5" fill="#FEFCE8" stroke="#D97706" stroke-width="2"/>
+            <rect x="750" y="152" width="72" height="38" rx="5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+            <text x="626" y="175" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700" font-family="Consolas,monospace">[1][0]</text>
+            <text x="706" y="175" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="800" font-family="Consolas,monospace">[1][1]</text>
+            <text x="786" y="175" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700" font-family="Consolas,monospace">[1][2]</text>
+
+            <rect x="512" y="202" width="342" height="44" rx="6" fill="#F5F3FF"/>
+            <text x="683" y="220" text-anchor="middle" fill="#4C1D95" font-size="9.8" font-weight="700">1st index = Row, 2nd index = Column (row-major RAM)</text>
+            <text x="683" y="236" text-anchor="middle" fill="#5B21B6" font-size="9.2">Ideal for multi-sensor shifts &amp; CNC coordinate tables</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 4.3:</strong> How C stores 1D and 2D arrays in contiguous RAM addresses using zero-based indexing, and why accessing <code>arr[size]</code> goes out of bounds.</figcaption>
+        </figure>
 
         <div data-djj-arrays-lab="4"></div>
         <div data-djj-video="t4-arrays"></div>

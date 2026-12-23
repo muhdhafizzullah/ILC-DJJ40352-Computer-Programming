@@ -403,6 +403,64 @@ double average(const double data[], int size)
     
         <p><strong>In C, function arguments are passed by value.</strong> Argument values initialise local parameter copies when the function starts, so changing a parameter does not change the caller's variable.</p>
 
+        <figure style="margin:0.85rem 0 1.2rem;padding:0.85rem;background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:12px;">
+          <svg viewBox="0 0 880 265" width="100%" role="img" aria-label="Infographic B.1: Call by Value (copy in RAM) vs Call by Reference (pointer to original RAM address)" style="display:block;max-width:880px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <defs>
+              <marker id="tb-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#16A34A"/>
+              </marker>
+            </defs>
+            <rect x="8" y="6" width="864" height="30" rx="7" fill="#0F172A"/>
+            <text x="22" y="25" fill="#FDE68A" font-size="11.5" font-weight="800">INFOGRAPHIC B.1  |  CALL BY VALUE (COPY) vs. CALL BY REFERENCE (POINTER ADDRESS)</text>
+
+            <!-- LEFT: CALL BY VALUE -->
+            <rect x="12" y="48" width="420" height="208" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+            <rect x="12" y="48" width="420" height="28" rx="10" fill="#1E40AF"/>
+            <rect x="12" y="64" width="420" height="12" fill="#1E40AF"/>
+            <text x="222" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Call by Value: changeValue(x);</text>
+
+            <rect x="30" y="92" width="150" height="72" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+            <text x="105" y="110" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="800">main() RAM</text>
+            <text x="105" y="132" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="800" font-family="Consolas,monospace">x = 10</text>
+            <text x="105" y="152" text-anchor="middle" fill="#64748B" font-size="9" font-family="Consolas,monospace">Addr: 0x2000</text>
+
+            <text x="222" y="122" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="800">copies 10 &rarr;</text>
+
+            <rect x="264" y="92" width="150" height="72" rx="7" fill="#FEFCE8" stroke="#D97706" stroke-width="1.6"/>
+            <text x="339" y="110" text-anchor="middle" fill="#92400E" font-size="10" font-weight="800">Function Copy</text>
+            <text x="339" y="132" text-anchor="middle" fill="#92400E" font-size="13" font-weight="800" font-family="Consolas,monospace">val = 99</text>
+            <text x="339" y="152" text-anchor="middle" fill="#64748B" font-size="9" font-family="Consolas,monospace">Addr: 0x3040</text>
+
+            <rect x="30" y="180" width="384" height="58" rx="6" fill="#F1F5F9"/>
+            <text x="222" y="201" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="700">Separate memory boxes! Changing val = 99 does NOT touch x.</text>
+            <text x="222" y="221" text-anchor="middle" fill="#1E40AF" font-size="10" font-weight="800" font-family="Consolas,monospace">After call: x is STILL 10</text>
+
+            <!-- RIGHT: CALL BY REFERENCE (POINTER) -->
+            <rect x="448" y="48" width="420" height="208" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+            <rect x="448" y="48" width="420" height="28" rx="10" fill="#166534"/>
+            <rect x="448" y="64" width="420" height="12" fill="#166534"/>
+            <text x="658" y="66" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Call by Reference (Pointer): update(&amp;x);</text>
+
+            <rect x="466" y="92" width="150" height="72" rx="7" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+            <text x="541" y="110" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">main() RAM</text>
+            <text x="541" y="132" text-anchor="middle" fill="#14532D" font-size="13" font-weight="800" font-family="Consolas,monospace">x = 10 &rarr; 99</text>
+            <text x="541" y="152" text-anchor="middle" fill="#166534" font-size="9" font-family="Consolas,monospace">Addr: 0x2000</text>
+
+            <rect x="700" y="92" width="150" height="72" rx="7" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.6"/>
+            <text x="775" y="110" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">Pointer: int *p</text>
+            <text x="775" y="132" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800" font-family="Consolas,monospace">p = 0x2000</text>
+            <text x="775" y="152" text-anchor="middle" fill="#15803D" font-size="9" font-family="Consolas,monospace">*p = 99;</text>
+
+            <line x1="700" y1="128" x2="620" y2="128" stroke="#16A34A" stroke-width="2.4" marker-end="url(#tb-arr)"/>
+            <text x="660" y="119" text-anchor="middle" fill="#166534" font-size="9" font-weight="800">points to</text>
+
+            <rect x="466" y="180" width="384" height="58" rx="6" fill="#F0FDF4"/>
+            <text x="658" y="201" text-anchor="middle" fill="#14532D" font-size="10" font-weight="700">&amp;x passes the address; *p modifies the original variable directly!</text>
+            <text x="658" y="221" text-anchor="middle" fill="#166534" font-size="10" font-weight="800" font-family="Consolas,monospace">After call: x is NOW 99 (updated in RAM)</text>
+          </svg>
+          <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic B.1:</strong> Memory-level difference between Call by Value (modifies a local copy) and Call by Reference via pointers (<code>&amp;x</code> and <code>*p</code> modify the caller's original variable).</figcaption>
+        </figure>
+
         <div data-djj-video="bonus-pointers"></div>
         <div data-djj-visual="bonus-pointers"></div>
         
