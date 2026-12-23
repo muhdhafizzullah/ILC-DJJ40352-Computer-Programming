@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/api-client.js"></script>
   <script src="assets/js/auth.js"></script>
   <style>
     .ach-wrap { max-width: 1180px; width: 100%; margin: 1.5rem auto; padding: 0 1.25rem; flex: 1; }
@@ -293,25 +294,10 @@
         { id: 6, href: 'bonus-functions.html', pageSlug: 'bonus-functions', medal: '🧩', name: 'Modular Function Pro', topicTitle: 'Bonus: Functions & Scope', reqSec: 3 }
       ];
 
-      function getQuizCompleted(allStore, pageSlug, topicId) {
-        if (!allStore || typeof allStore !== 'object') return false;
-        var prefix = 'q_' + pageSlug + '_';
-        return Object.keys(allStore).some(function (k) {
-          return k.indexOf(prefix) === 0 && allStore[k] && allStore[k].submitted;
-        });
-      }
-
       function buildPage() {
         var sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
         var profile = (sess && sess.user) || { name: 'STUDENT', matric: 'PMM', student_class: 'DKM', role: 'student' };
         var isStaff = !!(window.DJJAuth && window.DJJAuth.isStaffOrAdmin(profile));
-
-        var allStore = {};
-        try {
-          var uid = (profile.email || profile.matric || '').trim().toLowerCase();
-          var key = uid ? ('djj40352_progress_v2027_e1::' + uid) : 'djj40352_progress_v2027_e1';
-          allStore = JSON.parse(localStorage.getItem(key) || localStorage.getItem('djj40352_progress_v2027_e1') || '{}');
-        } catch (e) {}
 
         document.getElementById('ach-student-sub').textContent =
           String(profile.name || 'STUDENT').toUpperCase() + ' (' + String(profile.matric || 'PMM').toUpperCase() + ') • Class: ' + String(profile.student_class || 'DKM').toUpperCase() +
@@ -330,7 +316,7 @@
             : 0;
           var secDone = Math.round((pct / 100) * tm.reqSec);
           totalSecDone += secDone;
-          var quizDone = getQuizCompleted(allStore, tm.pageSlug, tm.id);
+          var quizDone = !!(window.DJMTracker && window.DJMTracker.isQuizSubmitted(tm.pageSlug));
           if (quizDone) quizzesDone++;
           var earned = pct >= 100;
           if (earned) topicMedalsEarned++;

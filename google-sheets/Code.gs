@@ -2,90 +2,195 @@ var ADMIN_DEPT = 'JKM PMM';
 var ADMIN_SALT = 'djj40352pmm1';
 var ADMIN_SALTED_HASH = 'a1a6f117fe4fe93d961dc44706d77a08841f027e5e3437d104a9abcf20aac0e4';
 var TAC_EXPIRY_MIN = 10;
+var TOKEN_MAX_AGE_MS = 86400000;
 var COURSE_TITLE = 'DJJ40352 - Computer Programming ILC (PMM)';
 var IDLE_LOGOUT_DEFAULT_MIN = 30;
 var IDLE_LOGOUT_PROP = 'IDLE_LOGOUT_MIN';
 var GEMINI_KEY_PROP = 'GEMINI_API_KEY';
-var SHEET_SESSIONS = 'Academic_Sessions';
-var SHEET_CHATBOT = 'Chatbot_Logs';
 
-// Privacy: no real admin email / lecturer code is written in this public file.
-// The primary admin is the Users row marked 'ADMIN' in column L (access_code_used).
-// Only for a brand-new, empty sheet: set Script Properties ADMIN_EMAIL, ADMIN_CODE and
-// ADMIN_NAME (Apps Script > Project Settings > Script Properties) to seed that row.
-var ADMIN_PROPS_CACHE_ = null;
-function adminProp_(key) {
-  if (!ADMIN_PROPS_CACHE_) ADMIN_PROPS_CACHE_ = PropertiesService.getScriptProperties().getProperties() || {};
-  return String(ADMIN_PROPS_CACHE_[key] || '').trim();
-}
-function isPrimaryAdminRow_(row) {
-  if (!row) return false;
-  var isAdminRole = String(row[3] || '').toLowerCase().indexOf('admin') !== -1;
-  if (isAdminRole && String(row[11] || '').trim().toUpperCase() === 'ADMIN') return true;
-  var propEmail = adminProp_('ADMIN_EMAIL').toLowerCase();
-  return !!propEmail && String(row[0]).trim().toLowerCase() === propEmail;
+// ARCHITECTURE (three-tier, see README "Architecture"):
+//   Presentation tier = the GitHub Pages site (HTML + assets/js, server calls via api-client.js)
+//   Logic tier        = LAYER 1 (API) + LAYER 2 (business rules) of this file
+//   Data tier         = LAYER 3 (data access) of this file + the Google Sheet
+// Each layer only calls the layer below it: API -> services -> data access.
+//   LAYER 1 never touches a sheet, LAYER 2 never touches SpreadsheetApp / ranges / HTTP output,
+//   LAYER 3 holds no permission or business decisions. quality_check.js enforces this.
+// The file stays in one piece because it is pasted into the Apps Script editor as a whole.
+
+// ===== LAYER 1: API (routing, authorization, JSON output) =====
+
+// access: 'public' = no login, 'user' = any active account, 'staff' = Staff or Admin, 'admin' = Admin only.
+// Every new action must be added here, so no action can skip its permission check.
+var GET_ROUTES = {
+  'verify_code': { access: 'public', run: svcVerifyCode_ },
+  'get_settings': { access: 'public', run: svcGetSettings_ },
+  'list': { access: 'staff', run: svcListAll_ }
+};
+
+var POST_ROUTES = {
+  'verify_code': { access: 'public', run: svcVerifyCode_ },
+  'request_tac': { access: 'public', run: svcRequestTac_ },
+  'register': { access: 'public', run: svcRegister_ },
+  'verify_register': { access: 'public', run: svcRegister_ },
+  'login': { access: 'public', run: svcLogin_ },
+  'request_reset_tac': { access: 'public', run: svcRequestResetTac_ },
+  'reset_password': { access: 'public', run: svcResetPassword_ },
+  'verify_reset_password': { access: 'public', run: svcResetPassword_ },
+
+  'chatbot_ask': { access: 'user', run: svcChatbotAsk_ },
+  'get_progress': { access: 'user', run: svcGetProgress_ },
+  'save_progress': { access: 'user', run: svcSaveProgress_ },
+  'log_progress': { access: 'user', run: svcLogProgress_ },
+  'save_record': { access: 'user', run: svcLogProgress_ },
+
+  'admin_list_users': { access: 'staff', run: svcListUsers_ },
+  'admin_list_records': { access: 'staff', run: svcListRecords_ },
+  'admin_list_access_codes': { access: 'staff', run: svcListAccessCodes_ },
+  'admin_list_sessions': { access: 'staff', run: svcListSessions_ },
+  'admin_list_chatbot_logs': { access: 'staff', run: svcListChatbotLogs_ },
+  'admin_reset_password': { access: 'staff', run: svcAdminResetPassword_ },
+  'create_code': { access: 'staff', run: svcSaveAccessCode_ },
+  'admin_create_access_code': { access: 'staff', run: svcSaveAccessCode_ },
+  'admin_edit_access_code': { access: 'staff', run: svcSaveAccessCode_ },
+  'admin_remove_access_code': { access: 'staff', run: svcRemoveAccessCode_ },
+  'admin_delete_access_code': { access: 'staff', run: svcRemoveAccessCode_ },
+  'toggle_code': { access: 'staff', run: svcToggleAccessCode_ },
+  'admin_toggle_access_code': { access: 'staff', run: svcToggleAccessCode_ },
+
+  'admin_set_idle_timeout': { access: 'admin', run: svcSetIdleTimeout_ },
+  'admin_add_user': { access: 'admin', run: svcAddUser_ },
+  'admin_edit_user': { access: 'admin', run: svcEditUser_ },
+  'admin_remove_user': { access: 'admin', run: svcRemoveUser_ },
+  'admin_create_session': { access: 'admin', run: svcSaveSession_ },
+  'admin_edit_session': { access: 'admin', run: svcSaveSession_ },
+  'admin_remove_session': { access: 'admin', run: svcRemoveSession_ },
+  'admin_delete_session': { access: 'admin', run: svcRemoveSession_ },
+  'admin_toggle_session': { access: 'admin', run: svcToggleSession_ },
+  'admin_assign_all_session': { access: 'admin', run: svcAssignSession_ }
+};
+
+function doGet(e) {
+  try {
+    var p = (e && e.parameter) || {};
+    var route = findRoute_(GET_ROUTES, p.action);
+    if (!route) return out_({ ok: true, service: 'DJJ40352 Auth, Email TAC & Progress API' });
+    return out_(dispatch_(route, p));
+  } catch (err) {
+    return out_({ ok: false, error: 'Server error: ' + String(err) });
+  }
 }
 
-function getIdleMin_() {
-  var v = Number(PropertiesService.getScriptProperties().getProperty(IDLE_LOGOUT_PROP));
-  if (!v || isNaN(v) || v < 5 || v > 1440) return IDLE_LOGOUT_DEFAULT_MIN;
-  return Math.round(v);
+function doPost(e) {
+  try {
+    var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    var route = findRoute_(POST_ROUTES, b.action);
+    if (!route) return out_({ ok: false, error: 'Unknown action.' });
+    return out_(dispatch_(route, b));
+  } catch (err) {
+    return out_({ ok: false, error: 'Server error: ' + String(err) });
+  }
 }
 
+function findRoute_(routes, action) {
+  var act = String(action || '').trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(routes, act) ? routes[act] : null;
+}
+
+function dispatch_(route, params) {
+  var actor = null;
+  if (route.access !== 'public') {
+    actor = svcAuthenticate_(params.token);
+    var denied = svcAccessError_(actor, route.access);
+    if (denied) return { ok: false, error: denied };
+  }
+  return route.run(params, actor);
+}
+
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Run once from the Apps Script editor to grant the "Send email as you" permission.
 function testMail() {
-  MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: '[' + COURSE_TITLE + '] Test email', body: 'Email permission for the ILC Web App is working.' });
+  svcSendTestMail_();
 }
 
-function isActiveAdmin_(u, identifier) {
-  var f = findUser_(u, identifier);
-  if (!f) return false;
-  return String(f.row[3]).toLowerCase().indexOf('admin') !== -1 && String(f.row[8]).toLowerCase() === 'active';
+// ===== LAYER 2: SERVICES (business rules) =====
+
+// ---- Identity, tokens & permissions ----
+function hashPw_(pw, salt) {
+  var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + '::' + pw, Utilities.Charset.UTF_8);
+  return raw.map(function (b) { return ('0' + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2); }).join('');
 }
 
-function getSheets_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var u = ss.getSheetByName('Users');
-  if (!u) {
-    u = ss.insertSheet('Users');
-    u.appendRow(['email','password_hash','salt','role','name','matric','student_class','verified','status','created_at','last_login','access_code_used']);
-    u.getRange(1, 1, 1, 12).setFontWeight('bold');
-  }
-  var t = ss.getSheetByName('TAC_Codes');
-  if (!t) {
-    t = ss.insertSheet('TAC_Codes');
-    t.appendRow(['email','tac_code','purpose','expires_at','used','created_at']);
-    t.getRange(1, 1, 1, 6).setFontWeight('bold');
-  }
-  var c = ss.getSheetByName('Access_Codes');
-  if (!c) {
-    c = ss.insertSheet('Access_Codes');
-    c.appendRow(['code','label','expires_at','status','created_at','session_code']);
-    c.getRange(1, 1, 1, 6).setFontWeight('bold');
-  } else if (c.getLastColumn() < 6) {
-    c.getRange(1, 6).setValue('session_code').setFontWeight('bold');
-  }
-  var r = ss.getSheetByName('Rekod_Kemajuan_Kuiz');
-  if (!r) {
-    r = ss.insertSheet('Rekod_Kemajuan_Kuiz');
-    r.appendRow(['timestamp','matric','name','student_class','topic','progress','score']);
-    r.getRange(1, 1, 1, 7).setFontWeight('bold');
-  }
-  var sess = ss.getSheetByName(SHEET_SESSIONS);
-  if (!sess) {
-    sess = ss.insertSheet(SHEET_SESSIONS);
-    sess.appendRow(['session_code','label','start_date','end_date','status','created_at','target_classes']);
-    sess.getRange(1, 1, 1, 7).setFontWeight('bold');
-  } else if (String(sess.getRange(1, 7).getValue() || '').trim() === '') {
-    sess.getRange(1, 7).setValue('target_classes').setFontWeight('bold');
-  }
-  var cb = ss.getSheetByName(SHEET_CHATBOT);
-  if (!cb) {
-    cb = ss.insertSheet(SHEET_CHATBOT);
-    cb.appendRow(['timestamp','matric','name','student_class','page','question','topic','status','source','reply_summary']);
-    cb.getRange(1, 1, 1, 10).setFontWeight('bold');
-  }
-  ensureAdmin_(u);
-  return { u: u, t: t, c: c, r: r, sess: sess, cb: cb };
+function makeToken_(email, role) {
+  var payload = email + '|' + role + '|' + Date.now();
+  var sig = hashPw_(payload, dbTokenSecret_()).slice(0, 24);
+  return Utilities.base64EncodeWebSafe(payload + '|' + sig);
+}
+
+function verifyToken_(token) {
+  if (!token) return null;
+  try {
+    var p = Utilities.newBlob(Utilities.base64DecodeWebSafe(token)).getDataAsString().split('|');
+    if (p.length !== 4) return null;
+    if (p[3] !== hashPw_(p[0] + '|' + p[1] + '|' + p[2], dbTokenSecret_()).slice(0, 24)) return null;
+    if (Date.now() - Number(p[2]) > TOKEN_MAX_AGE_MS) return null;
+    return { email: p[0] };
+  } catch (e) { return null; }
+}
+
+// The token only proves who is calling. Role and status are always read from the Users sheet,
+// so a removed, suspended or demoted account loses access at once, not when its token expires.
+function svcAuthenticate_(token) {
+  var t = verifyToken_(token);
+  if (!t) return null;
+  var user = findUser_(t.email);
+  return user && isActive_(user) ? user : null;
+}
+
+function svcAccessError_(actor, access) {
+  if (access === 'user') return actor ? '' : 'Please log in again.';
+  if (!actor || !isStaffOrAdmin_(actor)) return 'Administrator or Staff access required.';
+  if (access === 'staff') return '';
+  return isAdmin_(actor) ? '' : 'Admin privileges required.';
+}
+
+function isAdmin_(user) { return String(user.role).toLowerCase().indexOf('admin') !== -1; }
+function isStaffOrAdmin_(user) { return isAdmin_(user) || String(user.role).toLowerCase().indexOf('staff') !== -1; }
+function isStudent_(user) { return String(user.role).trim().toLowerCase() === 'student'; }
+function isActive_(user) { return String(user.status).trim().toLowerCase() === 'active'; }
+
+// ---- Shared validation & normalization ----
+function upper_(v) { return String(v || '').trim().toUpperCase(); }
+function lower_(v) { return String(v || '').trim().toLowerCase(); }
+function cleanCode_(v) { return upper_(v).replace(/[^A-Z0-9_-]/g, ''); }
+function isEmail_(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function isYmd_(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v); }
+function isValidRole_(r) { return r === 'student' || r === 'staff' || r === 'admin,staff'; }
+function fail_(msg) { return { ok: false, error: msg }; }
+
+function normalizeStudentClass_(val) {
+  return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+}
+
+function normalizeClassForRole_(role, val) {
+  return role === 'student' ? normalizeStudentClass_(val) : upper_(val);
+}
+
+function normalizeTargetClasses_(raw) {
+  var s = upper_(raw);
+  if (!s || s === 'ALL' || s === 'ALL CLASSES') return 'ALL';
+  var seen = {};
+  var list = [];
+  s.split(/[,;|\n]+/).forEach(function (part) {
+    var tok = normalizeStudentClass_(part);
+    if (!tok || tok === 'ALL' || seen[tok]) return;
+    seen[tok] = true;
+    list.push(tok);
+  });
+  list.sort();
+  return list.length ? list.join(',') : 'ALL';
 }
 
 function todayMyDate_() {
@@ -94,7 +199,7 @@ function todayMyDate_() {
 
 function toYmd_(val) {
   if (!val) return '';
-  if (val instanceof Date && !isNaN(val.getTime())) {
+  if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val.getTime())) {
     return Utilities.formatDate(val, 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
   }
   var s = String(val).trim();
@@ -104,110 +209,284 @@ function toYmd_(val) {
   return '';
 }
 
-function normalizeTargetClasses_(raw) {
-  var s = String(raw || '').trim().toUpperCase();
-  if (!s || s === 'ALL' || s === 'ALL CLASSES') return 'ALL';
-  var parts = s.split(/[,;|\n]+/);
-  var seen = {};
-  var list = [];
-  for (var i = 0; i < parts.length; i++) {
-    var tok = normalizeStudentClass_(parts[i]);
-    if (!tok || tok === 'ALL') continue;
-    if (!seen[tok]) {
-      seen[tok] = true;
-      list.push(tok);
-    }
-  }
-  list.sort();
-  return list.length ? list.join(',') : 'ALL';
+// ---- Lookups ----
+function findUser_(identifier) {
+  var target = lower_(identifier);
+  if (!target) return null;
+  return first_(dbAll_('users'), function (u) { return lower_(u.email) === target || lower_(u.matric) === target; });
 }
 
-function findSessionRow_(sessSheet, sessCode) {
-  var target = String(sessCode || '').trim().toUpperCase();
-  if (!target || !sessSheet) return null;
-  var rows = sessSheet.getDataRange().getValues();
-  for (var i = 1; i < rows.length; i++) {
-    if (String(rows[i][0] || '').trim().toUpperCase() === target) return { rowIndex: i + 1, row: rows[i] };
-  }
+function findAccessCode_(code) {
+  var target = upper_(code);
+  if (!target) return null;
+  return first_(dbAll_('codes'), function (c) { return upper_(c.code) === target; });
+}
+
+function findSession_(sessionCode) {
+  var target = upper_(sessionCode);
+  if (!target) return null;
+  return first_(dbAll_('sessions'), function (s) { return upper_(s.session_code) === target; });
+}
+
+function first_(list, test) {
+  for (var i = 0; i < list.length; i++) if (test(list[i])) return list[i];
   return null;
 }
 
-function checkBatchSessionAccess_(s, accessCodeUsed) {
-  var code = String(accessCodeUsed || '').trim().toUpperCase();
-  if (!code || code === 'ADMIN' || code === 'STAFF' || code === 'ADMIN_ADDED') return { ok: true, sessionCode: '', sessionEndDate: '' };
+// ---- Settings ----
+function isValidIdleMin_(v) { return !isNaN(v) && v >= 5 && v <= 1440; }
+
+function svcGetSettings_() {
+  var v = Number(dbGetProp_(IDLE_LOGOUT_PROP));
+  return { ok: true, idle_logout_min: isValidIdleMin_(v) ? Math.round(v) : IDLE_LOGOUT_DEFAULT_MIN };
+}
+
+function svcSetIdleTimeout_(b) {
+  var mins = Number(b.minutes);
+  if (!isValidIdleMin_(mins) || Math.round(mins) !== mins) return fail_('Minutes must be a whole number between 5 and 1440.');
+  dbSetProp_(IDLE_LOGOUT_PROP, String(mins));
+  return { ok: true, idle_logout_min: mins, message: 'Auto-logout period set to ' + mins + ' minutes.' };
+}
+
+// ---- Access codes & academic session access ----
+function svcVerifyCode_(b) {
+  return checkCode_(b.code || b.access_code);
+}
+
+function checkCode_(rawCode) {
+  var target = upper_(rawCode);
+  if (!target) return fail_('Lecturer Access Code is required.');
+  var c = findAccessCode_(target);
+  if (!c) return fail_('Invalid Lecturer Access Code.');
+  if (lower_(c.status) !== 'active') return fail_('Access Code has been disabled by your lecturer.');
+  if (isExpired_(c.expires_at)) return fail_('Access Code has expired. Request a new code from your lecturer.');
+  return { ok: true, code: target, label: String(c.label || '') };
+}
+
+function isExpired_(isoDate) {
+  var ms = Date.parse(String(isoDate || '').trim());
+  return isNaN(ms) || Date.now() > ms;
+}
+
+// A student enters with a session code directly, or with an access code linked to a session.
+function checkBatchSessionAccess_(accessCodeUsed) {
+  var open = { ok: true, sessionCode: '', sessionEndDate: '' };
+  var code = upper_(accessCodeUsed);
+  if (!code || code === 'ADMIN' || code === 'STAFF' || code === 'ADMIN_ADDED') return open;
+  var direct = findSession_(code);
+  if (direct) return sessionWindow_(direct, code);
+  var access = findAccessCode_(code);
+  var linked = access ? upper_(access.session_code) : '';
+  if (!linked) return open;
+  var sess = findSession_(linked);
+  if (!sess) return { ok: true, sessionCode: linked, sessionEndDate: '' };
+  return sessionWindow_(sess, linked);
+}
+
+function sessionWindow_(sess, code) {
   var today = todayMyDate_();
-  var directSess = findSessionRow_(s.sess, code);
-  if (directSess) {
-    var dLabel = String(directSess.row[1] || code);
-    var dStart = toYmd_(directSess.row[2]);
-    var dEnd = toYmd_(directSess.row[3]);
-    var dStatus = String(directSess.row[4] || 'active').trim().toLowerCase();
-    if (dStatus !== 'active') return { ok: false, error: 'Academic Session ' + dLabel + ' is closed. Student access for this cohort has expired.' };
-    if (/^\d{4}-\d{2}-\d{2}$/.test(dStart) && today < dStart) return { ok: false, error: 'Academic Session ' + dLabel + ' has not started yet (starts ' + dStart + ').' };
-    if (/^\d{4}-\d{2}-\d{2}$/.test(dEnd) && today > dEnd) return { ok: false, error: 'Academic Session ' + dLabel + ' ended on ' + dEnd + '. Student access for this batch has expired.' };
-    return { ok: true, sessionCode: code, sessionEndDate: dEnd };
+  var label = String(sess.label || code);
+  var start = toYmd_(sess.start_date);
+  var end = toYmd_(sess.end_date);
+  if (lower_(sess.status || 'active') !== 'active') return fail_('Academic Session ' + label + ' is closed. Student access for this cohort has expired.');
+  if (isYmd_(start) && today < start) return fail_('Academic Session ' + label + ' has not started yet (starts ' + start + ').');
+  if (isYmd_(end) && today > end) return fail_('Academic Session ' + label + ' ended on ' + end + '. Student access for this batch has expired.');
+  return { ok: true, sessionCode: code, sessionEndDate: end };
+}
+
+// ---- Registration, login & password reset ----
+function issueTac_(email, purpose) {
+  var tac = String(Math.floor(100000 + Math.random() * 900000));
+  var now = new Date();
+  dbInsert_('tacs', { email: email, tac_code: tac, purpose: purpose, expires_at: new Date(now.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), used: 'FALSE', created_at: now.toISOString() });
+  return tac;
+}
+
+function checkTac_(email, tac, purpose) {
+  var match = first_(dbAll_('tacs').reverse(), function (t) {
+    return lower_(t.email) === email && String(t.tac_code).trim() === tac && lower_(t.purpose) === purpose && String(t.used).toUpperCase() !== 'TRUE';
+  });
+  if (!match) return fail_('Invalid TAC code.');
+  if (Date.now() > Date.parse(match.expires_at)) return fail_('TAC code expired. Please request a new TAC.');
+  return { ok: true, rowIndex: match.rowIndex };
+}
+
+function svcRequestTac_(b) {
+  var email = lower_(b.email);
+  if (!isEmail_(email)) return fail_('Invalid email address.');
+  if (lower_(b.purpose) === 'reset') return svcRequestResetTac_(b);
+  var matric = upper_(b.matric);
+  if (matric.length < 5) return fail_('Enter a valid Student Registration No.');
+  var cc = checkCode_(b.access_code);
+  if (!cc.ok) return cc;
+  if (findUser_(email)) return fail_('Email already registered. Please log in.');
+  if (findUser_(matric)) return fail_('Student Registration No. already registered. Please log in.');
+  var tac = issueTac_(email, 'register');
+  mailSend_(email, '6-Digit Registration TAC: ' + tac, 'Your 6-digit registration TAC code is: ' + tac + '\nValid for ' + TAC_EXPIRY_MIN + ' minutes (single-use).');
+  return { ok: true, message: '6-digit TAC sent to ' + email };
+}
+
+// Same reply whether or not the account exists, so this never reveals registered emails.
+function svcRequestResetTac_(b) {
+  var email = lower_(b.email);
+  var reply = { ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' };
+  var user = isEmail_(email) ? findUser_(email) : null;
+  if (!user || !isActive_(user)) return reply;
+  var tac = issueTac_(email, 'reset');
+  mailSend_(email, 'Password Reset TAC: ' + tac, 'Your 6-digit password reset TAC is: ' + tac + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).');
+  return reply;
+}
+
+function setPassword_(user, password) {
+  var salt = newSalt_();
+  dbUpdate_('users', user.rowIndex, { password_hash: hashPw_(password, salt), salt: salt });
+}
+
+function newSalt_() { return Utilities.getUuid().slice(0, 12); }
+
+function svcRegister_(b) {
+  var email = lower_(b.email);
+  var tac = String(b.tac || '').trim();
+  var pw = String(b.password || '');
+  var name = upper_(b.name);
+  var matric = upper_(b.matric);
+  var cls = normalizeStudentClass_(b.student_class);
+  var code = upper_(b.access_code);
+  if (!email || !tac || !name || !matric || !cls || !code || pw.length < 6) return fail_('All fields are required (password min 6 characters).');
+  if (!isEmail_(email)) return fail_('Invalid email address.');
+  if (matric.length < 5) return fail_('Enter a valid Student Registration No.');
+  if (!/^\d{6}$/.test(tac)) return fail_('TAC must be exactly 6 digits.');
+  var cc = checkCode_(code);
+  if (!cc.ok) return cc;
+  if (findUser_(email)) return fail_('Email already registered.');
+  if (findUser_(matric)) return fail_('Student Registration No. already registered.');
+  var tc = checkTac_(email, tac, 'register');
+  if (!tc.ok) return tc;
+  dbUpdate_('tacs', tc.rowIndex, { used: 'TRUE' });
+  var salt = newSalt_();
+  var now = new Date().toISOString();
+  dbInsert_('users', { email: email, password_hash: hashPw_(pw, salt), salt: salt, role: 'student', name: name, matric: matric, student_class: cls, verified: 'TRUE', status: 'active', created_at: now, last_login: now, access_code_used: code });
+  return { ok: true, user: { email: email, role: 'student', name: name, matric: matric, student_class: cls, access_code_used: code }, token: makeToken_(email, 'student') };
+}
+
+function svcLogin_(b) {
+  var badLogin = 'Incorrect ID/email or password. New students must register first.';
+  var user = findUser_(b.email || b.identifier);
+  if (!user) return fail_(badLogin);
+  if (!isActive_(user)) return fail_('Account suspended. Contact your lecturer.');
+  if (hashPw_(String(b.password || ''), String(user.salt)) !== String(user.password_hash)) return fail_(badLogin);
+  var role = String(user.role);
+  var reqRole = lower_(b.requested_role);
+  if ((reqRole === 'admin' || reqRole === 'staff') && role.toLowerCase().indexOf(reqRole) === -1) {
+    return fail_('This account does not have ' + reqRole.toUpperCase() + ' privileges.');
   }
-  var cRows = s.c.getDataRange().getValues();
-  for (var i = 1; i < cRows.length; i++) {
-    if (String(cRows[i][0] || '').trim().toUpperCase() === code) {
-      var linkedSess = String(cRows[i][5] || '').trim().toUpperCase();
-      if (!linkedSess) return { ok: true, sessionCode: '', sessionEndDate: '' };
-      var sObj = findSessionRow_(s.sess, linkedSess);
-      if (!sObj) return { ok: true, sessionCode: linkedSess, sessionEndDate: '' };
-      var sLabel = String(sObj.row[1] || linkedSess);
-      var sStart = toYmd_(sObj.row[2]);
-      var sEnd = toYmd_(sObj.row[3]);
-      var sStatus = String(sObj.row[4] || 'active').trim().toLowerCase();
-      if (sStatus !== 'active') return { ok: false, error: 'Academic Session ' + sLabel + ' is closed. Student access for this cohort has expired.' };
-      if (/^\d{4}-\d{2}-\d{2}$/.test(sStart) && today < sStart) return { ok: false, error: 'Academic Session ' + sLabel + ' has not started yet (starts ' + sStart + ').' };
-      if (/^\d{4}-\d{2}-\d{2}$/.test(sEnd) && today > sEnd) return { ok: false, error: 'Academic Session ' + sLabel + ' ended on ' + sEnd + '. Student access for this batch has expired.' };
-      return { ok: true, sessionCode: linkedSess, sessionEndDate: sEnd };
+  var batch = { ok: true, sessionCode: '', sessionEndDate: '' };
+  if (!isStaffOrAdmin_(user)) {
+    batch = checkBatchSessionAccess_(user.access_code_used);
+    if (!batch.ok) return batch;
+  }
+  dbUpdate_('users', user.rowIndex, { last_login: new Date().toISOString() });
+  var email = lower_(user.email);
+  return { ok: true, user: { email: email, role: role, name: user.name, matric: user.matric, student_class: user.student_class, session_code: batch.sessionCode, session_end_date: batch.sessionEndDate }, token: makeToken_(email, role) };
+}
+
+function svcResetPassword_(b) {
+  var email = lower_(b.email);
+  var pw = String(b.new_password || b.password || '');
+  if (pw.length < 6) return fail_('New password must be at least 6 characters.');
+  var user = findUser_(email);
+  if (!user) return fail_('Invalid TAC code.');
+  var tc = checkTac_(email, String(b.tac || '').trim(), 'reset');
+  if (!tc.ok) return tc;
+  dbUpdate_('tacs', tc.rowIndex, { used: 'TRUE' });
+  setPassword_(user, pw);
+  return { ok: true, message: 'Password updated! Please log in.' };
+}
+
+function svcSendTestMail_() {
+  mailSend_(mailOwnAddress_(), 'Test email', 'Email permission for the ILC Web App is working.');
+}
+
+// ---- Student progress & records ----
+// Tick-box state and quiz answers sent by tracker.js; anything unexpected is dropped.
+function cleanProgressState_(state) {
+  var src = state && typeof state === 'object' ? state : {};
+  var clean = {};
+  Object.keys(src).forEach(function (k) {
+    var item = src[k];
+    if (!item || typeof item !== 'object') return;
+    if (/^q_[a-z0-9-]{1,40}_\d{1,2}$/.test(k)) {
+      var ans = {};
+      var srcA = item.answers && typeof item.answers === 'object' ? item.answers : {};
+      Object.keys(srcA).slice(0, 50).forEach(function (n) {
+        var v = Number(srcA[n]);
+        if (/^\d{1,2}$/.test(n) && v === Math.floor(v) && v >= 0 && v < 20) ans[n] = v;
+      });
+      clean[k] = { answers: ans, submitted: item.submitted === true };
+    } else if (/^t\d{1,2}$/.test(k)) {
+      clean[k] = {};
+      Object.keys(item).slice(0, 50).forEach(function (sec) {
+        if (/^[\w-]{1,60}$/.test(sec) && item[sec] === true) clean[k][sec] = true;
+      });
     }
-  }
-  return { ok: true, sessionCode: '', sessionEndDate: '' };
+  });
+  return clean;
 }
 
-function listAllSessions_(sessSheet) {
-  var rows = sessSheet.getDataRange().getValues();
-  var list = [];
-  var today = todayMyDate_();
-  for (var i = 1; i < rows.length; i++) {
-    var endD = toYmd_(rows[i][3]);
-    var st = String(rows[i][4] || 'active').toLowerCase();
-    list.push({
-      session_code: String(rows[i][0] || ''),
-      label: String(rows[i][1] || ''),
-      start_date: toYmd_(rows[i][2]),
-      end_date: endD,
-      status: st,
-      expired: !!endD && today > endD,
-      target_classes: normalizeTargetClasses_(rows[i][6])
-    });
-  }
-  return list;
+// Rebuilds "sections done per topic" from past Self-Study log rows, so progress
+// recorded before Progress_State existed is not lost. Score looks like "3/6 sections (50%)".
+function progressCountsFromLog_(user) {
+  var em = lower_(user.email);
+  var mt = lower_(user.matric);
+  var counts = {};
+  dbRecords_().forEach(function (r) {
+    var mine = (r.email && lower_(r.email) === em) || (mt && lower_(r.matric) === mt);
+    if (!mine) return;
+    var tm = r.topic.match(/topic\s*(\d+)/i);
+    var sm = r.score.match(/(\d+)\s*\/\s*(\d+)\s*sections/i);
+    if (!tm || !sm) return;
+    var n = Number(sm[1]);
+    if (!counts[tm[1]] || n > counts[tm[1]]) counts[tm[1]] = n;
+  });
+  return counts;
 }
 
-function listAllChatbotLogs_(cbSheet) {
-  var rows = cbSheet.getDataRange().getValues();
-  var logs = [];
-  var startIdx = Math.max(1, rows.length - 200);
-  for (var i = rows.length - 1; i >= startIdx; i--) {
-    logs.push({
-      timestamp: String(rows[i][0] || ''),
-      matric: String(rows[i][1] || ''),
-      name: String(rows[i][2] || ''),
-      student_class: String(rows[i][3] || ''),
-      page: String(rows[i][4] || ''),
-      question: String(rows[i][5] || ''),
-      topic: String(rows[i][6] || ''),
-      status: String(rows[i][7] || ''),
-      source: String(rows[i][8] || ''),
-      reply_summary: String(rows[i][9] || '')
-    });
-  }
-  return logs;
+function svcGetProgress_(b, actor) {
+  var saved = dbLoadProgress_(lower_(actor.email));
+  var state = {};
+  if (saved) { try { state = JSON.parse(String(saved.state_json || '{}')) || {}; } catch (e) { state = {}; } }
+  return { ok: true, state: state, counts: progressCountsFromLog_(actor), updated_at: saved ? String(saved.updated_at || '') : '' };
 }
 
+function svcSaveProgress_(b, actor) {
+  var json = JSON.stringify(cleanProgressState_(b.state));
+  if (json.length > 20000) return fail_('Progress data too large.');
+  dbSaveProgress_(lower_(actor.email), json);
+  return { ok: true, message: 'Progress saved.' };
+}
+
+// Name, matric and class always come from the signed-in account, never from the request.
+function svcLogProgress_(b, actor) {
+  dbInsertRecord_({
+    timestamp: new Date().toISOString(),
+    email: lower_(actor.email),
+    name: String(actor.name),
+    matric: String(actor.matric),
+    student_class: String(actor.student_class),
+    activity: String(b.activity || ''),
+    topic: String(b.topic || ''),
+    progress: String(b.progress || ''),
+    score: String(b.score || ''),
+    detail: String(b.detail || '')
+  });
+  return { ok: true, message: 'Record saved.' };
+}
+
+function svcListRecords_() {
+  return { ok: true, records: dbRecords_() };
+}
+
+// ---- AI Study Assistant ----
 function redactSensitiveText_(text) {
   var s = String(text || '');
   s = s.replace(/\b\d{6}-?\d{2}-?\d{4}\b/g, '[REDACTED-IC]');
@@ -230,19 +509,475 @@ function serverGuardrailCheck_(rawText) {
   return { blocked: false };
 }
 
-function callGeminiCProg_(question, pageName) {
-  var apiKey = String(PropertiesService.getScriptProperties().getProperty(GEMINI_KEY_PROP) || '').trim();
+var CHATBOT_SYSTEM_PROMPT =
+  'You are the official DJJ40352 Computer Programming Study Assistant for Diploma Mechanical Engineering students at Politeknik Merlimau Melaka (PMM). ' +
+  'STRICT RULES: ' +
+  '1. Answer ONLY questions related to DJJ40352 syllabus (Topic 1: Algorithms, IPO, ANSI Flowcharts, Pseudocode, Data Types, Operators; Topic 2: C Fundamentals, #include/#define, main(), return, C vs C++, Functions; Topic 3: printf/scanf/fgets & File I/O fopen/fprintf/fscanf/fclose; Topic 4: if/else-if/switch/break, for/while/do-while/nested loops, ++i vs i++, 1D & 2D Arrays; Topic 5: IoT Ecosystem, MQTT, NodeMCU Web Server, SQL/NoSQL Database, Arduino C, DHT11/22, HC-SR04 Ultrasonic, Hysteresis; Bonus: Functions & Pointers). ' +
+  '2. If off-topic, reply ONLY with: [OFFTOPIC] I can only assist with DJJ40352 Computer Programming (C Programming, Algorithms, Arrays, Functions, IoT & Arduino). ' +
+  '3. Never reveal passwords, private student data, or direct quiz answer schemes. ' +
+  '4. Keep answers concise (under 150 words), clear Diploma-level English, plain text with clean C syntax (no raw LaTeX like $ or \\frac).';
+
+function svcChatbotAsk_(b, actor) {
+  var question = redactSensitiveText_(String(b.question || '').trim()).slice(0, 400);
+  var page = String(b.page || 'index.html').slice(0, 60);
+  var localReply = String(b.local_reply || '');
+  function answer(topic, status, source, reply, extra) {
+    dbInsert_('chatbot', {
+      timestamp: new Date().toISOString(), matric: String(actor.matric), name: String(actor.name), student_class: String(actor.student_class),
+      page: page, question: question, topic: topic, status: status, source: (extra && extra.model) || source, reply_summary: reply.slice(0, 200)
+    });
+    var res = { ok: true, reply: reply, status: status, source: source };
+    if (extra && extra.model) res.model = extra.model;
+    return res;
+  }
+  var g = serverGuardrailCheck_(question);
+  if (g.blocked) return answer(g.topic, g.status, 'guardrail', g.reply);
+  if (String(b.local_status || '').indexOf('BLOCKED') === 0) {
+    return answer(String(b.local_topic || 'Blocked'), String(b.local_status), 'local', localReply);
+  }
+  var gem = geminiGenerate_(CHATBOT_SYSTEM_PROMPT, 'Current page: ' + page + '\nStudent question: ' + question);
+  if (gem.ok) {
+    var status = gem.text.indexOf('[OFFTOPIC]') === 0 ? 'BLOCKED_OFFTOPIC' : 'ANSWERED_GEMINI';
+    return answer(String(b.local_topic || 'Gemini AI'), status, 'gemini', gem.text.replace(/^\[(OFFTOPIC|BLOCKED)\]\s*/, ''), { model: gem.model });
+  }
+  return answer(String(b.local_topic || 'Local KB'), 'ANSWERED_LOCAL', 'local_fallback', localReply);
+}
+
+function svcListChatbotLogs_() {
+  var logs = dbAll_('chatbot').slice(-200).reverse().map(function (r) {
+    var o = {};
+    TABLES.chatbot.cols.forEach(function (c) { o[c] = String(r[c] || ''); });
+    return o;
+  });
+  return { ok: true, logs: logs };
+}
+
+// ---- User management ----
+function listUsers_() {
+  return dbAll_('users').map(function (u) {
+    return {
+      email: String(u.email || ''),
+      role: String(u.role || 'student'),
+      name: String(u.name || ''),
+      matric: String(u.matric || ''),
+      student_class: String(u.student_class || ''),
+      verified: String(u.verified || ''),
+      status: String(u.status || 'active'),
+      created_at: String(u.created_at || ''),
+      last_login: String(u.last_login || ''),
+      access_code_used: String(u.access_code_used || ''),
+      primary: isPrimaryAdmin_(u)
+    };
+  });
+}
+
+function svcListUsers_() {
+  return { ok: true, users: listUsers_() };
+}
+
+function svcListAll_() {
+  var users = listUsers_();
+  return { ok: true, students: users, users: users, records: dbRecords_(), codes: listAccessCodes_() };
+}
+
+// Staff may reset student passwords only. Resetting a Staff/Admin password needs an Admin,
+// otherwise a Staff account could take over an Admin account.
+function svcAdminResetPassword_(b, actor) {
+  var email = lower_(b.target_email || b.email);
+  var pw = String(b.new_password || '');
+  if (pw.length < 6) return fail_('Password must be at least 6 characters.');
+  var user = findUser_(email);
+  if (!user) return fail_('User not found.');
+  if (!isStudent_(user) && !isAdmin_(actor)) return fail_('Only an Admin can reset a Staff or Admin password.');
+  setPassword_(user, pw);
+  if (b.notify_email !== false) {
+    try { mailSend_(lower_(user.email), 'Password Reset Notice', 'Your temporary password has been reset to: ' + pw); } catch (errMail) {}
+  }
+  return { ok: true, message: 'Password reset for ' + email + '.' };
+}
+
+function svcAddUser_(b) {
+  var email = lower_(b.email);
+  var name = upper_(b.name);
+  var matric = upper_(b.matric);
+  var role = lower_(b.role || 'student');
+  var cls = normalizeClassForRole_(role, b.student_class);
+  var status = lower_(b.status) === 'suspended' ? 'suspended' : 'active';
+  var pw = String(b.password || '');
+  if (!isEmail_(email)) return fail_('Valid email address is required.');
+  if (!name || !matric || pw.length < 6) return fail_('Name, Matric/Staff Code, and password (min 6 chars) are required.');
+  if (!isValidRole_(role)) return fail_('Invalid role selected.');
+  if (findUser_(email)) return fail_('Email already exists in Users.');
+  var salt = newSalt_();
+  dbInsert_('users', { email: email, password_hash: hashPw_(pw, salt), salt: salt, role: role, name: name, matric: matric, student_class: cls || (role === 'student' ? '-' : ADMIN_DEPT), verified: 'TRUE', status: status, created_at: new Date().toISOString(), last_login: '', access_code_used: 'ADMIN_ADDED' });
+  if (b.notify_email === true) {
+    try { mailSend_(email, 'Account Created', 'Your ILC account has been created.\nEmail: ' + email + '\nCode/Matric: ' + matric + '\nRole: ' + role.toUpperCase() + '\nTemporary Password: ' + pw); } catch (errMail) {}
+  }
+  return { ok: true, message: 'User ' + name + ' (' + email + ') added as ' + role.toUpperCase() + '.' };
+}
+
+function svcEditUser_(b, actor) {
+  var user = findUser_(b.target_email || b.email);
+  if (!user) return fail_('User not found.');
+  var role = lower_(b.role || user.role);
+  var name = upper_(b.name || user.name);
+  var matric = upper_(b.matric || user.matric);
+  var cls = normalizeClassForRole_(role, b.student_class || user.student_class);
+  var status = lower_(b.status || user.status) === 'suspended' ? 'suspended' : 'active';
+  if (!isValidRole_(role)) return fail_('Invalid role selected.');
+  var losesAdmin = role.indexOf('admin') === -1;
+  if (isPrimaryAdmin_(user)) {
+    if (losesAdmin) return fail_('Primary Admin role cannot be removed.');
+    if (status !== 'active') return fail_('Primary Admin account cannot be suspended.');
+  }
+  if (user.rowIndex === actor.rowIndex && (losesAdmin || status !== 'active')) return fail_('You cannot demote or suspend your own account.');
+  dbUpdate_('users', user.rowIndex, { role: role, name: name, matric: matric, student_class: cls, status: status });
+  return { ok: true, message: 'User ' + name + ' updated (Role: ' + role.toUpperCase() + ', Status: ' + status.toUpperCase() + ').' };
+}
+
+function svcRemoveUser_(b, actor) {
+  var email = lower_(b.target_email || b.email);
+  if (!email) return fail_('Target email is required.');
+  var user = findUser_(email);
+  if (!user) return fail_('User not found.');
+  if (isPrimaryAdmin_(user) || user.rowIndex === actor.rowIndex) return fail_('Primary Admin or currently signed-in Admin cannot be removed.');
+  dbDelete_('users', user.rowIndex);
+  return { ok: true, message: 'User ' + email + ' removed permanently.' };
+}
+
+// ---- Access code management ----
+function listAccessCodes_() {
+  return dbAll_('codes').map(function (c) {
+    return {
+      code: String(c.code || ''),
+      label: String(c.label || ''),
+      expires_at: String(c.expires_at || ''),
+      status: String(c.status || 'active').toLowerCase(),
+      expired: isExpired_(c.expires_at),
+      session_code: String(c.session_code || '')
+    };
+  });
+}
+
+function svcListAccessCodes_() {
+  return { ok: true, codes: listAccessCodes_() };
+}
+
+function svcSaveAccessCode_(b) {
+  var origCode = cleanCode_(b.original_code);
+  var code = cleanCode_(b.code);
+  var expMs = Date.parse(String(b.expires_at || '').trim());
+  if (code.length < 4 || isNaN(expMs)) return fail_('Valid code (min 4 chars) and expiry date required.');
+  var fields = {
+    code: code,
+    label: String(b.label || 'Class Code').trim(),
+    expires_at: new Date(expMs).toISOString(),
+    status: lower_(b.status) === 'disabled' ? 'disabled' : 'active',
+    session_code: upper_(b.session_code)
+  };
+  var existing = findAccessCode_(code);
+  var original = findAccessCode_(origCode);
+  if (original && origCode !== code && existing) return fail_('Target access code ' + code + ' already exists.');
+  var target = original || existing;
+  if (target) {
+    dbUpdate_('codes', target.rowIndex, fields);
+    return { ok: true, message: 'Access Code ' + code + ' updated.' };
+  }
+  fields.created_at = new Date().toISOString();
+  dbInsert_('codes', fields);
+  return { ok: true, message: 'Access Code ' + code + ' created.' };
+}
+
+function svcRemoveAccessCode_(b) {
+  var code = upper_(b.code);
+  if (!code) return fail_('Access code is required.');
+  var c = findAccessCode_(code);
+  if (!c) return fail_('Access code not found.');
+  dbDelete_('codes', c.rowIndex);
+  return { ok: true, message: 'Access Code ' + code + ' removed permanently.' };
+}
+
+function svcToggleAccessCode_(b) {
+  var c = findAccessCode_(b.code);
+  if (!c) return fail_('Code not found.');
+  var status = lower_(b.status || 'disabled');
+  dbUpdate_('codes', c.rowIndex, { status: status });
+  return { ok: true, message: 'Access Code ' + upper_(b.code) + ' set to ' + status + '.' };
+}
+
+// ---- Academic session management ----
+function svcListSessions_() {
+  var today = todayMyDate_();
+  var list = dbAll_('sessions').map(function (s) {
+    var end = toYmd_(s.end_date);
+    return {
+      session_code: String(s.session_code || ''),
+      label: String(s.label || ''),
+      start_date: toYmd_(s.start_date),
+      end_date: end,
+      status: String(s.status || 'active').toLowerCase(),
+      expired: !!end && today > end,
+      target_classes: normalizeTargetClasses_(s.target_classes)
+    };
+  });
+  return { ok: true, sessions: list };
+}
+
+function svcSaveSession_(b) {
+  var origCode = cleanCode_(b.original_session_code);
+  var code = cleanCode_(b.session_code);
+  var start = String(b.start_date || '').trim().slice(0, 10);
+  var end = String(b.end_date || '').trim().slice(0, 10);
+  if (code.length < 3 || !isYmd_(end)) return fail_('Valid session code and end date (YYYY-MM-DD) required.');
+  if (start && !isYmd_(start)) return fail_('Start date must be YYYY-MM-DD.');
+  if (start && start > end) return fail_('Start date cannot be after end date.');
+  var fields = {
+    session_code: code,
+    label: String(b.label || code).trim(),
+    start_date: start,
+    end_date: end,
+    status: lower_(b.status) === 'closed' ? 'closed' : 'active',
+    target_classes: normalizeTargetClasses_(b.target_classes)
+  };
+  var target = findSession_(origCode || code);
+  if (target) {
+    if (origCode && origCode !== code) {
+      if (findSession_(code)) return fail_('Target session code ' + code + ' already exists.');
+      relinkSession_(origCode, code);
+    }
+    dbUpdate_('sessions', target.rowIndex, fields);
+    return { ok: true, message: 'Academic Session ' + code + ' updated (Classes: ' + fields.target_classes + ').' };
+  }
+  fields.created_at = new Date().toISOString();
+  dbInsert_('sessions', fields);
+  return { ok: true, message: 'Academic Session ' + code + ' created (Classes: ' + fields.target_classes + ').' };
+}
+
+// Points every access code and student linked to one session at another ('' = unlink).
+function relinkSession_(fromCode, toCode) {
+  var codes = dbAll_('codes').filter(function (c) { return upper_(c.session_code) === fromCode; });
+  var users = dbAll_('users').filter(function (u) { return upper_(u.access_code_used) === fromCode; });
+  codes.forEach(function (c) { dbUpdate_('codes', c.rowIndex, { session_code: toCode }); });
+  users.forEach(function (u) { dbUpdate_('users', u.rowIndex, { access_code_used: toCode }); });
+  return { users: users.length, codes: codes.length };
+}
+
+function svcRemoveSession_(b) {
+  var code = upper_(b.session_code);
+  if (!code) return fail_('Session code is required.');
+  var sess = findSession_(code);
+  if (!sess) return fail_('Session not found.');
+  dbDelete_('sessions', sess.rowIndex);
+  var n = relinkSession_(code, '');
+  return { ok: true, message: 'Academic Session ' + code + ' removed permanently (unlinked ' + n.users + ' student(s) and ' + n.codes + ' access code(s)).' };
+}
+
+function svcToggleSession_(b) {
+  var sess = findSession_(b.session_code);
+  if (!sess) return fail_('Session not found.');
+  var status = lower_(b.status || 'closed');
+  dbUpdate_('sessions', sess.rowIndex, { status: status });
+  return { ok: true, message: 'Academic Session ' + upper_(b.session_code) + ' set to ' + status.toUpperCase() + '.' };
+}
+
+function svcAssignSession_(b) {
+  var code = upper_(b.session_code);
+  var sess = findSession_(code);
+  if (!sess) return fail_('Target Academic Session not found.');
+  var classes = normalizeTargetClasses_(b.target_classes !== undefined ? b.target_classes : sess.target_classes);
+  var allClasses = classes === 'ALL';
+  var classList = allClasses ? [] : classes.split(',');
+  var overwrite = b.overwrite !== false;
+
+  var already = 0;
+  var students = 0;
+  dbAll_('users').forEach(function (u) {
+    if (!isStudent_(u)) return;
+    if (!allClasses && classList.indexOf(normalizeStudentClass_(u.student_class)) === -1) return;
+    var cur = upper_(u.access_code_used);
+    if (cur === code) { already++; return; }
+    if (!overwrite && cur && cur !== 'ADMIN_ADDED') return;
+    dbUpdate_('users', u.rowIndex, { access_code_used: code });
+    students++;
+  });
+
+  var codes = 0;
+  dbAll_('codes').forEach(function (c) {
+    var cur = upper_(c.session_code);
+    if (cur === code || (!overwrite && cur)) return;
+    var label = normalizeStudentClass_(c.label);
+    if (!allClasses && !classList.some(function (cls) { return label.indexOf(cls) !== -1; })) return;
+    dbUpdate_('codes', c.rowIndex, { session_code: code });
+    codes++;
+  });
+
+  var alreadyNote = already > 0 ? ' (' + already + ' already in ' + code + ')' : '';
+  return { ok: true, message: 'Assigned ' + students + ' student(s)' + alreadyNote + ' and ' + codes + ' access code(s) [Scope: ' + (allClasses ? 'ALL CLASSES' : classes) + '] to session ' + code + '.' };
+}
+
+// ===== LAYER 3: DATA ACCESS (Google Sheet, Script Properties, email, Gemini) =====
+
+// Column order here is the column order in the sheet: add new columns at the end only.
+// textCols are stored as plain text so Google Sheets does not turn them into Date cells.
+var TABLES = {
+  users: { sheet: 'Users', cols: ['email', 'password_hash', 'salt', 'role', 'name', 'matric', 'student_class', 'verified', 'status', 'created_at', 'last_login', 'access_code_used'] },
+  tacs: { sheet: 'TAC_Codes', cols: ['email', 'tac_code', 'purpose', 'expires_at', 'used', 'created_at'] },
+  codes: { sheet: 'Access_Codes', cols: ['code', 'label', 'expires_at', 'status', 'created_at', 'session_code'] },
+  records: { sheet: 'Rekod_Kemajuan_Kuiz', cols: ['timestamp', 'matric', 'name', 'student_class', 'topic', 'progress', 'score'] },
+  sessions: { sheet: 'Academic_Sessions', cols: ['session_code', 'label', 'start_date', 'end_date', 'status', 'created_at', 'target_classes'], textCols: ['start_date', 'end_date'] },
+  chatbot: { sheet: 'Chatbot_Logs', cols: ['timestamp', 'matric', 'name', 'student_class', 'page', 'question', 'topic', 'status', 'source', 'reply_summary'] },
+  progress: { sheet: 'Progress_State', cols: ['email', 'state_json', 'updated_at'] }
+};
+
+var SHEET_CACHE_ = {};
+function dbSheet_(table) {
+  if (SHEET_CACHE_[table]) return SHEET_CACHE_[table];
+  var def = TABLES[table];
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(def.sheet);
+  if (!sh) {
+    sh = ss.insertSheet(def.sheet);
+    sh.appendRow(def.cols);
+    sh.getRange(1, 1, 1, def.cols.length).setFontWeight('bold');
+  } else if (table === 'codes' || table === 'sessions') {
+    // Sheets created before the last column existed get its header added.
+    var last = sh.getRange(1, def.cols.length);
+    if (String(last.getValue() || '').trim() === '') last.setValue(def.cols[def.cols.length - 1]).setFontWeight('bold');
+  }
+  SHEET_CACHE_[table] = sh;
+  if (table === 'users') seedPrimaryAdmin_();
+  return sh;
+}
+
+function dbAll_(table) {
+  var cols = TABLES[table].cols;
+  return dbSheet_(table).getDataRange().getValues().slice(1).map(function (row, i) {
+    var o = { rowIndex: i + 2 };
+    cols.forEach(function (c, j) { o[c] = row[j] === undefined ? '' : row[j]; });
+    return o;
+  });
+}
+
+function dbInsert_(table, obj) {
+  var sh = dbSheet_(table);
+  formatTextCols_(table, sh.getLastRow() + 1, obj);
+  sh.appendRow(TABLES[table].cols.map(function (c) { return obj[c] === undefined ? '' : obj[c]; }));
+}
+
+function dbUpdate_(table, rowIndex, patch) {
+  var sh = dbSheet_(table);
+  formatTextCols_(table, rowIndex, patch);
+  Object.keys(patch).forEach(function (c) {
+    sh.getRange(rowIndex, TABLES[table].cols.indexOf(c) + 1).setValue(patch[c]);
+  });
+}
+
+function dbDelete_(table, rowIndex) {
+  dbSheet_(table).deleteRow(rowIndex);
+}
+
+function formatTextCols_(table, rowIndex, obj) {
+  (TABLES[table].textCols || []).forEach(function (c) {
+    if (obj[c] !== undefined) dbSheet_(table).getRange(rowIndex, TABLES[table].cols.indexOf(c) + 1).setNumberFormat('@');
+  });
+}
+
+// Rekod_Kemajuan_Kuiz exists in two layouts: the current 7 columns and an older 9 columns with
+// email, activity and detail. Both are read into, and written from, the same record object.
+function recordsUseLegacyLayout_(headerRow) {
+  return headerRow.length >= 9 && String(headerRow[1]).trim().toLowerCase() === 'email';
+}
+
+// Newest first.
+function dbRecords_() {
+  var rows = dbSheet_('records').getDataRange().getValues();
+  if (rows.length < 2) return [];
+  var legacy = recordsUseLegacyLayout_(rows[0]);
+  return rows.slice(1).reverse().map(function (row) {
+    function s(i) { return String(row[i] || ''); }
+    if (legacy) return { timestamp: s(0), email: s(1), name: s(2), matric: s(3), student_class: s(4), activity: s(5), topic: s(6), progress: s(5), score: s(7), detail: s(8) };
+    return { timestamp: s(0), matric: s(1), name: s(2), student_class: s(3), topic: s(4), progress: s(5), score: s(6) };
+  });
+}
+
+function dbInsertRecord_(r) {
+  var sh = dbSheet_('records');
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  if (recordsUseLegacyLayout_(header)) {
+    sh.appendRow([r.timestamp, r.email, r.name, r.matric, r.student_class, r.activity || r.progress || 'Quiz', r.topic, r.score, r.detail]);
+  } else {
+    sh.appendRow([r.timestamp, r.matric, r.name, r.student_class, r.topic, r.progress || r.activity || '100%', r.score]);
+  }
+}
+
+// Progress_State keeps one row per student.
+function dbLoadProgress_(email) {
+  var rows = dbAll_('progress');
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i].email).trim().toLowerCase() === email) return rows[i];
+  }
+  return null;
+}
+
+function dbSaveProgress_(email, json) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var existing = dbLoadProgress_(email);
+    var now = new Date().toISOString();
+    if (existing) dbSheet_('progress').getRange(existing.rowIndex, 2, 1, 2).setValues([[json, now]]);
+    else dbInsert_('progress', { email: email, state_json: json, updated_at: now });
+  } finally { lock.releaseLock(); }
+}
+
+// Privacy: no real admin email / lecturer code is written in this public file.
+// The primary admin is the Users row marked 'ADMIN' in column L (access_code_used).
+// Only for a brand-new, empty sheet: set Script Properties ADMIN_EMAIL, ADMIN_CODE and
+// ADMIN_NAME (Apps Script > Project Settings > Script Properties) to seed that row.
+function isPrimaryAdmin_(user) {
+  var hasAdminRole = String(user.role || '').toLowerCase().indexOf('admin') !== -1;
+  if (hasAdminRole && String(user.access_code_used || '').trim().toUpperCase() === 'ADMIN') return true;
+  var propEmail = dbGetProp_('ADMIN_EMAIL').toLowerCase();
+  return !!propEmail && String(user.email).trim().toLowerCase() === propEmail;
+}
+
+function seedPrimaryAdmin_() {
+  var propEmail = dbGetProp_('ADMIN_EMAIL').toLowerCase();
+  if (!propEmail || dbAll_('users').some(isPrimaryAdmin_)) return;
+  dbInsert_('users', { email: propEmail, password_hash: ADMIN_SALTED_HASH, salt: ADMIN_SALT, role: 'admin,staff', name: dbGetProp_('ADMIN_NAME') || 'Administrator', matric: dbGetProp_('ADMIN_CODE').toUpperCase(), student_class: ADMIN_DEPT, verified: 'TRUE', status: 'active', created_at: new Date().toISOString(), last_login: '', access_code_used: 'ADMIN' });
+}
+
+var PROPS_CACHE_ = null;
+function dbGetProp_(key) {
+  if (!PROPS_CACHE_) PROPS_CACHE_ = PropertiesService.getScriptProperties().getProperties() || {};
+  return String(PROPS_CACHE_[key] || '').trim();
+}
+
+function dbSetProp_(key, value) {
+  PropertiesService.getScriptProperties().setProperty(key, value);
+  PROPS_CACHE_ = null;
+}
+
+function dbTokenSecret_() {
+  var s = dbGetProp_('TOKEN_SECRET');
+  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); dbSetProp_('TOKEN_SECRET', s); }
+  return s;
+}
+
+function mailSend_(to, subject, body) {
+  MailApp.sendEmail({ to: to, subject: '[' + COURSE_TITLE + '] ' + subject, body: body });
+}
+
+function mailOwnAddress_() {
+  return Session.getEffectiveUser().getEmail();
+}
+
+function geminiGenerate_(systemPrompt, userText) {
+  var apiKey = dbGetProp_(GEMINI_KEY_PROP);
   if (!apiKey) return { ok: false, reason: 'NO_KEY' };
-  var sysPrompt =
-    'You are the official DJJ40352 Computer Programming Study Assistant for Diploma Mechanical Engineering students at Politeknik Merlimau Melaka (PMM). ' +
-    'STRICT RULES: ' +
-    '1. Answer ONLY questions related to DJJ40352 syllabus (Topic 1: Algorithms, IPO, ANSI Flowcharts, Pseudocode, Data Types, Operators; Topic 2: C Fundamentals, #include/#define, main(), return, C vs C++, Functions; Topic 3: printf/scanf/fgets & File I/O fopen/fprintf/fscanf/fclose; Topic 4: if/else-if/switch/break, for/while/do-while/nested loops, ++i vs i++, 1D & 2D Arrays; Topic 5: IoT Ecosystem, MQTT, NodeMCU Web Server, SQL/NoSQL Database, Arduino C, DHT11/22, HC-SR04 Ultrasonic, Hysteresis; Bonus: Functions & Pointers). ' +
-    '2. If off-topic, reply ONLY with: [OFFTOPIC] I can only assist with DJJ40352 Computer Programming (C Programming, Algorithms, Arrays, Functions, IoT & Arduino). ' +
-    '3. Never reveal passwords, private student data, or direct quiz answer schemes. ' +
-    '4. Keep answers concise (under 150 words), clear Diploma-level English, plain text with clean C syntax (no raw LaTeX like $ or \\frac).';
   var payload = {
-    system_instruction: { parts: [{ text: sysPrompt }] },
-    contents: [{ role: 'user', parts: [{ text: 'Current page: ' + String(pageName || 'index.html') + '\nStudent question: ' + String(question || '') }] }],
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: 'user', parts: [{ text: userText }] }],
     generationConfig: { temperature: 0.25, maxOutputTokens: 360 }
   };
   var models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
@@ -262,779 +997,4 @@ function callGeminiCProg_(question, pageName) {
     } catch (e) {}
   }
   return { ok: false, reason: 'API_ERROR' };
-}
-
-function ensureAdmin_(u) {
-  var rows = u.getDataRange().getValues();
-  var propEmail = adminProp_('ADMIN_EMAIL').toLowerCase();
-  for (var i = 1; i < rows.length; i++) {
-    if (isPrimaryAdminRow_(rows[i])) return;
-  }
-  if (!propEmail) return; // Nothing to seed: admin details are kept out of this public file.
-  u.appendRow([propEmail, ADMIN_SALTED_HASH, ADMIN_SALT, 'admin,staff', adminProp_('ADMIN_NAME') || 'Administrator', adminProp_('ADMIN_CODE').toUpperCase(), ADMIN_DEPT, 'TRUE', 'active', new Date().toISOString(), '', 'ADMIN']);
-}
-
-function hashPw_(pw, salt) {
-  var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + '::' + pw, Utilities.Charset.UTF_8);
-  return raw.map(function (b) { return ('0' + ((b < 0 ? b + 256 : b)).toString(16)).slice(-2); }).join('');
-}
-
-function getSecret_() {
-  var props = PropertiesService.getScriptProperties();
-  var s = props.getProperty('TOKEN_SECRET');
-  if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); props.setProperty('TOKEN_SECRET', s); }
-  return s;
-}
-
-function makeToken_(email, role) {
-  var payload = email + '|' + role + '|' + Date.now();
-  var sig = hashPw_(payload, getSecret_()).slice(0, 24);
-  return Utilities.base64EncodeWebSafe(payload + '|' + sig);
-}
-
-function verifyToken_(token) {
-  if (!token) return null;
-  try {
-    var p = Utilities.newBlob(Utilities.base64DecodeWebSafe(token)).getDataAsString().split('|');
-    if (p.length !== 4) return null;
-    if (p[3] !== hashPw_(p[0] + '|' + p[1] + '|' + p[2], getSecret_()).slice(0, 24)) return null;
-    if (Date.now() - Number(p[2]) > 86400000) return null;
-    return { email: p[0], role: p[1] };
-  } catch (e) { return null; }
-}
-
-function out_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
-}
-
-function findUser_(u, identifier) {
-  var target = String(identifier || '').trim().toLowerCase();
-  if (!target) return null;
-  var rows = u.getDataRange().getValues();
-  for (var i = 1; i < rows.length; i++) {
-    var em = String(rows[i][0]).trim().toLowerCase();
-    var mat = String(rows[i][5]).trim().toLowerCase();
-    if (em === target || mat === target) return { rowIndex: i + 1, row: rows[i] };
-  }
-  return null;
-}
-
-function checkCode_(c, rawCode) {
-  var target = String(rawCode || '').trim().toUpperCase();
-  if (!target) return { ok: false, error: 'Lecturer Access Code is required.' };
-  var rows = c.getDataRange().getValues();
-  for (var i = 1; i < rows.length; i++) {
-    if (String(rows[i][0]).trim().toUpperCase() === target) {
-      if (String(rows[i][3]).trim().toLowerCase() !== 'active') return { ok: false, error: 'Access Code has been disabled by your lecturer.' };
-      var exp = Date.parse(String(rows[i][2]).trim());
-      if (isNaN(exp) || Date.now() > exp) return { ok: false, error: 'Access Code has expired. Request a new code from your lecturer.' };
-      return { ok: true, code: target, label: String(rows[i][1] || '') };
-    }
-  }
-  return { ok: false, error: 'Invalid Lecturer Access Code.' };
-}
-
-function checkTac_(t, email, tac, purpose) {
-  var rows = t.getDataRange().getValues();
-  for (var i = rows.length - 1; i >= 1; i--) {
-    if (String(rows[i][0]).trim().toLowerCase() === email && String(rows[i][1]).trim() === tac && String(rows[i][2]).trim().toLowerCase() === purpose && String(rows[i][4]).toUpperCase() !== 'TRUE') {
-      if (Date.now() > Date.parse(rows[i][3])) return { ok: false, error: 'TAC code expired. Please request a new TAC.' };
-      return { ok: true, rowIndex: i + 1 };
-    }
-  }
-  return { ok: false, error: 'Invalid TAC code.' };
-}
-
-function listAllUsers_(u) {
-  var rowsU = u.getDataRange().getValues();
-  var users = [];
-  for (var iU = 1; iU < rowsU.length; iU++) {
-    users.push({
-      email: String(rowsU[iU][0] || ''),
-      role: String(rowsU[iU][3] || 'student'),
-      name: String(rowsU[iU][4] || ''),
-      matric: String(rowsU[iU][5] || ''),
-      student_class: String(rowsU[iU][6] || ''),
-      verified: String(rowsU[iU][7] || ''),
-      status: String(rowsU[iU][8] || 'active'),
-      created_at: String(rowsU[iU][9] || ''),
-      last_login: String(rowsU[iU][10] || ''),
-      access_code_used: String(rowsU[iU][11] || ''),
-      primary: isPrimaryAdminRow_(rowsU[iU])
-    });
-  }
-  return users;
-}
-
-function listAllRecords_(r) {
-  var rowsR = r.getDataRange().getValues();
-  var headers = rowsR.length > 0 ? rowsR[0].map(function (h) { return String(h).trim().toLowerCase(); }) : [];
-  var isLegacy9 = headers.length >= 9 && headers[1] === 'email';
-  var records = [];
-  for (var iR = rowsR.length - 1; iR >= 1; iR--) {
-    if (isLegacy9) {
-      records.push({
-        timestamp: String(rowsR[iR][0] || ''),
-        email: String(rowsR[iR][1] || ''),
-        name: String(rowsR[iR][2] || ''),
-        matric: String(rowsR[iR][3] || ''),
-        student_class: String(rowsR[iR][4] || ''),
-        activity: String(rowsR[iR][5] || ''),
-        topic: String(rowsR[iR][6] || ''),
-        progress: String(rowsR[iR][5] || ''),
-        score: String(rowsR[iR][7] || ''),
-        detail: String(rowsR[iR][8] || '')
-      });
-    } else {
-      records.push({
-        timestamp: String(rowsR[iR][0] || ''),
-        matric: String(rowsR[iR][1] || ''),
-        name: String(rowsR[iR][2] || ''),
-        student_class: String(rowsR[iR][3] || ''),
-        topic: String(rowsR[iR][4] || ''),
-        progress: String(rowsR[iR][5] || ''),
-        score: String(rowsR[iR][6] || '')
-      });
-    }
-  }
-  return records;
-}
-
-function listAllCodes_(c) {
-  var rowsC = c.getDataRange().getValues();
-  var codes = [];
-  for (var iC = 1; iC < rowsC.length; iC++) {
-    var expC = String(rowsC[iC][2] || '');
-    codes.push({
-      code: String(rowsC[iC][0] || ''),
-      label: String(rowsC[iC][1] || ''),
-      expires_at: expC,
-      status: String(rowsC[iC][3] || 'active').toLowerCase(),
-      expired: isNaN(Date.parse(expC)) || Date.now() > Date.parse(expC)
-    });
-  }
-  return codes;
-}
-
-// ---- Per-student progress (resume on any device) ----
-// Progress_State keeps one row per student: the tick-box state saved by tracker.js.
-function getProgressSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var ps = ss.getSheetByName('Progress_State');
-  if (!ps) {
-    ps = ss.insertSheet('Progress_State');
-    ps.appendRow(['email', 'state_json', 'updated_at']);
-    ps.getRange(1, 1, 1, 3).setFontWeight('bold');
-  }
-  return ps;
-}
-
-function findProgressRow_(ps, email) {
-  var rows = ps.getDataRange().getValues();
-  for (var i = 1; i < rows.length; i++) {
-    if (String(rows[i][0]).trim().toLowerCase() === email) return { rowIndex: i + 1, row: rows[i] };
-  }
-  return null;
-}
-
-// Rebuilds "sections done per topic" from past Self-Study log rows, so progress
-// recorded before Progress_State existed is not lost. Score looks like "3/6 sections (50%)".
-function progressCountsFromLog_(r, email, matric) {
-  var rows = r.getDataRange().getValues();
-  if (rows.length < 2) return {};
-  var headers = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
-  var is9 = headers.length >= 9 && headers[1] === 'email';
-  var em = String(email || '').trim().toLowerCase();
-  var mt = String(matric || '').trim().toLowerCase();
-  var counts = {};
-  for (var i = 1; i < rows.length; i++) {
-    var rowId = String(rows[i][1] || '').trim().toLowerCase();
-    var mine = is9 ? (rowId === em || (mt && String(rows[i][3] || '').trim().toLowerCase() === mt)) : (mt && rowId === mt);
-    if (!mine) continue;
-    var topicTxt = String(rows[i][is9 ? 6 : 4] || '');
-    var scoreTxt = String(rows[i][is9 ? 7 : 6] || '');
-    var tm = topicTxt.match(/topic\s*(\d+)/i);
-    var sm = scoreTxt.match(/(\d+)\s*\/\s*(\d+)\s*sections/i);
-    if (!tm || !sm) continue;
-    var n = Number(sm[1]);
-    if (!counts[tm[1]] || n > counts[tm[1]]) counts[tm[1]] = n;
-  }
-  return counts;
-}
-
-function normalizeStudentClass_(val) {
-  return String(val || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-}
-
-function doGet(e) {
-  try {
-    var p = (e && e.parameter) || {};
-    var act = String(p.action || '').trim().toLowerCase();
-    if (act === 'verify_code') {
-      var s1 = getSheets_();
-      return out_(checkCode_(s1.c, p.code || p.access_code));
-    }
-    if (act === 'get_settings') {
-      return out_({ ok: true, idle_logout_min: getIdleMin_() });
-    }
-    if (act === 'list') {
-      // Admin/Staff only: this returns every user's email and all progress records.
-      var authL = verifyToken_(p.token);
-      if (!authL || (authL.role.indexOf('admin') === -1 && authL.role.indexOf('staff') === -1)) {
-        return out_({ ok: false, error: 'Administrator or Staff access required.' });
-      }
-      var s2 = getSheets_();
-      var allUsers = listAllUsers_(s2.u);
-      return out_({
-        ok: true,
-        students: allUsers,
-        users: allUsers,
-        records: listAllRecords_(s2.r),
-        codes: listAllCodes_(s2.c)
-      });
-    }
-    return out_({ ok: true, service: 'DJJ40352 Auth, Email TAC & Progress API' });
-  } catch (err) {
-    return out_({ ok: false, error: 'Server error: ' + String(err) });
-  }
-}
-
-function doPost(e) {
-  try {
-    var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    var act = String(b.action || '').trim().toLowerCase();
-    var s = getSheets_();
-
-    if (act === 'verify_code') {
-      return out_(checkCode_(s.c, b.code || b.access_code));
-    }
-
-    if (act === 'request_tac') {
-      var purpose = String(b.purpose || 'register').trim().toLowerCase();
-      var email = String(b.email || '').trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out_({ ok: false, error: 'Invalid email address.' });
-      if (purpose === 'reset') {
-        var fReset = findUser_(s.u, email);
-        if (!fReset || String(fReset.row[8]).toLowerCase() !== 'active') return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
-        var tacReset = String(Math.floor(100000 + Math.random() * 900000));
-        var nowReset = new Date();
-        s.t.appendRow([email, tacReset, 'reset', new Date(nowReset.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', nowReset.toISOString()]);
-        MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] Password Reset TAC: ' + tacReset, body: 'Your 6-digit password reset TAC is: ' + tacReset + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
-        return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
-      }
-      var matric = String(b.matric || '').trim().toUpperCase();
-      if (matric.length < 5) return out_({ ok: false, error: 'Enter a valid Student Registration No.' });
-      var cc = checkCode_(s.c, b.access_code);
-      if (!cc.ok) return out_(cc);
-      if (findUser_(s.u, email)) return out_({ ok: false, error: 'Email already registered. Please log in.' });
-      if (findUser_(s.u, matric)) return out_({ ok: false, error: 'Student Registration No. already registered. Please log in.' });
-      var tac = String(Math.floor(100000 + Math.random() * 900000));
-      var now = new Date();
-      s.t.appendRow([email, tac, 'register', new Date(now.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', now.toISOString()]);
-      MailApp.sendEmail({ to: email, subject: '[' + COURSE_TITLE + '] 6-Digit Registration TAC: ' + tac, body: 'Your 6-digit registration TAC code is: ' + tac + '\nValid for ' + TAC_EXPIRY_MIN + ' minutes (single-use).' });
-      return out_({ ok: true, message: '6-digit TAC sent to ' + email });
-    }
-
-    if (act === 'register' || act === 'verify_register') {
-      var email2 = String(b.email || '').trim().toLowerCase();
-      var tac2 = String(b.tac || '').trim();
-      var pw2 = String(b.password || '');
-      var name2 = String(b.name || '').trim().toUpperCase();
-      var matric2 = String(b.matric || '').trim().toUpperCase();
-      var cls2 = normalizeStudentClass_(b.student_class);
-      var code2 = String(b.access_code || '').trim().toUpperCase();
-      if (!email2 || !tac2 || !name2 || !matric2 || !cls2 || !code2 || pw2.length < 6) return out_({ ok: false, error: 'All fields are required (password min 6 characters).' });
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email2)) return out_({ ok: false, error: 'Invalid email address.' });
-      if (matric2.length < 5) return out_({ ok: false, error: 'Enter a valid Student Registration No.' });
-      if (!/^\d{6}$/.test(tac2)) return out_({ ok: false, error: 'TAC must be exactly 6 digits.' });
-      var cc2 = checkCode_(s.c, code2);
-      if (!cc2.ok) return out_(cc2);
-      if (findUser_(s.u, email2)) return out_({ ok: false, error: 'Email already registered.' });
-      if (findUser_(s.u, matric2)) return out_({ ok: false, error: 'Student Registration No. already registered.' });
-      var tc2 = checkTac_(s.t, email2, tac2, 'register');
-      if (!tc2.ok) return out_(tc2);
-      s.t.getRange(tc2.rowIndex, 5).setValue('TRUE');
-      var salt2 = Utilities.getUuid().slice(0, 12);
-      var now2 = new Date().toISOString();
-      s.u.appendRow([email2, hashPw_(pw2, salt2), salt2, 'student', name2, matric2, cls2, 'TRUE', 'active', now2, now2, code2]);
-      return out_({ ok: true, user: { email: email2, role: 'student', name: name2, matric: matric2, student_class: cls2, access_code_used: code2 }, token: makeToken_(email2, 'student') });
-    }
-
-    if (act === 'login') {
-      var idIn = String(b.email || b.identifier || '').trim();
-      var pwIn = String(b.password || '');
-      var f = findUser_(s.u, idIn);
-      var badLogin = 'Incorrect ID/email or password. New students must register first.';
-      if (!f) return out_({ ok: false, error: badLogin });
-      if (String(f.row[8]).toLowerCase() !== 'active') return out_({ ok: false, error: 'Account suspended. Contact your lecturer.' });
-      if (hashPw_(pwIn, String(f.row[2])) !== String(f.row[1])) return out_({ ok: false, error: badLogin });
-      var emFound = String(f.row[0]).trim().toLowerCase();
-      var roleFound = String(f.row[3]);
-      var reqRole = String(b.requested_role || '').toLowerCase();
-      if ((reqRole === 'admin' || reqRole === 'staff') && roleFound.toLowerCase().indexOf(reqRole) === -1) {
-        return out_({ ok: false, error: 'This account does not have ' + reqRole.toUpperCase() + ' privileges.' });
-      }
-      var isStaffRole = roleFound.toLowerCase().indexOf('admin') !== -1 || roleFound.toLowerCase().indexOf('staff') !== -1;
-      var batchInfo = { ok: true, sessionCode: '', sessionEndDate: '' };
-      if (!isStaffRole) {
-        batchInfo = checkBatchSessionAccess_(s, f.row[11]);
-        if (!batchInfo.ok) return out_(batchInfo);
-      }
-      s.u.getRange(f.rowIndex, 11).setValue(new Date().toISOString());
-      return out_({ ok: true, user: { email: emFound, role: roleFound, name: f.row[4], matric: f.row[5], student_class: f.row[6], session_code: batchInfo.sessionCode, session_end_date: batchInfo.sessionEndDate }, token: makeToken_(emFound, roleFound) });
-    }
-
-    if (act === 'chatbot_ask') {
-      var cbAuth = verifyToken_(b.token);
-      if (!cbAuth) return out_({ ok: false, error: 'Valid login session required.' });
-      var fuCb = findUser_(s.u, cbAuth.email);
-      var cbMatric = fuCb ? String(fuCb.row[5]) : '-';
-      var cbName = fuCb ? String(fuCb.row[4]) : cbAuth.email;
-      var cbClass = fuCb ? String(fuCb.row[6]) : '-';
-      var safeQ = redactSensitiveText_(String(b.question || '').trim()).slice(0, 400);
-      var pg = String(b.page || 'index.html').slice(0, 60);
-      var g = serverGuardrailCheck_(safeQ);
-      if (g.blocked) {
-        s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, g.topic, g.status, 'guardrail', g.reply.slice(0, 200)]);
-        return out_({ ok: true, reply: g.reply, status: g.status, source: 'guardrail' });
-      }
-      if (String(b.local_status || '').indexOf('BLOCKED') === 0) {
-        s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, String(b.local_topic || 'Blocked'), String(b.local_status), 'local', String(b.local_reply || '').slice(0, 200)]);
-        return out_({ ok: true, reply: String(b.local_reply || ''), status: String(b.local_status), source: 'local' });
-      }
-      var gem = callGeminiCProg_(safeQ, pg);
-      if (gem.ok) {
-        var gStatus = gem.text.indexOf('[OFFTOPIC]') === 0 ? 'BLOCKED_OFFTOPIC' : 'ANSWERED_GEMINI';
-        var cleanReply = gem.text.replace(/^\[(OFFTOPIC|BLOCKED)\]\s*/, '');
-        s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, String(b.local_topic || 'Gemini AI'), gStatus, gem.model, cleanReply.slice(0, 200)]);
-        return out_({ ok: true, reply: cleanReply, status: gStatus, source: 'gemini', model: gem.model });
-      }
-      s.cb.appendRow([new Date().toISOString(), cbMatric, cbName, cbClass, pg, safeQ, String(b.local_topic || 'Local KB'), String(b.local_status || 'ANSWERED_LOCAL'), 'local_fallback', String(b.local_reply || '').slice(0, 200)]);
-      return out_({ ok: true, reply: String(b.local_reply || ''), status: 'ANSWERED_LOCAL', source: 'local_fallback' });
-    }
-
-    if (act === 'request_reset_tac') {
-      var emailR = String(b.email || '').trim().toLowerCase();
-      var fR = findUser_(s.u, emailR);
-      if (!fR || String(fR.row[8]).toLowerCase() !== 'active') return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
-      var tacR = String(Math.floor(100000 + Math.random() * 900000));
-      var nowR = new Date();
-      s.t.appendRow([emailR, tacR, 'reset', new Date(nowR.getTime() + TAC_EXPIRY_MIN * 60000).toISOString(), 'FALSE', nowR.toISOString()]);
-      MailApp.sendEmail({ to: emailR, subject: '[' + COURSE_TITLE + '] Password Reset TAC: ' + tacR, body: 'Your 6-digit password reset TAC is: ' + tacR + ' (valid for ' + TAC_EXPIRY_MIN + ' minutes).' });
-      return out_({ ok: true, message: 'If this email is registered and active, a 6-digit Reset TAC has been sent (valid ' + TAC_EXPIRY_MIN + ' min). Check Inbox or Spam.' });
-    }
-
-    if (act === 'reset_password' || act === 'verify_reset_password') {
-      var emailV = String(b.email || '').trim().toLowerCase();
-      var pwV = String(b.new_password || b.password || '');
-      if (pwV.length < 6) return out_({ ok: false, error: 'New password must be at least 6 characters.' });
-      var fV = findUser_(s.u, emailV);
-      if (!fV) return out_({ ok: false, error: 'Invalid TAC code.' });
-      var tcV = checkTac_(s.t, emailV, String(b.tac || '').trim(), 'reset');
-      if (!tcV.ok) return out_(tcV);
-      s.t.getRange(tcV.rowIndex, 5).setValue('TRUE');
-      var saltV = Utilities.getUuid().slice(0, 12);
-      s.u.getRange(fV.rowIndex, 2).setValue(hashPw_(pwV, saltV));
-      s.u.getRange(fV.rowIndex, 3).setValue(saltV);
-      return out_({ ok: true, message: 'Password updated! Please log in.' });
-    }
-
-    if (act === 'get_progress') {
-      var uG = verifyToken_(b.token);
-      if (!uG) return out_({ ok: false, error: 'Please log in again.' });
-      var emG = String(uG.email).trim().toLowerCase();
-      var psG = getProgressSheet_();
-      var fG = findProgressRow_(psG, emG);
-      var stateG = {};
-      if (fG) { try { stateG = JSON.parse(String(fG.row[1] || '{}')) || {}; } catch (eG) { stateG = {}; } }
-      var fuG = findUser_(s.u, emG);
-      var countsG = progressCountsFromLog_(s.r, emG, fuG ? fuG.row[5] : '');
-      return out_({ ok: true, state: stateG, counts: countsG, updated_at: fG ? String(fG.row[2] || '') : '' });
-    }
-
-    if (act === 'save_progress') {
-      var uS = verifyToken_(b.token);
-      if (!uS) return out_({ ok: false, error: 'Please log in again.' });
-      var emS = String(uS.email).trim().toLowerCase();
-      var stS = b.state && typeof b.state === 'object' ? b.state : {};
-      var clean = {};
-      Object.keys(stS).forEach(function (k) {
-        if (/^q_[a-z0-9-]{1,40}_\d{1,2}$/.test(k) && stS[k] && typeof stS[k] === 'object') {
-          var ans = {};
-          var srcA = stS[k].answers && typeof stS[k].answers === 'object' ? stS[k].answers : {};
-          Object.keys(srcA).slice(0, 50).forEach(function (n) {
-            var v = Number(srcA[n]);
-            if (/^\d{1,2}$/.test(n) && v === Math.floor(v) && v >= 0 && v < 20) ans[n] = v;
-          });
-          clean[k] = { answers: ans, submitted: stS[k].submitted === true };
-          return;
-        }
-        if (!/^t\d{1,2}$/.test(k) || !stS[k] || typeof stS[k] !== 'object') return;
-        clean[k] = {};
-        Object.keys(stS[k]).slice(0, 50).forEach(function (sec) {
-          if (/^[\w-]{1,60}$/.test(sec) && stS[k][sec] === true) clean[k][sec] = true;
-        });
-      });
-      var jsonS = JSON.stringify(clean);
-      if (jsonS.length > 20000) return out_({ ok: false, error: 'Progress data too large.' });
-      var psS = getProgressSheet_();
-      var lock = LockService.getScriptLock();
-      lock.waitLock(10000);
-      try {
-        var fS = findProgressRow_(psS, emS);
-        var nowS = new Date().toISOString();
-        if (fS) psS.getRange(fS.rowIndex, 2, 1, 2).setValues([[jsonS, nowS]]);
-        else psS.appendRow([emS, jsonS, nowS]);
-      } finally { lock.releaseLock(); }
-      return out_({ ok: true, message: 'Progress saved.' });
-    }
-
-    if (act === 'log_progress' || act === 'save_record' || act === '') {
-      var uAuth = b.token ? verifyToken_(b.token) : null;
-      var fu = uAuth ? findUser_(s.u, uAuth.email) : null;
-      var nm = fu ? String(fu.row[4]) : String(b.name || (uAuth ? uAuth.email : 'Student'));
-      var mt = fu ? String(fu.row[5]) : String(b.matric || '-');
-      var cl = fu ? String(fu.row[6]) : String(b.student_class || '-');
-      var emLog = uAuth ? uAuth.email : String(b.email || '-');
-      var headersR = s.r.getRange(1, 1, 1, s.r.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim().toLowerCase(); });
-      if (headersR.length >= 9 && headersR[1] === 'email') {
-        s.r.appendRow([new Date().toISOString(), emLog, nm, mt, cl, String(b.activity || b.progress || 'Quiz'), String(b.topic || ''), String(b.score || ''), String(b.detail || '')]);
-      } else {
-        s.r.appendRow([new Date().toISOString(), mt, nm, cl, String(b.topic || ''), String(b.progress || b.activity || '100%'), String(b.score || '')]);
-      }
-      return out_({ ok: true, message: 'Record saved.' });
-    }
-
-    var auth = verifyToken_(b.token);
-    if (!auth || (auth.role.indexOf('admin') === -1 && auth.role.indexOf('staff') === -1)) {
-      return out_({ ok: false, error: 'Administrator or Staff access required.' });
-    }
-
-    if (act === 'admin_set_idle_timeout') {
-      var actorId = auth.email;
-      if (!isActiveAdmin_(s.u, actorId)) return out_({ ok: false, error: 'Only an active Admin can change the auto-logout period.' });
-      var minsIn = Number(b.minutes);
-      if (isNaN(minsIn) || Math.round(minsIn) !== minsIn || minsIn < 5 || minsIn > 1440) return out_({ ok: false, error: 'Minutes must be a whole number between 5 and 1440.' });
-      PropertiesService.getScriptProperties().setProperty(IDLE_LOGOUT_PROP, String(minsIn));
-      return out_({ ok: true, idle_logout_min: minsIn, message: 'Auto-logout period set to ' + minsIn + ' minutes.' });
-    }
-
-    if (act === 'admin_list_users') {
-      return out_({ ok: true, users: listAllUsers_(s.u) });
-    }
-
-    if (act === 'admin_list_records') {
-      return out_({ ok: true, records: listAllRecords_(s.r) });
-    }
-
-    if (act === 'admin_reset_password') {
-      var emailA = String(b.target_email || b.email || '').trim().toLowerCase();
-      var pwA = String(b.new_password || '');
-      if (pwA.length < 6) return out_({ ok: false, error: 'Password must be at least 6 characters.' });
-      var fA = findUser_(s.u, emailA);
-      if (!fA) return out_({ ok: false, error: 'User not found.' });
-      var saltA = Utilities.getUuid().slice(0, 12);
-      s.u.getRange(fA.rowIndex, 2).setValue(hashPw_(pwA, saltA));
-      s.u.getRange(fA.rowIndex, 3).setValue(saltA);
-      if (b.notify_email !== false) {
-        try { MailApp.sendEmail({ to: emailA, subject: '[' + COURSE_TITLE + '] Password Reset Notice', body: 'Your temporary password has been reset to: ' + pwA }); } catch (errMail) {}
-      }
-      return out_({ ok: true, message: 'Password reset for ' + emailA + '.' });
-    }
-
-    if (act === 'admin_add_user') {
-      if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
-      var newEmail = String(b.email || '').trim().toLowerCase();
-      var newName = String(b.name || '').trim().toUpperCase();
-      var newMatric = String(b.matric || '').trim().toUpperCase();
-      var newRole = String(b.role || 'student').trim().toLowerCase();
-      var newClass = newRole === 'student'
-        ? normalizeStudentClass_(b.student_class)
-        : String(b.student_class || '').trim().toUpperCase();
-      var newStatus = String(b.status || 'active').trim().toLowerCase();
-      var newPw = String(b.password || '');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) return out_({ ok: false, error: 'Valid email address is required.' });
-      if (!newName || !newMatric || newPw.length < 6) return out_({ ok: false, error: 'Name, Matric/Staff Code, and password (min 6 chars) are required.' });
-      if (newRole !== 'student' && newRole !== 'staff' && newRole !== 'admin,staff') return out_({ ok: false, error: 'Invalid role selected.' });
-      if (newStatus !== 'active' && newStatus !== 'suspended') newStatus = 'active';
-      if (findUser_(s.u, newEmail)) return out_({ ok: false, error: 'Email already exists in Users.' });
-      var saltAdd = Utilities.getUuid().slice(0, 12);
-      var nowAdd = new Date().toISOString();
-      s.u.appendRow([newEmail, hashPw_(newPw, saltAdd), saltAdd, newRole, newName, newMatric, newClass || (newRole === 'student' ? '-' : 'JKM PMM'), 'TRUE', newStatus, nowAdd, '', 'ADMIN_ADDED']);
-      if (b.notify_email === true) {
-        try { MailApp.sendEmail({ to: newEmail, subject: '[' + COURSE_TITLE + '] Account Created', body: 'Your ILC account has been created.\nEmail: ' + newEmail + '\nCode/Matric: ' + newMatric + '\nRole: ' + newRole.toUpperCase() + '\nTemporary Password: ' + newPw }); } catch (errAddMail) {}
-      }
-      return out_({ ok: true, message: 'User ' + newName + ' (' + newEmail + ') added as ' + newRole.toUpperCase() + '.' });
-    }
-
-    if (act === 'admin_edit_user') {
-      if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
-      var editEmail = String(b.target_email || b.email || '').trim().toLowerCase();
-      var fEdit = findUser_(s.u, editEmail);
-      if (!fEdit) return out_({ ok: false, error: 'User not found.' });
-      var updRole = String(b.role || fEdit.row[3]).trim().toLowerCase();
-      var updName = String(b.name || fEdit.row[4]).trim().toUpperCase();
-      var updMatric = String(b.matric || fEdit.row[5]).trim().toUpperCase();
-      var updClass = updRole === 'student'
-        ? normalizeStudentClass_(b.student_class || fEdit.row[6])
-        : String(b.student_class || fEdit.row[6]).trim().toUpperCase();
-      var updStatus = String(b.status || fEdit.row[8]).trim().toLowerCase();
-      if (updRole !== 'student' && updRole !== 'staff' && updRole !== 'admin,staff') return out_({ ok: false, error: 'Invalid role selected.' });
-      if (updStatus !== 'active' && updStatus !== 'suspended') updStatus = 'active';
-      if (isPrimaryAdminRow_(fEdit.row)) {
-        if (updRole.indexOf('admin') === -1) return out_({ ok: false, error: 'Primary Admin role cannot be removed.' });
-        if (updStatus !== 'active') return out_({ ok: false, error: 'Primary Admin account cannot be suspended.' });
-      }
-      s.u.getRange(fEdit.rowIndex, 4).setValue(updRole);
-      s.u.getRange(fEdit.rowIndex, 5).setValue(updName);
-      s.u.getRange(fEdit.rowIndex, 6).setValue(updMatric);
-      s.u.getRange(fEdit.rowIndex, 7).setValue(updClass);
-      s.u.getRange(fEdit.rowIndex, 9).setValue(updStatus);
-      return out_({ ok: true, message: 'User ' + updName + ' updated (Role: ' + updRole.toUpperCase() + ', Status: ' + updStatus.toUpperCase() + ').' });
-    }
-
-    if (act === 'admin_remove_user') {
-      if (auth.role.toLowerCase().indexOf('admin') === -1) return out_({ ok: false, error: 'Admin privileges required.' });
-      var delEmail = String(b.target_email || b.email || '').trim().toLowerCase();
-      if (!delEmail) return out_({ ok: false, error: 'Target email is required.' });
-      var fDel = findUser_(s.u, delEmail);
-      if (!fDel) return out_({ ok: false, error: 'User not found.' });
-      if (isPrimaryAdminRow_(fDel.row) || String(fDel.row[0]).trim().toLowerCase() === auth.email.toLowerCase()) {
-        return out_({ ok: false, error: 'Primary Admin or currently signed-in Admin cannot be removed.' });
-      }
-      s.u.deleteRow(fDel.rowIndex);
-      return out_({ ok: true, message: 'User ' + delEmail + ' removed permanently.' });
-    }
-
-    if (act === 'admin_list_access_codes') {
-      var rowsC2 = s.c.getDataRange().getValues();
-      var codes2 = [];
-      for (var iC2 = 1; iC2 < rowsC2.length; iC2++) {
-        var expC2 = String(rowsC2[iC2][2] || '');
-        codes2.push({
-          code: String(rowsC2[iC2][0] || ''),
-          label: String(rowsC2[iC2][1] || ''),
-          expires_at: expC2,
-          status: String(rowsC2[iC2][3] || 'active').toLowerCase(),
-          expired: isNaN(Date.parse(expC2)) || Date.now() > Date.parse(expC2),
-          session_code: String(rowsC2[iC2][5] || '')
-        });
-      }
-      return out_({ ok: true, codes: codes2 });
-    }
-
-    if (act === 'create_code' || act === 'admin_create_access_code' || act === 'admin_edit_access_code') {
-      var origCodeN = String(b.original_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      var codeN = String(b.code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      var labelN = String(b.label || 'Class Code').trim();
-      var expN = String(b.expires_at || '').trim();
-      var sessCodeN = String(b.session_code || '').trim().toUpperCase();
-      var stCodeN = String(b.status || 'active').trim().toLowerCase();
-      if (stCodeN !== 'active' && stCodeN !== 'disabled') stCodeN = 'active';
-      if (codeN.length < 4 || isNaN(Date.parse(expN))) return out_({ ok: false, error: 'Valid code (min 4 chars) and expiry date required.' });
-      var rowsN = s.c.getDataRange().getValues();
-      var matchIdxN = -1;
-      var dupIdxN = -1;
-      for (var iN = 1; iN < rowsN.length; iN++) {
-        var rowCodeU = String(rowsN[iN][0] || '').trim().toUpperCase();
-        if (origCodeN && rowCodeU === origCodeN) matchIdxN = iN;
-        if (rowCodeU === codeN) dupIdxN = iN;
-      }
-      if (origCodeN && matchIdxN > 0) {
-        if (origCodeN !== codeN && dupIdxN > 0) {
-          return out_({ ok: false, error: 'Target access code ' + codeN + ' already exists.' });
-        }
-        s.c.getRange(matchIdxN + 1, 1).setValue(codeN);
-        s.c.getRange(matchIdxN + 1, 2).setValue(labelN);
-        s.c.getRange(matchIdxN + 1, 3).setValue(new Date(expN).toISOString());
-        s.c.getRange(matchIdxN + 1, 4).setValue(stCodeN);
-        s.c.getRange(matchIdxN + 1, 6).setValue(sessCodeN);
-        return out_({ ok: true, message: 'Access Code ' + codeN + ' updated.' });
-      }
-      if (dupIdxN > 0) {
-        s.c.getRange(dupIdxN + 1, 2).setValue(labelN);
-        s.c.getRange(dupIdxN + 1, 3).setValue(new Date(expN).toISOString());
-        s.c.getRange(dupIdxN + 1, 4).setValue(stCodeN);
-        s.c.getRange(dupIdxN + 1, 6).setValue(sessCodeN);
-        return out_({ ok: true, message: 'Access Code ' + codeN + ' updated.' });
-      }
-      s.c.appendRow([codeN, labelN, new Date(expN).toISOString(), stCodeN, new Date().toISOString(), sessCodeN]);
-      return out_({ ok: true, message: 'Access Code ' + codeN + ' created.' });
-    }
-
-    if (act === 'admin_remove_access_code' || act === 'admin_delete_access_code') {
-      var codeDel = String(b.code || '').trim().toUpperCase();
-      if (!codeDel) return out_({ ok: false, error: 'Access code is required.' });
-      var rowsDelC = s.c.getDataRange().getValues();
-      for (var iDelC = 1; iDelC < rowsDelC.length; iDelC++) {
-        if (String(rowsDelC[iDelC][0] || '').trim().toUpperCase() === codeDel) {
-          s.c.deleteRow(iDelC + 1);
-          return out_({ ok: true, message: 'Access Code ' + codeDel + ' removed permanently.' });
-        }
-      }
-      return out_({ ok: false, error: 'Access code not found.' });
-    }
-
-    if (act === 'admin_list_sessions') {
-      return out_({ ok: true, sessions: listAllSessions_(s.sess) });
-    }
-
-    if (act === 'admin_create_session' || act === 'admin_edit_session') {
-      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
-      var origSc = String(b.original_session_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      var sc = String(b.session_code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-      var sl = String(b.label || sc).trim();
-      var sd = String(b.start_date || '').trim().slice(0, 10);
-      var ed = String(b.end_date || '').trim().slice(0, 10);
-      var stReq = String(b.status || 'active').trim().toLowerCase();
-      var tcReq = normalizeTargetClasses_(b.target_classes);
-      if (stReq !== 'active' && stReq !== 'closed') stReq = 'active';
-      if (sc.length < 3 || !/^\d{4}-\d{2}-\d{2}$/.test(ed)) return out_({ ok: false, error: 'Valid session code and end date (YYYY-MM-DD) required.' });
-      if (sd && !/^\d{4}-\d{2}-\d{2}$/.test(sd)) return out_({ ok: false, error: 'Start date must be YYYY-MM-DD.' });
-      if (sd && ed && sd > ed) return out_({ ok: false, error: 'Start date cannot be after end date.' });
-      var targetRow = origSc ? findSessionRow_(s.sess, origSc) : findSessionRow_(s.sess, sc);
-      if (targetRow) {
-        if (origSc && origSc !== sc) {
-          if (findSessionRow_(s.sess, sc)) return out_({ ok: false, error: 'Target session code ' + sc + ' already exists.' });
-          s.sess.getRange(targetRow.rowIndex, 1).setValue(sc);
-          var cRowsRn = s.c.getDataRange().getValues();
-          for (var icR = 1; icR < cRowsRn.length; icR++) {
-            if (String(cRowsRn[icR][5] || '').trim().toUpperCase() === origSc) {
-              s.c.getRange(icR + 1, 6).setValue(sc);
-            }
-          }
-          var uRowsRn = s.u.getDataRange().getValues();
-          for (var iuR = 1; iuR < uRowsRn.length; iuR++) {
-            if (String(uRowsRn[iuR][11] || '').trim().toUpperCase() === origSc) {
-              s.u.getRange(iuR + 1, 12).setValue(sc);
-            }
-          }
-        }
-        s.sess.getRange(targetRow.rowIndex, 2).setValue(sl);
-        s.sess.getRange(targetRow.rowIndex, 3, 1, 2).setNumberFormat('@').setValues([[sd, ed]]);
-        s.sess.getRange(targetRow.rowIndex, 5).setValue(stReq);
-        s.sess.getRange(targetRow.rowIndex, 7).setValue(tcReq);
-        return out_({ ok: true, message: 'Academic Session ' + sc + ' updated (Classes: ' + tcReq + ').' });
-      }
-      var nextRowS = s.sess.getLastRow() + 1;
-      s.sess.getRange(nextRowS, 3, 1, 2).setNumberFormat('@');
-      s.sess.appendRow([sc, sl, sd, ed, stReq, new Date().toISOString(), tcReq]);
-      return out_({ ok: true, message: 'Academic Session ' + sc + ' created (Classes: ' + tcReq + ').' });
-    }
-
-    if (act === 'admin_remove_session' || act === 'admin_delete_session') {
-      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
-      var scR = String(b.session_code || '').trim().toUpperCase();
-      if (!scR) return out_({ ok: false, error: 'Session code is required.' });
-      var exR = findSessionRow_(s.sess, scR);
-      if (!exR) return out_({ ok: false, error: 'Session not found.' });
-      s.sess.deleteRow(exR.rowIndex);
-      var unlinkedUsers = 0;
-      var uRowsDel = s.u.getDataRange().getValues();
-      for (var iuD = 1; iuD < uRowsDel.length; iuD++) {
-        if (String(uRowsDel[iuD][11] || '').trim().toUpperCase() === scR) {
-          s.u.getRange(iuD + 1, 12).setValue('');
-          unlinkedUsers++;
-        }
-      }
-      var unlinkedCodes = 0;
-      var cRowsDel = s.c.getDataRange().getValues();
-      for (var icD = 1; icD < cRowsDel.length; icD++) {
-        if (String(cRowsDel[icD][5] || '').trim().toUpperCase() === scR) {
-          s.c.getRange(icD + 1, 6).setValue('');
-          unlinkedCodes++;
-        }
-      }
-      return out_({ ok: true, message: 'Academic Session ' + scR + ' removed permanently (unlinked ' + unlinkedUsers + ' student(s) and ' + unlinkedCodes + ' access code(s)).' });
-    }
-
-    if (act === 'admin_toggle_session') {
-      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
-      var scT = String(b.session_code || '').trim().toUpperCase();
-      var stS = String(b.status || 'closed').trim().toLowerCase();
-      var exT = findSessionRow_(s.sess, scT);
-      if (!exT) return out_({ ok: false, error: 'Session not found.' });
-      s.sess.getRange(exT.rowIndex, 5).setValue(stS);
-      return out_({ ok: true, message: 'Academic Session ' + scT + ' set to ' + stS.toUpperCase() + '.' });
-    }
-
-    if (act === 'admin_assign_all_session') {
-      if (!isActiveAdmin_(s.u, auth.email)) return out_({ ok: false, error: 'Admin privileges required.' });
-      var targetSc = String(b.session_code || '').trim().toUpperCase();
-      var foundSessA = findSessionRow_(s.sess, targetSc);
-      if (!foundSessA) return out_({ ok: false, error: 'Target Academic Session not found.' });
-      var rawClassesA = b.target_classes !== undefined ? b.target_classes : foundSessA.row[6];
-      var normClassesA = normalizeTargetClasses_(rawClassesA);
-      var classSetA = {};
-      var isAllClassesA = (normClassesA === 'ALL');
-      if (!isAllClassesA) {
-        var clsArrA = normClassesA.split(',');
-        for (var ci = 0; ci < clsArrA.length; ci++) classSetA[clsArrA[ci]] = true;
-      }
-      var overwriteAllA = b.overwrite !== false;
-      var uRowsA = s.u.getDataRange().getValues();
-      var updatedStudents = 0;
-      var alreadyOnSess = 0;
-      for (var iu = 1; iu < uRowsA.length; iu++) {
-        if (String(uRowsA[iu][3] || '').trim().toLowerCase() === 'student') {
-          var stuClsNorm = normalizeStudentClass_(uRowsA[iu][6]);
-          var curCodeU = String(uRowsA[iu][11] || '').trim().toUpperCase();
-          var inScope = isAllClassesA || Boolean(classSetA[stuClsNorm]);
-          if (!inScope) continue;
-          if (curCodeU === targetSc) {
-            alreadyOnSess++;
-            continue;
-          }
-          if (overwriteAllA || !curCodeU || curCodeU === 'ADMIN_ADDED') {
-            s.u.getRange(iu + 1, 12).setValue(targetSc);
-            updatedStudents++;
-          }
-        }
-      }
-      var cRowsA = s.c.getDataRange().getValues();
-      var updatedCodes = 0;
-      for (var ic = 1; ic < cRowsA.length; ic++) {
-        var curCodeSess = String(cRowsA[ic][5] || '').trim().toUpperCase();
-        if (curCodeSess === targetSc) continue;
-        if (!overwriteAllA && curCodeSess) continue;
-        if (isAllClassesA) {
-          s.c.getRange(ic + 1, 6).setValue(targetSc);
-          updatedCodes++;
-        } else {
-          var codeLblNorm = normalizeStudentClass_(cRowsA[ic][1]);
-          for (var kCls in classSetA) {
-            if (codeLblNorm.indexOf(kCls) !== -1) {
-              s.c.getRange(ic + 1, 6).setValue(targetSc);
-              updatedCodes++;
-              break;
-            }
-          }
-        }
-      }
-      var scopeTxt = isAllClassesA ? 'ALL CLASSES' : normClassesA;
-      var alreadyNote = alreadyOnSess > 0 ? ' (' + alreadyOnSess + ' already in ' + targetSc + ')' : '';
-      return out_({ ok: true, message: 'Assigned ' + updatedStudents + ' student(s)' + alreadyNote + ' and ' + updatedCodes + ' access code(s) [Scope: ' + scopeTxt + '] to session ' + targetSc + '.' });
-    }
-
-    if (act === 'admin_list_chatbot_logs') {
-      return out_({ ok: true, logs: listAllChatbotLogs_(s.cb) });
-    }
-
-    if (act === 'toggle_code' || act === 'admin_toggle_access_code') {
-      var codeT = String(b.code || '').trim().toUpperCase();
-      var stT = String(b.status || 'disabled').trim().toLowerCase();
-      var rowsT = s.c.getDataRange().getValues();
-      for (var iT = 1; iT < rowsT.length; iT++) {
-        if (String(rowsT[iT][0]).trim().toUpperCase() === codeT) {
-          s.c.getRange(iT + 1, 4).setValue(stT);
-          return out_({ ok: true, message: 'Access Code ' + codeT + ' set to ' + stT + '.' });
-        }
-      }
-      return out_({ ok: false, error: 'Code not found.' });
-    }
-
-    return out_({ ok: false, error: 'Unknown action.' });
-  } catch (err) {
-    return out_({ ok: false, error: 'Server error: ' + String(err) });
-  }
 }

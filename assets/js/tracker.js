@@ -10,10 +10,6 @@
 
 const DJMTracker = (function () {
   const BASE_STORAGE_KEY = 'djj40352_progress_v2027_e1';
-  const DEFAULT_ENDPOINT =
-    (window.DJJ_AUTH_CONFIG && window.DJJ_AUTH_CONFIG.AUTH_API_URL) ||
-    'https://script.google.com/macros/s/AKfycbx6p--7C3YQPqq-xWuReqtsXH2wakBqeDMakslCBOZwTh5GeHtluDKp8qEki_m0qNaD/exec';
-
   let memoryStore = {};
   let storageAvailable = true;
   const topicTotalsCache = { 1: 6, 2: 3, 3: 2, 4: 4, 5: 5, 6: 3 };
@@ -84,11 +80,9 @@ const DJMTracker = (function () {
     return Math.min(100, Math.round((count / total) * 100));
   }
 
-  function getEndpoint() {
-    if (window.DJJAuth && typeof window.DJJAuth.getApiUrl === 'function') {
-      return window.DJJAuth.getApiUrl();
-    }
-    return DEFAULT_ENDPOINT;
+  function getToken() {
+    const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
+    return (sess && sess.token) || '';
   }
 
   function formatDuration(sec) {
@@ -100,29 +94,23 @@ const DJMTracker = (function () {
 
   async function logRecord(activity, topicId, scoreStr, detail, explicitPct) {
     try {
-      const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
-      const endpoint = getEndpoint();
-      if (!sess || !sess.token || !endpoint) return { ok: false };
+      const token = getToken();
+      if (!token || !window.DJJApi) return { ok: false };
       const pct = typeof explicitPct === 'number'
         ? explicitPct
         : getTopicPercent(topicId, topicTotalsCache[topicId]);
       const progressLabel = activity === 'Self-Study Progress'
         ? `${pct}% (Self-Study)`
         : `${pct}% (${activity || 'Quiz'})`;
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        body: JSON.stringify({
-          action: 'log_progress',
-          token: sess.token,
-          activity: String(activity || 'Quiz'),
-          topic: 'Topic ' + topicId,
-          progress: progressLabel,
-          score: String(scoreStr || ''),
-          detail: String(detail || '')
-        })
+      return await window.DJJApi.post({
+        action: 'log_progress',
+        token,
+        activity: String(activity || 'Quiz'),
+        topic: 'Topic ' + topicId,
+        progress: progressLabel,
+        score: String(scoreStr || ''),
+        detail: String(detail || '')
       });
-      return await res.json();
     } catch (e) {
       return { ok: false, error: e.message };
     }
@@ -182,6 +170,12 @@ const DJMTracker = (function () {
     return cleanQuiz(loadAll()[quizKey(topicId)]);
   }
 
+  // True when a quiz on the given page (e.g. 'topic1') has been checked
+  function isQuizSubmitted(pageSlug) {
+    const all = loadAll();
+    return Object.keys(all).some((k) => k.indexOf('q_' + pageSlug + '_') === 0 && !!all[k] && !!all[k].submitted);
+  }
+
   function setQuizState(topicId, state) {
     const all = loadAll();
     const k = quizKey(topicId);
@@ -196,15 +190,12 @@ const DJMTracker = (function () {
     pendingPush = false;
     if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
     try {
-      const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
-      const endpoint = getEndpoint();
-      if (!sess || !sess.token || !endpoint) return Promise.resolve({ ok: false });
-      return fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        keepalive: !!useKeepalive,
-        body: JSON.stringify({ action: 'save_progress', token: sess.token, state: progressOnly(loadAll()) })
-      }).then((r) => r.json()).catch(() => ({ ok: false }));
+      const token = getToken();
+      if (!token || !window.DJJApi) return Promise.resolve({ ok: false });
+      return window.DJJApi.post(
+        { action: 'save_progress', token, state: progressOnly(loadAll()) },
+        { keepalive: useKeepalive }
+      );
     } catch (e) {
       return Promise.resolve({ ok: false });
     }
@@ -226,15 +217,9 @@ const DJMTracker = (function () {
     if (serverSyncPromise) return serverSyncPromise;
     serverSyncPromise = (async () => {
       try {
-        const sess = window.DJJAuth ? window.DJJAuth.loadSession() : null;
-        const endpoint = getEndpoint();
-        if (!sess || !sess.token || !endpoint) return false;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-          body: JSON.stringify({ action: 'get_progress', token: sess.token })
-        });
-        const r = await res.json();
+        const token = getToken();
+        if (!token || !window.DJJApi) return false;
+        const r = await window.DJJApi.post({ action: 'get_progress', token });
         if (!r || !r.ok) return false;
         const server = progressOnly(r.state || {});
         const counts = r.counts || {};
@@ -495,13 +480,16 @@ const DJMTracker = (function () {
   }
 
   return {
-    DEFAULT_ENDPOINT,
     initTopicPage,
     initHomePage,
     getTopicPercent,
     logRecord,
     syncFromServer,
     getQuizState,
-    setQuizState
+    setQuizState,
+    isQuizSubmitted
   };
 })();
+
+// A top-level const is not a window property; other pages look this object up on window.
+window.DJMTracker = DJMTracker;

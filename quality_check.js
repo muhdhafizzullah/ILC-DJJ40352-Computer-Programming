@@ -26,7 +26,7 @@ for (const p of htmlPages) {
   check(fs.existsSync(full), `${p} exists`);
   if (!fs.existsSync(full)) continue;
   const txt = fs.readFileSync(full, 'utf8');
-  check(txt.includes('assets/js/auth-config.js') && txt.includes('assets/js/auth.js'), `${p} loads unified auth gate`);
+  check(/auth-config\.js"><\/script>\s*<script src="assets\/js\/api-client\.js"><\/script>\s*<script src="assets\/js\/auth\.js"/.test(txt), `${p} loads unified auth gate (auth-config, api-client, auth in order)`);
   check(!/\\\(|\\\)|\$\$/.test(txt), `${p} has zero raw LaTeX delimiters`);
   if (p !== 'interactive_slides.html') {
     check(txt.includes('pmm-logo.png'), `${p} includes PMM logo`);
@@ -70,7 +70,7 @@ for (let t = 1; t <= 6; t++) {
 
 // 3. Required JS assets & syntax
 const jsFiles = [
-  'assets/js/auth-config.js', 'assets/js/auth.js', 'assets/js/tracker.js',
+  'assets/js/auth-config.js', 'assets/js/api-client.js', 'assets/js/auth.js', 'assets/js/tracker.js',
   'assets/js/quiz.js', 'assets/js/app.js', 'assets/js/labs-canvas.js', 'assets/js/boards-pinout.js', 'assets/js/c-chatbot.js',
   'assets/js/topic1-builders.js', 'assets/js/functions-lab.js', 'assets/js/selection-lab.js', 'assets/js/loops-lab.js', 'assets/js/arrays-lab.js', 'assets/js/learning-progression.js', 'assets/js/calc-checker.js', 'assets/js/search-data.js',
   'assets/js/task-telemetry.js'
@@ -107,12 +107,12 @@ for (const gsRel of ['google-sheets/Code.gs']) {
   for (const tab of ['Users', 'TAC_Codes', 'Access_Codes', 'Rekod_Kemajuan_Kuiz', 'Academic_Sessions', 'Chatbot_Logs']) {
     check(gs.includes(`'${tab}'`), `${gsRel} auto-creates ${tab} tab`);
   }
-  check(gs.includes("act === 'verify_code'") && gs.includes("act === 'list'"), `${gsRel} supports GET verify_code and list`);
-  check(gs.includes("act === 'get_settings'") && gs.includes("act === 'admin_set_idle_timeout'") && gs.includes('IDLE_LOGOUT_PROP'), `${gsRel} supports idle auto-logout settings (get_settings, admin_set_idle_timeout)`);
-  check(gs.includes("act === 'request_tac'") && gs.includes("act === 'verify_register'") && gs.includes('checkTac_('), `${gsRel} supports 6-digit email TAC registration`);
-  check(gs.includes("act === 'admin_add_user'") && gs.includes("act === 'admin_edit_user'") && gs.includes("act === 'admin_remove_user'"), `${gsRel} supports Admin user CRUD (add, edit/role, remove)`);
-  check(gs.includes("act === 'admin_create_session'") && gs.includes("act === 'admin_edit_session'") && gs.includes("act === 'admin_remove_session'") && gs.includes('normalizeTargetClasses_'), `${gsRel} supports Admin session CRUD + target_classes`);
-  check(gs.includes("act === 'admin_create_access_code'") && gs.includes("act === 'admin_edit_access_code'") && gs.includes("act === 'admin_remove_access_code'"), `${gsRel} supports Access Code CRUD (add, edit, remove)`);
+  check(gs.includes("'verify_code': { access:") && gs.includes("'list': { access:"), `${gsRel} supports GET verify_code and list`);
+  check(gs.includes("'get_settings': { access:") && gs.includes("'admin_set_idle_timeout': { access:") && gs.includes('IDLE_LOGOUT_PROP'), `${gsRel} supports idle auto-logout settings (get_settings, admin_set_idle_timeout)`);
+  check(gs.includes("'request_tac': { access:") && gs.includes("'verify_register': { access:") && gs.includes('checkTac_('), `${gsRel} supports 6-digit email TAC registration`);
+  check(gs.includes("'admin_add_user': { access:") && gs.includes("'admin_edit_user': { access:") && gs.includes("'admin_remove_user': { access:"), `${gsRel} supports Admin user CRUD (add, edit/role, remove)`);
+  check(gs.includes("'admin_create_session': { access:") && gs.includes("'admin_edit_session': { access:") && gs.includes("'admin_remove_session': { access:") && gs.includes('normalizeTargetClasses_'), `${gsRel} supports Admin session CRUD + target_classes`);
+  check(gs.includes("'admin_create_access_code': { access:") && gs.includes("'admin_edit_access_code': { access:") && gs.includes("'admin_remove_access_code': { access:"), `${gsRel} supports Access Code CRUD (add, edit, remove)`);
 }
 
 // 4B. Idle auto-logout client gate, login notice & admin card
@@ -121,6 +121,30 @@ check(authTxt.includes('djj40352_last_active') && authTxt.includes('djj40352_idl
 const loginTxt = fs.readFileSync(path.join(root, 'login.html'), 'utf8');
 check(loginTxt.includes("params.get('timeout')") && loginTxt.includes('minutes of inactivity'), 'login.html shows idle auto-logout notice');
 check(loginTxt.includes("action: 'request_tac'") && loginTxt.includes("action: 'verify_register'"), 'login.html registers students with 6-digit email TAC');
+
+// 4C. Three-tier architecture: each layer only uses the layer below it (see README "Architecture")
+const gsTxt = fs.readFileSync(path.join(root, 'google-sheets/Code.gs'), 'utf8');
+const layerParts = gsTxt.split(/^\/\/ ===== LAYER [123]: .*=====\r?$/m).map(t => t.replace(/^\s*\/\/.*$/gm, ''));
+check(layerParts.length === 4, 'Code.gs has LAYER 1 (API), LAYER 2 (services) and LAYER 3 (data access) in order');
+if (layerParts.length === 4) {
+  const [, apiLayer, serviceLayer, dataLayer] = layerParts;
+  const dataOnly = /SpreadsheetApp|PropertiesService|LockService|MailApp|UrlFetchApp|\bSession\.|\.getRange\(|\.getDataRange\(|\.appendRow\(|\.deleteRow\(/;
+  check(!dataOnly.test(apiLayer) && !/\b(db[A-Z]\w*_|mailSend_|geminiGenerate_)\(/.test(apiLayer), 'Code.gs API layer never reaches the data layer directly');
+  check(!dataOnly.test(serviceLayer) && !/ContentService|\bout_\(/.test(serviceLayer), 'Code.gs service layer uses no sheet, storage, mail or HTTP output API directly');
+  check(!/ContentService|\bout_\(|\bsvc[A-Z]\w*_\(/.test(dataLayer), 'Code.gs data layer never calls the layers above it');
+  const routes = [...apiLayer.matchAll(/^  '([a-z_]+)': \{ access: '(\w+)', run: (\w+) \}/gm)];
+  check(routes.length > 30 && routes.every(r => ['public', 'user', 'staff', 'admin'].includes(r[2]) && serviceLayer.includes(`function ${r[3]}(`)), 'Code.gs: every route declares its access level and has a service');
+  check(routes.every(r => r[2] !== 'public' || !/^admin_|progress|record|chatbot|list/.test(r[1])), 'Code.gs: no admin, progress, record or list route is public');
+}
+for (const f of [...htmlPages, ...fs.readdirSync(path.join(root, 'assets/js')).filter(n => n.endsWith('.js')).map(n => 'assets/js/' + n)]) {
+  const txt = fs.readFileSync(path.join(root, f), 'utf8');
+  if (f !== 'assets/js/api-client.js') {
+    check(!/\bfetch\((?!'google-sheets\/Code\.gs')/.test(txt), `${f} makes no direct server call (api-client.js only)`);
+  }
+  if (f !== 'assets/js/tracker.js') check(!txt.includes('djj40352_progress_v2027'), `${f} reads progress through DJMTracker, not localStorage`);
+  if (f !== 'assets/js/auth-config.js') check(!/macros\/s\/AKfyc/.test(txt), `${f} does not repeat the Web App URL (auth-config.js only)`);
+}
+check(/window\.DJMTracker = DJMTracker/.test(fs.readFileSync(path.join(root, 'assets/js/tracker.js'), 'utf8')), 'tracker.js exposes window.DJMTracker for my_achievements.html');
 
 // 5. Lecturer Dashboard strict separation: Students table vs Admin/Staff table + 4 KPI cards
 const dashTxt = fs.readFileSync(path.join(root, 'lecturer_dashboard.html'), 'utf8');
