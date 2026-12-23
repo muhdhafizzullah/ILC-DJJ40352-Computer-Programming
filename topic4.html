@@ -518,6 +518,256 @@ int main(void)
           <figcaption style="text-align:center;font-size:0.85rem;color:#475569;margin-top:0.5rem;"><strong>Infographic 4.2:</strong> Why Pre-Test loops (<code>for</code>, <code>while</code>) can run 0 times while Post-Test loops (<code>do-while</code>) always execute at least once.</figcaption>
         </figure>
 
+        <div id="t4-prepost-lab" style="margin:1rem 0 1.35rem;padding:1rem;background:#F8FAFC;border:1.5px solid #93C5FD;border-radius:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+            <strong style="color:#14304E;font-size:1rem;">🔁 Interactive Activity: Pre-Test vs. Post-Test Live Loop Tracer</strong>
+            <span style="background:#DBEAFE;color:#1E40AF;font-size:0.75rem;font-weight:800;padding:0.2rem 0.6rem;border-radius:999px;">Topic 4.2 Live Experiment</span>
+          </div>
+          <div style="background:#EFF6FC;border-left:4px solid #1E69AA;padding:0.55rem 0.75rem;border-radius:4px;font-size:0.84rem;margin-bottom:0.8rem;color:#1E293B;">
+            <strong>🎯 Activity Instructions:</strong> Select a looping statement (<code>for</code>, <code>while</code>, or <code>do-while</code>) and enter any <strong>Start</strong>, <strong>Condition</strong>, <strong>Limit</strong>, and <strong>Step</strong> values. Watch the complete C program, step-by-step execution trace, console output, and diagnostic explanation update live! Try the <strong>False-on-Start Trap</strong> preset to see the exact difference between Pre-Test and Post-Test loops.
+          </div>
+
+          <!-- LOOP TYPE SELECTOR -->
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.7rem;">
+            <button type="button" class="t4pp-type" data-loop="for" style="padding:0.45rem 0.9rem;border-radius:8px;border:1.5px solid #1E40AF;background:#1E40AF;color:#FFFFFF;font-weight:700;font-size:0.83rem;cursor:pointer;">for (Pre-Test)</button>
+            <button type="button" class="t4pp-type" data-loop="while" style="padding:0.45rem 0.9rem;border-radius:8px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-weight:700;font-size:0.83rem;cursor:pointer;">while (Pre-Test)</button>
+            <button type="button" class="t4pp-type" data-loop="do-while" style="padding:0.45rem 0.9rem;border-radius:8px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:#1E293B;font-weight:700;font-size:0.83rem;cursor:pointer;">do-while (Post-Test)</button>
+            <span style="flex:1;"></span>
+            <button type="button" class="t4pp-preset" data-preset="normal" style="padding:0.35rem 0.65rem;border-radius:6px;border:1px solid #94A3B8;background:#FFFFFF;color:#334155;font-size:0.76rem;font-weight:700;cursor:pointer;">Normal (1..4)</button>
+            <button type="button" class="t4pp-preset" data-preset="falseStart" style="padding:0.35rem 0.65rem;border-radius:6px;border:1px solid #D97706;background:#FEFCE8;color:#92400E;font-size:0.76rem;font-weight:700;cursor:pointer;">🔥 False-on-Start (i=10, lim=5)</button>
+            <button type="button" class="t4pp-preset" data-preset="countdown" style="padding:0.35rem 0.65rem;border-radius:6px;border:1px solid #94A3B8;background:#FFFFFF;color:#334155;font-size:0.76rem;font-weight:700;cursor:pointer;">Countdown (5..1)</button>
+            <button type="button" class="t4pp-preset" data-preset="infinite" style="padding:0.35rem 0.65rem;border-radius:6px;border:1px solid #DC2626;background:#FEF2F2;color:#991B1B;font-size:0.76rem;font-weight:700;cursor:pointer;">⚠️ Infinite Trap</button>
+          </div>
+
+          <!-- PARAMETER INPUTS -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.6rem;padding:0.7rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;margin-bottom:0.85rem;">
+            <label style="font-size:0.78rem;font-weight:700;color:#334155;display:flex;flex-direction:column;gap:0.25rem;">
+              Start Value (i)
+              <input type="number" id="t4pp-start" value="1" step="1" style="padding:0.4rem 0.5rem;border:1.5px solid #94A3B8;border-radius:6px;font-family:Consolas,monospace;font-weight:700;">
+            </label>
+            <label style="font-size:0.78rem;font-weight:700;color:#334155;display:flex;flex-direction:column;gap:0.25rem;">
+              Condition Operator
+              <select id="t4pp-op" style="padding:0.4rem 0.5rem;border:1.5px solid #94A3B8;border-radius:6px;font-family:Consolas,monospace;font-weight:700;background:#FFFFFF;">
+                <option value="<=" selected>&lt;= (less or equal)</option>
+                <option value="<">&lt; (less than)</option>
+                <option value=">=">&gt;= (greater or equal)</option>
+                <option value=">">&gt; (greater than)</option>
+                <option value="!=">!= (not equal)</option>
+              </select>
+            </label>
+            <label style="font-size:0.78rem;font-weight:700;color:#334155;display:flex;flex-direction:column;gap:0.25rem;">
+              Stop Limit
+              <input type="number" id="t4pp-limit" value="4" step="1" style="padding:0.4rem 0.5rem;border:1.5px solid #94A3B8;border-radius:6px;font-family:Consolas,monospace;font-weight:700;">
+            </label>
+            <label style="font-size:0.78rem;font-weight:700;color:#334155;display:flex;flex-direction:column;gap:0.25rem;">
+              Update Step (i += step)
+              <input type="number" id="t4pp-step" value="1" step="1" style="padding:0.4rem 0.5rem;border:1.5px solid #94A3B8;border-radius:6px;font-family:Consolas,monospace;font-weight:700;">
+            </label>
+          </div>
+
+          <!-- LIVE OUTPUT GRID -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:0.9rem;align-items:start;">
+            <!-- LEFT: LIVE COMPLETE RUNNABLE C CODE -->
+            <div style="border:1.5px solid #1E40AF;border-radius:10px;overflow:hidden;background:#0F172A;">
+              <div style="background:#1E40AF;color:#FFFFFF;padding:0.48rem 0.85rem;font-size:0.82rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;">
+                <span>💻 Live Complete ISO C Program (main.c)</span>
+                <span id="t4pp-badge" style="background:rgba(255,255,255,0.2);padding:0.12rem 0.5rem;border-radius:999px;font-size:0.72rem;">Pre-Test</span>
+              </div>
+              <pre id="t4pp-code" style="margin:0;padding:0.75rem 0.85rem;color:#E2E8F0;font-family:Consolas,monospace;font-size:0.8rem;overflow-x:auto;line-height:1.5;"></pre>
+            </div>
+
+            <!-- RIGHT: LIVE TRACE, CONSOLE & EXPLANATION -->
+            <div style="display:flex;flex-direction:column;gap:0.7rem;">
+              <div id="t4pp-status" style="padding:0.6rem 0.8rem;border-radius:8px;font-size:0.84rem;font-weight:700;"></div>
+              <div style="background:#020617;border:1.5px solid #334155;border-radius:8px;overflow:hidden;">
+                <div style="background:#1E293B;color:#94A3B8;padding:0.35rem 0.75rem;font-size:0.74rem;font-weight:700;font-family:Consolas,monospace;">CONSOLE OUTPUT (stdout)</div>
+                <pre id="t4pp-console" style="margin:0;padding:0.65rem 0.75rem;color:#4ADE80;font-family:Consolas,monospace;font-size:0.8rem;min-height:64px;overflow-x:auto;"></pre>
+              </div>
+              <div id="t4pp-explain" style="background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;padding:0.65rem 0.8rem;font-size:0.84rem;color:#1E293B;line-height:1.5;"></div>
+            </div>
+          </div>
+
+          <!-- STEP-BY-STEP TRACE TABLE -->
+          <div style="margin-top:0.85rem;background:#FFFFFF;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;">
+            <div style="background:#F1F5F9;padding:0.45rem 0.8rem;font-size:0.8rem;font-weight:800;color:#14304E;border-bottom:1px solid #CBD5E1;">🔍 Step-by-Step Execution Trace (Watch When Condition Is Tested)</div>
+            <div style="overflow-x:auto;">
+              <table class="notes-table" style="margin:0;font-size:0.8rem;">
+                <thead>
+                  <tr><th>Step</th><th>Stage</th><th>Value of <code>i</code></th><th>Condition Check</th><th>What Happens Next</th></tr>
+                </thead>
+                <tbody id="t4pp-trace"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          (function () {
+            const root = document.getElementById('t4-prepost-lab');
+            if (!root) return;
+            let loopType = 'for';
+            let loggedOnce = false;
+            const startEl = document.getElementById('t4pp-start');
+            const opEl = document.getElementById('t4pp-op');
+            const limitEl = document.getElementById('t4pp-limit');
+            const stepEl = document.getElementById('t4pp-step');
+            const codeEl = document.getElementById('t4pp-code');
+            const badgeEl = document.getElementById('t4pp-badge');
+            const statusEl = document.getElementById('t4pp-status');
+            const consoleEl = document.getElementById('t4pp-console');
+            const explainEl = document.getElementById('t4pp-explain');
+            const traceEl = document.getElementById('t4pp-trace');
+            const typeBtns = root.querySelectorAll('.t4pp-type');
+
+            function evalCond(i, op, lim) {
+              if (op === '<=') return i <= lim;
+              if (op === '<') return i < lim;
+              if (op === '>=') return i >= lim;
+              if (op === '>') return i > lim;
+              return i !== lim;
+            }
+            function stepCode(s) {
+              if (s === 1) return 'i++';
+              if (s === -1) return 'i--';
+              if (s >= 0) return 'i += ' + s;
+              return 'i -= ' + Math.abs(s);
+            }
+            function escHtml(s) {
+              return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            function run() {
+              const startVal = parseInt(startEl.value, 10);
+              const limitVal = parseInt(limitEl.value, 10);
+              const stepVal = parseInt(stepEl.value, 10);
+              const start = Number.isFinite(startVal) ? startVal : 1;
+              const limit = Number.isFinite(limitVal) ? limitVal : 4;
+              const step = Number.isFinite(stepVal) ? stepVal : 1;
+              const op = opEl.value;
+              const upd = stepCode(step);
+              const isPost = loopType === 'do-while';
+
+              // 1. Build complete runnable ISO C code
+              let src = '';
+              if (loopType === 'for') {
+                src = `#include <stdio.h>\n\nint main(void) {\n    int i;\n    for (i = ${start}; i ${op} ${limit}; ${upd}) {\n        printf("Cycle i = %d\\n", i);\n    }\n    printf("Loop ended. Final i = %d\\n", i);\n    return 0;\n}`;
+              } else if (loopType === 'while') {
+                src = `#include <stdio.h>\n\nint main(void) {\n    int i = ${start};\n    while (i ${op} ${limit}) {\n        printf("Cycle i = %d\\n", i);\n        ${upd};\n    }\n    printf("Loop ended. Final i = %d\\n", i);\n    return 0;\n}`;
+              } else {
+                src = `#include <stdio.h>\n\nint main(void) {\n    int i = ${start};\n    do {\n        printf("Cycle i = %d\\n", i);\n        ${upd};\n    } while (i ${op} ${limit});\n    printf("Loop ended. Final i = %d\\n", i);\n    return 0;\n}`;
+              }
+              codeEl.textContent = src;
+              badgeEl.textContent = isPost ? 'Post-Test (Exit-Controlled)' : 'Pre-Test (Entry-Controlled)';
+
+              // 2. Simulate execution safely (cap at 12 iterations)
+              const MAX_ITER = 12;
+              let i = start;
+              let iterCount = 0;
+              let infinite = false;
+              const outLines = [];
+              const rows = [];
+              let stepNo = 1;
+
+              rows.push([stepNo++, 'Init', i, 'Not tested yet', `Variable i is initialised to ${i}.`]);
+
+              if (!isPost) {
+                while (true) {
+                  const ok = evalCond(i, op, limit);
+                  rows.push([stepNo++, 'Pre-Test Check', i, `${i} ${op} ${limit} -> ${ok ? 'TRUE' : 'FALSE'}`, ok ? 'Enter loop body.' : 'Condition is FALSE: exit loop immediately.']);
+                  if (!ok) break;
+                  iterCount++;
+                  outLines.push(`Cycle i = ${i}`);
+                  const prev = i;
+                  i += step;
+                  rows.push([stepNo++, `Body #${iterCount} + Update`, `${prev} -> ${i}`, 'Inside body', `Printed "Cycle i = ${prev}", updated i to ${i}.`]);
+                  if (iterCount >= MAX_ITER) { infinite = true; break; }
+                }
+              } else {
+                while (true) {
+                  iterCount++;
+                  outLines.push(`Cycle i = ${i}`);
+                  const prev = i;
+                  i += step;
+                  rows.push([stepNo++, `Body #${iterCount} + Update`, `${prev} -> ${i}`, 'Body ran FIRST', `Printed "Cycle i = ${prev}", updated i to ${i}.`]);
+                  const ok = evalCond(i, op, limit);
+                  rows.push([stepNo++, 'Post-Test Check', i, `${i} ${op} ${limit} -> ${ok ? 'TRUE' : 'FALSE'}`, ok ? 'Condition is TRUE: repeat loop.' : 'Condition is FALSE: exit loop.']);
+                  if (!ok) break;
+                  if (iterCount >= MAX_ITER) { infinite = true; break; }
+                }
+              }
+
+              if (!infinite) outLines.push(`Loop ended. Final i = ${i}`);
+              else outLines.push('... [STOPPED AT 12 CYCLES: INFINITE LOOP GUARD] ...');
+
+              // 3. Render status, console, explanation & trace table
+              if (infinite) {
+                statusEl.style.background = '#FEF2F2';
+                statusEl.style.border = '1px solid #FCA5A5';
+                statusEl.style.color = '#991B1B';
+                statusEl.textContent = `⚠️ INFINITE LOOP DETECTED! Condition (${op} ${limit}) stayed TRUE after ${MAX_ITER} cycles (stopped safely).`;
+              } else if (iterCount === 0) {
+                statusEl.style.background = '#FEFCE8';
+                statusEl.style.border = '1px solid #FCD34D';
+                statusEl.style.color = '#92400E';
+                statusEl.textContent = `🟡 PRE-TEST (${loopType}): Initial condition (${start} ${op} ${limit}) was FALSE -> Body ran 0 times!`;
+              } else if (isPost && !evalCond(start, op, limit)) {
+                statusEl.style.background = '#FFF7ED';
+                statusEl.style.border = '1px solid #FDBA74';
+                statusEl.style.color = '#9A3412';
+                statusEl.textContent = `🟠 POST-TEST (do-while): Initial condition (${start} ${op} ${limit}) was FALSE, yet body STILL ran ${iterCount} time(s)!`;
+              } else {
+                statusEl.style.background = '#F0FDF4';
+                statusEl.style.border = '1px solid #86EFAC';
+                statusEl.style.color = '#166534';
+                statusEl.textContent = `✅ ${isPost ? 'POST-TEST' : 'PRE-TEST'} (${loopType}): Executed ${iterCount} cycle(s) cleanly. Final i = ${i}.`;
+              }
+
+              consoleEl.textContent = outLines.join('\n');
+
+              if (infinite) {
+                explainEl.innerHTML = `<strong>What happened:</strong> Starting at <code>i = ${start}</code> with step <code>${step}</code>, the condition <code>i ${escHtml(op)} ${limit}</code> never becomes FALSE. In a real C program or microcontroller, this hangs the system forever. Fix the step direction or condition operator!`;
+              } else if (iterCount === 0) {
+                explainEl.innerHTML = `<strong>What happened:</strong> Because <code>${loopType}</code> is a <strong>Pre-Test</strong> loop, C checked <code>${start} ${escHtml(op)} ${limit}</code> <em>before</em> entering the body. It evaluated to <strong>FALSE</strong>, so the body was skipped completely (<strong>0 executions</strong>) and <code>i</code> remained <code>${i}</code>. Switch to <strong>do-while</strong> with these same numbers to see the difference!`;
+              } else if (isPost && !evalCond(start, op, limit)) {
+                explainEl.innerHTML = `<strong>What happened:</strong> Even though <code>${start} ${escHtml(op)} ${limit}</code> is <strong>FALSE</strong> from the very start, <code>do-while</code> is a <strong>Post-Test</strong> loop! It executed the body <em>first</em> (printing <code>Cycle i = ${start}</code> and updating <code>i</code> to <code>${i}</code>), and only checked the condition at the bottom. Switch to <strong>for</strong> or <strong>while</strong> to see them run 0 times.`;
+              } else {
+                explainEl.innerHTML = `<strong>What happened:</strong> Starting from <code>i = ${start}</code>, the <code>${loopType}</code> loop ran <strong>${iterCount} time(s)</strong>, changing <code>i</code> by <code>${step >= 0 ? '+' + step : step}</code> each cycle until <code>i = ${i}</code> made <code>${i} ${escHtml(op)} ${limit}</code> evaluate to <strong>FALSE</strong> and exited the loop.`;
+              }
+
+              traceEl.innerHTML = rows.map((r) => `<tr><td>${r[0]}</td><td><strong>${escHtml(r[1])}</strong></td><td><code>${escHtml(r[2])}</code></td><td><code>${escHtml(r[3])}</code></td><td>${escHtml(r[4])}</td></tr>`).join('');
+
+              typeBtns.forEach((b) => {
+                const active = b.getAttribute('data-loop') === loopType;
+                const col = b.getAttribute('data-loop') === 'do-while' ? '#B45309' : '#1E40AF';
+                b.style.background = active ? col : '#FFFFFF';
+                b.style.borderColor = active ? col : '#CBD5E1';
+                b.style.color = active ? '#FFFFFF' : '#1E293B';
+              });
+            }
+
+            function logTry() {
+              if (loggedOnce) return;
+              loggedOnce = true;
+              if (window.DJMTracker && typeof window.DJMTracker.logRecord === 'function') {
+                window.DJMTracker.logRecord({ topic: 'Topic 4', activity: 'Pre-Test vs Post-Test Loop Tracer', status: 'Explored', detail: loopType });
+              }
+            }
+
+            typeBtns.forEach((b) => b.addEventListener('click', () => { loopType = b.getAttribute('data-loop'); run(); logTry(); }));
+            [startEl, opEl, limitEl, stepEl].forEach((el) => el.addEventListener('input', () => { run(); logTry(); }));
+            root.querySelectorAll('.t4pp-preset').forEach((p) => p.addEventListener('click', () => {
+              const mode = p.getAttribute('data-preset');
+              if (mode === 'normal') { startEl.value = 1; opEl.value = '<='; limitEl.value = 4; stepEl.value = 1; }
+              else if (mode === 'falseStart') { startEl.value = 10; opEl.value = '<='; limitEl.value = 5; stepEl.value = 1; }
+              else if (mode === 'countdown') { startEl.value = 5; opEl.value = '>='; limitEl.value = 1; stepEl.value = -1; }
+              else if (mode === 'infinite') { startEl.value = 1; opEl.value = '<='; limitEl.value = 5; stepEl.value = 0; }
+              run();
+              logTry();
+            }));
+            run();
+          })();
+        </script>
+
         <h4>Pre-Increment (<code>++i</code>) vs. Post-Increment (<code>i++</code>)</h4>
         <ul>
           <li>When written alone as a standalone statement (e.g. <code>i++;</code> or <code>++i;</code> in a <code>for</code> loop update), both simply add <code>1</code> to <code>i</code>.</li>
