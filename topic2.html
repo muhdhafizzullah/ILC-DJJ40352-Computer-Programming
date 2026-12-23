@@ -68,7 +68,7 @@
         <ul class="toc-list">
           <li><a href="#t2-orientation"><span class="toc-status-dot" aria-hidden="true"></span><span>Orientation: C Fundamentals in Engineering</span></a></li>
           <li><a href="#t2-1-structure"><span class="toc-status-dot" aria-hidden="true"></span><span>2.1 Structure of C Program (2.1.1 – 2.1.5)</span></a></li>
-          <li><a href="#t2-c-vs-cpp"><span class="toc-status-dot" aria-hidden="true"></span><span>C vs. C++ Syntax Comparison (AI Trap Guard)</span></a></li>
+          <li><a href="#t2-c-vs-cpp"><span class="toc-status-dot" aria-hidden="true"></span><span>C vs. C++, Python, C# &amp; Java (AI Trap Guard)</span></a></li>
           <li><a href="#t2-1-debugging"><span class="toc-status-dot" aria-hidden="true"></span><span>2.2 Debugging: Definition, Purpose and Workflow</span></a></li>
           <li><a href="#topic2-lab"><span class="toc-status-dot" aria-hidden="true"></span><span>🧪 Interactive Visual Lab</span></a></li>
           <li><a href="#topic2-paper"><span class="toc-status-dot" aria-hidden="true"></span><span>✍️ Paper-Work &amp; Auto-Check</span></a></li>
@@ -433,7 +433,7 @@ int main(void)
   <div class="section-header">
     <button type="button" class="section-toggle-btn" aria-expanded="false" aria-controls="t2-c-vs-cpp-body">
       <span class="section-chevron" aria-hidden="true">&#9654;</span>
-      <span>C vs. C++ Programming Syntax Comparison (Avoiding AI Chat Traps)</span>
+      <span>C vs. C++, Python, C# &amp; Java Syntax Comparison (Avoiding AI Chat Traps)</span>
     </button>
     <label class="section-done-label">
       <input type="checkbox" class="section-done-checkbox" data-section-id="t2-c-vs-cpp">
@@ -510,17 +510,76 @@ int main() {
       </table>
     </div>
 
+    <h4>How the Same Hydraulic Pump Program Looks in Python, C# &amp; Java</h4>
+    <p>When AI chat tools answer a general coding prompt without a specified language, they often output <strong>Python</strong>, <strong>C#</strong>, or <strong>Java</strong>. Recognising their distinct syntax immediately prevents you from pasting the wrong language into a C compiler:</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0.9rem;margin:0.85rem 0 1.2rem;">
+      <div style="border:2px solid #2563EB;border-radius:10px;overflow:hidden;background:#F8FAFC;">
+        <div style="background:#1E40AF;color:#FFFFFF;padding:0.45rem 0.8rem;font-weight:700;font-size:0.84rem;">🐍 Python (<code>pump.py</code>) • No Braces or Semicolons</div>
+        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.8rem;"><code>pressure_bar = float(input("Pressure (bar): "))
+flow_lpm = float(input("Flow (L/min): "))
+
+power_kw = (pressure_bar * flow_lpm) / 600.0
+print(f"Hydraulic Power = {power_kw:.2f} kW")</code></pre>
+      </div>
+
+      <div style="border:2px solid #7C3AED;border-radius:10px;overflow:hidden;background:#F8FAFC;">
+        <div style="background:#5B21B6;color:#FFFFFF;padding:0.45rem 0.8rem;font-weight:700;font-size:0.84rem;">🔷 C# (<code>Program.cs</code>) • <code>using System;</code> &amp; <code>Console</code></div>
+        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.8rem;"><code>using System;
+
+class Program {
+    static void Main() {
+        double p = double.Parse(Console.ReadLine());
+        double q = double.Parse(Console.ReadLine());
+        double kw = (p * q) / 600.0;
+        Console.WriteLine($"Hydraulic Power = {kw:F2} kW");
+    }
+}</code></pre>
+      </div>
+
+      <div style="border:2px solid #D97706;border-radius:10px;overflow:hidden;background:#F8FAFC;">
+        <div style="background:#92400E;color:#FFFFFF;padding:0.45rem 0.8rem;font-weight:700;font-size:0.84rem;">☕ Java (<code>Pump.java</code>) • <code>public class</code> &amp; <code>System.out</code></div>
+        <pre class="code-pre" style="margin:0;border-radius:0;font-size:0.8rem;"><code>import java.util.Scanner;
+
+public class Pump {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double p = sc.nextDouble(), q = sc.nextDouble();
+        double kw = (p * q) / 600.0;
+        System.out.printf("Hydraulic Power = %.2f kW%n", kw);
+    }
+}</code></pre>
+      </div>
+    </div>
+
+    <h4>Quick 5-Language Comparison: C vs. C++ vs. Python vs. C# vs. Java</h4>
+    <div class="table-wrap">
+      <table class="notes-table">
+        <thead>
+          <tr><th>Language</th><th>Extension &amp; Execution</th><th>Program Entry Point</th><th>Output Statement</th><th>Semicolons &amp; Typing</th><th>Main Engineering / Industry Role</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>C (DJJ40352)</strong></td><td><code>.c</code> • Compiled to native machine code (<code>gcc</code>)</td><td><code>int main(void)</code></td><td><code>printf("%.2f\n", x);</code></td><td>Requires <code>;</code> &amp; <code>{ }</code>; Static types</td><td>Microcontrollers (STM32/Arduino), PLC/CNC firmware, OS kernels, real-time control</td></tr>
+          <tr><td><strong>C++</strong></td><td><code>.cpp</code> • Compiled to native machine code (<code>g++</code>)</td><td><code>int main()</code></td><td><code>cout &lt;&lt; x &lt;&lt; endl;</code></td><td>Requires <code>;</code> &amp; <code>{ }</code>; Static types</td><td>Robotics (ROS 2), CAD/CAE engines, high-speed simulation, drones</td></tr>
+          <tr><td><strong>Python</strong></td><td><code>.py</code> • Interpreted (<code>python3</code>)</td><td>Top-level script (no <code>main()</code> required)</td><td><code>print(f"{x:.2f}")</code></td><td>No <code>;</code>, uses indentation; Dynamic types</td><td>AI/machine vision, data analysis, sensor plotting, rapid prototyping</td></tr>
+          <tr><td><strong>C#</strong></td><td><code>.cs</code> • Compiled to .NET IL / CLR</td><td><code>static void Main()</code> inside a <code>class</code></td><td><code>Console.WriteLine(x);</code></td><td>Requires <code>;</code> &amp; <code>{ }</code>; Static types</td><td>Windows industrial HMI/SCADA apps, Unity 3D digital twins, enterprise tools</td></tr>
+          <tr><td><strong>Java</strong></td><td><code>.java</code> • Compiled to JVM bytecode (<code>javac</code>)</td><td><code>public static void main(String[] args)</code></td><td><code>System.out.println(x);</code></td><td>Requires <code>;</code> &amp; <code>{ }</code>; Static types</td><td>Cross-platform enterprise servers, Android apps, factory MES backends</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <aside class="card-callout">
       <div class="card-label">🔍 5-Second AI Chat Sanity Checklist (Before You Compile or Submit)</div>
-      <p>If you used an AI chat to study a problem, scan your code for these <strong>5 instant C++ red flags</strong>. If any of them appear, your code is C++ and must be rewritten in ISO C:</p>
+      <p>If you used an AI chat to study a problem, scan your code for these <strong>6 instant non-C red flags</strong>. If any of them appear, your code is not ISO C and must be rewritten:</p>
       <ol>
-        <li><code>#include &lt;iostream&gt;</code>, <code>&lt;iomanip&gt;</code>, <code>&lt;cmath&gt;</code>, or <code>&lt;vector&gt;</code> (missing <code>.h</code>).</li>
-        <li><code>using namespace std;</code> or the scope prefix <code>std::</code>.</li>
-        <li><code>cout &lt;&lt;</code>, <code>cin &gt;&gt;</code>, or <code>endl</code> instead of <code>printf()</code> and <code>scanf()</code>.</li>
-        <li><code>string name;</code> or <code>vector&lt;int&gt;</code> instead of <code>char name[30];</code> and standard C arrays.</li>
-        <li><code>class</code>, <code>public:</code>, <code>private:</code>, <code>new</code>, or <code>delete</code>.</li>
+        <li><strong>C++ Headers:</strong> <code>#include &lt;iostream&gt;</code>, <code>&lt;iomanip&gt;</code>, <code>&lt;cmath&gt;</code>, or <code>&lt;vector&gt;</code> (missing <code>.h</code>).</li>
+        <li><strong>C++ Namespaces &amp; Streams:</strong> <code>using namespace std;</code>, <code>std::</code>, <code>cout &lt;&lt;</code>, <code>cin &gt;&gt;</code>, or <code>endl</code>.</li>
+        <li><strong>C++ / OOP Keywords:</strong> <code>string</code>, <code>vector&lt;...&gt;</code>, <code>class</code>, <code>public:</code>, <code>private:</code>, <code>new</code>, or <code>delete</code>.</li>
+        <li><strong>Python Syntax:</strong> <code>def</code>, <code>print(...)</code>, <code>input(...)</code>, <code>import</code>, or blocks without <code>{ }</code> and <code>;</code>.</li>
+        <li><strong>C# Syntax:</strong> <code>using System;</code>, <code>Console.WriteLine()</code>, or <code>Console.ReadLine()</code>.</li>
+        <li><strong>Java Syntax:</strong> <code>import java.util.*;</code>, <code>public class</code>, <code>System.out.println()</code>, or <code>Scanner</code>.</li>
       </ol>
-      <p style="margin-top:0.5rem;"><strong>Smart Prompt Tip:</strong> Whenever you ask an AI assistant for an explanation or practice problem, explicitly tell it: <em>"Use pure ISO C (C17/C23) with &lt;stdio.h&gt;, printf(), and scanf() only. Do not use C++ syntax."</em></p>
+      <p style="margin-top:0.5rem;"><strong>Smart Prompt Tip:</strong> Whenever you ask an AI assistant for an explanation or practice problem, explicitly tell it: <em>"Use pure ISO C (C17/C23) with &lt;stdio.h&gt;, printf(), and scanf() only. Do not use C++, Python, C#, or Java syntax."</em></p>
     </aside>
   </div>
 </section>
