@@ -747,30 +747,31 @@ int main(void) {
 
                 function drawSideHumanoid(cmds, safes, clampedFlags) {
                   const anyClamped = clampedFlags.some(Boolean);
+                  const isSideDance = activeMode === 'dance';
                   const cx = 148;
                   const kneeFlex = safes[4];
-                  const bob = activeMode === 'walk' ? Math.abs(Math.sin(animPhase)) * -4.5 : (activeMode === 'dance' ? Math.sin(animPhase * 2) * 3 : 0);
+                  const bob = activeMode === 'walk' ? Math.abs(Math.sin(animPhase)) * -4.5 : (isSideDance ? Math.sin(animPhase * 2) * 3.5 : 0);
                   const crouchAngle = kneeFlex * 0.34;
                   const crouchDrop = Math.max(0, 88 - 88 * Math.cos((crouchAngle * Math.PI) / 180));
                   const dropY = crouchDrop + bob;
-                  const leanDeg = activeMode === 'walk' ? 6 : 2;
+                  const leanDeg = activeMode === 'walk' ? 6 : (isSideDance ? Math.sin(animPhase) * 4 : 2);
                   const headY = 40 + dropY;
                   const shY = 84 + dropY;
                   const hipY = 150 + dropY;
                   const floorY = 250;
                   const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
 
-                  // Side-view swing angles (45 deg neutral = upright; + swings forward/right, - swings back/left)
-                  const lArmSwing = (safes[0] - 45) * 0.9;
-                  const rArmSwing = (safes[1] - 45) * 0.9;
-                  const lHipOffset = clampVal((safes[2] - 45) * 0.72, -26, 38);
-                  const rHipOffset = clampVal((safes[3] - 45) * 0.72, -26, 38);
+                  // Side-view arm & leg kinematics (synchronized with Front View during Dance)
+                  const lArmSwing = isSideDance ? (18 + safes[0] * 0.95) : ((safes[0] - 45) * 0.9);
+                  const rArmSwing = isSideDance ? (18 + safes[1] * 0.95) : ((safes[1] - 45) * 0.9);
+                  const lHipOffset = isSideDance ? ((safes[2] - 40) * 0.25) : clampVal((safes[2] - 45) * 0.72, -26, 38);
+                  const rHipOffset = isSideDance ? ((safes[3] - 40) * 0.25) : clampVal((safes[3] - 45) * 0.72, -26, 38);
 
                   // Biomechanically accurate knee flex: thigh angles forward (+crouchAngle), shin bends back (-2*crouchAngle) so foot stays under hip
                   const lThighDeg = lHipOffset + crouchAngle;
                   const rThighDeg = rHipOffset + crouchAngle;
-                  const lBackLift = lHipOffset < 0 ? Math.abs(lHipOffset) * 0.45 : 0;
-                  const rBackLift = rHipOffset < 0 ? Math.abs(rHipOffset) * 0.45 : 0;
+                  const lBackLift = (!isSideDance && lHipOffset < 0) ? Math.abs(lHipOffset) * 0.45 : 0;
+                  const rBackLift = (!isSideDance && rHipOffset < 0) ? Math.abs(rHipOffset) * 0.45 : 0;
                   const lShinDeg = lThighDeg - clampVal(crouchAngle * 2 + lBackLift, 2, 62);
                   const rShinDeg = rThighDeg - clampVal(crouchAngle * 2 + rBackLift, 2, 62);
 
@@ -780,9 +781,9 @@ int main(void) {
                   const rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
 
                   const lElbow = polar(cx, shY, 34, lArmSwing);
-                  const lHand = polar(lElbow.x, lElbow.y, 31, lArmSwing + 22 + Math.max(0, lArmSwing * 0.25));
+                  const lHand = polar(lElbow.x, lElbow.y, 31, lArmSwing + (isSideDance ? 38 : (22 + Math.max(0, lArmSwing * 0.25))));
                   const rElbow = polar(cx, shY, 34, rArmSwing);
-                  const rHand = polar(rElbow.x, rElbow.y, 31, rArmSwing + 22 + Math.max(0, rArmSwing * 0.25));
+                  const rHand = polar(rElbow.x, rElbow.y, 31, rArmSwing + (isSideDance ? 38 : (22 + Math.max(0, rArmSwing * 0.25))));
 
                   // Red dashed ghost limbs if clamped
                   const rGhostArm = polar(cx, shY, 62, (cmds[1] - 45) * 0.9);
@@ -795,9 +796,10 @@ int main(void) {
                   for (let tx = 20 - (groundOffset % 36); tx < 290; tx += 36) {
                     if (tx >= 14) ticks += `<line x1="${tx}" y1="${floorY}" x2="${tx - 8}" y2="${floorY + 10}" stroke="#38BDF8" stroke-width="1.4" opacity="0.55"/>`;
                   }
+                  const sideLabel = activeMode === 'walk' ? 'SIDE PROFILE -> WALKING FORWARD' : (isSideDance ? 'SIDE PROFILE -> DANCE MODE' : 'SIDE PROFILE (BIPEDAL GAIT)');
 
                   svgWrap.innerHTML = `
-                    <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Side-View Humanoid Robot Walking Simulation">
+                    <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Side-View Humanoid Robot Simulation">
                       ${buildSharedDefs(coreColor)}
                       <rect x="0" y="0" width="460" height="268" rx="9" fill="url(#hmBg)"/>
                       <g stroke="#1E293B" stroke-width="0.8" opacity="0.7">
@@ -807,7 +809,7 @@ int main(void) {
                         <line x1="152" y1="0" x2="152" y2="250"/><line x1="202" y1="0" x2="202" y2="250"/>
                         <line x1="252" y1="0" x2="252" y2="250"/>
                       </g>
-                      <text x="16" y="22" font-size="9" font-weight="800" fill="#7DD3FC" font-family="Consolas,monospace">SIDE PROFILE ${activeMode === 'walk' ? '-> WALKING FORWARD' : '(BIPEDAL GAIT)'}</text>
+                      <text x="16" y="22" font-size="9" font-weight="800" fill="#7DD3FC" font-family="Consolas,monospace">${sideLabel}</text>
                       <line x1="14" y1="${floorY}" x2="292" y2="${floorY}" stroke="#38BDF8" stroke-width="1.8" opacity="0.75"/>
                       ${ticks}
                       <ellipse cx="${cx}" cy="${floorY}" rx="54" ry="6.5" fill="#38BDF8" opacity="0.16"/>
@@ -923,14 +925,14 @@ int main(void) {
                     rElbow = polar(rShX, shY, 34, rArmDeg);
                     rHand = polar(rElbow.x, rElbow.y, 32, rArmDeg + (14 + safes[1] * 0.25));
 
-                    const lThighDeg = -(4 + safes[2] * 0.42 + kneeFlex * 0.26);
+                    const lThighDeg = activeMode === 'dance' ? -(10 + kneeFlex * 0.28 + (safes[2] - 40) * 0.2) : -(4 + safes[2] * 0.42 + kneeFlex * 0.26);
                     lKnee = polar(lHipX, hipY, 44, lThighDeg);
-                    const lShinDeg = lThighDeg + kneeFlex * 0.46;
+                    const lShinDeg = activeMode === 'dance' ? (lThighDeg + kneeFlex * 0.56) : (lThighDeg + kneeFlex * 0.46);
                     lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
 
-                    const rThighDeg = 4 + safes[3] * 0.42 + kneeFlex * 0.26;
+                    const rThighDeg = activeMode === 'dance' ? (10 + kneeFlex * 0.28 + (safes[3] - 40) * 0.2) : (4 + safes[3] * 0.42 + kneeFlex * 0.26);
                     rKnee = polar(rHipX, hipY, 44, rThighDeg);
-                    const rShinDeg = rThighDeg - kneeFlex * 0.46;
+                    const rShinDeg = activeMode === 'dance' ? (rThighDeg - kneeFlex * 0.56) : (rThighDeg - kneeFlex * 0.46);
                     rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
                   }
 
