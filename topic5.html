@@ -785,12 +785,14 @@ int main(void) {
                   const rKnee = polar(cx, hipY, 45, rThighDeg);
                   const rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
 
-                  const lArmBend = isSideDance ? 38 : (isSideWalk ? (22 + Math.max(0, lArmSwing * 0.25)) : (12 + safes[0] * 0.16));
-                  const rArmBend = isSideDance ? 38 : (isSideWalk ? (22 + Math.max(0, rArmSwing * 0.25)) : (12 + safes[1] * 0.16));
+                  const isSideWave = activeMode === 'wave';
+                  const waveOsc = isSideWave ? Math.sin(animPhase * 2.4) * 16 : 0;
+                  const lArmBend = isSideDance ? 38 : (isSideWalk ? (22 + Math.max(0, lArmSwing * 0.25)) : (12 + safes[0] * 0.18));
+                  const rArmBend = isSideWave ? (36 + waveOsc) : (isSideDance ? 38 : (isSideWalk ? (22 + Math.max(0, rArmSwing * 0.25)) : (12 + safes[1] * 0.18)));
                   const lElbow = polar(cx, shY, 34, lArmSwing);
-                  const lHand = polar(lElbow.x, lElbow.y, 31, lArmSwing + lArmBend);
+                  const lHand = polar(lElbow.x, lElbow.y, 31, isSideWalk ? (lArmSwing + lArmBend) : Math.min(176, lArmSwing + lArmBend));
                   const rElbow = polar(cx, shY, 34, rArmSwing);
-                  const rHand = polar(rElbow.x, rElbow.y, 31, rArmSwing + rArmBend);
+                  const rHand = polar(rElbow.x, rElbow.y, 31, isSideWalk ? (rArmSwing + rArmBend) : Math.min(176, rArmSwing + rArmBend));
 
                   // Red dashed ghost limbs if clamped (matches 0..120 deg bounds in non-walk mode)
                   const lGhostArm = polar(cx, shY, 64, isSideWalk ? ((cmds[0] - 45) * 0.9) : (cmds[0] * 1.1));
@@ -803,7 +805,7 @@ int main(void) {
                   for (let tx = 20 - (groundOffset % 36); tx < 290; tx += 36) {
                     if (tx >= 14) ticks += `<line x1="${tx}" y1="${floorY}" x2="${tx - 8}" y2="${floorY + 10}" stroke="#38BDF8" stroke-width="1.4" opacity="0.55"/>`;
                   }
-                  const sideLabel = isSideWalk ? 'SIDE PROFILE -> WALKING FORWARD' : (isSideDance ? 'SIDE PROFILE -> DANCE MODE' : 'SIDE PROFILE (FULL BODY)');
+                  const sideLabel = isSideWalk ? 'SIDE PROFILE -> WALKING FORWARD' : (isSideDance ? 'SIDE PROFILE -> DANCE MODE' : (isSideWave ? 'SIDE PROFILE -> WAVE MODE' : 'SIDE PROFILE (FULL BODY)'));
 
                   svgWrap.innerHTML = `
                     <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Side-View Humanoid Robot Simulation">
@@ -924,13 +926,17 @@ int main(void) {
                     rFoot = { x: rHipX + 3, y: hipY + 94 - rLift * 1.15 };
                   } else {
                     // Front-view full-body posture / Dance / Wave / Victory / Crouch
+                    const isFrontWave = activeMode === 'wave';
+                    const waveOsc = isFrontWave ? Math.sin(animPhase * 2.4) * 16 : 0;
                     const lArmDeg = -(10 + safes[0] * 1.1);
                     lElbow = polar(lShX, shY, 34, lArmDeg);
-                    lHand = polar(lElbow.x, lElbow.y, 32, lArmDeg - (14 + safes[0] * 0.25));
+                    const lForeDeg = Math.max(-176, lArmDeg - (12 + safes[0] * 0.18));
+                    lHand = polar(lElbow.x, lElbow.y, 31, lForeDeg);
 
                     const rArmDeg = 10 + safes[1] * 1.1;
                     rElbow = polar(rShX, shY, 34, rArmDeg);
-                    rHand = polar(rElbow.x, rElbow.y, 32, rArmDeg + (14 + safes[1] * 0.25));
+                    const rForeDeg = isFrontWave ? Math.min(176, rArmDeg + 36 + waveOsc) : Math.min(176, rArmDeg + (12 + safes[1] * 0.18));
+                    rHand = polar(rElbow.x, rElbow.y, 31, rForeDeg);
 
                     const lThighDeg = activeMode === 'dance' ? -(10 + kneeFlex * 0.28 + (safes[2] - 40) * 0.2) : -(4 + safes[2] * 0.42 + kneeFlex * 0.26);
                     lKnee = polar(lHipX, hipY, 44, lThighDeg);
@@ -946,7 +952,7 @@ int main(void) {
                   const floorY = 250;
                   const shadowRx = isFrontWalk ? 44 : (48 + kneeFlex * 0.25);
                   const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
-                  const frontLabel = isFrontWalk ? 'FRONT VIEW -> WALKING FORWARD' : (activeMode === 'dance' ? 'FRONT VIEW -> DANCE MODE' : 'FRONT VIEW (FULL BODY)');
+                  const frontLabel = isFrontWalk ? 'FRONT VIEW -> WALKING FORWARD' : (activeMode === 'dance' ? 'FRONT VIEW -> DANCE MODE' : (activeMode === 'wave' ? 'FRONT VIEW -> WAVE MODE' : 'FRONT VIEW (FULL BODY)'));
 
                   svgWrap.innerHTML = `
                     <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Front-View Humanoid Robot Simulation">
@@ -1083,13 +1089,21 @@ int main(void) {
                   const p = btn.getAttribute('data-pose');
                   const poses = {
                     stand: [10, 10, 8, 8, 6],
-                    wave: [10, 118, 10, 10, 8],
+                    wave: [10, 112, 10, 10, 8],
                     victory: [118, 118, 16, 16, 10],
                     crouch: [52, 52, 20, 20, 96],
                     unsafe: [45, 145, 25, -10, 60]
                   };
                   const vals = poses[p] || poses.stand;
                   vals.forEach((v, idx) => { jEls[idx].value = v; });
+                  if (p === 'wave') {
+                    activeMode = 'wave';
+                    modeTimer = setInterval(() => {
+                      animPhase += 0.28;
+                      jEls[1].value = Math.round(110 + 8 * Math.sin(animPhase * 2));
+                      updateHumanoidUI(false);
+                    }, 80);
+                  }
                   updateHumanoidUI(false);
                   logSim('Humanoid Joint Limiter');
                 }));
