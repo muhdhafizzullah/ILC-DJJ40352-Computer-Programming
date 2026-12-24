@@ -749,28 +749,35 @@ int main(void) {
                   const anyClamped = clampedFlags.some(Boolean);
                   const cx = 148;
                   const kneeFlex = safes[4];
-                  const bob = activeMode === 'walk' ? Math.abs(Math.sin(animPhase)) * -5.5 : 0;
-                  const dropY = kneeFlex * 0.18 + bob;
+                  const bob = activeMode === 'walk' ? Math.abs(Math.sin(animPhase)) * -4.5 : (activeMode === 'dance' ? Math.sin(animPhase * 2) * 3 : 0);
+                  const crouchAngle = kneeFlex * 0.34;
+                  const crouchDrop = Math.max(0, 88 - 88 * Math.cos((crouchAngle * Math.PI) / 180));
+                  const dropY = crouchDrop + bob;
                   const leanDeg = activeMode === 'walk' ? 6 : 2;
-                  const headY = 38 + dropY;
-                  const shY = 82 + dropY;
-                  const hipY = 148 + dropY;
+                  const headY = 40 + dropY;
+                  const shY = 84 + dropY;
+                  const hipY = 150 + dropY;
                   const floorY = 250;
                   const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
 
-                  // Side-view swing angles (45 deg neutral = straight down; + swings forward/right, - swings back/left)
-                  const lArmSwing = (safes[0] - 45) * 0.95;
-                  const rArmSwing = (safes[1] - 45) * 0.95;
-                  const lHipSwing = (safes[2] - 45) * 0.9;
-                  const rHipSwing = (safes[3] - 45) * 0.9;
+                  // Side-view swing angles (45 deg neutral = upright; + swings forward/right, - swings back/left)
+                  const lArmSwing = (safes[0] - 45) * 0.9;
+                  const rArmSwing = (safes[1] - 45) * 0.9;
+                  const lHipOffset = clampVal((safes[2] - 45) * 0.72, -26, 38);
+                  const rHipOffset = clampVal((safes[3] - 45) * 0.72, -26, 38);
 
-                  const lKneeBend = Math.max(4, kneeFlex * 0.55 + (lHipSwing < 0 ? Math.abs(lHipSwing) * 0.65 : lHipSwing * 0.18));
-                  const rKneeBend = Math.max(4, kneeFlex * 0.55 + (rHipSwing < 0 ? Math.abs(rHipSwing) * 0.65 : rHipSwing * 0.18));
+                  // Biomechanically accurate knee flex: thigh angles forward (+crouchAngle), shin bends back (-2*crouchAngle) so foot stays under hip
+                  const lThighDeg = lHipOffset + crouchAngle;
+                  const rThighDeg = rHipOffset + crouchAngle;
+                  const lBackLift = lHipOffset < 0 ? Math.abs(lHipOffset) * 0.45 : 0;
+                  const rBackLift = rHipOffset < 0 ? Math.abs(rHipOffset) * 0.45 : 0;
+                  const lShinDeg = lThighDeg - clampVal(crouchAngle * 2 + lBackLift, 2, 62);
+                  const rShinDeg = rThighDeg - clampVal(crouchAngle * 2 + rBackLift, 2, 62);
 
-                  const lKnee = polar(cx, hipY, 45, lHipSwing);
-                  const lFoot = polar(lKnee.x, lKnee.y, 44, lHipSwing - lKneeBend);
-                  const rKnee = polar(cx, hipY, 45, rHipSwing);
-                  const rFoot = polar(rKnee.x, rKnee.y, 44, rHipSwing - rKneeBend);
+                  const lKnee = polar(cx, hipY, 45, lThighDeg);
+                  const lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
+                  const rKnee = polar(cx, hipY, 45, rThighDeg);
+                  const rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
 
                   const lElbow = polar(cx, shY, 34, lArmSwing);
                   const lHand = polar(lElbow.x, lElbow.y, 31, lArmSwing + 22 + Math.max(0, lArmSwing * 0.25));
@@ -778,10 +785,10 @@ int main(void) {
                   const rHand = polar(rElbow.x, rElbow.y, 31, rArmSwing + 22 + Math.max(0, rArmSwing * 0.25));
 
                   // Red dashed ghost limbs if clamped
-                  const rGhostArm = polar(cx, shY, 62, (cmds[1] - 45) * 0.95);
-                  const lGhostArm = polar(cx, shY, 62, (cmds[0] - 45) * 0.95);
-                  const rGhostLeg = polar(cx, hipY, 55, (cmds[3] - 45) * 0.9);
-                  const lGhostLeg = polar(cx, hipY, 55, (cmds[2] - 45) * 0.9);
+                  const rGhostArm = polar(cx, shY, 62, (cmds[1] - 45) * 0.9);
+                  const lGhostArm = polar(cx, shY, 62, (cmds[0] - 45) * 0.9);
+                  const rGhostLeg = polar(cx, hipY, 55, (cmds[3] - 45) * 0.75);
+                  const lGhostLeg = polar(cx, hipY, 55, (cmds[2] - 45) * 0.75);
 
                   // Scrolling treadmill ground markers for forward walking sensation
                   let ticks = '';
@@ -1083,9 +1090,9 @@ int main(void) {
                     const c = Math.cos(animPhase * 2);
                     jEls[0].value = Math.round(68 + 46 * s);
                     jEls[1].value = Math.round(68 - 46 * s);
-                    jEls[2].value = Math.round(24 + 16 * s);
-                    jEls[3].value = Math.round(24 - 16 * s);
-                    jEls[4].value = Math.round(32 + 26 * Math.abs(c));
+                    jEls[2].value = Math.round(40 + 14 * s);
+                    jEls[3].value = Math.round(40 - 14 * s);
+                    jEls[4].value = Math.round(18 + 20 * Math.abs(c));
                     updateHumanoidUI(false);
                   }, 85);
                   logSim('Humanoid Joint Limiter');
