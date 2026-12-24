@@ -749,36 +749,41 @@ int main(void) {
                   const anyClamped = clampedFlags.some(Boolean);
                   const isSideWalk = activeMode === 'walk';
                   const isSideDance = activeMode === 'dance';
+                  const isSideCrouch = activeMode === 'crouch';
                   const cx = 148;
                   const kneeFlex = safes[4];
-                  const bob = isSideWalk ? Math.abs(Math.sin(animPhase)) * -4.5 : (isSideDance ? Math.sin(animPhase * 2) * 3.5 : 0);
-                  const crouchAngle = kneeFlex * 0.34;
-                  const crouchDrop = Math.max(0, 88 - 88 * Math.cos((crouchAngle * Math.PI) / 180));
-                  const dropY = crouchDrop + bob;
-                  const leanDeg = isSideWalk ? 6 : (isSideDance ? Math.sin(animPhase) * 4 : (kneeFlex > 60 ? 10 : 0));
-                  const headY = 40 + dropY;
-                  const shY = 84 + dropY;
-                  const hipY = 150 + dropY;
                   const floorY = 250;
                   const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
 
                   // Unified side-view kinematics: Walk uses 45-deg bipedal stride; all other actions match Front View's 0 (down) -> 120 (up) convention
+                  const crouchAngle = kneeFlex * (isSideCrouch ? 0.42 : 0.34);
                   const lArmSwing = isSideWalk ? ((safes[0] - 45) * 0.9) : (isSideDance ? (18 + safes[0] * 0.95) : (safes[0] * 1.1));
                   const rArmSwing = isSideWalk ? ((safes[1] - 45) * 0.9) : (isSideDance ? (18 + safes[1] * 0.95) : (safes[1] * 1.1));
                   const lHipOffset = isSideWalk
                     ? clampVal((safes[2] - 45) * 0.72, -26, 38)
-                    : (isSideDance ? ((safes[2] - 40) * 0.2) : Math.max(0, (safes[2] - 20) * 0.52));
+                    : (isSideDance ? ((safes[2] - 40) * 0.2) : (isSideCrouch ? 0 : Math.max(0, (safes[2] - 20) * 0.52)));
                   const rHipOffset = isSideWalk
                     ? clampVal((safes[3] - 45) * 0.72, -26, 38)
-                    : (isSideDance ? ((safes[3] - 40) * 0.2) : Math.max(0, (safes[3] - 20) * 0.52));
+                    : (isSideDance ? ((safes[3] - 40) * 0.2) : (isSideCrouch ? 0 : Math.max(0, (safes[3] - 20) * 0.52)));
 
-                  // Biomechanically accurate knee flex: thigh angles forward (+crouchAngle), shin bends back (-2*crouchAngle) so foot stays under hip
+                  // Biomechanically accurate knee flex: thigh angles forward (+crouchAngle), shin bends back so foot stays under hip
                   const lThighDeg = lHipOffset + crouchAngle;
                   const rThighDeg = rHipOffset + crouchAngle;
                   const lBackLift = (isSideWalk && lHipOffset < 0) ? Math.abs(lHipOffset) * 0.45 : 0;
                   const rBackLift = (isSideWalk && rHipOffset < 0) ? Math.abs(rHipOffset) * 0.45 : 0;
-                  const lShinDeg = lThighDeg - clampVal(crouchAngle * 2 + lBackLift, 2, 62);
-                  const rShinDeg = rThighDeg - clampVal(crouchAngle * 2 + rBackLift, 2, 62);
+                  const maxBend = isSideCrouch ? 76 : 62;
+                  const lShinDeg = lThighDeg - clampVal(crouchAngle * 1.95 + lBackLift, 2, maxBend);
+                  const rShinDeg = rThighDeg - clampVal(crouchAngle * 1.95 + rBackLift, 2, maxBend);
+
+                  // Ground the feet accurately on floorY = 250 using actual leg vertical reach
+                  const rLegH = 45 * Math.cos((rThighDeg * Math.PI) / 180) + 44 * Math.cos((rShinDeg * Math.PI) / 180);
+                  const lLegH = 45 * Math.cos((lThighDeg * Math.PI) / 180) + 44 * Math.cos((lShinDeg * Math.PI) / 180);
+                  const baseLegH = Math.max(58, Math.max(rLegH, lLegH));
+                  const bob = isSideWalk ? Math.abs(Math.sin(animPhase)) * -4.5 : (isSideDance ? Math.sin(animPhase * 2) * 3.5 : 0);
+                  const hipY = (floorY - 6) - baseLegH + bob;
+                  const shY = hipY - 66;
+                  const headY = shY - 44;
+                  const leanDeg = isSideWalk ? 6 : (isSideDance ? Math.sin(animPhase) * 4 : (isSideCrouch || kneeFlex > 60 ? 12 : 0));
 
                   const lKnee = polar(cx, hipY, 45, lThighDeg);
                   const lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
@@ -805,7 +810,7 @@ int main(void) {
                   for (let tx = 20 - (groundOffset % 36); tx < 290; tx += 36) {
                     if (tx >= 14) ticks += `<line x1="${tx}" y1="${floorY}" x2="${tx - 8}" y2="${floorY + 10}" stroke="#38BDF8" stroke-width="1.4" opacity="0.55"/>`;
                   }
-                  const sideLabel = isSideWalk ? 'SIDE PROFILE -> WALKING FORWARD' : (isSideDance ? 'SIDE PROFILE -> DANCE MODE' : (isSideWave ? 'SIDE PROFILE -> WAVE MODE' : 'SIDE PROFILE (FULL BODY)'));
+                  const sideLabel = isSideWalk ? 'SIDE PROFILE -> WALKING FORWARD' : (isSideDance ? 'SIDE PROFILE -> DANCE MODE' : (isSideWave ? 'SIDE PROFILE -> WAVE MODE' : (isSideCrouch ? 'SIDE PROFILE -> CROUCH MODE' : 'SIDE PROFILE (FULL BODY)')));
 
                   svgWrap.innerHTML = `
                     <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Side-View Humanoid Robot Simulation">
@@ -882,19 +887,22 @@ int main(void) {
                   }
                   const anyClamped = clampedFlags.some(Boolean);
                   const isFrontWalk = activeMode === 'walk';
+                  const isFrontCrouch = activeMode === 'crouch';
                   const shiftX = isFrontWalk ? Math.sin(animPhase) * -3.5 : 0;
                   const cx = 152 + shiftX;
                   const kneeFlex = safes[4];
                   const bob = isFrontWalk ? Math.abs(Math.sin(animPhase)) * -4 : (activeMode === 'dance' ? Math.sin(animPhase * 2) * 4.5 : 0);
-                  const dropY = (isFrontWalk ? 4 : kneeFlex * 0.22) + bob;
-                  const bodyLean = isFrontWalk ? Math.sin(animPhase) * -2.2 : ((safes[1] - safes[0]) * 0.045);
-                  const headTilt = isFrontWalk ? Math.sin(animPhase) * 1.5 : ((safes[1] - safes[0]) * 0.08);
+                  const crouchAngleF = kneeFlex * 0.42;
+                  const crouchLegH = 45 * Math.cos((crouchAngleF * Math.PI) / 180) + 44 * Math.cos(((crouchAngleF - Math.min(76, crouchAngleF * 1.95)) * Math.PI) / 180);
+                  const floorY = 250;
+                  const hipY = isFrontCrouch ? ((floorY - 6) - Math.max(58, crouchLegH)) : (148 + (isFrontWalk ? 4 : kneeFlex * 0.22) + bob);
+                  const shY = hipY - 66;
+                  const headY = shY - 44;
+                  const bodyLean = isFrontWalk ? Math.sin(animPhase) * -2.2 : (isFrontCrouch ? 0 : ((safes[1] - safes[0]) * 0.045));
+                  const headTilt = isFrontWalk ? Math.sin(animPhase) * 1.5 : (isFrontCrouch ? 0 : ((safes[1] - safes[0]) * 0.08));
 
-                  const headY = 38 + dropY;
-                  const shY = 82 + dropY;
                   // Robot faces viewer: Robot Right (J1/J3) is on viewer's LEFT; Robot Left (J0/J2) is on viewer's RIGHT
                   const rShX = cx - 32, lShX = cx + 32;
-                  const hipY = 148 + dropY;
                   const rHipX = cx - 17, lHipX = cx + 17;
 
                   let lElbow, lHand, rElbow, rHand, lKnee, lFoot, rKnee, rFoot;
@@ -925,8 +933,21 @@ int main(void) {
                     rFoot = { x: rHipX - 3, y: hipY + 94 - rLift * 1.15 };
                     lKnee = { x: lHipX + 2, y: hipY + 46 - lLift * 0.75 };
                     lFoot = { x: lHipX + 3, y: hipY + 94 - lLift * 1.15 };
+                  } else if (isFrontCrouch) {
+                    // Front-view deep crouch: arms held forward for balance (foreshortened close to body), knees bent forward, feet planted flat on floor
+                    const bendRatio = clampVal(kneeFlex / 100, 0.2, 1.1);
+                    rElbow = { x: rShX - 5, y: shY + 26 - bendRatio * 4 };
+                    rHand = { x: rShX - 2, y: shY + 46 - bendRatio * 6 };
+                    lElbow = { x: lShX + 5, y: shY + 26 - bendRatio * 4 };
+                    lHand = { x: lShX + 2, y: shY + 46 - bendRatio * 6 };
+
+                    const kneeSpread = 10 * bendRatio;
+                    rKnee = { x: rHipX - kneeSpread, y: hipY + (floorY - 6 - hipY) * 0.48 };
+                    rFoot = { x: rHipX - 7, y: floorY - 6 };
+                    lKnee = { x: lHipX + kneeSpread, y: hipY + (floorY - 6 - hipY) * 0.48 };
+                    lFoot = { x: lHipX + 7, y: floorY - 6 };
                   } else {
-                    // Front-view full-body posture / Dance / Wave / Victory / Crouch
+                    // Front-view full-body posture / Dance / Wave / Victory
                     const isFrontWave = activeMode === 'wave';
                     const waveOsc = isFrontWave ? Math.sin(animPhase * 2.4) * 16 : 0;
 
@@ -955,10 +976,9 @@ int main(void) {
                     lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
                   }
 
-                  const floorY = 250;
-                  const shadowRx = isFrontWalk ? 44 : (48 + kneeFlex * 0.25);
+                  const shadowRx = isFrontWalk ? 44 : (isFrontCrouch ? 58 : (48 + kneeFlex * 0.25));
                   const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
-                  const frontLabel = isFrontWalk ? 'FRONT VIEW -> WALKING FORWARD' : (activeMode === 'dance' ? 'FRONT VIEW -> DANCE MODE' : (activeMode === 'wave' ? 'FRONT VIEW -> WAVE MODE' : 'FRONT VIEW (FULL BODY)'));
+                  const frontLabel = isFrontWalk ? 'FRONT VIEW -> WALKING FORWARD' : (activeMode === 'dance' ? 'FRONT VIEW -> DANCE MODE' : (activeMode === 'wave' ? 'FRONT VIEW -> WAVE MODE' : (isFrontCrouch ? 'FRONT VIEW -> CROUCH MODE' : 'FRONT VIEW (FULL BODY)')));
 
                   svgWrap.innerHTML = `
                     <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Front-View Humanoid Robot Simulation">
@@ -1104,7 +1124,9 @@ int main(void) {
                   };
                   const vals = poses[p] || poses.stand;
                   vals.forEach((v, idx) => { jEls[idx].value = v; });
-                  if (p === 'wave') {
+                  if (p === 'crouch') {
+                    activeMode = 'crouch';
+                  } else if (p === 'wave') {
                     activeMode = 'wave';
                     modeTimer = setInterval(() => {
                       animPhase += 0.28;
