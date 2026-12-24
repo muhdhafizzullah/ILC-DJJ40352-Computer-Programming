@@ -892,61 +892,67 @@ int main(void) {
 
                   const headY = 38 + dropY;
                   const shY = 82 + dropY;
-                  const lShX = cx - 32, rShX = cx + 32;
+                  // Robot faces viewer: Robot Right (J1/J3) is on viewer's LEFT; Robot Left (J0/J2) is on viewer's RIGHT
+                  const rShX = cx - 32, lShX = cx + 32;
                   const hipY = 148 + dropY;
-                  const lHipX = cx - 17, rHipX = cx + 17;
+                  const rHipX = cx - 17, lHipX = cx + 17;
 
                   let lElbow, lHand, rElbow, rHand, lKnee, lFoot, rKnee, rFoot;
-                  const lGhostElb = polar(lShX, shY, 34, -(10 + cmds[0] * 1.1));
-                  const lGhostHand = polar(lGhostElb.x, lGhostElb.y, 32, -(10 + cmds[0] * 1.1) - 18);
-                  const rGhostElb = polar(rShX, shY, 34, 10 + cmds[1] * 1.1);
-                  const rGhostHand = polar(rGhostElb.x, rGhostElb.y, 32, 10 + cmds[1] * 1.1 + 18);
-                  const lGhostKnee = polar(lHipX, hipY, 44, -(4 + cmds[2] * 0.42 + kneeFlex * 0.26));
-                  const rGhostKnee = polar(rHipX, hipY, 44, 4 + cmds[3] * 0.42 + kneeFlex * 0.26);
+                  const rGhostElb = polar(rShX, shY, 34, -(10 + cmds[1] * 1.1));
+                  const rGhostHand = polar(rGhostElb.x, rGhostElb.y, 32, -(10 + cmds[1] * 1.1) - 18);
+                  const lGhostElb = polar(lShX, shY, 34, 10 + cmds[0] * 1.1);
+                  const lGhostHand = polar(lGhostElb.x, lGhostElb.y, 32, 10 + cmds[0] * 1.1 + 18);
+                  const rGhostKnee = polar(rHipX, hipY, 44, -(4 + cmds[3] * 0.42 + kneeFlex * 0.26));
+                  const lGhostKnee = polar(lHipX, hipY, 44, 4 + cmds[2] * 0.42 + kneeFlex * 0.26);
 
                   if (isFrontWalk) {
                     // Front-view walking toward camera: arms stay close to torso & foreshorten; legs stay parallel with alternating step lift
-                    const lArmSwing = safes[0] - 45;
                     const rArmSwing = safes[1] - 45;
-                    const lUpperLen = 34 - Math.abs(lArmSwing) * 0.22;
-                    const lForeLen = 31 - (lArmSwing > 0 ? lArmSwing * 0.28 : Math.abs(lArmSwing) * 0.16);
-                    lElbow = polar(lShX, shY, lUpperLen, -9);
-                    lHand = polar(lElbow.x, lElbow.y, lForeLen, -4);
-
+                    const lArmSwing = safes[0] - 45;
                     const rUpperLen = 34 - Math.abs(rArmSwing) * 0.22;
                     const rForeLen = 31 - (rArmSwing > 0 ? rArmSwing * 0.28 : Math.abs(rArmSwing) * 0.16);
-                    rElbow = polar(rShX, shY, rUpperLen, 9);
-                    rHand = polar(rElbow.x, rElbow.y, rForeLen, 4);
+                    rElbow = polar(rShX, shY, rUpperLen, -9);
+                    rHand = polar(rElbow.x, rElbow.y, rForeLen, -4);
 
-                    const lLift = Math.max(0, (safes[2] - 45) * 0.48);
+                    const lUpperLen = 34 - Math.abs(lArmSwing) * 0.22;
+                    const lForeLen = 31 - (lArmSwing > 0 ? lArmSwing * 0.28 : Math.abs(lArmSwing) * 0.16);
+                    lElbow = polar(lShX, shY, lUpperLen, 9);
+                    lHand = polar(lElbow.x, lElbow.y, lForeLen, 4);
+
                     const rLift = Math.max(0, (safes[3] - 45) * 0.48);
-                    lKnee = { x: lHipX - 2, y: hipY + 46 - lLift * 0.75 };
-                    lFoot = { x: lHipX - 3, y: hipY + 94 - lLift * 1.15 };
-                    rKnee = { x: rHipX + 2, y: hipY + 46 - rLift * 0.75 };
-                    rFoot = { x: rHipX + 3, y: hipY + 94 - rLift * 1.15 };
+                    const lLift = Math.max(0, (safes[2] - 45) * 0.48);
+                    rKnee = { x: rHipX - 2, y: hipY + 46 - rLift * 0.75 };
+                    rFoot = { x: rHipX - 3, y: hipY + 94 - rLift * 1.15 };
+                    lKnee = { x: lHipX + 2, y: hipY + 46 - lLift * 0.75 };
+                    lFoot = { x: lHipX + 3, y: hipY + 94 - lLift * 1.15 };
                   } else {
                     // Front-view full-body posture / Dance / Wave / Victory / Crouch
                     const isFrontWave = activeMode === 'wave';
                     const waveOsc = isFrontWave ? Math.sin(animPhase * 2.4) * 16 : 0;
-                    const lArmDeg = -(10 + safes[0] * 1.1);
-                    lElbow = polar(lShX, shY, 34, lArmDeg);
-                    const lForeDeg = Math.max(-176, lArmDeg - (12 + safes[0] * 0.18));
-                    lHand = polar(lElbow.x, lElbow.y, 31, lForeDeg);
 
-                    const rArmDeg = 10 + safes[1] * 1.1;
+                    // Robot Right Arm (J1) on viewer's LEFT (negative angles)
+                    const rArmDeg = -(10 + safes[1] * 1.1);
                     rElbow = polar(rShX, shY, 34, rArmDeg);
-                    const rForeDeg = isFrontWave ? Math.min(176, rArmDeg + 36 + waveOsc) : Math.min(176, rArmDeg + (12 + safes[1] * 0.18));
+                    const rForeDeg = isFrontWave ? Math.max(-176, rArmDeg - (36 + waveOsc)) : Math.max(-176, rArmDeg - (12 + safes[1] * 0.18));
                     rHand = polar(rElbow.x, rElbow.y, 31, rForeDeg);
 
-                    const lThighDeg = activeMode === 'dance' ? -(10 + kneeFlex * 0.28 + (safes[2] - 40) * 0.2) : -(4 + safes[2] * 0.42 + kneeFlex * 0.26);
-                    lKnee = polar(lHipX, hipY, 44, lThighDeg);
-                    const lShinDeg = activeMode === 'dance' ? (lThighDeg + kneeFlex * 0.56) : (lThighDeg + kneeFlex * 0.46);
-                    lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
+                    // Robot Left Arm (J0) on viewer's RIGHT (positive angles)
+                    const lArmDeg = 10 + safes[0] * 1.1;
+                    lElbow = polar(lShX, shY, 34, lArmDeg);
+                    const lForeDeg = Math.min(176, lArmDeg + (12 + safes[0] * 0.18));
+                    lHand = polar(lElbow.x, lElbow.y, 31, lForeDeg);
 
-                    const rThighDeg = activeMode === 'dance' ? (10 + kneeFlex * 0.28 + (safes[3] - 40) * 0.2) : (4 + safes[3] * 0.42 + kneeFlex * 0.26);
+                    // Robot Right Leg (J3) on viewer's LEFT
+                    const rThighDeg = activeMode === 'dance' ? -(10 + kneeFlex * 0.28 + (safes[3] - 40) * 0.2) : -(4 + safes[3] * 0.42 + kneeFlex * 0.26);
                     rKnee = polar(rHipX, hipY, 44, rThighDeg);
-                    const rShinDeg = activeMode === 'dance' ? (rThighDeg - kneeFlex * 0.56) : (rThighDeg - kneeFlex * 0.46);
+                    const rShinDeg = activeMode === 'dance' ? (rThighDeg + kneeFlex * 0.56) : (rThighDeg + kneeFlex * 0.46);
                     rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
+
+                    // Robot Left Leg (J2) on viewer's RIGHT
+                    const lThighDeg = activeMode === 'dance' ? (10 + kneeFlex * 0.28 + (safes[2] - 40) * 0.2) : (4 + safes[2] * 0.42 + kneeFlex * 0.26);
+                    lKnee = polar(lHipX, hipY, 44, lThighDeg);
+                    const lShinDeg = activeMode === 'dance' ? (lThighDeg - kneeFlex * 0.56) : (lThighDeg - kneeFlex * 0.46);
+                    lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
                   }
 
                   const floorY = 250;
@@ -968,23 +974,25 @@ int main(void) {
                         <line x1="252" y1="0" x2="252" y2="250"/>
                       </g>
                       <text x="16" y="22" font-size="9" font-weight="800" fill="#C4B5FD" font-family="Consolas,monospace">${frontLabel}</text>
+                      <text x="76" y="263" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748B" font-family="Consolas,monospace">ROBOT RIGHT</text>
+                      <text x="228" y="263" text-anchor="middle" font-size="8.5" font-weight="700" fill="#64748B" font-family="Consolas,monospace">ROBOT LEFT</text>
                       <line x1="14" y1="${floorY}" x2="292" y2="${floorY}" stroke="#38BDF8" stroke-width="1.6" opacity="0.65"/>
                       <ellipse cx="${cx}" cy="${floorY}" rx="${shadowRx.toFixed(1)}" ry="7" fill="#38BDF8" opacity="0.16"/>
 
                       <!-- Ghost Unsafe Limbs (Red Dashed when Clamped) -->
-                      ${clampedFlags[0] ? `<path d="M ${lShX} ${shY} L ${lGhostElb.x.toFixed(1)} ${lGhostElb.y.toFixed(1)} L ${lGhostHand.x.toFixed(1)} ${lGhostHand.y.toFixed(1)}" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
                       ${clampedFlags[1] ? `<path d="M ${rShX} ${shY} L ${rGhostElb.x.toFixed(1)} ${rGhostElb.y.toFixed(1)} L ${rGhostHand.x.toFixed(1)} ${rGhostHand.y.toFixed(1)}" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
-                      ${clampedFlags[2] ? `<line x1="${lHipX}" y1="${hipY}" x2="${lGhostKnee.x.toFixed(1)}" y2="${lGhostKnee.y.toFixed(1)}" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[0] ? `<path d="M ${lShX} ${shY} L ${lGhostElb.x.toFixed(1)} ${lGhostElb.y.toFixed(1)} L ${lGhostHand.x.toFixed(1)} ${lGhostHand.y.toFixed(1)}" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
                       ${clampedFlags[3] ? `<line x1="${rHipX}" y1="${hipY}" x2="${rGhostKnee.x.toFixed(1)}" y2="${rGhostKnee.y.toFixed(1)}" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[2] ? `<line x1="${lHipX}" y1="${hipY}" x2="${lGhostKnee.x.toFixed(1)}" y2="${lGhostKnee.y.toFixed(1)}" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
 
-                      <!-- Legs (Left & Right Thigh + Shin + Robotic Boot) -->
-                      <line x1="${lHipX}" y1="${hipY}" x2="${lKnee.x.toFixed(1)}" y2="${lKnee.y.toFixed(1)}" stroke="${clampedFlags[2] ? '#F59E0B' : 'url(#hmLimb)'}" stroke-width="11" stroke-linecap="round"/>
-                      <line x1="${lKnee.x.toFixed(1)}" y1="${lKnee.y.toFixed(1)}" x2="${lFoot.x.toFixed(1)}" y2="${lFoot.y.toFixed(1)}" stroke="${clampedFlags[4] ? '#F59E0B' : '#2DD4BF'}" stroke-width="9.5" stroke-linecap="round"/>
-                      <rect x="${(lFoot.x - 13).toFixed(1)}" y="${(lFoot.y - 3).toFixed(1)}" width="22" height="8" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.3"/>
-
+                      <!-- Legs (Robot Right on viewer-left, Robot Left on viewer-right) -->
                       <line x1="${rHipX}" y1="${hipY}" x2="${rKnee.x.toFixed(1)}" y2="${rKnee.y.toFixed(1)}" stroke="${clampedFlags[3] ? '#F59E0B' : 'url(#hmLimb)'}" stroke-width="11" stroke-linecap="round"/>
                       <line x1="${rKnee.x.toFixed(1)}" y1="${rKnee.y.toFixed(1)}" x2="${rFoot.x.toFixed(1)}" y2="${rFoot.y.toFixed(1)}" stroke="${clampedFlags[4] ? '#F59E0B' : '#2DD4BF'}" stroke-width="9.5" stroke-linecap="round"/>
-                      <rect x="${(rFoot.x - 9).toFixed(1)}" y="${(rFoot.y - 3).toFixed(1)}" width="22" height="8" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.3"/>
+                      <rect x="${(rFoot.x - 13).toFixed(1)}" y="${(rFoot.y - 3).toFixed(1)}" width="22" height="8" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.3"/>
+
+                      <line x1="${lHipX}" y1="${hipY}" x2="${lKnee.x.toFixed(1)}" y2="${lKnee.y.toFixed(1)}" stroke="${clampedFlags[2] ? '#F59E0B' : 'url(#hmLimb)'}" stroke-width="11" stroke-linecap="round"/>
+                      <line x1="${lKnee.x.toFixed(1)}" y1="${lKnee.y.toFixed(1)}" x2="${lFoot.x.toFixed(1)}" y2="${lFoot.y.toFixed(1)}" stroke="${clampedFlags[4] ? '#F59E0B' : '#2DD4BF'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <rect x="${(lFoot.x - 9).toFixed(1)}" y="${(lFoot.y - 3).toFixed(1)}" width="22" height="8" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.3"/>
 
                       <!-- Pelvis & Armored Torso -->
                       <g transform="rotate(${bodyLean.toFixed(1)} ${cx} ${hipY})">
@@ -1006,24 +1014,24 @@ int main(void) {
                         </g>
                       </g>
 
-                      <!-- Left & Right Arms (Upper Arm + Elbow + Forearm + Gripper) -->
-                      <line x1="${lShX}" y1="${shY}" x2="${lElbow.x.toFixed(1)}" y2="${lElbow.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : 'url(#hmArm)'}" stroke-width="9.5" stroke-linecap="round"/>
-                      <line x1="${lElbow.x.toFixed(1)}" y1="${lElbow.y.toFixed(1)}" x2="${lHand.x.toFixed(1)}" y2="${lHand.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
-                      <circle cx="${lHand.x.toFixed(1)}" cy="${lHand.y.toFixed(1)}" r="5" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.8"/>
-
+                      <!-- Arms (Robot Right J1 on viewer-left, Robot Left J0 on viewer-right) -->
                       <line x1="${rShX}" y1="${shY}" x2="${rElbow.x.toFixed(1)}" y2="${rElbow.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : 'url(#hmArm)'}" stroke-width="9.5" stroke-linecap="round"/>
                       <line x1="${rElbow.x.toFixed(1)}" y1="${rElbow.y.toFixed(1)}" x2="${rHand.x.toFixed(1)}" y2="${rHand.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
                       <circle cx="${rHand.x.toFixed(1)}" cy="${rHand.y.toFixed(1)}" r="5" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.8"/>
 
+                      <line x1="${lShX}" y1="${shY}" x2="${lElbow.x.toFixed(1)}" y2="${lElbow.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : 'url(#hmArm)'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <line x1="${lElbow.x.toFixed(1)}" y1="${lElbow.y.toFixed(1)}" x2="${lHand.x.toFixed(1)}" y2="${lHand.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="${lHand.x.toFixed(1)}" cy="${lHand.y.toFixed(1)}" r="5" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.8"/>
+
                       <!-- Servo Joint Housings -->
-                      <circle cx="${lShX}" cy="${shY}" r="6.5" fill="${clampedFlags[0] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
                       <circle cx="${rShX}" cy="${shY}" r="6.5" fill="${clampedFlags[1] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
-                      <circle cx="${lElbow.x.toFixed(1)}" cy="${lElbow.y.toFixed(1)}" r="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
+                      <circle cx="${lShX}" cy="${shY}" r="6.5" fill="${clampedFlags[0] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
                       <circle cx="${rElbow.x.toFixed(1)}" cy="${rElbow.y.toFixed(1)}" r="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
-                      <circle cx="${lHipX}" cy="${hipY}" r="6" fill="${clampedFlags[2] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${lElbow.x.toFixed(1)}" cy="${lElbow.y.toFixed(1)}" r="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
                       <circle cx="${rHipX}" cy="${hipY}" r="6" fill="${clampedFlags[3] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
-                      <circle cx="${lKnee.x.toFixed(1)}" cy="${lKnee.y.toFixed(1)}" r="5" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
+                      <circle cx="${lHipX}" cy="${hipY}" r="6" fill="${clampedFlags[2] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
                       <circle cx="${rKnee.x.toFixed(1)}" cy="${rKnee.y.toFixed(1)}" r="5" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
+                      <circle cx="${lKnee.x.toFixed(1)}" cy="${lKnee.y.toFixed(1)}" r="5" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
 
                       ${buildTelemetryHud(safes, clampedFlags, anyClamped)}
                     </svg>`;
