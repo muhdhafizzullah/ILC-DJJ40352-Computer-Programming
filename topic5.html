@@ -402,58 +402,68 @@ int main(void) {
           <!-- 2. INTERACTIVE HUMANOID ROBOT SIMULATOR + REMOTE CONTROL + SEPARATE C PROGRAM -->
           <div id="t5-humanoid-sim" style="margin:1.35rem 0 1rem 0;padding:1rem 1.1rem;background:#FAF5FF;border:2px solid #7C3AED;border-radius:12px;">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.7rem;">
-              <h4 style="margin:0;color:#4C1D95;font-size:1rem;">🤖 Interactive Lab 5B: Humanoid Robot Joint Safety Limiter &amp; Teach Pendant Remote</h4>
+              <h4 style="margin:0;color:#4C1D95;font-size:1rem;">🤖 Interactive Lab 5B: Full-Body Humanoid Robot Simulator &amp; Teach Pendant Remote</h4>
               <span id="t5hm-hud-badge" style="font-size:0.74rem;font-weight:800;padding:0.2rem 0.6rem;border-radius:999px;background:#EDE9FE;color:#5B21B6;">1,000 Hz JOINT SAFETY MCU</span>
             </div>
-            <p style="font-size:0.84rem;color:#334155;margin:0 0 0.75rem 0;">Command the humanoid robot's 3 joints (<code>jointTarget[3]</code>) using the <strong>Teach Pendant Remote</strong>. Try pushing any joint outside the mechanical safe window (<code>0.0°</code> to <code>120.0°</code>) to see how the C <code>for</code> loop and <code>clamp()</code> protect the servos from damage!</p>
+            <p style="font-size:0.84rem;color:#334155;margin:0 0 0.75rem 0;">Control all 5 humanoid servo groups (<code>jointTarget[5]</code>: Left Arm, Right Arm, Left Leg, Right Leg, and Knees) using the <strong>Teach Pendant Remote</strong>. Push any slider outside the safe window (<code>0.0°</code> to <code>120.0°</code>) to watch the C <code>for</code> loop and <code>clamp()</code> block dangerous over-rotation in real time!</p>
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0.9rem;align-items:stretch;">
-              <!-- LIVE HUMANOID VISUAL SVG -->
-              <div style="background:#0F172A;border:1.5px solid #A78BFA;border-radius:10px;padding:0.7rem;display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0.9rem;align-items:stretch;">
+              <!-- LIVE FULL-BODY HUMANOID VISUAL SVG -->
+              <div style="background:#030712;border:1.5px solid #A78BFA;border-radius:10px;padding:0.75rem;display:flex;flex-direction:column;justify-content:space-between;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;font-size:0.75rem;font-weight:700;color:#C4B5FD;">
-                  <span>LIVE HUMANOID POSTURE &amp; SERVO CLAMP</span>
+                  <span>LIVE FULL-BODY HUMANOID KINEMATICS</span>
                   <span id="t5hm-clamp-status" style="font-family:Consolas,monospace;color:#4ADE80;">ALL JOINTS SAFE</span>
                 </div>
                 <div id="t5hm-svg-wrap" style="width:100%;"></div>
-                <pre id="t5hm-console" style="margin:0.5rem 0 0 0;background:#020617;border:1px solid #334155;border-radius:6px;padding:0.45rem 0.65rem;font-family:Consolas,monospace;font-size:0.75rem;color:#4ADE80;white-space:pre-wrap;line-height:1.4;"></pre>
+                <pre id="t5hm-console" style="margin:0.5rem 0 0 0;background:#020617;border:1px solid #334155;border-radius:6px;padding:0.45rem 0.65rem;font-family:Consolas,monospace;font-size:0.73rem;color:#4ADE80;white-space:pre-wrap;line-height:1.38;"></pre>
               </div>
 
               <!-- HUMANOID TEACH PENDANT REMOTE -->
-              <div style="background:#1E293B;border:1.5px solid #475569;border-radius:10px;padding:0.8rem;color:#F8FAFC;display:flex;flex-direction:column;gap:0.6rem;">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="background:#1E293B;border:1.5px solid #475569;border-radius:10px;padding:0.8rem;color:#F8FAFC;display:flex;flex-direction:column;gap:0.55rem;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.35rem;">
                   <strong style="font-size:0.82rem;color:#C4B5FD;">🎮 ROBOT TEACH PENDANT</strong>
                   <div style="display:flex;gap:0.35rem;">
-                    <button type="button" id="t5hm-walk" style="padding:0.28rem 0.6rem;border-radius:6px;border:none;background:#7C3AED;color:#FFFFFF;font-size:0.74rem;font-weight:800;cursor:pointer;">▶ Walk Demo</button>
-                    <button type="button" id="t5hm-stop" style="padding:0.28rem 0.55rem;border-radius:6px;border:1px solid #FCA5A5;background:#DC2626;color:#FFFFFF;font-size:0.74rem;font-weight:800;cursor:pointer;">⏹ Stop</button>
+                    <button type="button" id="t5hm-walk" style="padding:0.28rem 0.58rem;border-radius:6px;border:none;background:#7C3AED;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">▶ Walk</button>
+                    <button type="button" id="t5hm-dance" style="padding:0.28rem 0.58rem;border-radius:6px;border:none;background:#0284C7;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">💃 Dance</button>
+                    <button type="button" id="t5hm-stop" style="padding:0.28rem 0.55rem;border-radius:6px;border:1px solid #FCA5A5;background:#DC2626;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">⏹ Stop</button>
                   </div>
                 </div>
 
                 <!-- Quick Posture Presets -->
-                <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
-                  <button type="button" class="t5hm-preset" data-pose="stand" style="flex:1;min-width:85px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #A78BFA;background:#4C1D95;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">🧍 Stand</button>
-                  <button type="button" class="t5hm-preset" data-pose="wave" style="flex:1;min-width:85px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #38BDF8;background:#0C4A6E;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">👋 Wave Arm</button>
-                  <button type="button" class="t5hm-preset" data-pose="crouch" style="flex:1;min-width:85px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #4ADE80;background:#14532D;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">🏋️ Crouch</button>
-                  <button type="button" class="t5hm-preset" data-pose="unsafe" style="flex:1;min-width:120px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #F87171;background:#7F1D1D;color:#FEE2E2;font-size:0.75rem;font-weight:700;cursor:pointer;">⚠️ Unsafe Test (45°, 138°, -5°)</button>
+                <div style="display:flex;flex-wrap:wrap;gap:0.32rem;">
+                  <button type="button" class="t5hm-preset" data-pose="stand" style="flex:1;min-width:74px;padding:0.34rem 0.4rem;border-radius:6px;border:1px solid #A78BFA;background:#4C1D95;color:#FFFFFF;font-size:0.73rem;font-weight:700;cursor:pointer;">🧍 Stand</button>
+                  <button type="button" class="t5hm-preset" data-pose="wave" style="flex:1;min-width:74px;padding:0.34rem 0.4rem;border-radius:6px;border:1px solid #38BDF8;background:#0C4A6E;color:#FFFFFF;font-size:0.73rem;font-weight:700;cursor:pointer;">👋 Wave</button>
+                  <button type="button" class="t5hm-preset" data-pose="victory" style="flex:1;min-width:78px;padding:0.34rem 0.4rem;border-radius:6px;border:1px solid #FBBF24;background:#78350F;color:#FEF3C7;font-size:0.73rem;font-weight:700;cursor:pointer;">🙌 Victory</button>
+                  <button type="button" class="t5hm-preset" data-pose="crouch" style="flex:1;min-width:78px;padding:0.34rem 0.4rem;border-radius:6px;border:1px solid #4ADE80;background:#14532D;color:#FFFFFF;font-size:0.73rem;font-weight:700;cursor:pointer;">🏋️ Crouch</button>
+                  <button type="button" class="t5hm-preset" data-pose="unsafe" style="flex:1;min-width:110px;padding:0.34rem 0.4rem;border-radius:6px;border:1px solid #F87171;background:#7F1D1D;color:#FEE2E2;font-size:0.73rem;font-weight:700;cursor:pointer;">⚠️ Unsafe Over-Bend</button>
                 </div>
 
-                <!-- 3 Joint Remote Sliders -->
-                <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.76rem;">
-                  <label style="display:flex;flex-direction:column;gap:0.18rem;">
-                    <span>Joint 0 (Shoulder) Cmd: <strong id="t5hm-lbl-j0" style="color:#FDE68A;">45.0°</strong> <span id="t5hm-tag-j0" style="font-size:0.7rem;"></span></span>
-                    <input type="range" id="t5hm-j0" min="-30" max="160" step="1" value="45">
+                <!-- 5 Joint Remote Sliders -->
+                <div style="display:flex;flex-direction:column;gap:0.38rem;font-size:0.74rem;">
+                  <label style="display:flex;flex-direction:column;gap:0.14rem;">
+                    <span>J0 Left Arm (Shoulder): <strong id="t5hm-lbl-j0" style="color:#FDE68A;">35.0°</strong> <span id="t5hm-tag-j0" style="font-size:0.68rem;"></span></span>
+                    <input type="range" id="t5hm-j0" min="-30" max="160" step="1" value="35">
                   </label>
-                  <label style="display:flex;flex-direction:column;gap:0.18rem;">
-                    <span>Joint 1 (Hip) Cmd: <strong id="t5hm-lbl-j1" style="color:#FDE68A;">138.0°</strong> <span id="t5hm-tag-j1" style="font-size:0.7rem;"></span></span>
-                    <input type="range" id="t5hm-j1" min="-30" max="160" step="1" value="138">
+                  <label style="display:flex;flex-direction:column;gap:0.14rem;">
+                    <span>J1 Right Arm (Shoulder): <strong id="t5hm-lbl-j1" style="color:#FDE68A;">95.0°</strong> <span id="t5hm-tag-j1" style="font-size:0.68rem;"></span></span>
+                    <input type="range" id="t5hm-j1" min="-30" max="160" step="1" value="95">
                   </label>
-                  <label style="display:flex;flex-direction:column;gap:0.18rem;">
-                    <span>Joint 2 (Knee) Cmd: <strong id="t5hm-lbl-j2" style="color:#FDE68A;">-5.0°</strong> <span id="t5hm-tag-j2" style="font-size:0.7rem;"></span></span>
-                    <input type="range" id="t5hm-j2" min="-30" max="160" step="1" value="-5">
+                  <label style="display:flex;flex-direction:column;gap:0.14rem;">
+                    <span>J2 Left Leg (Hip): <strong id="t5hm-lbl-j2" style="color:#FDE68A;">18.0°</strong> <span id="t5hm-tag-j2" style="font-size:0.68rem;"></span></span>
+                    <input type="range" id="t5hm-j2" min="-30" max="160" step="1" value="18">
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:0.14rem;">
+                    <span>J3 Right Leg (Hip): <strong id="t5hm-lbl-j3" style="color:#FDE68A;">18.0°</strong> <span id="t5hm-tag-j3" style="font-size:0.68rem;"></span></span>
+                    <input type="range" id="t5hm-j3" min="-30" max="160" step="1" value="18">
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:0.14rem;">
+                    <span>J4 Knee Flex (Both Legs): <strong id="t5hm-lbl-j4" style="color:#FDE68A;">15.0°</strong> <span id="t5hm-tag-j4" style="font-size:0.68rem;"></span></span>
+                    <input type="range" id="t5hm-j4" min="-30" max="160" step="1" value="15">
                   </label>
                 </div>
 
-                <div id="t5hm-explain" style="background:#0F172A;border-left:3px solid #A78BFA;border-radius:5px;padding:0.45rem 0.65rem;font-size:0.78rem;color:#CBD5E1;line-height:1.45;">
-                  Safe hardware range is 0.0 to 120.0 deg. Red dashed limb shows an unsafe command blocked by clamp() before reaching the servo!
+                <div id="t5hm-explain" style="background:#0F172A;border-left:3px solid #A78BFA;border-radius:5px;padding:0.42rem 0.6rem;font-size:0.76rem;color:#CBD5E1;line-height:1.42;">
+                  Safe hardware range is 0.0 to 120.0 deg. Red dashed limbs show unsafe commands blocked by clamp() before reaching the servos!
                 </div>
               </div>
             </div>
@@ -477,17 +487,18 @@ double clamp(double val, double minVal, double maxVal) {
 }
 
 int main(void) {
-    /* Target angles (degrees) sent by the AI planner for Shoulder, Hip, Knee */
-    double jointTarget[3] = { 45.0, 138.0, -5.0 };
+    /* AI planner commands (deg): Left Arm, Right Arm, Left Leg, Right Leg, Knees */
+    double jointTarget[5] = { 45.0, 145.0, 25.0, -10.0, 60.0 };
+    const char *names[5]  = { "L-Arm", "R-Arm", "L-Leg", "R-Leg", "Knees" };
 
-    for (int j = 0; j &lt; 3; j++) {
+    for (int j = 0; j &lt; 5; j++) {
         double safeAngle = clamp(jointTarget[j], 0.0, 120.0);
-        printf("[HUMANOID] Joint %d Cmd=%.1f deg -&gt; Safe Servo=%.1f deg\n",
-               j, jointTarget[j], safeAngle);
+        printf("[HUMANOID] J%d %-5s Cmd=%6.1f deg -&gt; Safe Servo=%5.1f deg\n",
+               j, names[j], jointTarget[j], safeAngle);
     }
     return 0;
 }</code></pre>
-            <div class="code-caption">Standalone humanoid joint protection program using a 1D array (<code>jointTarget[3]</code>), a <code>for</code> loop, and <code>clamp()</code> to prevent servo over-rotation.</div>
+            <div class="code-caption">Standalone 5-joint humanoid protection program using parallel 1D arrays (<code>jointTarget[5]</code>), a <code>for</code> loop, and <code>clamp()</code> to protect all arms and legs from servo over-rotation.</div>
           </div>
 
           <script>
@@ -644,21 +655,24 @@ int main(void) {
                 renderDrone();
               }
 
-              /* --- LAB 5B: HUMANOID JOINT SAFETY SIMULATOR --- */
+              /* --- LAB 5B: FULL-BODY HUMANOID ROBOT SIMULATOR --- */
               const hmRoot = document.getElementById('t5-humanoid-sim');
               if (hmRoot) {
-                const jEls = [document.getElementById('t5hm-j0'), document.getElementById('t5hm-j1'), document.getElementById('t5hm-j2')];
-                const lblEls = [document.getElementById('t5hm-lbl-j0'), document.getElementById('t5hm-lbl-j1'), document.getElementById('t5hm-lbl-j2')];
-                const tagEls = [document.getElementById('t5hm-tag-j0'), document.getElementById('t5hm-tag-j1'), document.getElementById('t5hm-tag-j2')];
+                const jNames = ['L-Arm', 'R-Arm', 'L-Leg', 'R-Leg', 'Knees'];
+                const jEls = [0, 1, 2, 3, 4].map((i) => document.getElementById('t5hm-j' + i));
+                const lblEls = [0, 1, 2, 3, 4].map((i) => document.getElementById('t5hm-lbl-j' + i));
+                const tagEls = [0, 1, 2, 3, 4].map((i) => document.getElementById('t5hm-tag-j' + i));
                 const svgWrap = document.getElementById('t5hm-svg-wrap');
                 const consEl = document.getElementById('t5hm-console');
                 const expEl = document.getElementById('t5hm-explain');
                 const clampOut = document.getElementById('t5hm-clamp-status');
-                let walkTimer = null;
-                let walkPhase = 0;
+                let modeTimer = null;
+                let animPhase = 0;
+                let rafId = null;
+                const disp = jEls.map((el) => clampVal(parseFloat(el.value) || 0, 0, 120));
 
-                function stopWalk() {
-                  if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+                function stopMode() {
+                  if (modeTimer) { clearInterval(modeTimer); modeTimer = null; }
                 }
 
                 function polar(cx, cy, len, degFromDown) {
@@ -666,7 +680,161 @@ int main(void) {
                   return { x: cx + len * Math.sin(rad), y: cy + len * Math.cos(rad) };
                 }
 
-                function renderHumanoid() {
+                function drawHumanoidFrame(cmds, safes, clampedFlags) {
+                  const anyClamped = clampedFlags.some(Boolean);
+                  const cx = 152;
+                  const kneeFlex = safes[4];
+                  const bob = modeTimer ? Math.sin(animPhase * 2) * 3.5 : 0;
+                  const dropY = kneeFlex * 0.22 + bob;
+                  const bodyLean = ((safes[1] - safes[0]) * 0.045);
+                  const headTilt = ((safes[1] - safes[0]) * 0.08);
+
+                  const headY = 38 + dropY;
+                  const shY = 82 + dropY;
+                  const lShX = cx - 32, rShX = cx + 32;
+                  const hipY = 148 + dropY;
+                  const lHipX = cx - 17, rHipX = cx + 17;
+
+                  // Left Arm (J0): 0 deg = down (-10), 120 deg = raised high (-142)
+                  const lArmDeg = -(10 + safes[0] * 1.1);
+                  const lElbow = polar(lShX, shY, 34, lArmDeg);
+                  const lHand = polar(lElbow.x, lElbow.y, 32, lArmDeg - (14 + safes[0] * 0.25));
+                  const lGhostElb = polar(lShX, shY, 34, -(10 + cmds[0] * 1.1));
+                  const lGhostHand = polar(lGhostElb.x, lGhostElb.y, 32, -(10 + cmds[0] * 1.1) - 18);
+
+                  // Right Arm (J1): 0 deg = down (+10), 120 deg = raised high (+142)
+                  const rArmDeg = 10 + safes[1] * 1.1;
+                  const rElbow = polar(rShX, shY, 34, rArmDeg);
+                  const rHand = polar(rElbow.x, rElbow.y, 32, rArmDeg + (14 + safes[1] * 0.25));
+                  const rGhostElb = polar(rShX, shY, 34, 10 + cmds[1] * 1.1);
+                  const rGhostHand = polar(rGhostElb.x, rGhostElb.y, 32, 10 + cmds[1] * 1.1 + 18);
+
+                  // Left Leg (J2 + J4 Knee Flex)
+                  const lThighDeg = -(4 + safes[2] * 0.42 + kneeFlex * 0.26);
+                  const lKnee = polar(lHipX, hipY, 44, lThighDeg);
+                  const lShinDeg = lThighDeg + kneeFlex * 0.46;
+                  const lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
+                  const lGhostKnee = polar(lHipX, hipY, 44, -(4 + cmds[2] * 0.42 + kneeFlex * 0.26));
+
+                  // Right Leg (J3 + J4 Knee Flex)
+                  const rThighDeg = 4 + safes[3] * 0.42 + kneeFlex * 0.26;
+                  const rKnee = polar(rHipX, hipY, 44, rThighDeg);
+                  const rShinDeg = rThighDeg - kneeFlex * 0.46;
+                  const rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
+                  const rGhostKnee = polar(rHipX, hipY, 44, 4 + cmds[3] * 0.42 + kneeFlex * 0.26);
+
+                  const floorY = 250;
+                  const shadowRx = 48 + kneeFlex * 0.25;
+                  const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
+
+                  svgWrap.innerHTML = `
+                    <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Full-Body Humanoid Robot Simulation">
+                      <defs>
+                        <linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#0B1120"/>
+                          <stop offset="100%" stop-color="#020617"/>
+                        </linearGradient>
+                        <linearGradient id="hmArmor" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#334155"/>
+                          <stop offset="50%" stop-color="#1E293B"/>
+                          <stop offset="100%" stop-color="#0F172A"/>
+                        </linearGradient>
+                        <linearGradient id="hmLimb" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stop-color="#60A5FA"/>
+                          <stop offset="100%" stop-color="#38BDF8"/>
+                        </linearGradient>
+                        <linearGradient id="hmArm" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stop-color="#C084FC"/>
+                          <stop offset="100%" stop-color="#818CF8"/>
+                        </linearGradient>
+                        <radialGradient id="hmGlow" cx="50%" cy="50%" r="50%">
+                          <stop offset="0%" stop-color="${coreColor}" stop-opacity="0.9"/>
+                          <stop offset="100%" stop-color="${coreColor}" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+
+                      <!-- Lab Background & Perspective Grid -->
+                      <rect x="0" y="0" width="460" height="268" rx="9" fill="url(#hmBg)"/>
+                      <g stroke="#1E293B" stroke-width="0.8" opacity="0.7">
+                        <line x1="0" y1="55" x2="295" y2="55"/><line x1="0" y1="105" x2="295" y2="105"/>
+                        <line x1="0" y1="155" x2="295" y2="155"/><line x1="0" y1="205" x2="295" y2="205"/>
+                        <line x1="52" y1="0" x2="52" y2="250"/><line x1="102" y1="0" x2="102" y2="250"/>
+                        <line x1="152" y1="0" x2="152" y2="250"/><line x1="202" y1="0" x2="202" y2="250"/>
+                        <line x1="252" y1="0" x2="252" y2="250"/>
+                      </g>
+                      <line x1="14" y1="${floorY}" x2="292" y2="${floorY}" stroke="#38BDF8" stroke-width="1.6" opacity="0.65"/>
+                      <ellipse cx="${cx}" cy="${floorY}" rx="${shadowRx.toFixed(1)}" ry="7" fill="#38BDF8" opacity="0.16"/>
+
+                      <!-- Ghost Unsafe Limbs (Red Dashed when Clamped) -->
+                      ${clampedFlags[0] ? `<path d="M ${lShX} ${shY} L ${lGhostElb.x.toFixed(1)} ${lGhostElb.y.toFixed(1)} L ${lGhostHand.x.toFixed(1)} ${lGhostHand.y.toFixed(1)}" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[1] ? `<path d="M ${rShX} ${shY} L ${rGhostElb.x.toFixed(1)} ${rGhostElb.y.toFixed(1)} L ${rGhostHand.x.toFixed(1)} ${rGhostHand.y.toFixed(1)}" fill="none" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[2] ? `<line x1="${lHipX}" y1="${hipY}" x2="${lGhostKnee.x.toFixed(1)}" y2="${lGhostKnee.y.toFixed(1)}" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[3] ? `<line x1="${rHipX}" y1="${hipY}" x2="${rGhostKnee.x.toFixed(1)}" y2="${rGhostKnee.y.toFixed(1)}" stroke="#EF4444" stroke-width="4.5" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+
+                      <!-- Legs (Left & Right Thigh + Shin + Robotic Boot) -->
+                      <line x1="${lHipX}" y1="${hipY}" x2="${lKnee.x.toFixed(1)}" y2="${lKnee.y.toFixed(1)}" stroke="${clampedFlags[2] ? '#F59E0B' : 'url(#hmLimb)'}" stroke-width="11" stroke-linecap="round"/>
+                      <line x1="${lKnee.x.toFixed(1)}" y1="${lKnee.y.toFixed(1)}" x2="${lFoot.x.toFixed(1)}" y2="${lFoot.y.toFixed(1)}" stroke="${clampedFlags[4] ? '#F59E0B' : '#2DD4BF'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <rect x="${(lFoot.x - 13).toFixed(1)}" y="${(lFoot.y - 3).toFixed(1)}" width="22" height="8" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.3"/>
+
+                      <line x1="${rHipX}" y1="${hipY}" x2="${rKnee.x.toFixed(1)}" y2="${rKnee.y.toFixed(1)}" stroke="${clampedFlags[3] ? '#F59E0B' : 'url(#hmLimb)'}" stroke-width="11" stroke-linecap="round"/>
+                      <line x1="${rKnee.x.toFixed(1)}" y1="${rKnee.y.toFixed(1)}" x2="${rFoot.x.toFixed(1)}" y2="${rFoot.y.toFixed(1)}" stroke="${clampedFlags[4] ? '#F59E0B' : '#2DD4BF'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <rect x="${(rFoot.x - 9).toFixed(1)}" y="${(rFoot.y - 3).toFixed(1)}" width="22" height="8" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.3"/>
+
+                      <!-- Pelvis & Armored Torso -->
+                      <g transform="rotate(${bodyLean.toFixed(1)} ${cx} ${hipY})">
+                        <rect x="${cx - 24}" y="${hipY - 12}" width="48" height="20" rx="7" fill="url(#hmArmor)" stroke="#64748B" stroke-width="1.5"/>
+                        <polygon points="${cx - 34},${shY - 8} ${cx + 34},${shY - 8} ${cx + 25},${hipY - 10} ${cx - 25},${hipY - 10}" fill="url(#hmArmor)" stroke="#94A3B8" stroke-width="1.8" stroke-linejoin="round"/>
+                        <!-- Glowing AI Core Reactor -->
+                        <circle cx="${cx}" cy="${shY + 22}" r="17" fill="url(#hmGlow)"/>
+                        <circle cx="${cx}" cy="${shY + 22}" r="9.5" fill="#0F172A" stroke="${coreColor}" stroke-width="2.4"/>
+                        <circle cx="${cx}" cy="${shY + 22}" r="4" fill="${coreColor}"/>
+                        <!-- Neck & Sleek Helmet Head -->
+                        <rect x="${cx - 7}" y="${headY + 26}" width="14" height="12" rx="3" fill="#475569"/>
+                        <g transform="rotate(${headTilt.toFixed(1)} ${cx} ${headY + 14})">
+                          <line x1="${cx}" y1="${headY - 8}" x2="${cx}" y2="${headY}" stroke="#94A3B8" stroke-width="2"/>
+                          <circle cx="${cx}" cy="${headY - 10}" r="3.5" fill="${anyClamped ? '#EF4444' : '#4ADE80'}"/>
+                          <rect x="${cx - 20}" y="${headY}" width="40" height="30" rx="11" fill="url(#hmArmor)" stroke="#A78BFA" stroke-width="1.8"/>
+                          <rect x="${cx - 14}" y="${headY + 9}" width="28" height="11" rx="5" fill="#020617" stroke="#38BDF8" stroke-width="1.2"/>
+                          <circle cx="${cx - 6}" cy="${headY + 14.5}" r="2.6" fill="${anyClamped ? '#F87171' : '#22D3EE'}"/>
+                          <circle cx="${cx + 6}" cy="${headY + 14.5}" r="2.6" fill="${anyClamped ? '#F87171' : '#22D3EE'}"/>
+                        </g>
+                      </g>
+
+                      <!-- Left & Right Arms (Upper Arm + Elbow + Forearm + Gripper) -->
+                      <line x1="${lShX}" y1="${shY}" x2="${lElbow.x.toFixed(1)}" y2="${lElbow.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : 'url(#hmArm)'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <line x1="${lElbow.x.toFixed(1)}" y1="${lElbow.y.toFixed(1)}" x2="${lHand.x.toFixed(1)}" y2="${lHand.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="${lHand.x.toFixed(1)}" cy="${lHand.y.toFixed(1)}" r="5" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.8"/>
+
+                      <line x1="${rShX}" y1="${shY}" x2="${rElbow.x.toFixed(1)}" y2="${rElbow.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : 'url(#hmArm)'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <line x1="${rElbow.x.toFixed(1)}" y1="${rElbow.y.toFixed(1)}" x2="${rHand.x.toFixed(1)}" y2="${rHand.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="${rHand.x.toFixed(1)}" cy="${rHand.y.toFixed(1)}" r="5" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.8"/>
+
+                      <!-- Servo Joint Housings -->
+                      <circle cx="${lShX}" cy="${shY}" r="6.5" fill="${clampedFlags[0] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${rShX}" cy="${shY}" r="6.5" fill="${clampedFlags[1] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${lElbow.x.toFixed(1)}" cy="${lElbow.y.toFixed(1)}" r="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
+                      <circle cx="${rElbow.x.toFixed(1)}" cy="${rElbow.y.toFixed(1)}" r="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
+                      <circle cx="${lHipX}" cy="${hipY}" r="6" fill="${clampedFlags[2] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${rHipX}" cy="${hipY}" r="6" fill="${clampedFlags[3] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${lKnee.x.toFixed(1)}" cy="${lKnee.y.toFixed(1)}" r="5" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
+                      <circle cx="${rKnee.x.toFixed(1)}" cy="${rKnee.y.toFixed(1)}" r="5" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
+
+                      <!-- Right-Side Telemetry HUD -->
+                      <rect x="302" y="14" width="146" height="236" rx="9" fill="#0F172A" stroke="${anyClamped ? '#EF4444' : '#334155'}" stroke-width="1.5"/>
+                      <text x="314" y="34" font-size="10" font-weight="800" fill="#C4B5FD">SERVO TELEMETRY</text>
+                      <line x1="312" y1="42" x2="438" y2="42" stroke="#1E293B" stroke-width="1"/>
+                      ${jNames.map((nm, idx) => `
+                        <text x="314" y="${62 + idx * 28}" font-size="9.5" font-family="Consolas,monospace" font-weight="700" fill="${clampedFlags[idx] ? '#FCA5A5' : '#E2E8F0'}">J${idx} ${nm}: ${safes[idx].toFixed(0)}°${clampedFlags[idx] ? ' !' : ''}</text>
+                        <rect x="314" y="${67 + idx * 28}" width="122" height="5" rx="2.5" fill="#1E293B"/>
+                        <rect x="314" y="${67 + idx * 28}" width="${Math.max(3, Math.round((safes[idx] / 120) * 122))}" height="5" rx="2.5" fill="${clampedFlags[idx] ? '#EF4444' : (idx < 2 ? '#A78BFA' : '#38BDF8')}"/>
+                      `).join('')}
+                      <line x1="312" y1="204" x2="438" y2="204" stroke="#1E293B" stroke-width="1"/>
+                      <text x="314" y="220" font-size="8.8" fill="#94A3B8">Safe Range: 0° to 120°</text>
+                      <text x="314" y="236" font-size="8.8" fill="#EF4444">Red Dashed = Clamped</text>
+                    </svg>`;
+                }
+
+                function updateHumanoidUI(immediate) {
                   const cmds = jEls.map((el) => parseFloat(el.value) || 0);
                   const safes = cmds.map((c) => clampVal(c, 0, 120));
                   const clampedFlags = cmds.map((c, idx) => Math.abs(c - safes[idx]) > 0.01);
@@ -675,101 +843,102 @@ int main(void) {
                   cmds.forEach((c, idx) => {
                     lblEls[idx].textContent = c.toFixed(1) + '°';
                     if (clampedFlags[idx]) {
-                      tagEls[idx].innerHTML = `<span style="background:#991B1B;color:#FEE2E2;padding:0.08rem 0.4rem;border-radius:999px;font-weight:800;">CLAMPED -> ${safes[idx].toFixed(1)}°</span>`;
+                      tagEls[idx].innerHTML = `<span style="background:#991B1B;color:#FEE2E2;padding:0.06rem 0.38rem;border-radius:999px;font-weight:800;">CLAMPED -> ${safes[idx].toFixed(1)}°</span>`;
                     } else {
-                      tagEls[idx].innerHTML = `<span style="background:#14532D;color:#DCFCE7;padding:0.08rem 0.4rem;border-radius:999px;font-weight:700;">SAFE</span>`;
+                      tagEls[idx].innerHTML = `<span style="background:#14532D;color:#DCFCE7;padding:0.06rem 0.38rem;border-radius:999px;font-weight:700;">SAFE</span>`;
                     }
                   });
 
                   clampOut.textContent = anyClamped ? '⚠️ CLAMP PROTECTION ACTIVE' : '✅ ALL JOINTS SAFE';
                   clampOut.style.color = anyClamped ? '#FCA5A5' : '#4ADE80';
 
-                  // Kinematics (side-view humanoid facing right)
-                  const shX = 185, shY = 76;
-                  const hipX = 185, hipY = 126;
-                  // Safe limb endpoints
-                  const armEnd = polar(shX, shY, 46, safes[0]);
-                  const kneePt = polar(hipX, hipY, 44, safes[1] * 0.75);
-                  const footPt = polar(kneePt.x, kneePt.y, 44, safes[1] * 0.75 - safes[2] * 0.75);
-                  // Ghost unsafe endpoints (if clamped)
-                  const armGhost = polar(shX, shY, 46, cmds[0]);
-                  const kneeGhost = polar(hipX, hipY, 44, cmds[1] * 0.75);
-                  const footGhost = polar(kneePt.x, kneePt.y, 44, safes[1] * 0.75 - cmds[2] * 0.75);
-
-                  svgWrap.innerHTML = `
-                    <svg viewBox="0 0 420 215" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Humanoid Robot Joint Safety Simulation">
-                      <rect x="0" y="0" width="420" height="215" rx="8" fill="#020617"/>
-                      <line x1="18" y1="204" x2="402" y2="204" stroke="#1E293B" stroke-width="2"/>
-                      <!-- Reference back leg (support) -->
-                      <line x1="${hipX}" y1="${hipY}" x2="${hipX - 10}" y2="168" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
-                      <line x1="${hipX - 10}" y1="168" x2="${hipX - 14}" y2="202" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
-
-                      <!-- Ghost Unsafe Limbs (Red Dashed) -->
-                      ${clampedFlags[0] ? `<line x1="${shX}" y1="${shY}" x2="${armGhost.x.toFixed(1)}" y2="${armGhost.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="5,4" stroke-linecap="round"/>` : ''}
-                      ${clampedFlags[1] ? `<line x1="${hipX}" y1="${hipY}" x2="${kneeGhost.x.toFixed(1)}" y2="${kneeGhost.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="5,4" stroke-linecap="round"/>` : ''}
-                      ${clampedFlags[2] ? `<line x1="${kneePt.x.toFixed(1)}" y1="${kneePt.y.toFixed(1)}" x2="${footGhost.x.toFixed(1)}" y2="${footGhost.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="5,4" stroke-linecap="round"/>` : ''}
-
-                      <!-- Head & Torso -->
-                      <rect x="169" y="20" width="32" height="30" rx="8" fill="#312E81" stroke="#A78BFA" stroke-width="1.8"/>
-                      <rect x="184" y="28" width="14" height="8" rx="3" fill="#38BDF8"/>
-                      <rect x="167" y="56" width="36" height="72" rx="9" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.8"/>
-                      <text x="185" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#DBEAFE">MCU</text>
-
-                      <!-- Active Safe Leg (Hip -> Knee -> Foot) -->
-                      <line x1="${hipX}" y1="${hipY}" x2="${kneePt.x.toFixed(1)}" y2="${kneePt.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : '#38BDF8'}" stroke-width="9" stroke-linecap="round"/>
-                      <line x1="${kneePt.x.toFixed(1)}" y1="${kneePt.y.toFixed(1)}" x2="${footPt.x.toFixed(1)}" y2="${footPt.y.toFixed(1)}" stroke="${clampedFlags[2] ? '#F59E0B' : '#2DD4BF'}" stroke-width="8" stroke-linecap="round"/>
-                      <!-- Active Safe Arm (Shoulder -> Hand) -->
-                      <line x1="${shX}" y1="${shY}" x2="${armEnd.x.toFixed(1)}" y2="${armEnd.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
-
-                      <!-- Joint Circles -->
-                      <circle cx="${shX}" cy="${shY}" r="6" fill="${clampedFlags[0] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
-                      <circle cx="${hipX}" cy="${hipY}" r="6" fill="${clampedFlags[1] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
-                      <circle cx="${kneePt.x.toFixed(1)}" cy="${kneePt.y.toFixed(1)}" r="5.5" fill="${clampedFlags[2] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
-
-                      <!-- Telemetry Labels on Right -->
-                      <rect x="268" y="18" width="140" height="122" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
-                      <text x="278" y="36" font-size="9.5" font-weight="800" fill="#C4B5FD">SERVO TELEMETRY</text>
-                      <text x="278" y="56" font-size="9.5" font-family="Consolas,monospace" fill="${clampedFlags[0] ? '#FCA5A5' : '#E2E8F0'}">J0 Shldr: ${safes[0].toFixed(0)}°${clampedFlags[0] ? ' !' : ''}</text>
-                      <text x="278" y="76" font-size="9.5" font-family="Consolas,monospace" fill="${clampedFlags[1] ? '#FCA5A5' : '#E2E8F0'}">J1 Hip  : ${safes[1].toFixed(0)}°${clampedFlags[1] ? ' !' : ''}</text>
-                      <text x="278" y="96" font-size="9.5" font-family="Consolas,monospace" fill="${clampedFlags[2] ? '#FCA5A5' : '#E2E8F0'}">J2 Knee : ${safes[2].toFixed(0)}°${clampedFlags[2] ? ' !' : ''}</text>
-                      <text x="278" y="120" font-size="8.5" fill="#94A3B8">Limit: 0.0 to 120.0°</text>
-                      <text x="278" y="133" font-size="8.5" fill="#EF4444">Dashed = Blocked Cmd</text>
-                    </svg>`;
-
-                  const lines = cmds.map((c, j) => `[HUMANOID] Joint ${j} Cmd=${c.toFixed(1)} deg -> Safe Servo=${safes[j].toFixed(1)} deg${clampedFlags[j] ? ' [CLAMPED!]' : ''}`);
+                  const lines = cmds.map((c, j) => `[HUMANOID] J${j} ${jNames[j].padEnd(5, ' ')} Cmd=${c.toFixed(1).padStart(5, ' ')} deg -> Safe=${safes[j].toFixed(1).padStart(5, ' ')} deg${clampedFlags[j] ? ' [CLAMPED!]' : ''}`);
                   consEl.textContent = lines.join('\n');
                   consEl.style.color = anyClamped ? '#FDE68A' : '#4ADE80';
                   expEl.innerHTML = anyClamped
                     ? `<strong>Hardware Saved!</strong> One or more commands exceeded <code>[0.0, 120.0]</code> deg. The C <code>clamp()</code> function blocked the red dashed over-rotation before the servo could break.`
-                    : `<strong>Normal Operation:</strong> All 3 commands in <code>jointTarget[3]</code> are inside the safe mechanical window (<code>0.0</code> to <code>120.0</code> deg).`;
+                    : `<strong>Normal Operation:</strong> All 5 joints in <code>jointTarget[5]</code> are inside the safe mechanical window (<code>0.0</code> to <code>120.0</code> deg).`;
+
+                  if (immediate) {
+                    for (let k = 0; k < 5; k++) disp[k] = safes[k];
+                    drawHumanoidFrame(cmds, disp, clampedFlags);
+                    return;
+                  }
+
+                  if (rafId) cancelAnimationFrame(rafId);
+                  function stepAnim() {
+                    let moving = false;
+                    for (let k = 0; k < 5; k++) {
+                      const diff = safes[k] - disp[k];
+                      if (Math.abs(diff) > 0.35) {
+                        disp[k] += diff * 0.24;
+                        moving = true;
+                      } else {
+                        disp[k] = safes[k];
+                      }
+                    }
+                    drawHumanoidFrame(cmds, disp, clampedFlags);
+                    if (moving) rafId = requestAnimationFrame(stepAnim);
+                    else rafId = null;
+                  }
+                  rafId = requestAnimationFrame(stepAnim);
                 }
 
-                jEls.forEach((el) => el.addEventListener('input', () => { stopWalk(); renderHumanoid(); logSim('Humanoid Joint Limiter'); }));
+                jEls.forEach((el) => el.addEventListener('input', () => { stopMode(); updateHumanoidUI(false); logSim('Humanoid Joint Limiter'); }));
+
                 hmRoot.querySelectorAll('.t5hm-preset').forEach((btn) => btn.addEventListener('click', () => {
-                  stopWalk();
+                  stopMode();
                   const p = btn.getAttribute('data-pose');
-                  if (p === 'stand') { jEls[0].value = 15; jEls[1].value = 10; jEls[2].value = 10; }
-                  else if (p === 'wave') { jEls[0].value = 115; jEls[1].value = 12; jEls[2].value = 12; }
-                  else if (p === 'crouch') { jEls[0].value = 55; jEls[1].value = 85; jEls[2].value = 95; }
-                  else if (p === 'unsafe') { jEls[0].value = 45; jEls[1].value = 138; jEls[2].value = -5; }
-                  renderHumanoid();
+                  const poses = {
+                    stand: [12, 12, 8, 8, 6],
+                    wave: [15, 118, 12, 12, 10],
+                    victory: [118, 118, 22, 22, 14],
+                    crouch: [48, 48, 45, 45, 96],
+                    unsafe: [45, 145, 25, -10, 60]
+                  };
+                  const vals = poses[p] || poses.stand;
+                  vals.forEach((v, idx) => { jEls[idx].value = v; });
+                  updateHumanoidUI(false);
                   logSim('Humanoid Joint Limiter');
                 }));
 
                 document.getElementById('t5hm-walk').addEventListener('click', () => {
-                  stopWalk();
-                  walkTimer = setInterval(() => {
-                    walkPhase += 0.35;
-                    jEls[0].value = Math.round(40 + 35 * Math.sin(walkPhase + Math.PI));
-                    jEls[1].value = Math.round(45 + 35 * Math.sin(walkPhase));
-                    jEls[2].value = Math.round(35 + 35 * Math.max(0, Math.sin(walkPhase - 0.6)));
-                    renderHumanoid();
-                  }, 140);
+                  stopMode();
+                  modeTimer = setInterval(() => {
+                    animPhase += 0.32;
+                    const s = Math.sin(animPhase);
+                    jEls[0].value = Math.round(35 + 28 * s);
+                    jEls[1].value = Math.round(35 - 28 * s);
+                    jEls[2].value = Math.round(28 - 22 * s);
+                    jEls[3].value = Math.round(28 + 22 * s);
+                    jEls[4].value = Math.round(24 + 18 * Math.abs(Math.cos(animPhase)));
+                    updateHumanoidUI(false);
+                  }, 100);
                   logSim('Humanoid Joint Limiter');
                 });
-                document.getElementById('t5hm-stop').addEventListener('click', stopWalk);
 
-                renderHumanoid();
+                document.getElementById('t5hm-dance').addEventListener('click', () => {
+                  stopMode();
+                  modeTimer = setInterval(() => {
+                    animPhase += 0.4;
+                    const s = Math.sin(animPhase);
+                    const c = Math.cos(animPhase * 2);
+                    jEls[0].value = Math.round(68 + 46 * s);
+                    jEls[1].value = Math.round(68 - 46 * s);
+                    jEls[2].value = Math.round(24 + 16 * s);
+                    jEls[3].value = Math.round(24 - 16 * s);
+                    jEls[4].value = Math.round(32 + 26 * Math.abs(c));
+                    updateHumanoidUI(false);
+                  }, 100);
+                  logSim('Humanoid Joint Limiter');
+                });
+
+                document.getElementById('t5hm-stop').addEventListener('click', () => {
+                  stopMode();
+                  updateHumanoidUI(false);
+                });
+
+                updateHumanoidUI(true);
               }
             })();
           </script>
