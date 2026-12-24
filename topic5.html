@@ -2171,10 +2171,21 @@ void loop() {
           
 </aside>
 
-        <h3 id="t5-3-industrial" style="margin-top:1.35rem;">5.3.3 Learning / Prototyping vs. Industrial-Grade Controllers &amp; Components</h3>
-        <p>In the polytechnic lab, we build prototypes using <strong>Arduino UNO, NodeMCU (ESP8266), ESP32, DHT11, and HC-SR04</strong>. As future mechanical and automation engineers, you must understand a critical industry rule: <strong>a classroom prototype proves the logic, but factory production lines require certified industrial-grade hardware.</strong></p>
+        <h3 id="t5-3-industrial" style="margin-top:1.35rem;">5.3.3 Microcontroller Applications in Learning &amp; Industry (Plus Supplementary PLC Context)</h3>
+        <p>In DJJ40352, our primary focus is <strong>microcontroller programming (C/C++)</strong> for hands-on learning, engineering prototyping, and real embedded systems. In the polytechnic lab, we build prototypes using <strong>Arduino UNO, NodeMCU (ESP8266), ESP32, DHT11, and HC-SR04</strong>. As future mechanical engineers, you should understand two key facts: (1) <strong>microcontrollers are used massively inside real industrial products and machines</strong>, and (2) <strong>basic classroom electronic parts differ significantly from industrial-grade electronic components</strong>.</p>
 
-        <h4>1. Controller Board Comparison: Educational Prototyping vs. Industrial Automation</h4>
+        <aside class="card card-notice" style="margin:0.85rem 0 1rem;border-left:4px solid #0284C7;background:#F0F9FF;">
+          <div class="card-label" style="color:#0369A1;">🏭 Where Microcontrollers Live Inside Real Industry (Core Focus vs. Supplementary PLC Info)</div>
+          <p style="margin-bottom:0.55rem;">A common misconception is that industry only uses PLCs and rarely uses microcontrollers. In reality, <strong>both are essential, with different roles</strong>:</p>
+          <ul style="margin:0 0 0.65rem 1.2rem;line-height:1.55;">
+            <li><strong>Inside Real Industrial Products &amp; Machines (Microcontrollers Dominate, Billions of Units):</strong> Industrial-grade microcontrollers (such as <strong>STM32, TI C2000, Microchip PIC, NXP, Infineon, and ESP32</strong> running C/C++ firmware) are the actual brains inside <strong>VFDs &amp; Servo Motor Drives</strong>, <strong>CNC controllers &amp; 3D printers</strong>, <strong>drones &amp; humanoid/industrial robots</strong>, <strong>automotive ECUs &amp; EV Battery Management Systems (30 to 100+ MCUs per vehicle)</strong>, <strong>HVAC chillers</strong>, <strong>smart 4–20 mA / IO-Link sensors</strong>, and even <strong>inside PLCs themselves</strong>.</li>
+            <li><strong>Basic Lab Components vs. Industrial-Grade Electronic Parts:</strong> Hobbyist kits use solderless breadboards, DuPont jumper wires, unshielded 5 V plastic sensors, and consumer-grade parts (<code>0 &deg;C to +50 &deg;C</code>). Real industrial microcontroller boards use <strong>industrial-grade electronic components</strong>: extended-temperature MCUs (<code>-40 &deg;C to +85 &deg;C</code> or <code>+125 &deg;C</code> AEC-Q100), conformal-coated multi-layer PCBs, TVS/ESD surge diodes, opto-isolated I/O, shielded M12/screw terminals, and IP67 stainless-steel probes so the system never resets near heavy motors or vibration.</li>
+            <li><strong>Factory-Floor Plant Automation (Supplementary PLC Context):</strong> When integrating large factory production lines (conveyors, pneumatics, boilers, 24/7 plant panels), engineers typically select certified <strong>PLCs</strong> (covered below as supplementary industrial knowledge) for fast wiring, 24 V DC noise immunity, and easy technician maintenance.</li>
+          </ul>
+          <p style="margin:0;font-size:0.86rem;color:#0C4A6E;"><strong>Key Takeaway for DJJ40352:</strong> Master <strong>microcontroller C programming</strong> first (our core syllabus focus), while keeping the PLC and industrial component tables below as your reference bridge when transitioning from polytechnic lab kits to real industrial hardware.</p>
+        </aside>
+
+        <h4>1. Supplementary Context: Learning Prototyping Boards vs. Industrial Automation Controllers (PLC)</h4>
         <div class="table-wrap">
           <table class="notes-table">
             <thead>
