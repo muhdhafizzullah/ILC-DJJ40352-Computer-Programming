@@ -410,8 +410,12 @@ int main(void) {
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0.9rem;align-items:stretch;">
               <!-- LIVE FULL-BODY HUMANOID VISUAL SVG -->
               <div style="background:#030712;border:1.5px solid #A78BFA;border-radius:10px;padding:0.75rem;display:flex;flex-direction:column;justify-content:space-between;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;font-size:0.75rem;font-weight:700;color:#C4B5FD;">
-                  <span>LIVE FULL-BODY HUMANOID KINEMATICS</span>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.35rem;margin-bottom:0.35rem;font-size:0.74rem;font-weight:700;color:#C4B5FD;">
+                  <div style="display:flex;align-items:center;gap:0.35rem;">
+                    <span>CAMERA:</span>
+                    <button type="button" id="t5hm-view-front" style="padding:0.14rem 0.45rem;border-radius:5px;border:1px solid #A78BFA;background:#4C1D95;color:#FFFFFF;font-size:0.7rem;font-weight:800;cursor:pointer;">Front View</button>
+                    <button type="button" id="t5hm-view-side" style="padding:0.14rem 0.45rem;border-radius:5px;border:1px solid #475569;background:#0F172A;color:#94A3B8;font-size:0.7rem;font-weight:800;cursor:pointer;">Side View</button>
+                  </div>
                   <span id="t5hm-clamp-status" style="font-family:Consolas,monospace;color:#4ADE80;">ALL JOINTS SAFE</span>
                 </div>
                 <div id="t5hm-svg-wrap" style="width:100%;"></div>
@@ -423,8 +427,8 @@ int main(void) {
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.35rem;">
                   <strong style="font-size:0.82rem;color:#C4B5FD;">🎮 ROBOT TEACH PENDANT</strong>
                   <div style="display:flex;gap:0.35rem;">
-                    <button type="button" id="t5hm-walk" style="padding:0.28rem 0.58rem;border-radius:6px;border:none;background:#7C3AED;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">▶ Walk</button>
-                    <button type="button" id="t5hm-dance" style="padding:0.28rem 0.58rem;border-radius:6px;border:none;background:#0284C7;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">💃 Dance</button>
+                    <button type="button" id="t5hm-walk" style="padding:0.28rem 0.58rem;border-radius:6px;border:none;background:#7C3AED;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">🚶 Walk (Side)</button>
+                    <button type="button" id="t5hm-dance" style="padding:0.28rem 0.58rem;border-radius:6px;border:none;background:#0284C7;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">💃 Dance (Front)</button>
                     <button type="button" id="t5hm-stop" style="padding:0.28rem 0.55rem;border-radius:6px;border:1px solid #FCA5A5;background:#DC2626;color:#FFFFFF;font-size:0.73rem;font-weight:800;cursor:pointer;">⏹ Stop</button>
                   </div>
                 </div>
@@ -666,13 +670,32 @@ int main(void) {
                 const consEl = document.getElementById('t5hm-console');
                 const expEl = document.getElementById('t5hm-explain');
                 const clampOut = document.getElementById('t5hm-clamp-status');
+                const btnFront = document.getElementById('t5hm-view-front');
+                const btnSide = document.getElementById('t5hm-view-side');
+                let viewMode = 'front';
+                let activeMode = 'idle';
                 let modeTimer = null;
                 let animPhase = 0;
+                let groundOffset = 0;
                 let rafId = null;
                 const disp = jEls.map((el) => clampVal(parseFloat(el.value) || 0, 0, 120));
 
+                function setView(mode) {
+                  viewMode = mode === 'side' ? 'side' : 'front';
+                  if (btnFront && btnSide) {
+                    const isSide = viewMode === 'side';
+                    btnFront.style.background = isSide ? '#0F172A' : '#4C1D95';
+                    btnFront.style.borderColor = isSide ? '#475569' : '#A78BFA';
+                    btnFront.style.color = isSide ? '#94A3B8' : '#FFFFFF';
+                    btnSide.style.background = isSide ? '#4C1D95' : '#0F172A';
+                    btnSide.style.borderColor = isSide ? '#A78BFA' : '#475569';
+                    btnSide.style.color = isSide ? '#FFFFFF' : '#94A3B8';
+                  }
+                }
+
                 function stopMode() {
                   if (modeTimer) { clearInterval(modeTimer); modeTimer = null; }
+                  activeMode = 'idle';
                 }
 
                 function polar(cx, cy, len, degFromDown) {
@@ -680,11 +703,169 @@ int main(void) {
                   return { x: cx + len * Math.sin(rad), y: cy + len * Math.cos(rad) };
                 }
 
+                function buildSharedDefs(coreColor) {
+                  return `
+                    <defs>
+                      <linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0B1120"/>
+                        <stop offset="100%" stop-color="#020617"/>
+                      </linearGradient>
+                      <linearGradient id="hmArmor" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#334155"/>
+                        <stop offset="50%" stop-color="#1E293B"/>
+                        <stop offset="100%" stop-color="#0F172A"/>
+                      </linearGradient>
+                      <linearGradient id="hmLimb" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#60A5FA"/>
+                        <stop offset="100%" stop-color="#38BDF8"/>
+                      </linearGradient>
+                      <linearGradient id="hmArm" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#C084FC"/>
+                        <stop offset="100%" stop-color="#818CF8"/>
+                      </linearGradient>
+                      <radialGradient id="hmGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="${coreColor}" stop-opacity="0.9"/>
+                        <stop offset="100%" stop-color="${coreColor}" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>`;
+                }
+
+                function buildTelemetryHud(safes, clampedFlags, anyClamped) {
+                  return `
+                    <rect x="302" y="14" width="146" height="236" rx="9" fill="#0F172A" stroke="${anyClamped ? '#EF4444' : '#334155'}" stroke-width="1.5"/>
+                    <text x="314" y="34" font-size="10" font-weight="800" fill="#C4B5FD">SERVO TELEMETRY</text>
+                    <line x1="312" y1="42" x2="438" y2="42" stroke="#1E293B" stroke-width="1"/>
+                    ${jNames.map((nm, idx) => `
+                      <text x="314" y="${62 + idx * 28}" font-size="9.5" font-family="Consolas,monospace" font-weight="700" fill="${clampedFlags[idx] ? '#FCA5A5' : '#E2E8F0'}">J${idx} ${nm}: ${safes[idx].toFixed(0)}°${clampedFlags[idx] ? ' !' : ''}</text>
+                      <rect x="314" y="${67 + idx * 28}" width="122" height="5" rx="2.5" fill="#1E293B"/>
+                      <rect x="314" y="${67 + idx * 28}" width="${Math.max(3, Math.round((safes[idx] / 120) * 122))}" height="5" rx="2.5" fill="${clampedFlags[idx] ? '#EF4444' : (idx < 2 ? '#A78BFA' : '#38BDF8')}"/>
+                    `).join('')}
+                    <line x1="312" y1="204" x2="438" y2="204" stroke="#1E293B" stroke-width="1"/>
+                    <text x="314" y="220" font-size="8.8" fill="#94A3B8">Safe Range: 0° to 120°</text>
+                    <text x="314" y="236" font-size="8.8" fill="#EF4444">Red Dashed = Clamped</text>`;
+                }
+
+                function drawSideHumanoid(cmds, safes, clampedFlags) {
+                  const anyClamped = clampedFlags.some(Boolean);
+                  const cx = 148;
+                  const kneeFlex = safes[4];
+                  const bob = activeMode === 'walk' ? Math.abs(Math.sin(animPhase)) * -5.5 : 0;
+                  const dropY = kneeFlex * 0.18 + bob;
+                  const leanDeg = activeMode === 'walk' ? 6 : 2;
+                  const headY = 38 + dropY;
+                  const shY = 82 + dropY;
+                  const hipY = 148 + dropY;
+                  const floorY = 250;
+                  const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
+
+                  // Side-view swing angles (45 deg neutral = straight down; + swings forward/right, - swings back/left)
+                  const lArmSwing = (safes[0] - 45) * 0.95;
+                  const rArmSwing = (safes[1] - 45) * 0.95;
+                  const lHipSwing = (safes[2] - 45) * 0.9;
+                  const rHipSwing = (safes[3] - 45) * 0.9;
+
+                  const lKneeBend = Math.max(4, kneeFlex * 0.55 + (lHipSwing < 0 ? Math.abs(lHipSwing) * 0.65 : lHipSwing * 0.18));
+                  const rKneeBend = Math.max(4, kneeFlex * 0.55 + (rHipSwing < 0 ? Math.abs(rHipSwing) * 0.65 : rHipSwing * 0.18));
+
+                  const lKnee = polar(cx, hipY, 45, lHipSwing);
+                  const lFoot = polar(lKnee.x, lKnee.y, 44, lHipSwing - lKneeBend);
+                  const rKnee = polar(cx, hipY, 45, rHipSwing);
+                  const rFoot = polar(rKnee.x, rKnee.y, 44, rHipSwing - rKneeBend);
+
+                  const lElbow = polar(cx, shY, 34, lArmSwing);
+                  const lHand = polar(lElbow.x, lElbow.y, 31, lArmSwing + 22 + Math.max(0, lArmSwing * 0.25));
+                  const rElbow = polar(cx, shY, 34, rArmSwing);
+                  const rHand = polar(rElbow.x, rElbow.y, 31, rArmSwing + 22 + Math.max(0, rArmSwing * 0.25));
+
+                  // Red dashed ghost limbs if clamped
+                  const rGhostArm = polar(cx, shY, 62, (cmds[1] - 45) * 0.95);
+                  const lGhostArm = polar(cx, shY, 62, (cmds[0] - 45) * 0.95);
+                  const rGhostLeg = polar(cx, hipY, 55, (cmds[3] - 45) * 0.9);
+                  const lGhostLeg = polar(cx, hipY, 55, (cmds[2] - 45) * 0.9);
+
+                  // Scrolling treadmill ground markers for forward walking sensation
+                  let ticks = '';
+                  for (let tx = 20 - (groundOffset % 36); tx < 290; tx += 36) {
+                    if (tx >= 14) ticks += `<line x1="${tx}" y1="${floorY}" x2="${tx - 8}" y2="${floorY + 10}" stroke="#38BDF8" stroke-width="1.4" opacity="0.55"/>`;
+                  }
+
+                  svgWrap.innerHTML = `
+                    <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Side-View Humanoid Robot Walking Simulation">
+                      ${buildSharedDefs(coreColor)}
+                      <rect x="0" y="0" width="460" height="268" rx="9" fill="url(#hmBg)"/>
+                      <g stroke="#1E293B" stroke-width="0.8" opacity="0.7">
+                        <line x1="0" y1="55" x2="295" y2="55"/><line x1="0" y1="105" x2="295" y2="105"/>
+                        <line x1="0" y1="155" x2="295" y2="155"/><line x1="0" y1="205" x2="295" y2="205"/>
+                        <line x1="52" y1="0" x2="52" y2="250"/><line x1="102" y1="0" x2="102" y2="250"/>
+                        <line x1="152" y1="0" x2="152" y2="250"/><line x1="202" y1="0" x2="202" y2="250"/>
+                        <line x1="252" y1="0" x2="252" y2="250"/>
+                      </g>
+                      <text x="16" y="22" font-size="9" font-weight="800" fill="#7DD3FC" font-family="Consolas,monospace">SIDE PROFILE ${activeMode === 'walk' ? '-> WALKING FORWARD' : '(BIPEDAL GAIT)'}</text>
+                      <line x1="14" y1="${floorY}" x2="292" y2="${floorY}" stroke="#38BDF8" stroke-width="1.8" opacity="0.75"/>
+                      ${ticks}
+                      <ellipse cx="${cx}" cy="${floorY}" rx="54" ry="6.5" fill="#38BDF8" opacity="0.16"/>
+
+                      <!-- FAR-SIDE ARM & LEG (Left side, shaded darker for 3D depth) -->
+                      <line x1="${cx}" y1="${shY}" x2="${lElbow.x.toFixed(1)}" y2="${lElbow.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#B45309' : '#5B21B6'}" stroke-width="8.5" stroke-linecap="round"/>
+                      <line x1="${lElbow.x.toFixed(1)}" y1="${lElbow.y.toFixed(1)}" x2="${lHand.x.toFixed(1)}" y2="${lHand.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#B45309' : '#6D28D9'}" stroke-width="7.5" stroke-linecap="round"/>
+                      <circle cx="${lHand.x.toFixed(1)}" cy="${lHand.y.toFixed(1)}" r="4.2" fill="#94A3B8"/>
+
+                      <line x1="${cx}" y1="${hipY}" x2="${lKnee.x.toFixed(1)}" y2="${lKnee.y.toFixed(1)}" stroke="${clampedFlags[2] ? '#B45309' : '#1D4ED8'}" stroke-width="10.5" stroke-linecap="round"/>
+                      <line x1="${lKnee.x.toFixed(1)}" y1="${lKnee.y.toFixed(1)}" x2="${lFoot.x.toFixed(1)}" y2="${lFoot.y.toFixed(1)}" stroke="${clampedFlags[4] ? '#B45309' : '#0F766E'}" stroke-width="9" stroke-linecap="round"/>
+                      <rect x="${(lFoot.x - 6).toFixed(1)}" y="${(lFoot.y - 3).toFixed(1)}" width="24" height="8" rx="4" fill="#1E293B" stroke="#3B82F6" stroke-width="1.2"/>
+
+                      <!-- Ghost Unsafe Limbs (Red Dashed) -->
+                      ${clampedFlags[0] ? `<line x1="${cx}" y1="${shY}" x2="${lGhostArm.x.toFixed(1)}" y2="${lGhostArm.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[1] ? `<line x1="${cx}" y1="${shY}" x2="${rGhostArm.x.toFixed(1)}" y2="${rGhostArm.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[2] ? `<line x1="${cx}" y1="${hipY}" x2="${lGhostLeg.x.toFixed(1)}" y2="${lGhostLeg.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[3] ? `<line x1="${cx}" y1="${hipY}" x2="${rGhostLeg.x.toFixed(1)}" y2="${rGhostLeg.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="6,4" stroke-linecap="round"/>` : ''}
+
+                      <!-- SIDE-PROFILE TORSO, BACKPACK & HEAD (Facing Right) -->
+                      <g transform="rotate(${leanDeg} ${cx} ${hipY})">
+                        <!-- Compute/Battery Backpack -->
+                        <rect x="${cx - 28}" y="${shY + 2}" width="13" height="40" rx="5" fill="#0F172A" stroke="#64748B" stroke-width="1.4"/>
+                        <rect x="${cx - 25}" y="${shY + 10}" width="6" height="12" rx="2" fill="${coreColor}" opacity="0.8"/>
+                        <!-- Armored Side Torso -->
+                        <rect x="${cx - 16}" y="${shY - 8}" width="34" height="74" rx="10" fill="url(#hmArmor)" stroke="#94A3B8" stroke-width="1.8"/>
+                        <circle cx="${cx + 12}" cy="${shY + 18}" r="11" fill="url(#hmGlow)"/>
+                        <rect x="${cx + 11}" y="${shY + 10}" width="6" height="16" rx="3" fill="${coreColor}"/>
+                        <!-- Neck & Side Helmet facing Right -->
+                        <rect x="${cx - 6}" y="${headY + 26}" width="13" height="12" rx="3" fill="#475569"/>
+                        <line x1="${cx - 2}" y1="${headY - 8}" x2="${cx - 2}" y2="${headY}" stroke="#94A3B8" stroke-width="2"/>
+                        <circle cx="${cx - 2}" cy="${headY - 10}" r="3.5" fill="${anyClamped ? '#EF4444' : '#4ADE80'}"/>
+                        <rect x="${cx - 17}" y="${headY}" width="36" height="30" rx="11" fill="url(#hmArmor)" stroke="#A78BFA" stroke-width="1.8"/>
+                        <rect x="${cx + 3}" y="${headY + 8}" width="16" height="11" rx="4" fill="#020617" stroke="#38BDF8" stroke-width="1.3"/>
+                        <circle cx="${cx + 13}" cy="${headY + 13.5}" r="2.8" fill="${anyClamped ? '#F87171' : '#22D3EE'}"/>
+                      </g>
+
+                      <!-- NEAR-SIDE LEG & ARM (Right side, bright foreground) -->
+                      <line x1="${cx}" y1="${hipY}" x2="${rKnee.x.toFixed(1)}" y2="${rKnee.y.toFixed(1)}" stroke="${clampedFlags[3] ? '#F59E0B' : 'url(#hmLimb)'}" stroke-width="11" stroke-linecap="round"/>
+                      <line x1="${rKnee.x.toFixed(1)}" y1="${rKnee.y.toFixed(1)}" x2="${rFoot.x.toFixed(1)}" y2="${rFoot.y.toFixed(1)}" stroke="${clampedFlags[4] ? '#F59E0B' : '#2DD4BF'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <rect x="${(rFoot.x - 6).toFixed(1)}" y="${(rFoot.y - 3).toFixed(1)}" width="26" height="8.5" rx="4" fill="#334155" stroke="#38BDF8" stroke-width="1.4"/>
+
+                      <line x1="${cx}" y1="${shY}" x2="${rElbow.x.toFixed(1)}" y2="${rElbow.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : 'url(#hmArm)'}" stroke-width="9.5" stroke-linecap="round"/>
+                      <line x1="${rElbow.x.toFixed(1)}" y1="${rElbow.y.toFixed(1)}" x2="${rHand.x.toFixed(1)}" y2="${rHand.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
+                      <circle cx="${rHand.x.toFixed(1)}" cy="${rHand.y.toFixed(1)}" r="5" fill="#E2E8F0" stroke="#7C3AED" stroke-width="1.8"/>
+
+                      <!-- Foreground Joint Housings -->
+                      <circle cx="${cx}" cy="${shY}" r="6.5" fill="${clampedFlags[1] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${rElbow.x.toFixed(1)}" cy="${rElbow.y.toFixed(1)}" r="4.5" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.6"/>
+                      <circle cx="${cx}" cy="${hipY}" r="6.5" fill="${clampedFlags[3] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${rKnee.x.toFixed(1)}" cy="${rKnee.y.toFixed(1)}" r="5.2" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
+
+                      ${buildTelemetryHud(safes, clampedFlags, anyClamped)}
+                    </svg>`;
+                }
+
                 function drawHumanoidFrame(cmds, safes, clampedFlags) {
+                  if (viewMode === 'side') {
+                    drawSideHumanoid(cmds, safes, clampedFlags);
+                    return;
+                  }
                   const anyClamped = clampedFlags.some(Boolean);
                   const cx = 152;
                   const kneeFlex = safes[4];
-                  const bob = modeTimer ? Math.sin(animPhase * 2) * 3.5 : 0;
+                  const bob = activeMode === 'dance' ? Math.sin(animPhase * 2) * 4.5 : 0;
                   const dropY = kneeFlex * 0.22 + bob;
                   const bodyLean = ((safes[1] - safes[0]) * 0.045);
                   const headTilt = ((safes[1] - safes[0]) * 0.08);
@@ -728,30 +909,8 @@ int main(void) {
                   const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
 
                   svgWrap.innerHTML = `
-                    <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Full-Body Humanoid Robot Simulation">
-                      <defs>
-                        <linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#0B1120"/>
-                          <stop offset="100%" stop-color="#020617"/>
-                        </linearGradient>
-                        <linearGradient id="hmArmor" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stop-color="#334155"/>
-                          <stop offset="50%" stop-color="#1E293B"/>
-                          <stop offset="100%" stop-color="#0F172A"/>
-                        </linearGradient>
-                        <linearGradient id="hmLimb" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stop-color="#60A5FA"/>
-                          <stop offset="100%" stop-color="#38BDF8"/>
-                        </linearGradient>
-                        <linearGradient id="hmArm" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stop-color="#C084FC"/>
-                          <stop offset="100%" stop-color="#818CF8"/>
-                        </linearGradient>
-                        <radialGradient id="hmGlow" cx="50%" cy="50%" r="50%">
-                          <stop offset="0%" stop-color="${coreColor}" stop-opacity="0.9"/>
-                          <stop offset="100%" stop-color="${coreColor}" stop-opacity="0"/>
-                        </radialGradient>
-                      </defs>
+                    <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Front-View Humanoid Robot Simulation">
+                      ${buildSharedDefs(coreColor)}
 
                       <!-- Lab Background & Perspective Grid -->
                       <rect x="0" y="0" width="460" height="268" rx="9" fill="url(#hmBg)"/>
@@ -762,6 +921,7 @@ int main(void) {
                         <line x1="152" y1="0" x2="152" y2="250"/><line x1="202" y1="0" x2="202" y2="250"/>
                         <line x1="252" y1="0" x2="252" y2="250"/>
                       </g>
+                      <text x="16" y="22" font-size="9" font-weight="800" fill="#C4B5FD" font-family="Consolas,monospace">FRONT VIEW ${activeMode === 'dance' ? '-> DANCE MODE' : '(FULL BODY)'}</text>
                       <line x1="14" y1="${floorY}" x2="292" y2="${floorY}" stroke="#38BDF8" stroke-width="1.6" opacity="0.65"/>
                       <ellipse cx="${cx}" cy="${floorY}" rx="${shadowRx.toFixed(1)}" ry="7" fill="#38BDF8" opacity="0.16"/>
 
@@ -819,18 +979,7 @@ int main(void) {
                       <circle cx="${lKnee.x.toFixed(1)}" cy="${lKnee.y.toFixed(1)}" r="5" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
                       <circle cx="${rKnee.x.toFixed(1)}" cy="${rKnee.y.toFixed(1)}" r="5" fill="${clampedFlags[4] ? '#EF4444' : '#E2E8F0'}" stroke="#0F172A" stroke-width="1.8"/>
 
-                      <!-- Right-Side Telemetry HUD -->
-                      <rect x="302" y="14" width="146" height="236" rx="9" fill="#0F172A" stroke="${anyClamped ? '#EF4444' : '#334155'}" stroke-width="1.5"/>
-                      <text x="314" y="34" font-size="10" font-weight="800" fill="#C4B5FD">SERVO TELEMETRY</text>
-                      <line x1="312" y1="42" x2="438" y2="42" stroke="#1E293B" stroke-width="1"/>
-                      ${jNames.map((nm, idx) => `
-                        <text x="314" y="${62 + idx * 28}" font-size="9.5" font-family="Consolas,monospace" font-weight="700" fill="${clampedFlags[idx] ? '#FCA5A5' : '#E2E8F0'}">J${idx} ${nm}: ${safes[idx].toFixed(0)}°${clampedFlags[idx] ? ' !' : ''}</text>
-                        <rect x="314" y="${67 + idx * 28}" width="122" height="5" rx="2.5" fill="#1E293B"/>
-                        <rect x="314" y="${67 + idx * 28}" width="${Math.max(3, Math.round((safes[idx] / 120) * 122))}" height="5" rx="2.5" fill="${clampedFlags[idx] ? '#EF4444' : (idx < 2 ? '#A78BFA' : '#38BDF8')}"/>
-                      `).join('')}
-                      <line x1="312" y1="204" x2="438" y2="204" stroke="#1E293B" stroke-width="1"/>
-                      <text x="314" y="220" font-size="8.8" fill="#94A3B8">Safe Range: 0° to 120°</text>
-                      <text x="314" y="236" font-size="8.8" fill="#EF4444">Red Dashed = Clamped</text>
+                      ${buildTelemetryHud(safes, clampedFlags, anyClamped)}
                     </svg>`;
                 }
 
@@ -871,7 +1020,7 @@ int main(void) {
                     for (let k = 0; k < 5; k++) {
                       const diff = safes[k] - disp[k];
                       if (Math.abs(diff) > 0.35) {
-                        disp[k] += diff * 0.24;
+                        disp[k] += diff * 0.28;
                         moving = true;
                       } else {
                         disp[k] = safes[k];
@@ -884,11 +1033,15 @@ int main(void) {
                   rafId = requestAnimationFrame(stepAnim);
                 }
 
+                if (btnFront) btnFront.addEventListener('click', () => { setView('front'); updateHumanoidUI(true); });
+                if (btnSide) btnSide.addEventListener('click', () => { setView('side'); updateHumanoidUI(true); });
+
                 jEls.forEach((el) => el.addEventListener('input', () => { stopMode(); updateHumanoidUI(false); logSim('Humanoid Joint Limiter'); }));
 
                 hmRoot.querySelectorAll('.t5hm-preset').forEach((btn) => btn.addEventListener('click', () => {
                   stopMode();
                   const p = btn.getAttribute('data-pose');
+                  if (p === 'stand' || p === 'wave' || p === 'victory' || p === 'unsafe') setView('front');
                   const poses = {
                     stand: [12, 12, 8, 8, 6],
                     wave: [15, 118, 12, 12, 10],
@@ -904,23 +1057,28 @@ int main(void) {
 
                 document.getElementById('t5hm-walk').addEventListener('click', () => {
                   stopMode();
+                  setView('side');
+                  activeMode = 'walk';
                   modeTimer = setInterval(() => {
-                    animPhase += 0.32;
+                    animPhase += 0.28;
+                    groundOffset = (groundOffset + 7) % 36;
                     const s = Math.sin(animPhase);
-                    jEls[0].value = Math.round(35 + 28 * s);
-                    jEls[1].value = Math.round(35 - 28 * s);
-                    jEls[2].value = Math.round(28 - 22 * s);
-                    jEls[3].value = Math.round(28 + 22 * s);
-                    jEls[4].value = Math.round(24 + 18 * Math.abs(Math.cos(animPhase)));
+                    jEls[0].value = Math.round(45 - 30 * s);
+                    jEls[1].value = Math.round(45 + 30 * s);
+                    jEls[2].value = Math.round(45 + 34 * s);
+                    jEls[3].value = Math.round(45 - 34 * s);
+                    jEls[4].value = Math.round(20 + 18 * Math.abs(s));
                     updateHumanoidUI(false);
-                  }, 100);
+                  }, 75);
                   logSim('Humanoid Joint Limiter');
                 });
 
                 document.getElementById('t5hm-dance').addEventListener('click', () => {
                   stopMode();
+                  setView('front');
+                  activeMode = 'dance';
                   modeTimer = setInterval(() => {
-                    animPhase += 0.4;
+                    animPhase += 0.36;
                     const s = Math.sin(animPhase);
                     const c = Math.cos(animPhase * 2);
                     jEls[0].value = Math.round(68 + 46 * s);
@@ -929,7 +1087,7 @@ int main(void) {
                     jEls[3].value = Math.round(24 - 16 * s);
                     jEls[4].value = Math.round(32 + 26 * Math.abs(c));
                     updateHumanoidUI(false);
-                  }, 100);
+                  }, 85);
                   logSim('Humanoid Joint Limiter');
                 });
 
@@ -938,6 +1096,7 @@ int main(void) {
                   updateHumanoidUI(false);
                 });
 
+                setView('front');
                 updateHumanoidUI(true);
               }
             })();
