@@ -870,12 +870,14 @@ int main(void) {
                     return;
                   }
                   const anyClamped = clampedFlags.some(Boolean);
-                  const cx = 152;
+                  const isFrontWalk = activeMode === 'walk';
+                  const shiftX = isFrontWalk ? Math.sin(animPhase) * -3.5 : 0;
+                  const cx = 152 + shiftX;
                   const kneeFlex = safes[4];
-                  const bob = activeMode === 'dance' ? Math.sin(animPhase * 2) * 4.5 : 0;
-                  const dropY = kneeFlex * 0.22 + bob;
-                  const bodyLean = ((safes[1] - safes[0]) * 0.045);
-                  const headTilt = ((safes[1] - safes[0]) * 0.08);
+                  const bob = isFrontWalk ? Math.abs(Math.sin(animPhase)) * -4 : (activeMode === 'dance' ? Math.sin(animPhase * 2) * 4.5 : 0);
+                  const dropY = (isFrontWalk ? 4 : kneeFlex * 0.22) + bob;
+                  const bodyLean = isFrontWalk ? Math.sin(animPhase) * -2.2 : ((safes[1] - safes[0]) * 0.045);
+                  const headTilt = isFrontWalk ? Math.sin(animPhase) * 1.5 : ((safes[1] - safes[0]) * 0.08);
 
                   const headY = 38 + dropY;
                   const shY = 82 + dropY;
@@ -883,37 +885,59 @@ int main(void) {
                   const hipY = 148 + dropY;
                   const lHipX = cx - 17, rHipX = cx + 17;
 
-                  // Left Arm (J0): 0 deg = down (-10), 120 deg = raised high (-142)
-                  const lArmDeg = -(10 + safes[0] * 1.1);
-                  const lElbow = polar(lShX, shY, 34, lArmDeg);
-                  const lHand = polar(lElbow.x, lElbow.y, 32, lArmDeg - (14 + safes[0] * 0.25));
+                  let lElbow, lHand, rElbow, rHand, lKnee, lFoot, rKnee, rFoot;
                   const lGhostElb = polar(lShX, shY, 34, -(10 + cmds[0] * 1.1));
                   const lGhostHand = polar(lGhostElb.x, lGhostElb.y, 32, -(10 + cmds[0] * 1.1) - 18);
-
-                  // Right Arm (J1): 0 deg = down (+10), 120 deg = raised high (+142)
-                  const rArmDeg = 10 + safes[1] * 1.1;
-                  const rElbow = polar(rShX, shY, 34, rArmDeg);
-                  const rHand = polar(rElbow.x, rElbow.y, 32, rArmDeg + (14 + safes[1] * 0.25));
                   const rGhostElb = polar(rShX, shY, 34, 10 + cmds[1] * 1.1);
                   const rGhostHand = polar(rGhostElb.x, rGhostElb.y, 32, 10 + cmds[1] * 1.1 + 18);
-
-                  // Left Leg (J2 + J4 Knee Flex)
-                  const lThighDeg = -(4 + safes[2] * 0.42 + kneeFlex * 0.26);
-                  const lKnee = polar(lHipX, hipY, 44, lThighDeg);
-                  const lShinDeg = lThighDeg + kneeFlex * 0.46;
-                  const lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
                   const lGhostKnee = polar(lHipX, hipY, 44, -(4 + cmds[2] * 0.42 + kneeFlex * 0.26));
-
-                  // Right Leg (J3 + J4 Knee Flex)
-                  const rThighDeg = 4 + safes[3] * 0.42 + kneeFlex * 0.26;
-                  const rKnee = polar(rHipX, hipY, 44, rThighDeg);
-                  const rShinDeg = rThighDeg - kneeFlex * 0.46;
-                  const rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
                   const rGhostKnee = polar(rHipX, hipY, 44, 4 + cmds[3] * 0.42 + kneeFlex * 0.26);
 
+                  if (isFrontWalk) {
+                    // Front-view walking toward camera: arms stay close to torso & foreshorten; legs stay parallel with alternating step lift
+                    const lArmSwing = safes[0] - 45;
+                    const rArmSwing = safes[1] - 45;
+                    const lUpperLen = 34 - Math.abs(lArmSwing) * 0.22;
+                    const lForeLen = 31 - (lArmSwing > 0 ? lArmSwing * 0.28 : Math.abs(lArmSwing) * 0.16);
+                    lElbow = polar(lShX, shY, lUpperLen, -9);
+                    lHand = polar(lElbow.x, lElbow.y, lForeLen, -4);
+
+                    const rUpperLen = 34 - Math.abs(rArmSwing) * 0.22;
+                    const rForeLen = 31 - (rArmSwing > 0 ? rArmSwing * 0.28 : Math.abs(rArmSwing) * 0.16);
+                    rElbow = polar(rShX, shY, rUpperLen, 9);
+                    rHand = polar(rElbow.x, rElbow.y, rForeLen, 4);
+
+                    const lLift = Math.max(0, (safes[2] - 45) * 0.48);
+                    const rLift = Math.max(0, (safes[3] - 45) * 0.48);
+                    lKnee = { x: lHipX - 2, y: hipY + 46 - lLift * 0.75 };
+                    lFoot = { x: lHipX - 3, y: hipY + 94 - lLift * 1.15 };
+                    rKnee = { x: rHipX + 2, y: hipY + 46 - rLift * 0.75 };
+                    rFoot = { x: rHipX + 3, y: hipY + 94 - rLift * 1.15 };
+                  } else {
+                    // Front-view full-body posture / Dance / Wave / Victory / Crouch
+                    const lArmDeg = -(10 + safes[0] * 1.1);
+                    lElbow = polar(lShX, shY, 34, lArmDeg);
+                    lHand = polar(lElbow.x, lElbow.y, 32, lArmDeg - (14 + safes[0] * 0.25));
+
+                    const rArmDeg = 10 + safes[1] * 1.1;
+                    rElbow = polar(rShX, shY, 34, rArmDeg);
+                    rHand = polar(rElbow.x, rElbow.y, 32, rArmDeg + (14 + safes[1] * 0.25));
+
+                    const lThighDeg = -(4 + safes[2] * 0.42 + kneeFlex * 0.26);
+                    lKnee = polar(lHipX, hipY, 44, lThighDeg);
+                    const lShinDeg = lThighDeg + kneeFlex * 0.46;
+                    lFoot = polar(lKnee.x, lKnee.y, 44, lShinDeg);
+
+                    const rThighDeg = 4 + safes[3] * 0.42 + kneeFlex * 0.26;
+                    rKnee = polar(rHipX, hipY, 44, rThighDeg);
+                    const rShinDeg = rThighDeg - kneeFlex * 0.46;
+                    rFoot = polar(rKnee.x, rKnee.y, 44, rShinDeg);
+                  }
+
                   const floorY = 250;
-                  const shadowRx = 48 + kneeFlex * 0.25;
+                  const shadowRx = isFrontWalk ? 44 : (48 + kneeFlex * 0.25);
                   const coreColor = anyClamped ? '#EF4444' : '#22D3EE';
+                  const frontLabel = isFrontWalk ? 'FRONT VIEW -> WALKING FORWARD' : (activeMode === 'dance' ? 'FRONT VIEW -> DANCE MODE' : 'FRONT VIEW (FULL BODY)');
 
                   svgWrap.innerHTML = `
                     <svg viewBox="0 0 460 268" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Front-View Humanoid Robot Simulation">
@@ -928,7 +952,7 @@ int main(void) {
                         <line x1="152" y1="0" x2="152" y2="250"/><line x1="202" y1="0" x2="202" y2="250"/>
                         <line x1="252" y1="0" x2="252" y2="250"/>
                       </g>
-                      <text x="16" y="22" font-size="9" font-weight="800" fill="#C4B5FD" font-family="Consolas,monospace">FRONT VIEW ${activeMode === 'dance' ? '-> DANCE MODE' : '(FULL BODY)'}</text>
+                      <text x="16" y="22" font-size="9" font-weight="800" fill="#C4B5FD" font-family="Consolas,monospace">${frontLabel}</text>
                       <line x1="14" y1="${floorY}" x2="292" y2="${floorY}" stroke="#38BDF8" stroke-width="1.6" opacity="0.65"/>
                       <ellipse cx="${cx}" cy="${floorY}" rx="${shadowRx.toFixed(1)}" ry="7" fill="#38BDF8" opacity="0.16"/>
 
