@@ -1,6 +1,6 @@
 # HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
 > **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
-> **Kemas Kini Terakhir:** 23 Disember 2026
+> **Kemas Kini Terakhir:** 24 Disember 2026
 
 ---
 
@@ -180,9 +180,14 @@
   - **Topic 4:** `Infographic 4.1` (4 Corak Cabang Pemilihan), `Infographic 4.2` (Gelung Pre-Test vs Post-Test), `Infographic 4.3` (Susunan Memori RAM Tatasusunan 1D & 2D + amaran *out-of-bounds*).
   - **Topic 5:** `Infographic 5.3` (Seni Bina IoT Hujung-ke-Hujung: Sensor → NodeMCU → Wi-Fi HTTP/MQTT → Server/DB → Dashboard).
   - **Bonus Functions:** `Infographic B.1` (Call by Value vs Call by Reference / Pointer `&x` & `*p` dalam RAM). Tiada perubahan `Code.gs`.
-- [x] **Naik Taraf `Infographic 2.1` (`topic2.html`) & Aktiviti Interaktif *Pre-Test vs. Post-Test Live Counter & Flowchart Tracer* (`topic4.html`, 23 Dis 2026):**
+- [x] **Naik Taraf `Infographic 2.1` (`topic2.html`) & Aktiviti Interaktif *Pre-Test vs. Post-Test Live Counter & Flowchart Tracer* (`topic4.html`, 23–24 Dis 2026):**
   - `topic2.html` (`#t2-keypress-demo`): Menangkap sebarang kekunci papan kekunci secara langsung (termasuk `Space`, `Enter`, `Tab`, `Backspace`, `Esc` tanpa sekatan `maxlength="1"`), memaparkan ASCII, Hex, 8-bit Binary, Assembly `MOV AL, 0xXX`, dan kod mesin x86 sebenar (`B0 XX`).
-  - `topic4.html` (`#t4-prepost-lab`): Aktiviti interaktif gelung `for` / `while` (*Pre-Test*) dan `do-while` (*Post-Test*) dengan mod *Count Up*, *Count Down*, *False-on-Start*, dan *Infinite Trap*, kawalan *Run / Next Step / Pause / Reset / Speed*, paparan kaunter digital langsung, narasi langkah demi langkah, kod C penuh, output konsol, jadual jejak, dan **Carta Alir ANSI Animasi** yang menyerlahkan blok aktif, anak panah aliran aktif (amber/biru), serta lencana cabang **`TRUE`** (hijau) dan **`FALSE`** (merah) secara langsung. Tiada perubahan `Code.gs`.
+  - `topic4.html` (`#t4-prepost-lab`): Aktiviti interaktif gelung `for` / `while` (*Pre-Test*) dan `do-while` (*Post-Test*) dengan julat `Stop Limit` boleh pilih `1–100` (`MAX_ITER = 100`), kawalan *Run / Next Step / Pause / Stop / Reset*, kelajuan *Slow / Normal / Fast / Turbo (0.12 s)*, paparan kaunter digital langsung, narasi langkah demi langkah, kod C penuh, output konsol & jadual jejak boleh skrol (*auto-scroll*), serta **Carta Alir ANSI Animasi** bersaiz luas (`480 × 400`) yang menyerlahkan blok aktif, anak panah aliran aktif (amber/biru), dan lencana cabang **`TRUE`** (hijau) / **`FALSE`** (merah) secara langsung. Tiada perubahan `Code.gs`.
+- [x] **Simulator Interaktif Drone & Humanoid Berasingan + Galeri Visual Industrial-Grade Controller (`topic5.html`, 24 Dis 2026):**
+  - Mengasingkan contoh kod C Drone & Humanoid kepada **2 aturcara C penuh yang berasingan** (`Program 1: Simulated Drone Pitch Stabilizer` & `Program 2: 5-Joint Humanoid Robot Joint Safety Limiter`).
+  - **Interactive Lab 5A (`#t5-drone-sim`):** Simulator visual quadcopter drone langsung + **Drone RC Transmitter** (*Nose Down/Up*, *Level*, *Wind Gust*, *Low Battery RTH < 10.8 V*, *Auto-Stabilize*, 4 slider kawalan & konsol C langsung).
+  - **Interactive Lab 5B (`#t5-humanoid-sim`):** Simulator robot humanoid 5-sendi penuh (`jointTarget[5]`: L-Arm, R-Arm, L-Leg, R-Leg, Knees) dengan animasi 60fps licin, **Robot Teach Pendant** (*Walk*, *Dance*, *Stop*, *Stand*, *Wave*, *Victory*, *Crouch*, *Unsafe Over-Bend* dengan *red dashed ghost clamp*), dan **dwikamera segerak (`Front View` & `Side View`)** termasuk cerminan anatomi Kiri/Kanan tepat serta biomekanik kaki bertapak rata di lantai.
+  - **Seksyen 5.3.3 (`#t5-3-industrial`):** Menambah kotak nota **Where Microcontrollers Live Inside Real Industry** (VFD, ECU/BMS, CNC, Robot, Smart Sensors) + perbezaan komponen asas makmal vs. komponen elektronik gred industri, meletakkan PLC sebagai konteks tambahan lantai kilang, serta **Galeri Visual 3-Kad Industrial-Grade Controller** (`assets/img/boards/industrial-plc-din.jpg`, `industrial-micro-plc.jpg`, `industrial-control-panel.jpg`) dengan zum *Fullscreen*. Tiada perubahan `Code.gs`.
 
 ---
 
