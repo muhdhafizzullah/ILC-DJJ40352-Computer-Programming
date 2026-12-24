@@ -292,9 +292,76 @@
             <figcaption style="font-size:0.82rem;color:#475569;margin-top:0.5rem;text-align:center;"><strong>Figure 5.0B:</strong> How C/C++ control loops and AI software operate inside an autonomous quadcopter drone (500 Hz MCU loop) and a humanoid robot (hybrid AI brain + 1,000 Hz joint MCUs).</figcaption>
           </figure>
 
+          <!-- 1. INTERACTIVE DRONE SIMULATOR + REMOTE CONTROL + SEPARATE C PROGRAM -->
+          <div id="t5-drone-sim" style="margin:1.25rem 0;padding:1rem 1.1rem;background:#F8FAFC;border:2px solid #0284C7;border-radius:12px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.7rem;">
+              <h4 style="margin:0;color:#0C4A6E;font-size:1rem;">🚁 Interactive Lab 5A: Quadcopter Drone Pitch Stabilizer &amp; RC Remote Control</h4>
+              <span id="t5dr-hud-badge" style="font-size:0.74rem;font-weight:800;padding:0.2rem 0.6rem;border-radius:999px;background:#DCFCE7;color:#166534;">500 Hz MCU LOOP ACTIVE</span>
+            </div>
+            <p style="font-size:0.84rem;color:#334155;margin:0 0 0.75rem 0;">Use the <strong>RC Remote Control</strong> below to tilt the drone, trigger a wind gust, or drop the battery voltage below <code>10.8 V</code>. Watch how the C proportional control formula <code>correction = Kp * (targetPitch - imuPitch)</code> adjusts the front and rear motor PWM in real time.</p>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0.9rem;align-items:stretch;">
+              <!-- LIVE DRONE VISUAL SVG -->
+              <div style="background:#0F172A;border:1.5px solid #38BDF8;border-radius:10px;padding:0.7rem;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;font-size:0.75rem;font-weight:700;color:#7DD3FC;">
+                  <span>LIVE FLIGHT ATTITUDE &amp; MOTOR THRUST</span>
+                  <span id="t5dr-tilt-readout" style="font-family:Consolas,monospace;color:#FDE68A;">Tilt: +6.5 deg</span>
+                </div>
+                <div id="t5dr-svg-wrap" style="width:100%;"></div>
+                <div style="margin-top:0.5rem;background:#020617;border:1px solid #334155;border-radius:6px;padding:0.45rem 0.65rem;font-family:Consolas,monospace;font-size:0.77rem;color:#4ADE80;" id="t5dr-console">
+                  [DRONE] Tilt=6.5 deg | Front PWM=1478 | Rear PWM=1322
+                </div>
+              </div>
+
+              <!-- RC REMOTE CONTROL PANEL -->
+              <div style="background:#1E293B;border:1.5px solid #475569;border-radius:10px;padding:0.8rem;color:#F8FAFC;display:flex;flex-direction:column;gap:0.6rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:0.82rem;color:#38BDF8;">🎮 DRONE RC TRANSMITTER</strong>
+                  <div style="display:flex;gap:0.35rem;">
+                    <button type="button" id="t5dr-auto" style="padding:0.28rem 0.6rem;border-radius:6px;border:none;background:#16A34A;color:#FFFFFF;font-size:0.74rem;font-weight:800;cursor:pointer;">▶ Auto-Stabilize</button>
+                    <button type="button" id="t5dr-reset" style="padding:0.28rem 0.55rem;border-radius:6px;border:1px solid #64748B;background:#0F172A;color:#E2E8F0;font-size:0.74rem;font-weight:700;cursor:pointer;">↺ Reset</button>
+                  </div>
+                </div>
+
+                <!-- Quick RC Buttons -->
+                <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                  <button type="button" class="t5dr-btn" data-act="pitch-left" style="flex:1;min-width:90px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #38BDF8;background:#0C4A6E;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">◀ Nose Down (-5°)</button>
+                  <button type="button" class="t5dr-btn" data-act="level" style="flex:1;min-width:75px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #4ADE80;background:#14532D;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">⚖️ Level (0°)</button>
+                  <button type="button" class="t5dr-btn" data-act="pitch-right" style="flex:1;min-width:90px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #38BDF8;background:#0C4A6E;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">Nose Up (+5°) ▶</button>
+                  <button type="button" class="t5dr-btn" data-act="gust" style="flex:1;min-width:95px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #F59E0B;background:#78350F;color:#FEF3C7;font-size:0.75rem;font-weight:700;cursor:pointer;">💨 Wind Gust</button>
+                  <button type="button" class="t5dr-btn" data-act="lowbatt" style="flex:1;min-width:95px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #F87171;background:#7F1D1D;color:#FEE2E2;font-size:0.75rem;font-weight:700;cursor:pointer;">🪫 Low Batt (10.2V)</button>
+                </div>
+
+                <!-- Sliders -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;font-size:0.75rem;">
+                  <label style="display:flex;flex-direction:column;gap:0.2rem;">
+                    <span>IMU Pitch Tilt: <strong id="t5dr-lbl-pitch" style="color:#FDE68A;">6.5°</strong></span>
+                    <input type="range" id="t5dr-pitch" min="-20" max="20" step="0.5" value="6.5">
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:0.2rem;">
+                    <span>Target Pitch: <strong id="t5dr-lbl-target" style="color:#7DD3FC;">0.0°</strong></span>
+                    <input type="range" id="t5dr-target" min="-10" max="10" step="0.5" value="0">
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:0.2rem;">
+                    <span>Gain Kp: <strong id="t5dr-lbl-kp" style="color:#A7F3D0;">12.0</strong></span>
+                    <input type="range" id="t5dr-kp" min="4" max="25" step="1" value="12">
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:0.2rem;">
+                    <span>Battery: <strong id="t5dr-lbl-batt" style="color:#4ADE80;">11.4 V</strong></span>
+                    <input type="range" id="t5dr-batt" min="9.8" max="12.6" step="0.1" value="11.4">
+                  </label>
+                </div>
+
+                <div id="t5dr-explain" style="background:#0F172A;border-left:3px solid #38BDF8;border-radius:5px;padding:0.45rem 0.65rem;font-size:0.78rem;color:#CBD5E1;line-height:1.45;">
+                  Drone tilted back (+6.5 deg): Front motor boosts to 1478 us and rear motor drops to 1322 us to level the airframe.
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="code-block-wrapper">
             <div class="code-block-header">
-              <div class="code-block-title">Simulated Drone Pitch Stabilizer &amp; Humanoid Joint Safety Limiter (Runnable Standard C)</div>
+              <div class="code-block-title">Program 1: Simulated Drone Pitch Stabilizer (Runnable Standard C)</div>
               <div class="code-actions">
                 <button type="button" class="btn-copy-code">Copy Code</button>
                 <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
@@ -302,7 +369,7 @@
             </div>
             <pre class="code-pre"><code>#include &lt;stdio.h&gt;
 
-/* Helper function: clamps actuator command into safe hardware limits */
+/* Helper function: clamps PWM motor command into safe ESC range (1000 to 2000 us) */
 double clamp(double val, double minVal, double maxVal) {
     if (val &lt; minVal) return minVal;
     if (val &gt; maxVal) return maxVal;
@@ -310,22 +377,109 @@ double clamp(double val, double minVal, double maxVal) {
 }
 
 int main(void) {
-    /* 1. DRONE PITCH STABILIZER (1 pass of a 500 Hz flight loop) */
-    double targetPitch = 0.0, imuPitch = 6.5, Kp = 12.0, basePWM = 1400.0;
-    double battVoltage = 11.4;
+    /* One pass of a 500 Hz quadcopter pitch stabilization loop */
+    double targetPitch = 0.0;   /* Desired level flight angle (degrees) */
+    double imuPitch    = 6.5;   /* Measured tilt from IMU sensor (degrees) */
+    double Kp          = 12.0;  /* Proportional controller gain */
+    double basePWM     = 1400.0;/* Hover throttle command (microseconds) */
+    double battVoltage = 11.4;  /* 3S LiPo battery voltage (Volts) */
+
     double correction = Kp * (targetPitch - imuPitch);
     double frontMotor = clamp(basePWM - correction, 1000.0, 2000.0);
     double rearMotor  = clamp(basePWM + correction, 1000.0, 2000.0);
 
     if (battVoltage &lt; 10.8) {
-        printf("[DRONE] LOW BATTERY! Triggering Return-to-Home.\n");
+        printf("[DRONE] LOW BATTERY (%.1f V)! Triggering Return-to-Home.\n", battVoltage);
     } else {
-        printf("[DRONE] Tilt=%.1f deg | Front PWM=%.0f | Rear PWM=%.0f\n",
+        printf("[DRONE] Tilt=%.1f deg | Front PWM=%.0f us | Rear PWM=%.0f us\n",
                imuPitch, frontMotor, rearMotor);
     }
+    return 0;
+}</code></pre>
+            <div class="code-caption">Standalone drone control program using <code>double</code> variables, proportional math, an <code>if-else</code> battery failsafe, and a <code>clamp()</code> safety function.</div>
+          </div>
 
-    /* 2. HUMANOID ROBOT JOINT SAFETY CHECK (array of 3 knee/hip angles) */
-    double jointTarget[3] = { 45.0, 138.0, -5.0 }; /* degrees */
+          <!-- 2. INTERACTIVE HUMANOID ROBOT SIMULATOR + REMOTE CONTROL + SEPARATE C PROGRAM -->
+          <div id="t5-humanoid-sim" style="margin:1.35rem 0 1rem 0;padding:1rem 1.1rem;background:#FAF5FF;border:2px solid #7C3AED;border-radius:12px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.7rem;">
+              <h4 style="margin:0;color:#4C1D95;font-size:1rem;">🤖 Interactive Lab 5B: Humanoid Robot Joint Safety Limiter &amp; Teach Pendant Remote</h4>
+              <span id="t5hm-hud-badge" style="font-size:0.74rem;font-weight:800;padding:0.2rem 0.6rem;border-radius:999px;background:#EDE9FE;color:#5B21B6;">1,000 Hz JOINT SAFETY MCU</span>
+            </div>
+            <p style="font-size:0.84rem;color:#334155;margin:0 0 0.75rem 0;">Command the humanoid robot's 3 joints (<code>jointTarget[3]</code>) using the <strong>Teach Pendant Remote</strong>. Try pushing any joint outside the mechanical safe window (<code>0.0°</code> to <code>120.0°</code>) to see how the C <code>for</code> loop and <code>clamp()</code> protect the servos from damage!</p>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0.9rem;align-items:stretch;">
+              <!-- LIVE HUMANOID VISUAL SVG -->
+              <div style="background:#0F172A;border:1.5px solid #A78BFA;border-radius:10px;padding:0.7rem;display:flex;flex-direction:column;justify-content:space-between;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;font-size:0.75rem;font-weight:700;color:#C4B5FD;">
+                  <span>LIVE HUMANOID POSTURE &amp; SERVO CLAMP</span>
+                  <span id="t5hm-clamp-status" style="font-family:Consolas,monospace;color:#4ADE80;">ALL JOINTS SAFE</span>
+                </div>
+                <div id="t5hm-svg-wrap" style="width:100%;"></div>
+                <pre id="t5hm-console" style="margin:0.5rem 0 0 0;background:#020617;border:1px solid #334155;border-radius:6px;padding:0.45rem 0.65rem;font-family:Consolas,monospace;font-size:0.75rem;color:#4ADE80;white-space:pre-wrap;line-height:1.4;"></pre>
+              </div>
+
+              <!-- HUMANOID TEACH PENDANT REMOTE -->
+              <div style="background:#1E293B;border:1.5px solid #475569;border-radius:10px;padding:0.8rem;color:#F8FAFC;display:flex;flex-direction:column;gap:0.6rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:0.82rem;color:#C4B5FD;">🎮 ROBOT TEACH PENDANT</strong>
+                  <div style="display:flex;gap:0.35rem;">
+                    <button type="button" id="t5hm-walk" style="padding:0.28rem 0.6rem;border-radius:6px;border:none;background:#7C3AED;color:#FFFFFF;font-size:0.74rem;font-weight:800;cursor:pointer;">▶ Walk Demo</button>
+                    <button type="button" id="t5hm-stop" style="padding:0.28rem 0.55rem;border-radius:6px;border:1px solid #FCA5A5;background:#DC2626;color:#FFFFFF;font-size:0.74rem;font-weight:800;cursor:pointer;">⏹ Stop</button>
+                  </div>
+                </div>
+
+                <!-- Quick Posture Presets -->
+                <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+                  <button type="button" class="t5hm-preset" data-pose="stand" style="flex:1;min-width:85px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #A78BFA;background:#4C1D95;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">🧍 Stand</button>
+                  <button type="button" class="t5hm-preset" data-pose="wave" style="flex:1;min-width:85px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #38BDF8;background:#0C4A6E;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">👋 Wave Arm</button>
+                  <button type="button" class="t5hm-preset" data-pose="crouch" style="flex:1;min-width:85px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #4ADE80;background:#14532D;color:#FFFFFF;font-size:0.75rem;font-weight:700;cursor:pointer;">🏋️ Crouch</button>
+                  <button type="button" class="t5hm-preset" data-pose="unsafe" style="flex:1;min-width:120px;padding:0.36rem 0.45rem;border-radius:6px;border:1px solid #F87171;background:#7F1D1D;color:#FEE2E2;font-size:0.75rem;font-weight:700;cursor:pointer;">⚠️ Unsafe Test (45°, 138°, -5°)</button>
+                </div>
+
+                <!-- 3 Joint Remote Sliders -->
+                <div style="display:flex;flex-direction:column;gap:0.45rem;font-size:0.76rem;">
+                  <label style="display:flex;flex-direction:column;gap:0.18rem;">
+                    <span>Joint 0 (Shoulder) Cmd: <strong id="t5hm-lbl-j0" style="color:#FDE68A;">45.0°</strong> <span id="t5hm-tag-j0" style="font-size:0.7rem;"></span></span>
+                    <input type="range" id="t5hm-j0" min="-30" max="160" step="1" value="45">
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:0.18rem;">
+                    <span>Joint 1 (Hip) Cmd: <strong id="t5hm-lbl-j1" style="color:#FDE68A;">138.0°</strong> <span id="t5hm-tag-j1" style="font-size:0.7rem;"></span></span>
+                    <input type="range" id="t5hm-j1" min="-30" max="160" step="1" value="138">
+                  </label>
+                  <label style="display:flex;flex-direction:column;gap:0.18rem;">
+                    <span>Joint 2 (Knee) Cmd: <strong id="t5hm-lbl-j2" style="color:#FDE68A;">-5.0°</strong> <span id="t5hm-tag-j2" style="font-size:0.7rem;"></span></span>
+                    <input type="range" id="t5hm-j2" min="-30" max="160" step="1" value="-5">
+                  </label>
+                </div>
+
+                <div id="t5hm-explain" style="background:#0F172A;border-left:3px solid #A78BFA;border-radius:5px;padding:0.45rem 0.65rem;font-size:0.78rem;color:#CBD5E1;line-height:1.45;">
+                  Safe hardware range is 0.0 to 120.0 deg. Red dashed limb shows an unsafe command blocked by clamp() before reaching the servo!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-block-wrapper">
+            <div class="code-block-header">
+              <div class="code-block-title">Program 2: Humanoid Robot Joint Safety Limiter (Runnable Standard C)</div>
+              <div class="code-actions">
+                <button type="button" class="btn-copy-code">Copy Code</button>
+                <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank" rel="noopener noreferrer" class="btn-online-compiler">Open in an online C compiler</a>
+              </div>
+            </div>
+            <pre class="code-pre"><code>#include &lt;stdio.h&gt;
+
+/* Helper function: keeps every servo joint inside safe mechanical limits */
+double clamp(double val, double minVal, double maxVal) {
+    if (val &lt; minVal) return minVal;
+    if (val &gt; maxVal) return maxVal;
+    return val;
+}
+
+int main(void) {
+    /* Target angles (degrees) sent by the AI planner for Shoulder, Hip, Knee */
+    double jointTarget[3] = { 45.0, 138.0, -5.0 };
+
     for (int j = 0; j &lt; 3; j++) {
         double safeAngle = clamp(jointTarget[j], 0.0, 120.0);
         printf("[HUMANOID] Joint %d Cmd=%.1f deg -&gt; Safe Servo=%.1f deg\n",
@@ -333,8 +487,292 @@ int main(void) {
     }
     return 0;
 }</code></pre>
-            <div class="code-caption">Notice that real drone stabilization and humanoid joint protection rely on the exact C tools from Topics 1 to 4: <code>double</code> math, <code>if-else</code> safety checks, <code>for</code> loops, arrays, and helper functions!</div>
+            <div class="code-caption">Standalone humanoid joint protection program using a 1D array (<code>jointTarget[3]</code>), a <code>for</code> loop, and <code>clamp()</code> to prevent servo over-rotation.</div>
           </div>
+
+          <script>
+            (function () {
+              function clampVal(v, mn, mx) {
+                if (v < mn) return mn;
+                if (v > mx) return mx;
+                return v;
+              }
+              let simLogged = false;
+              function logSim(name) {
+                if (simLogged) return;
+                simLogged = true;
+                if (window.DJMTracker && typeof window.DJMTracker.logRecord === 'function') {
+                  window.DJMTracker.logRecord({ topic: 'Topic 5', activity: name, status: 'Explored', detail: 'Interactive Remote Simulator' });
+                }
+              }
+
+              /* --- LAB 5A: DRONE SIMULATOR --- */
+              const drRoot = document.getElementById('t5-drone-sim');
+              if (drRoot) {
+                const pitchEl = document.getElementById('t5dr-pitch');
+                const targetEl = document.getElementById('t5dr-target');
+                const kpEl = document.getElementById('t5dr-kp');
+                const battEl = document.getElementById('t5dr-batt');
+                const svgWrap = document.getElementById('t5dr-svg-wrap');
+                const consEl = document.getElementById('t5dr-console');
+                const expEl = document.getElementById('t5dr-explain');
+                const tiltOut = document.getElementById('t5dr-tilt-readout');
+                const hudBadge = document.getElementById('t5dr-hud-badge');
+                const autoBtn = document.getElementById('t5dr-auto');
+                let autoTimer = null;
+
+                function stopAuto() {
+                  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+                  autoBtn.textContent = '▶ Auto-Stabilize';
+                  autoBtn.style.background = '#16A34A';
+                }
+
+                function renderDrone() {
+                  const imuPitch = parseFloat(pitchEl.value) || 0;
+                  const targetPitch = parseFloat(targetEl.value) || 0;
+                  const Kp = parseFloat(kpEl.value) || 12;
+                  const batt = parseFloat(battEl.value) || 11.4;
+                  const basePWM = 1400.0;
+                  const corr = Kp * (targetPitch - imuPitch);
+                  const frontPWM = clampVal(basePWM - corr, 1000.0, 2000.0);
+                  const rearPWM = clampVal(basePWM + corr, 1000.0, 2000.0);
+                  const lowBatt = batt < 10.8;
+
+                  document.getElementById('t5dr-lbl-pitch').textContent = imuPitch.toFixed(1) + '°';
+                  document.getElementById('t5dr-lbl-target').textContent = targetPitch.toFixed(1) + '°';
+                  document.getElementById('t5dr-lbl-kp').textContent = Kp.toFixed(1);
+                  const battLbl = document.getElementById('t5dr-lbl-batt');
+                  battLbl.textContent = batt.toFixed(1) + ' V';
+                  battLbl.style.color = lowBatt ? '#F87171' : '#4ADE80';
+                  tiltOut.textContent = `Tilt: ${imuPitch >= 0 ? '+' : ''}${imuPitch.toFixed(1)} deg`;
+
+                  const fBar = Math.round(((frontPWM - 1000) / 1000) * 56) + 8;
+                  const rBar = Math.round(((rearPWM - 1000) / 1000) * 56) + 8;
+                  const droneY = lowBatt ? 132 : 102;
+                  const fCol = frontPWM > 1550 ? '#F59E0B' : '#38BDF8';
+                  const rCol = rearPWM > 1550 ? '#F59E0B' : '#38BDF8';
+
+                  svgWrap.innerHTML = `
+                    <svg viewBox="0 0 420 195" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Quadcopter Drone Pitch Simulation">
+                      <rect x="0" y="0" width="420" height="195" rx="8" fill="#020617"/>
+                      <line x1="18" y1="${droneY}" x2="402" y2="${droneY}" stroke="#334155" stroke-width="1.2" stroke-dasharray="5,5"/>
+                      <text x="24" y="${droneY - 5}" font-size="9" fill="#64748B" font-family="Consolas,monospace">HORIZON 0.0°</text>
+                      <line x1="18" y1="176" x2="402" y2="176" stroke="#1E293B" stroke-width="2"/>
+                      <text x="210" y="190" text-anchor="middle" font-size="9" fill="#475569">GROUND REFERENCE</text>
+
+                      <g transform="translate(210,${droneY}) rotate(${-imuPitch})">
+                        <!-- Thrust Flames / Force Arrows -->
+                        <rect x="-102" y="10" width="24" height="${lowBatt ? 10 : fBar}" rx="4" fill="${fCol}" opacity="0.72"/>
+                        <rect x="78" y="10" width="24" height="${lowBatt ? 10 : rBar}" rx="4" fill="${rCol}" opacity="0.72"/>
+                        <!-- Arms -->
+                        <rect x="-105" y="-5" width="210" height="10" rx="5" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.2"/>
+                        <!-- Front Motor (Left) -->
+                        <rect x="-102" y="-15" width="24" height="16" rx="3" fill="#0284C7"/>
+                        <rect x="-126" y="-20" width="72" height="4" rx="2" fill="#38BDF8"/>
+                        <text x="-90" y="-25" text-anchor="middle" font-size="9" font-weight="800" fill="#7DD3FC" font-family="Consolas,monospace">FRONT ${Math.round(frontPWM)}</text>
+                        <!-- Rear Motor (Right) -->
+                        <rect x="78" y="-15" width="24" height="16" rx="3" fill="#0284C7"/>
+                        <rect x="54" y="-20" width="72" height="4" rx="2" fill="#38BDF8"/>
+                        <text x="90" y="-25" text-anchor="middle" font-size="9" font-weight="800" fill="#7DD3FC" font-family="Consolas,monospace">REAR ${Math.round(rearPWM)}</text>
+                        <!-- Central Flight Controller Body -->
+                        <rect x="-34" y="-14" width="68" height="24" rx="7" fill="#1E40AF" stroke="#60A5FA" stroke-width="1.8"/>
+                        <text x="0" y="1" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">MCU+IMU</text>
+                        <circle cx="-24" cy="-2" r="3" fill="#4ADE80"/>
+                        <!-- Landing Skids -->
+                        <path d="M -24 10 L -34 26 L -14 26 M 24 10 L 34 26 L 14 26" stroke="#64748B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                      </g>
+
+                      ${lowBatt ? `<rect x="75" y="10" width="270" height="24" rx="6" fill="#991B1B" stroke="#FCA5A5" stroke-width="1.4"/><text x="210" y="26" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FEF2F2">⚠️ LOW BATTERY (${batt.toFixed(1)} V): RETURN-TO-HOME!</text>` : ''}
+                    </svg>`;
+
+                  if (lowBatt) {
+                    hudBadge.textContent = 'LOW BATTERY RTH';
+                    hudBadge.style.background = '#FEE2E2'; hudBadge.style.color = '#991B1B';
+                    consEl.style.color = '#FCA5A5';
+                    consEl.textContent = `[DRONE] LOW BATTERY (${batt.toFixed(1)} V)! Triggering Return-to-Home.`;
+                    expEl.innerHTML = `<strong>Failsafe Triggered:</strong> <code>battVoltage (${batt.toFixed(1)} V) &lt; 10.8 V</code> is TRUE, so the <code>if</code> branch overrides normal flight and commands safe Return-to-Home.`;
+                  } else {
+                    hudBadge.textContent = '500 Hz MCU LOOP ACTIVE';
+                    hudBadge.style.background = '#DCFCE7'; hudBadge.style.color = '#166534';
+                    consEl.style.color = '#4ADE80';
+                    consEl.textContent = `[DRONE] Tilt=${imuPitch.toFixed(1)} deg | Front PWM=${Math.round(frontPWM)} us | Rear PWM=${Math.round(rearPWM)} us`;
+                    const err = targetPitch - imuPitch;
+                    expEl.innerHTML = `<strong>Control Action:</strong> Error = <code>${targetPitch.toFixed(1)} - (${imuPitch.toFixed(1)}) = ${err.toFixed(1)}°</code>, Correction = <code>${corr.toFixed(1)}</code>. Front PWM = <code>${Math.round(frontPWM)} us</code>, Rear PWM = <code>${Math.round(rearPWM)} us</code>.`;
+                  }
+                }
+
+                [pitchEl, targetEl, kpEl, battEl].forEach((el) => el.addEventListener('input', () => { renderDrone(); logSim('Drone Pitch Stabilizer'); }));
+                drRoot.querySelectorAll('.t5dr-btn').forEach((btn) => btn.addEventListener('click', () => {
+                  const act = btn.getAttribute('data-act');
+                  if (act === 'pitch-left') pitchEl.value = clampVal((parseFloat(pitchEl.value) || 0) - 5, -20, 20);
+                  else if (act === 'pitch-right') pitchEl.value = clampVal((parseFloat(pitchEl.value) || 0) + 5, -20, 20);
+                  else if (act === 'level') { pitchEl.value = 0; targetEl.value = 0; }
+                  else if (act === 'gust') { pitchEl.value = (Math.random() > 0.5 ? 1 : -1) * (12 + Math.round(Math.random() * 6)); }
+                  else if (act === 'lowbatt') { battEl.value = 10.2; }
+                  renderDrone();
+                  logSim('Drone Pitch Stabilizer');
+                }));
+
+                autoBtn.addEventListener('click', () => {
+                  if (autoTimer) { stopAuto(); return; }
+                  autoBtn.textContent = '⏸ Stop Auto';
+                  autoBtn.style.background = '#DC2626';
+                  autoTimer = setInterval(() => {
+                    const cur = parseFloat(pitchEl.value) || 0;
+                    const tgt = parseFloat(targetEl.value) || 0;
+                    const Kp = parseFloat(kpEl.value) || 12;
+                    const diff = tgt - cur;
+                    if (Math.abs(diff) < 0.25) {
+                      pitchEl.value = tgt.toFixed(1);
+                      renderDrone();
+                      stopAuto();
+                      return;
+                    }
+                    const next = cur + diff * Math.min(0.45, Kp / 55);
+                    pitchEl.value = next.toFixed(1);
+                    renderDrone();
+                  }, 120);
+                  logSim('Drone Pitch Stabilizer');
+                });
+
+                document.getElementById('t5dr-reset').addEventListener('click', () => {
+                  stopAuto();
+                  pitchEl.value = 6.5; targetEl.value = 0; kpEl.value = 12; battEl.value = 11.4;
+                  renderDrone();
+                });
+
+                renderDrone();
+              }
+
+              /* --- LAB 5B: HUMANOID JOINT SAFETY SIMULATOR --- */
+              const hmRoot = document.getElementById('t5-humanoid-sim');
+              if (hmRoot) {
+                const jEls = [document.getElementById('t5hm-j0'), document.getElementById('t5hm-j1'), document.getElementById('t5hm-j2')];
+                const lblEls = [document.getElementById('t5hm-lbl-j0'), document.getElementById('t5hm-lbl-j1'), document.getElementById('t5hm-lbl-j2')];
+                const tagEls = [document.getElementById('t5hm-tag-j0'), document.getElementById('t5hm-tag-j1'), document.getElementById('t5hm-tag-j2')];
+                const svgWrap = document.getElementById('t5hm-svg-wrap');
+                const consEl = document.getElementById('t5hm-console');
+                const expEl = document.getElementById('t5hm-explain');
+                const clampOut = document.getElementById('t5hm-clamp-status');
+                let walkTimer = null;
+                let walkPhase = 0;
+
+                function stopWalk() {
+                  if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+                }
+
+                function polar(cx, cy, len, degFromDown) {
+                  const rad = (degFromDown * Math.PI) / 180;
+                  return { x: cx + len * Math.sin(rad), y: cy + len * Math.cos(rad) };
+                }
+
+                function renderHumanoid() {
+                  const cmds = jEls.map((el) => parseFloat(el.value) || 0);
+                  const safes = cmds.map((c) => clampVal(c, 0, 120));
+                  const clampedFlags = cmds.map((c, idx) => Math.abs(c - safes[idx]) > 0.01);
+                  const anyClamped = clampedFlags.some(Boolean);
+
+                  cmds.forEach((c, idx) => {
+                    lblEls[idx].textContent = c.toFixed(1) + '°';
+                    if (clampedFlags[idx]) {
+                      tagEls[idx].innerHTML = `<span style="background:#991B1B;color:#FEE2E2;padding:0.08rem 0.4rem;border-radius:999px;font-weight:800;">CLAMPED -> ${safes[idx].toFixed(1)}°</span>`;
+                    } else {
+                      tagEls[idx].innerHTML = `<span style="background:#14532D;color:#DCFCE7;padding:0.08rem 0.4rem;border-radius:999px;font-weight:700;">SAFE</span>`;
+                    }
+                  });
+
+                  clampOut.textContent = anyClamped ? '⚠️ CLAMP PROTECTION ACTIVE' : '✅ ALL JOINTS SAFE';
+                  clampOut.style.color = anyClamped ? '#FCA5A5' : '#4ADE80';
+
+                  // Kinematics (side-view humanoid facing right)
+                  const shX = 185, shY = 76;
+                  const hipX = 185, hipY = 126;
+                  // Safe limb endpoints
+                  const armEnd = polar(shX, shY, 46, safes[0]);
+                  const kneePt = polar(hipX, hipY, 44, safes[1] * 0.75);
+                  const footPt = polar(kneePt.x, kneePt.y, 44, safes[1] * 0.75 - safes[2] * 0.75);
+                  // Ghost unsafe endpoints (if clamped)
+                  const armGhost = polar(shX, shY, 46, cmds[0]);
+                  const kneeGhost = polar(hipX, hipY, 44, cmds[1] * 0.75);
+                  const footGhost = polar(kneePt.x, kneePt.y, 44, safes[1] * 0.75 - cmds[2] * 0.75);
+
+                  svgWrap.innerHTML = `
+                    <svg viewBox="0 0 420 215" width="100%" style="display:block;font-family:system-ui,sans-serif;" role="img" aria-label="Live Humanoid Robot Joint Safety Simulation">
+                      <rect x="0" y="0" width="420" height="215" rx="8" fill="#020617"/>
+                      <line x1="18" y1="204" x2="402" y2="204" stroke="#1E293B" stroke-width="2"/>
+                      <!-- Reference back leg (support) -->
+                      <line x1="${hipX}" y1="${hipY}" x2="${hipX - 10}" y2="168" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+                      <line x1="${hipX - 10}" y1="168" x2="${hipX - 14}" y2="202" stroke="#334155" stroke-width="7" stroke-linecap="round"/>
+
+                      <!-- Ghost Unsafe Limbs (Red Dashed) -->
+                      ${clampedFlags[0] ? `<line x1="${shX}" y1="${shY}" x2="${armGhost.x.toFixed(1)}" y2="${armGhost.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="5,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[1] ? `<line x1="${hipX}" y1="${hipY}" x2="${kneeGhost.x.toFixed(1)}" y2="${kneeGhost.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="5,4" stroke-linecap="round"/>` : ''}
+                      ${clampedFlags[2] ? `<line x1="${kneePt.x.toFixed(1)}" y1="${kneePt.y.toFixed(1)}" x2="${footGhost.x.toFixed(1)}" y2="${footGhost.y.toFixed(1)}" stroke="#EF4444" stroke-width="4" stroke-dasharray="5,4" stroke-linecap="round"/>` : ''}
+
+                      <!-- Head & Torso -->
+                      <rect x="169" y="20" width="32" height="30" rx="8" fill="#312E81" stroke="#A78BFA" stroke-width="1.8"/>
+                      <rect x="184" y="28" width="14" height="8" rx="3" fill="#38BDF8"/>
+                      <rect x="167" y="56" width="36" height="72" rx="9" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1.8"/>
+                      <text x="185" y="96" text-anchor="middle" font-size="8.5" font-weight="800" fill="#DBEAFE">MCU</text>
+
+                      <!-- Active Safe Leg (Hip -> Knee -> Foot) -->
+                      <line x1="${hipX}" y1="${hipY}" x2="${kneePt.x.toFixed(1)}" y2="${kneePt.y.toFixed(1)}" stroke="${clampedFlags[1] ? '#F59E0B' : '#38BDF8'}" stroke-width="9" stroke-linecap="round"/>
+                      <line x1="${kneePt.x.toFixed(1)}" y1="${kneePt.y.toFixed(1)}" x2="${footPt.x.toFixed(1)}" y2="${footPt.y.toFixed(1)}" stroke="${clampedFlags[2] ? '#F59E0B' : '#2DD4BF'}" stroke-width="8" stroke-linecap="round"/>
+                      <!-- Active Safe Arm (Shoulder -> Hand) -->
+                      <line x1="${shX}" y1="${shY}" x2="${armEnd.x.toFixed(1)}" y2="${armEnd.y.toFixed(1)}" stroke="${clampedFlags[0] ? '#F59E0B' : '#A78BFA'}" stroke-width="8" stroke-linecap="round"/>
+
+                      <!-- Joint Circles -->
+                      <circle cx="${shX}" cy="${shY}" r="6" fill="${clampedFlags[0] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${hipX}" cy="${hipY}" r="6" fill="${clampedFlags[1] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+                      <circle cx="${kneePt.x.toFixed(1)}" cy="${kneePt.y.toFixed(1)}" r="5.5" fill="${clampedFlags[2] ? '#EF4444' : '#F8FAFC'}" stroke="#0F172A" stroke-width="2"/>
+
+                      <!-- Telemetry Labels on Right -->
+                      <rect x="268" y="18" width="140" height="122" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+                      <text x="278" y="36" font-size="9.5" font-weight="800" fill="#C4B5FD">SERVO TELEMETRY</text>
+                      <text x="278" y="56" font-size="9.5" font-family="Consolas,monospace" fill="${clampedFlags[0] ? '#FCA5A5' : '#E2E8F0'}">J0 Shldr: ${safes[0].toFixed(0)}°${clampedFlags[0] ? ' !' : ''}</text>
+                      <text x="278" y="76" font-size="9.5" font-family="Consolas,monospace" fill="${clampedFlags[1] ? '#FCA5A5' : '#E2E8F0'}">J1 Hip  : ${safes[1].toFixed(0)}°${clampedFlags[1] ? ' !' : ''}</text>
+                      <text x="278" y="96" font-size="9.5" font-family="Consolas,monospace" fill="${clampedFlags[2] ? '#FCA5A5' : '#E2E8F0'}">J2 Knee : ${safes[2].toFixed(0)}°${clampedFlags[2] ? ' !' : ''}</text>
+                      <text x="278" y="120" font-size="8.5" fill="#94A3B8">Limit: 0.0 to 120.0°</text>
+                      <text x="278" y="133" font-size="8.5" fill="#EF4444">Dashed = Blocked Cmd</text>
+                    </svg>`;
+
+                  const lines = cmds.map((c, j) => `[HUMANOID] Joint ${j} Cmd=${c.toFixed(1)} deg -> Safe Servo=${safes[j].toFixed(1)} deg${clampedFlags[j] ? ' [CLAMPED!]' : ''}`);
+                  consEl.textContent = lines.join('\n');
+                  consEl.style.color = anyClamped ? '#FDE68A' : '#4ADE80';
+                  expEl.innerHTML = anyClamped
+                    ? `<strong>Hardware Saved!</strong> One or more commands exceeded <code>[0.0, 120.0]</code> deg. The C <code>clamp()</code> function blocked the red dashed over-rotation before the servo could break.`
+                    : `<strong>Normal Operation:</strong> All 3 commands in <code>jointTarget[3]</code> are inside the safe mechanical window (<code>0.0</code> to <code>120.0</code> deg).`;
+                }
+
+                jEls.forEach((el) => el.addEventListener('input', () => { stopWalk(); renderHumanoid(); logSim('Humanoid Joint Limiter'); }));
+                hmRoot.querySelectorAll('.t5hm-preset').forEach((btn) => btn.addEventListener('click', () => {
+                  stopWalk();
+                  const p = btn.getAttribute('data-pose');
+                  if (p === 'stand') { jEls[0].value = 15; jEls[1].value = 10; jEls[2].value = 10; }
+                  else if (p === 'wave') { jEls[0].value = 115; jEls[1].value = 12; jEls[2].value = 12; }
+                  else if (p === 'crouch') { jEls[0].value = 55; jEls[1].value = 85; jEls[2].value = 95; }
+                  else if (p === 'unsafe') { jEls[0].value = 45; jEls[1].value = 138; jEls[2].value = -5; }
+                  renderHumanoid();
+                  logSim('Humanoid Joint Limiter');
+                }));
+
+                document.getElementById('t5hm-walk').addEventListener('click', () => {
+                  stopWalk();
+                  walkTimer = setInterval(() => {
+                    walkPhase += 0.35;
+                    jEls[0].value = Math.round(40 + 35 * Math.sin(walkPhase + Math.PI));
+                    jEls[1].value = Math.round(45 + 35 * Math.sin(walkPhase));
+                    jEls[2].value = Math.round(35 + 35 * Math.max(0, Math.sin(walkPhase - 0.6)));
+                    renderHumanoid();
+                  }, 140);
+                  logSim('Humanoid Joint Limiter');
+                });
+                document.getElementById('t5hm-stop').addEventListener('click', stopWalk);
+
+                renderHumanoid();
+              }
+            })();
+          </script>
 
           <h3>Visual Guide: Common On-Board Controller &amp; Prototyping Boards</h3>
           <p style="font-size:0.88rem;color:#475569;margin-bottom:0.5rem;">Click <strong>⛶ Fullscreen</strong> on any board card below to inspect the PCB layout, chip, and pins up close.</p>
