@@ -1,13 +1,13 @@
 # HANDOFF GUIDE — ILC DJJ40352 (Computer Programming)
 > **Tujuan Fail Ini:** Fail rujukan serah-tugas (*cross-PC continuation*) supaya anda boleh menyambung pembangunan projek **ILC DJJ40352** pada mana-mana PC (melalui OneDrive atau `git pull`) dengan konteks penuh.
-> **Kemas Kini Terakhir:** 24 Disember 2026
+> **Kemas Kini Terakhir:** 30 Disember 2026
 
 ---
 
 ## 1. Maklumat Repositori & Pautan Live
 - **Kursus:** DJJ40352 – Computer Programming (Jabatan Kejuruteraan Mekanikal, Politeknik Merlimau Melaka)
 - **Kod Dokumen Rasmi:** `PMM/DJJ40352/JMHZ/V2027-E1`
-- **Folder Tempatan (OneDrive / Git Root):** `E:\OneDrive - Politeknik merlimau melaka\Documents\Antigravity\ILC- DJJ40352-C Programming`
+- **Folder Tempatan (OneDrive / Git Root):** `E:\OneDrive - Politeknik merlimau melaka\Documents\Antigravity\ILC-DJJ40352-Computer-Programming`
 - **GitHub Remote:** `https://github.com/muhdhafizzullah/ILC-DJJ40352-Computer-Programming.git`
 - **GitHub Pages Live URL:** `https://muhdhafizzullah.github.io/ILC-DJJ40352-Computer-Programming/`
 - **Google Apps Script Web App URL (`/exec`):**
