@@ -134,7 +134,8 @@
           <h3>Trace Table / Calculation on Paper &amp; Photo Upload</h3>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="btn-outline" id="ck-new-${topicNum}">🎲 Generate New Question</button>
+          <button type="button" class="btn-outline" id="ck-new-${topicNum}">🎲 Generate New Random Set (Extra Practice)</button>
+          <span style="font-size:0.78rem;color:#475569;">Generate unlimited extra random practice sets anytime without overwriting your previous records.</span>
         </div>
         <div class="paper-question-box" id="ck-q-${topicNum}"></div>
 

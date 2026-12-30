@@ -33,18 +33,31 @@
   var OFFTOPIC_RE = /\b(politik|politics|football|fifa|mlbb|mobile\s*legends|pubg|valorant|minecraft|roblox|anime|netflix|tiktok|girlfriend|boyfriend|cinta|resepi|recipe|nasi\s*lemak|forex|bitcoin|crypto|saham|judi|horoscope|zodiac|lyrics|lirik)\b/i;
 
   var C_ALLOW_KEYWORDS = [
-    'c', 'djj40352', 'topic', 'program', 'programming', 'algorithm', 'flowchart', 'pseudocode', 'ipo',
-    'variable', 'constant', 'identifier', 'keyword', 'data type', 'int', 'float', 'double', 'char', 'bool',
-    'operator', 'precedence', 'division', 'modulus', 'printf', 'scanf', 'puts', 'gets', 'fgets', 'stdio',
-    'include', 'define', 'main', 'return', 'comment', 'compile', 'compiler', 'gcc', 'debug', 'syntax',
-    'logic', 'error', 'file', 'fopen', 'fprintf', 'fscanf', 'fclose', 'null', 'selection', 'if', 'else',
-    'switch', 'case', 'break', 'default', 'loop', 'for', 'while', 'do-while', 'nested', 'continue', 'goto',
-    'increment', '++i', 'i++', 'array', 'index', 'subscript', 'sizeof', '2d', 'matrix', 'string', 'function',
-    'prototype', 'parameter', 'argument', 'void', 'pointer', 'address', 'dereference', 'call by value',
-    'iot', 'mqtt', 'http', 'nodemcu', 'esp8266', 'esp32', 'arduino', 'webserver', 'database', 'sql', 'nosql',
-    'gpio', 'pwm', 'adc', 'dht11', 'dht22', 'ultrasonic', 'hc-sr04', 'hysteresis', 'c++', 'cout', 'cin',
-    'misra', 'c23', 'progress', 'medal', 'certificate', 'quiz', 'slide'
+    'c', 'djj40352', 'topic', 'program', 'programming', 'aturcara', 'pengaturcaraan', 'algorithm', 'algoritma',
+    'flowchart', 'carta alir', 'pseudocode', 'pseudokod', 'ipo', 'variable', 'pemboleh ubah', 'constant', 'pemalar',
+    'identifier', 'keyword', 'kata kunci', 'data type', 'jenis data', 'int', 'float', 'double', 'char', 'bool',
+    'operator', 'precedence', 'keutamaan', 'division', 'modulus', 'printf', 'scanf', 'puts', 'gets', 'fgets', 'stdio',
+    'include', 'define', 'main', 'return', 'comment', 'komen', 'compile', 'compiler', 'pengkompil', 'gcc', 'debug',
+    'nyahpepijat', 'syntax', 'sintaks', 'logic', 'logik', 'error', 'ralat', 'file', 'fail', 'fopen', 'fprintf',
+    'fscanf', 'fclose', 'null', 'selection', 'pilihan', 'if', 'else', 'switch', 'case', 'break', 'default', 'loop',
+    'gelung', 'for', 'while', 'do-while', 'nested', 'continue', 'goto', 'increment', '++i', 'i++', 'array',
+    'tatasusunan', 'index', 'indeks', 'subscript', 'sizeof', '2d', 'matrix', 'matriks', 'string', 'rentetan',
+    'function', 'fungsi', 'prototype', 'parameter', 'argument', 'void', 'pointer', 'penuding', 'address', 'alamat',
+    'dereference', 'call by value', 'call by reference', 'memory', 'memori', 'ram', 'flash', 'stack', 'binary',
+    'perduaan', 'hex', 'ascii', 'bitwise', 'register', 'ddrb', 'portb', 'pinb', 'ddrx', 'portx', 'pinx', 'pull-up',
+    'iot', 'mqtt', 'http', 'nodemcu', 'esp8266', 'esp32', 'stm32', 'raspberry', 'jetson', 'arduino', 'plc', 'cnc',
+    'mcu', 'mpu', 'sbc', 'microcontroller', 'mikropengawal', 'sensor', 'penderia', 'actuator', 'aktuator', 'relay',
+    'geganti', 'transistor', 'mosfet', 'resistor', 'perintang', 'voltage', 'voltan', 'current', 'arus', '4-20',
+    'webserver', 'database', 'pangkalan data', 'sql', 'nosql', 'gpio', 'pwm', 'adc', 'uart', 'i2c', 'spi', 'can',
+    'dht11', 'dht22', 'ultrasonic', 'hc-sr04', 'hysteresis', 'histeresis', 'servo', 'buzzer', 'drone', 'humanoid',
+    'tinkercad', 'wokwi', 'c++', 'cout', 'cin', 'python', 'java', 'misra', 'c23', 'progress', 'medal', 'certificate',
+    'quiz', 'kuiz', 'slide', 'slaid', 'maksud', 'definisi', 'apa itu', 'beza'
   ];
+
+  function isDefinitionQuery(rawQ) {
+    var low = String(rawQ || '').trim().toLowerCase();
+    return /^(maksud|apa\s+itu|apakah|definisi|terangkan|jelaskan|beza|perbezaan|what\s+is|what\s+are|define|explain|meaning\s+of|difference\s+between)\b/.test(low) && low.length <= 160;
+  }
 
   var KB = [
     {
@@ -117,6 +130,13 @@
       };
     }
     var relevant = C_ALLOW_KEYWORDS.some(function (kw) { return low.indexOf(kw) !== -1; });
+    if (!relevant && isDefinitionQuery(q)) {
+      return {
+        status: 'ANSWERED_LOCAL',
+        topic: 'Definition / Terminology Query',
+        html: 'I am forwarding your terminology question to the DJJ40352 AI Study Assistant. You can also check the <a href="glossary.html" style="font-weight:700;color:#1E69AA;">Course Glossary</a> for key C Programming &amp; IoT definitions.'
+      };
+    }
     if (!relevant) {
       return { status: 'BLOCKED_OFFTOPIC', topic: 'Off-Topic', html: 'Please ask a question related to <strong>DJJ40352 C Programming</strong> (e.g., <em>"difference between ++i and i++"</em>, <em>"how fopen works"</em>, <em>"switch break bug"</em>, or <em>"HC-SR04 formula"</em>).' };
     }

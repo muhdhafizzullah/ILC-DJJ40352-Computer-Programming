@@ -454,10 +454,106 @@ const DJMTracker = (function () {
     });
   }
 
+  function updateUnlockedMaxCache() {
+    try {
+      let maxU = 1;
+      for (let t = 1; t <= 5; t++) {
+        if (getTopicPercent(t, topicTotalsCache[t]) >= 100) maxU = t + 1;
+        else break;
+      }
+      window.localStorage.setItem('djj40352_unlocked_max_v1', String(maxU));
+    } catch (e) {}
+  }
+
+  function showLockToast(msg) {
+    let el = document.getElementById('djj-lock-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'djj-lock-toast';
+      el.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10090;background:#14304E;color:#FFE6A8;border:2px solid #E1AB37;padding:10px 18px;border-radius:10px;font-weight:700;font-size:0.88rem;box-shadow:0 10px 28px rgba(0,0,0,0.32);max-width:92vw;text-align:center;';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = 'none'; }, 4200);
+  }
+
+  function applyHomeTopicLocks() {
+    if (!window.DJJAuth || typeof window.DJJAuth.getTopicLockState !== 'function') return;
+    const sess = window.DJJAuth.loadSession();
+    const user = sess && sess.user;
+    const isStaff = window.DJJAuth.hasStaffAccess && window.DJJAuth.hasStaffAccess(user);
+
+    // Show ?topic_locked=N notice banner on index.html
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const lockedNum = Number(p.get('topic_locked'));
+      const reason = p.get('reason') || '';
+      if (lockedNum >= 2 && !document.getElementById('djj-topic-locked-banner')) {
+        const main = document.getElementById('main-content') || document.querySelector('main');
+        if (main) {
+          const banner = document.createElement('div');
+          banner.id = 'djj-topic-locked-banner';
+          banner.style.cssText = 'background:#FEF2F2;border:1.5px solid #FCA5A5;border-left:5px solid #B91C1C;color:#991B1B;padding:0.85rem 1.1rem;border-radius:8px;margin-bottom:1rem;font-size:0.9rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;';
+          const label = lockedNum === 6 ? 'Bonus: Functions & Pointers' : ('Topic ' + lockedNum);
+          const msg = reason === 'lecturer_locked'
+            ? ('⛔ ' + label + ' is currently locked by your lecturer. Please wait for your lecturer to unlock it.')
+            : ('🔒 ' + label + ' is locked in Sequential Mode. Complete 100% of Topic ' + (lockedNum - 1) + ' first to unlock it.');
+          banner.innerHTML = '<span>' + msg + '</span><button type="button" style="background:#991B1B;color:#FFF;border:none;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;" onclick="this.parentElement.remove()">Dismiss</button>';
+          main.insertBefore(banner, main.firstChild);
+        }
+      }
+    } catch (e) {}
+
+    // Decorate topic cards & nav links on index.html
+    const mapHref = { 2: 'topic2.html', 3: 'topic3.html', 4: 'topic4.html', 5: 'topic5.html', 6: 'bonus-functions.html' };
+    Object.keys(mapHref).forEach((k) => {
+      const tid = Number(k);
+      const href = mapHref[k];
+      const st = window.DJJAuth.getTopicLockState(tid, user);
+      const links = document.querySelectorAll('a[href="' + href + '"]');
+      links.forEach((a) => {
+        const oldBadge = a.querySelector('.djj-lock-pill');
+        if (oldBadge) oldBadge.remove();
+        if (!st.unlocked && !isStaff) {
+          const pill = document.createElement('span');
+          pill.className = 'djj-lock-pill';
+          pill.style.cssText = 'display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;font-size:0.72rem;font-weight:800;background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;';
+          pill.textContent = st.reason === 'lecturer_locked' ? '⛔ Locked by Lecturer' : ('🔒 Finish T' + (tid - 1));
+          a.appendChild(pill);
+          if (!a._djjLockBound) {
+            a._djjLockBound = true;
+            a.addEventListener('click', (ev) => {
+              const cur = window.DJJAuth.getTopicLockState(tid, user);
+              if (!cur.unlocked && !isStaff) {
+                ev.preventDefault();
+                showLockToast(cur.reason === 'lecturer_locked'
+                  ? '⛔ This topic is currently locked by your lecturer.'
+                  : ('🔒 Sequential Lock active: Complete Topic ' + (tid - 1) + ' first to unlock.'));
+              }
+            });
+          }
+        }
+      });
+    });
+  }
+
   function initHomePage(topicTotals) {
     if (!topicTotals || typeof topicTotals !== 'object') return;
     renderHome(topicTotals);
-    syncFromServer().then((changed) => { if (changed) renderHome(topicTotals); });
+    updateUnlockedMaxCache();
+    applyHomeTopicLocks();
+    syncFromServer().then((changed) => {
+      if (changed) {
+        renderHome(topicTotals);
+        updateUnlockedMaxCache();
+        applyHomeTopicLocks();
+      }
+    });
+    if (window.DJJAuth && typeof window.DJJAuth.refreshIdleSettings === 'function') {
+      window.DJJAuth.refreshIdleSettings(false).then(() => applyHomeTopicLocks());
+    }
   }
 
   function renderHome(topicTotals) {
@@ -477,6 +573,7 @@ const DJMTracker = (function () {
     const overallFillEl = document.getElementById('overall-progress-fill');
     if (overallPctEl) overallPctEl.textContent = overall + '%';
     if (overallFillEl) overallFillEl.style.width = overall + '%';
+    updateUnlockedMaxCache();
   }
 
   return {

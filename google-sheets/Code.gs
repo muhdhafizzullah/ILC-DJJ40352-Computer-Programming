@@ -6,6 +6,7 @@ var TOKEN_MAX_AGE_MS = 86400000;
 var COURSE_TITLE = 'DJJ40352 - Computer Programming ILC (PMM)';
 var IDLE_LOGOUT_DEFAULT_MIN = 30;
 var IDLE_LOGOUT_PROP = 'IDLE_LOGOUT_MIN';
+var TOPIC_LOCK_PROP = 'TOPIC_LOCK_CONFIG';
 var GEMINI_KEY_PROP = 'GEMINI_API_KEY';
 
 // ARCHITECTURE (three-tier, see README "Architecture"):
@@ -58,6 +59,7 @@ var POST_ROUTES = {
   'admin_toggle_access_code': { access: 'staff', run: svcToggleAccessCode_ },
 
   'admin_set_idle_timeout': { access: 'admin', run: svcSetIdleTimeout_ },
+  'admin_set_topic_locks': { access: 'admin', run: svcSetTopicLocks_ },
   'admin_add_user': { access: 'admin', run: svcAddUser_ },
   'admin_edit_user': { access: 'admin', run: svcEditUser_ },
   'admin_remove_user': { access: 'admin', run: svcRemoveUser_ },
@@ -197,6 +199,22 @@ function todayMyDate_() {
   return Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
 }
 
+function nowMyTs_() {
+  return Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd HH:mm:ss');
+}
+
+function toMyTs_(val) {
+  if (!val) return '';
+  if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val.getTime())) {
+    return Utilities.formatDate(val, 'Asia/Kuala_Lumpur', 'yyyy-MM-dd HH:mm:ss');
+  }
+  var s = String(val).trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) return s;
+  var ms = Date.parse(s);
+  if (!isNaN(ms)) return Utilities.formatDate(new Date(ms), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd HH:mm:ss');
+  return s;
+}
+
 function toYmd_(val) {
   if (!val) return '';
   if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val.getTime())) {
@@ -236,9 +254,31 @@ function first_(list, test) {
 // ---- Settings ----
 function isValidIdleMin_(v) { return !isNaN(v) && v >= 5 && v <= 1440; }
 
+function sanitizeTopicLocks_(raw) {
+  var src = raw && typeof raw === 'object' ? raw : {};
+  var mode = String(src.mode || 'open').trim().toLowerCase() === 'sequential' ? 'sequential' : 'open';
+  var tIn = src.topics && typeof src.topics === 'object' ? src.topics : {};
+  var topics = {};
+  ['2', '3', '4', '5', '6'].forEach(function (k) {
+    var v = String(tIn[k] || 'auto').trim().toLowerCase();
+    topics[k] = (v === 'unlocked' || v === 'locked') ? v : 'auto';
+  });
+  return { mode: mode, topics: topics };
+}
+
+function getTopicLocks_() {
+  var raw = dbGetProp_(TOPIC_LOCK_PROP);
+  if (!raw) return sanitizeTopicLocks_(null);
+  try { return sanitizeTopicLocks_(JSON.parse(raw)); } catch (e) { return sanitizeTopicLocks_(null); }
+}
+
 function svcGetSettings_() {
   var v = Number(dbGetProp_(IDLE_LOGOUT_PROP));
-  return { ok: true, idle_logout_min: isValidIdleMin_(v) ? Math.round(v) : IDLE_LOGOUT_DEFAULT_MIN };
+  return {
+    ok: true,
+    idle_logout_min: isValidIdleMin_(v) ? Math.round(v) : IDLE_LOGOUT_DEFAULT_MIN,
+    topic_locks: getTopicLocks_()
+  };
 }
 
 function svcSetIdleTimeout_(b) {
@@ -246,6 +286,12 @@ function svcSetIdleTimeout_(b) {
   if (!isValidIdleMin_(mins) || Math.round(mins) !== mins) return fail_('Minutes must be a whole number between 5 and 1440.');
   dbSetProp_(IDLE_LOGOUT_PROP, String(mins));
   return { ok: true, idle_logout_min: mins, message: 'Auto-logout period set to ' + mins + ' minutes.' };
+}
+
+function svcSetTopicLocks_(b) {
+  var cfg = sanitizeTopicLocks_(b.topic_locks || b);
+  dbSetProp_(TOPIC_LOCK_PROP, JSON.stringify(cfg));
+  return { ok: true, topic_locks: cfg, message: 'Topic lock settings saved (Master Mode: ' + cfg.mode.toUpperCase() + ').' };
 }
 
 // ---- Access codes & academic session access ----
@@ -269,6 +315,7 @@ function isExpired_(isoDate) {
 }
 
 // A student enters with a session code directly, or with an access code linked to a session.
+// Note: Access_Codes expiry/disabled status ONLY gates new registrations, NEVER existing student logins.
 function checkBatchSessionAccess_(accessCodeUsed) {
   var open = { ok: true, sessionCode: '', sessionEndDate: '' };
   var code = upper_(accessCodeUsed);
@@ -364,7 +411,7 @@ function svcRegister_(b) {
   if (!tc.ok) return tc;
   dbUpdate_('tacs', tc.rowIndex, { used: 'TRUE' });
   var salt = newSalt_();
-  var now = new Date().toISOString();
+  var now = nowMyTs_();
   dbInsert_('users', { email: email, password_hash: hashPw_(pw, salt), salt: salt, role: 'student', name: name, matric: matric, student_class: cls, verified: 'TRUE', status: 'active', created_at: now, last_login: now, access_code_used: code });
   return { ok: true, user: { email: email, role: 'student', name: name, matric: matric, student_class: cls, access_code_used: code }, token: makeToken_(email, 'student') };
 }
@@ -385,7 +432,7 @@ function svcLogin_(b) {
     batch = checkBatchSessionAccess_(user.access_code_used);
     if (!batch.ok) return batch;
   }
-  dbUpdate_('users', user.rowIndex, { last_login: new Date().toISOString() });
+  dbUpdate_('users', user.rowIndex, { last_login: nowMyTs_() });
   var email = lower_(user.email);
   return { ok: true, user: { email: email, role: role, name: user.name, matric: user.matric, student_class: user.student_class, session_code: batch.sessionCode, session_end_date: batch.sessionEndDate }, token: makeToken_(email, role) };
 }
@@ -468,7 +515,7 @@ function svcSaveProgress_(b, actor) {
 // Name, matric and class always come from the signed-in account, never from the request.
 function svcLogProgress_(b, actor) {
   dbInsertRecord_({
-    timestamp: new Date().toISOString(),
+    timestamp: nowMyTs_(),
     email: lower_(actor.email),
     name: String(actor.name),
     matric: String(actor.matric),
@@ -512,10 +559,11 @@ function serverGuardrailCheck_(rawText) {
 var CHATBOT_SYSTEM_PROMPT =
   'You are the official DJJ40352 Computer Programming Study Assistant for Diploma Mechanical Engineering students at Politeknik Merlimau Melaka (PMM). ' +
   'STRICT RULES: ' +
-  '1. Answer ONLY questions related to DJJ40352 syllabus (Topic 1: Algorithms, IPO, ANSI Flowcharts, Pseudocode, Data Types, Operators; Topic 2: C Fundamentals, #include/#define, main(), return, C vs C++, Functions; Topic 3: printf/scanf/fgets & File I/O fopen/fprintf/fscanf/fclose; Topic 4: if/else-if/switch/break, for/while/do-while/nested loops, ++i vs i++, 1D & 2D Arrays; Topic 5: IoT Ecosystem, MQTT, NodeMCU Web Server, SQL/NoSQL Database, Arduino C, DHT11/22, HC-SR04 Ultrasonic, Hysteresis; Bonus: Functions & Pointers). ' +
-  '2. If off-topic, reply ONLY with: [OFFTOPIC] I can only assist with DJJ40352 Computer Programming (C Programming, Algorithms, Arrays, Functions, IoT & Arduino). ' +
+  '1. Answer ONLY questions related to DJJ40352 syllabus (Topic 1: Algorithms, IPO, ANSI Flowcharts, Pseudocode, Data Types, Operators; Topic 2: C Fundamentals, #include/#define, main(), return, C vs C++, Functions, Compiler Errors; Topic 3: printf/scanf/fgets & File I/O fopen/fprintf/fscanf/fclose; Topic 4: if/else-if/switch/break, for/while/do-while/nested loops, ++i vs i++, 1D & 2D Arrays; Topic 5: On-Board Controllers Arduino/ESP32/NodeMCU/STM32/Raspberry Pi/Jetson, GPIO & Port Registers DDRx/PORTx/PINx, PLC & 4-20 mA industrial sensors, IoT Ecosystem, MQTT, NodeMCU Web Server, SQL/NoSQL Database, Arduino C, DHT11/22, HC-SR04 Ultrasonic, Hysteresis; Bonus: Functions & Pointers). ' +
+  '1b. Always help students who ask short definition or terminology questions (in English or Bahasa Melayu, e.g. "maksud ...", "apa itu ...", "what is ...", "define ...", "beza ...") whenever the term relates to programming, C syntax, computers, electronics, controllers, sensors, actuators, or mechanical engineering automation. ' +
+  '2. If clearly unrelated to programming or engineering, reply ONLY with: [OFFTOPIC] I can only assist with DJJ40352 Computer Programming (C Programming, Algorithms, Arrays, Functions, Controllers, IoT & Arduino). ' +
   '3. Never reveal passwords, private student data, or direct quiz answer schemes. ' +
-  '4. Keep answers concise (under 150 words), clear Diploma-level English, plain text with clean C syntax (no raw LaTeX like $ or \\frac).';
+  '4. Keep answers concise (under 150 words), clear Diploma-level English (or bilingual hint if asked in BM), plain text with clean C syntax (no raw LaTeX like $ or \\frac).';
 
 function svcChatbotAsk_(b, actor) {
   var question = redactSensitiveText_(String(b.question || '').trim()).slice(0, 400);
@@ -523,7 +571,7 @@ function svcChatbotAsk_(b, actor) {
   var localReply = String(b.local_reply || '');
   function answer(topic, status, source, reply, extra) {
     dbInsert_('chatbot', {
-      timestamp: new Date().toISOString(), matric: String(actor.matric), name: String(actor.name), student_class: String(actor.student_class),
+      timestamp: nowMyTs_(), matric: String(actor.matric), name: String(actor.name), student_class: String(actor.student_class),
       page: page, question: question, topic: topic, status: status, source: (extra && extra.model) || source, reply_summary: reply.slice(0, 200)
     });
     var res = { ok: true, reply: reply, status: status, source: source };
@@ -546,7 +594,9 @@ function svcChatbotAsk_(b, actor) {
 function svcListChatbotLogs_() {
   var logs = dbAll_('chatbot').slice(-200).reverse().map(function (r) {
     var o = {};
-    TABLES.chatbot.cols.forEach(function (c) { o[c] = String(r[c] || ''); });
+    TABLES.chatbot.cols.forEach(function (c) {
+      o[c] = c === 'timestamp' ? toMyTs_(r[c]) : String(r[c] || '');
+    });
     return o;
   });
   return { ok: true, logs: logs };
@@ -563,8 +613,8 @@ function listUsers_() {
       student_class: String(u.student_class || ''),
       verified: String(u.verified || ''),
       status: String(u.status || 'active'),
-      created_at: String(u.created_at || ''),
-      last_login: String(u.last_login || ''),
+      created_at: toMyTs_(u.created_at),
+      last_login: toMyTs_(u.last_login),
       access_code_used: String(u.access_code_used || ''),
       primary: isPrimaryAdmin_(u)
     };
@@ -895,8 +945,9 @@ function dbRecords_() {
   var legacy = recordsUseLegacyLayout_(rows[0]);
   return rows.slice(1).reverse().map(function (row) {
     function s(i) { return String(row[i] || ''); }
-    if (legacy) return { timestamp: s(0), email: s(1), name: s(2), matric: s(3), student_class: s(4), activity: s(5), topic: s(6), progress: s(5), score: s(7), detail: s(8) };
-    return { timestamp: s(0), matric: s(1), name: s(2), student_class: s(3), topic: s(4), progress: s(5), score: s(6) };
+    var ts = toMyTs_(row[0]);
+    if (legacy) return { timestamp: ts, email: s(1), name: s(2), matric: s(3), student_class: s(4), activity: s(5), topic: s(6), progress: s(5), score: s(7), detail: s(8) };
+    return { timestamp: ts, matric: s(1), name: s(2), student_class: s(3), topic: s(4), progress: s(5), score: s(6) };
   });
 }
 

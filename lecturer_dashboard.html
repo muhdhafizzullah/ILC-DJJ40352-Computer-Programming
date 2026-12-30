@@ -148,6 +148,14 @@
       <span class="topic-kicker">Administrator &amp; Staff Console</span>
       <h2>📊 DJJ40352 Lecturer &amp; Course Management Dashboard</h2>
       <p>Strictly restricted to Admin &amp; Staff accounts. Monitor registered students, manage timed class access codes, review topic progress &amp; quiz scores, and manage Google Sheets backend integration.</p>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-top:0.7rem;">
+        <a href="#sec-sessions" class="dash-btn dash-btn-sm" style="text-decoration:none;">📅 Sessions</a>
+        <a href="#sec-codes" class="dash-btn dash-btn-sm" style="text-decoration:none;">🔑 Access Codes</a>
+        <a href="#sec-topic-locks" class="dash-btn dash-btn-gold dash-btn-sm admin-only-ctrl" style="display:none;text-decoration:none;">🔓 Topic Locks</a>
+        <a href="#sec-students" class="dash-btn dash-btn-sm" style="text-decoration:none;">🎓 Students</a>
+        <a href="#sec-records" class="dash-btn dash-btn-sm" style="text-decoration:none;">📈 Records</a>
+        <a href="#sec-chatbot-logs" class="dash-btn dash-btn-sm" style="text-decoration:none;">🤖 AI Logs</a>
+      </div>
     </section>
 
     <!-- TOP 4 KPI CARDS -->
@@ -352,6 +360,71 @@
         <button type="submit" class="dash-btn" id="btnSaveIdle">💾 Save</button>
       </form>
       <div id="idleStatus" class="dash-status" role="status"></div>
+    </section>
+
+    <!-- SECTION 1D: ADMIN-ONLY TOPIC LOCK & SEQUENTIAL ACCESS CONTROL -->
+    <section class="dash-section admin-only-ctrl" id="sec-topic-locks" style="display:none;">
+      <div class="dash-section-head">
+        <h3>1D. 🔓 Topic Lock &amp; Sequential Access Control (Admin Only)</h3>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="dash-btn dash-btn-ok dash-btn-sm" id="btnUnlockAllTopics">🔓 Unlock All Topics</button>
+          <button type="button" class="dash-btn dash-btn-gold dash-btn-sm" id="btnSeqLockDefault">🔒 Sequential Lock (Default)</button>
+        </div>
+      </div>
+      <p style="font-size:0.86rem;color:#46586C;margin:0 0 0.85rem;">Control whether students can browse all topics freely (<strong>Open</strong>) or must complete each topic in order (<strong>Sequential</strong>), plus per-topic Force Lock / Force Unlock overrides. Staff and Admin accounts always bypass topic locks. Student pages sync within 2 minutes.</p>
+      <form id="formTopicLocks">
+        <div class="dash-form-grid">
+          <div class="dash-field">
+            <label for="selTopicMasterMode">Master Access Mode</label>
+            <select id="selTopicMasterMode">
+              <option value="open">🔓 Open Access (All Auto Topics Unlocked)</option>
+              <option value="sequential">🔒 Sequential Lock (Must Finish Prior Topic 100%)</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label for="selLockT2">Topic 2: C Fundamentals</label>
+            <select id="selLockT2">
+              <option value="auto">Auto (Follow Master Mode)</option>
+              <option value="unlocked">🔓 Force Unlocked</option>
+              <option value="locked">⛔ Force Locked by Lecturer</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label for="selLockT3">Topic 3: Data Input &amp; Output</label>
+            <select id="selLockT3">
+              <option value="auto">Auto (Follow Master Mode)</option>
+              <option value="unlocked">🔓 Force Unlocked</option>
+              <option value="locked">⛔ Force Locked by Lecturer</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label for="selLockT4">Topic 4: Control &amp; Arrays</label>
+            <select id="selLockT4">
+              <option value="auto">Auto (Follow Master Mode)</option>
+              <option value="unlocked">🔓 Force Unlocked</option>
+              <option value="locked">⛔ Force Locked by Lecturer</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label for="selLockT5">Topic 5: IoT &amp; Arduino</label>
+            <select id="selLockT5">
+              <option value="auto">Auto (Follow Master Mode)</option>
+              <option value="unlocked">🔓 Force Unlocked</option>
+              <option value="locked">⛔ Force Locked by Lecturer</option>
+            </select>
+          </div>
+          <div class="dash-field">
+            <label for="selLockT6">Bonus: Functions &amp; Pointers</label>
+            <select id="selLockT6">
+              <option value="auto">Auto (Follow Master Mode)</option>
+              <option value="unlocked">🔓 Force Unlocked</option>
+              <option value="locked">⛔ Force Locked by Lecturer</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="dash-btn" id="btnSaveTopicLocks">💾 Save Topic Locks</button>
+      </form>
+      <div id="topicLockStatus" class="dash-status" role="status"></div>
     </section>
 
     <!-- SECTION 2: REGISTERED STUDENTS ONLY -->
@@ -1237,6 +1310,28 @@
         attachUserRowHandlers(tbody, 'staffStatus');
       }
 
+      function formatMyTimestamp(raw) {
+        if (!raw) return '-';
+        const s = String(raw).trim();
+        if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(s)) return s;
+        const d = new Date(s);
+        if (isNaN(d.getTime())) return s;
+        try {
+          const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Kuala_Lumpur',
+            year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit',
+            hour12: false
+          }).formatToParts(d);
+          const m = {};
+          parts.forEach(p => { m[p.type] = p.value; });
+          const hh = m.hour === '24' ? '00' : m.hour;
+          return `${m.year}-${m.month}-${m.day} ${hh}:${m.minute}:${m.second}`;
+        } catch (e) {
+          return d.toLocaleString();
+        }
+      }
+
       function renderRecords(filter = '') {
         const tbody = document.getElementById('recordsTbody');
         const q = filter.trim().toLowerCase();
@@ -1248,7 +1343,7 @@
           return;
         }
         tbody.innerHTML = rows.map(r => {
-          const ts = r.timestamp ? new Date(r.timestamp).toLocaleString() : '-';
+          const ts = formatMyTimestamp(r.timestamp);
           const prog = r.progress || r.activity || '-';
           const rawScore = String(r.score || '-');
           let badgeHtml = '';
@@ -1283,7 +1378,7 @@
           return;
         }
         tbody.innerHTML = rows.map(c => {
-          const ts = c.timestamp ? new Date(c.timestamp).toLocaleString() : '-';
+          const ts = formatMyTimestamp(c.timestamp);
           const stLow = String(c.status || '').toLowerCase();
           const stBadge = stLow.includes('block')
             ? `<span class="pill-off">${escHtml(c.status)}</span>`
@@ -1516,20 +1611,70 @@
         loadAllData();
       });
 
-      // Section 1C: Admin-only idle auto-logout period
+      // Section 1C & 1D: Admin-only idle auto-logout period & Topic Locks
       if (isCurrentUserAdmin) {
         const inpIdleMin = document.getElementById('inpIdleMin');
         inpIdleMin.value = window.DJJAuth.getIdleMinutes();
+        const selMaster = document.getElementById('selTopicMasterMode');
+        const topicSelIds = { '2': 'selLockT2', '3': 'selLockT3', '4': 'selLockT4', '5': 'selLockT5', '6': 'selLockT6' };
+
+        function applyTopicLocksForm(cfg) {
+          const c = cfg || (window.DJJAuth.getTopicLocks ? window.DJJAuth.getTopicLocks() : { mode: 'open', topics: {} });
+          if (selMaster) selMaster.value = c.mode === 'sequential' ? 'sequential' : 'open';
+          Object.keys(topicSelIds).forEach(k => {
+            const el = document.getElementById(topicSelIds[k]);
+            if (el) el.value = (c.topics && c.topics[k]) || 'auto';
+          });
+        }
+
+        function readTopicLocksForm() {
+          const topics = {};
+          Object.keys(topicSelIds).forEach(k => {
+            const el = document.getElementById(topicSelIds[k]);
+            topics[k] = el ? el.value : 'auto';
+          });
+          return { mode: selMaster ? selMaster.value : 'open', topics };
+        }
+
+        applyTopicLocksForm();
+
         (async () => {
           const r = await window.DJJAuth.apiGet({ action: 'get_settings' });
-          if (r && r.ok && r.idle_logout_min) {
-            inpIdleMin.value = r.idle_logout_min;
-            window.DJJAuth.setIdleMinutes(r.idle_logout_min);
-            showSt('idleStatus', 'info', `Current auto-logout period: ${r.idle_logout_min} minutes.`);
+          if (r && r.ok) {
+            if (r.idle_logout_min) {
+              inpIdleMin.value = r.idle_logout_min;
+              window.DJJAuth.setIdleMinutes(r.idle_logout_min);
+              showSt('idleStatus', 'info', `Current auto-logout period: ${r.idle_logout_min} minutes.`);
+            }
+            if (r.topic_locks && window.DJJAuth.setTopicLocks) {
+              const savedLocks = window.DJJAuth.setTopicLocks(r.topic_locks);
+              applyTopicLocksForm(savedLocks);
+              showSt('topicLockStatus', 'info', `Current Master Mode: ${savedLocks.mode.toUpperCase()}.`);
+            }
           } else {
             showSt('idleStatus', 'error', (r && r.error) || 'Could not load the current setting. Update Code.gs and deploy a new version.');
           }
         })();
+
+        document.getElementById('btnUnlockAllTopics').addEventListener('click', () => {
+          applyTopicLocksForm({ mode: 'open', topics: { '2': 'auto', '3': 'auto', '4': 'auto', '5': 'auto', '6': 'auto' } });
+          showSt('topicLockStatus', 'info', 'Set to Open Access (all topics unlocked). Click Save Topic Locks to apply.');
+        });
+        document.getElementById('btnSeqLockDefault').addEventListener('click', () => {
+          applyTopicLocksForm({ mode: 'sequential', topics: { '2': 'auto', '3': 'auto', '4': 'auto', '5': 'auto', '6': 'auto' } });
+          showSt('topicLockStatus', 'info', 'Set to Sequential Lock (default). Click Save Topic Locks to apply.');
+        });
+
+        document.getElementById('formTopicLocks').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const topic_locks = readTopicLocksForm();
+          showSt('topicLockStatus', 'info', 'Saving topic lock settings...');
+          const r = await window.DJJAuth.apiCall({ action: 'admin_set_topic_locks', token, topic_locks });
+          if (!r.ok) { showSt('topicLockStatus', 'error', r.error || 'Failed to save topic locks. Deploy latest Code.gs first.'); return; }
+          if (window.DJJAuth.setTopicLocks) window.DJJAuth.setTopicLocks(r.topic_locks || topic_locks);
+          showSt('topicLockStatus', 'ok', '✅ ' + (r.message || 'Topic lock settings saved.'));
+        });
+
         document.getElementById('formIdleLogout').addEventListener('submit', async (e) => {
           e.preventDefault();
           const minutes = Number(inpIdleMin.value);
@@ -1558,8 +1703,8 @@
 
       document.getElementById('btnExportChatLogs').addEventListener('click', () => {
         exportCsv('DJJ40352_Chatbot_Logs.csv',
-          ['Timestamp', 'Matric No', 'Student Name', 'Class', 'Page', 'Question', 'Topic', 'Status', 'Source'],
-          allChatLogs.map(c => [c.timestamp, c.matric, c.name, c.student_class, c.page, c.question, c.topic, c.status, c.source]));
+          ['Timestamp (MYT)', 'Matric No', 'Student Name', 'Class', 'Page', 'Question', 'Topic', 'Status', 'Source'],
+          allChatLogs.map(c => [formatMyTimestamp(c.timestamp), c.matric, c.name, c.student_class, c.page, c.question, c.topic, c.status, c.source]));
       });
 
       document.getElementById('btnExportStudents').addEventListener('click', () => {
@@ -1570,8 +1715,8 @@
 
       document.getElementById('btnExportRecords').addEventListener('click', () => {
         exportCsv('DJJ40352_Quiz_Progress_Records.csv',
-          ['Submitted At', 'Matric No', 'Student Name', 'Class', 'Topic', 'Progress / Activity', 'Score'],
-          allRecords.map(r => [r.timestamp, r.matric, r.name, r.student_class, r.topic, r.progress || r.activity || '', r.score]));
+          ['Submitted At (MYT)', 'Matric No', 'Student Name', 'Class', 'Topic', 'Progress / Activity', 'Score'],
+          allRecords.map(r => [formatMyTimestamp(r.timestamp), r.matric, r.name, r.student_class, r.topic, r.progress || r.activity || '', r.score]));
       });
 
       // Section 5: Load & Copy google-sheets/Code.gs

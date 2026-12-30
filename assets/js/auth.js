@@ -20,12 +20,66 @@
   const LAST_ACTIVE_KEY = 'djj40352_last_active';
   const IDLE_MIN_KEY = 'djj40352_idle_logout_min';
   const IDLE_FETCHED_KEY = 'djj40352_idle_logout_fetched_at';
+  const TOPIC_LOCKS_KEY = 'djj40352_topic_locks_v1';
+  const UNLOCKED_MAX_KEY = 'djj40352_unlocked_max_v1';
   const IDLE_DEFAULT_MIN = 30;
   const IDLE_MIN_LIMIT = 5;
   const IDLE_MAX_LIMIT = 1440;
   const ACTIVITY_THROTTLE_MS = 15 * 1000;
   const IDLE_CHECK_MS = 30 * 1000;
-  const SETTINGS_REFRESH_MS = 10 * 60 * 1000;
+  const SETTINGS_REFRESH_MS = 2 * 60 * 1000;
+
+  function sanitizeTopicLocks(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const mode = String(src.mode || 'open').trim().toLowerCase() === 'sequential' ? 'sequential' : 'open';
+    const tIn = src.topics && typeof src.topics === 'object' ? src.topics : {};
+    const topics = {};
+    ['2', '3', '4', '5', '6'].forEach(k => {
+      const v = String(tIn[k] || 'auto').trim().toLowerCase();
+      topics[k] = (v === 'unlocked' || v === 'locked') ? v : 'auto';
+    });
+    return { mode, topics };
+  }
+
+  function getTopicLocks() {
+    try {
+      const raw = window.localStorage.getItem(TOPIC_LOCKS_KEY);
+      if (raw) return sanitizeTopicLocks(JSON.parse(raw));
+    } catch (e) {}
+    return sanitizeTopicLocks(null);
+  }
+
+  function setTopicLocks(cfgObj) {
+    const clean = sanitizeTopicLocks(cfgObj);
+    try { window.localStorage.setItem(TOPIC_LOCKS_KEY, JSON.stringify(clean)); } catch (e) {}
+    return clean;
+  }
+
+  function getTopicLockState(topicNum, user) {
+    const n = Number(topicNum);
+    if (!n || n <= 1) return { unlocked: true, reason: 'open' };
+    const u = user || (loadSession() && loadSession().user);
+    if (hasStaffAccess(u)) return { unlocked: true, reason: 'staff' };
+    const locks = getTopicLocks();
+    const ov = locks.topics[String(n)] || 'auto';
+    if (ov === 'locked') return { unlocked: false, reason: 'lecturer_locked' };
+    if (ov === 'unlocked') return { unlocked: true, reason: 'lecturer_unlocked' };
+    if (locks.mode === 'open') return { unlocked: true, reason: 'open' };
+    // Sequential mode: Topic N requires Topic N-1 at 100%
+    let maxUnlocked = 1;
+    try {
+      if (window.DJMTracker && typeof window.DJMTracker.getTopicPercent === 'function') {
+        const prevPct = window.DJMTracker.getTopicPercent(n - 1);
+        return prevPct >= 100 ? { unlocked: true, reason: 'sequential_done' } : { unlocked: false, reason: 'sequential' };
+      }
+      maxUnlocked = Math.max(1, Number(window.localStorage.getItem(UNLOCKED_MAX_KEY)) || 1);
+    } catch (e) {}
+    return n <= maxUnlocked ? { unlocked: true, reason: 'sequential_done' } : { unlocked: false, reason: 'sequential' };
+  }
+
+  function isTopicUnlocked(topicNum, user) {
+    return getTopicLockState(topicNum, user).unlocked;
+  }
 
   function clampIdleMinutes(v) {
     const n = Math.round(Number(v));
@@ -70,30 +124,39 @@
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  // Browser-session marker: a cookie with no Expires/Max-Age is shared by all open tabs
-  // and deleted by the browser when it is closed, so reopening the browser forces a new login.
+  // Browser-session marker: cookie + sessionStorage backup so mobile in-app browsers
+  // (WhatsApp/Telegram/iOS Safari) do not accidentally log students out when cookies are partitioned.
   const BROWSER_SESSION_COOKIE = 'djj40352_browser_session';
   const cookieSupported = /^https?:$/.test(window.location.protocol);
-
-  // If cookies are blocked (e.g. third-party iframe in Google Sites), fall back to the
-  // 12-hour session + idle auto-logout so embedded pages keep working.
   const COOKIE_BLOCKED_KEY = 'djj40352_session_cookie_blocked';
   const cookieAttrs = window.location.protocol === 'https:' ? '; path=/; SameSite=None; Secure' : '; path=/; SameSite=Lax';
 
   function readBrowserSessionMarker() {
+    try {
+      if (window.sessionStorage && window.sessionStorage.getItem(BROWSER_SESSION_COOKIE) === '1') return true;
+    } catch (e) {}
     return document.cookie.split(';').some(c => c.trim() === BROWSER_SESSION_COOKIE + '=1');
   }
 
   function setBrowserSessionMarker() {
+    try {
+      if (window.sessionStorage) window.sessionStorage.setItem(BROWSER_SESSION_COOKIE, '1');
+    } catch (e) {}
     if (!cookieSupported) return;
     try {
       document.cookie = BROWSER_SESSION_COOKIE + '=1' + cookieAttrs;
-      if (readBrowserSessionMarker()) window.localStorage.removeItem(COOKIE_BLOCKED_KEY);
-      else window.localStorage.setItem(COOKIE_BLOCKED_KEY, '1');
+      if (document.cookie.split(';').some(c => c.trim() === BROWSER_SESSION_COOKIE + '=1')) {
+        window.localStorage.removeItem(COOKIE_BLOCKED_KEY);
+      } else {
+        window.localStorage.setItem(COOKIE_BLOCKED_KEY, '1');
+      }
     } catch (e) {}
   }
 
   function clearBrowserSessionMarker() {
+    try {
+      if (window.sessionStorage) window.sessionStorage.removeItem(BROWSER_SESSION_COOKIE);
+    } catch (e) {}
     if (!cookieSupported) return;
     try { document.cookie = BROWSER_SESSION_COOKIE + '=; Max-Age=0' + cookieAttrs; } catch (e) {}
   }
@@ -140,7 +203,7 @@
     clearBrowserSessionMarker();
   }
 
-  // Fetch the admin-configured idle period (public GET ?action=get_settings), at most every 10 min
+  // Fetch admin-configured idle period & topic_locks (public GET ?action=get_settings), at most every 2 min
   async function refreshIdleSettings(force) {
     try {
       const last = Number(window.localStorage.getItem(IDLE_FETCHED_KEY)) || 0;
@@ -149,7 +212,10 @@
     } catch (e) {}
     try {
       const r = await api.get({ action: 'get_settings' });
-      if (r && r.ok && clampIdleMinutes(r.idle_logout_min)) return setIdleMinutes(r.idle_logout_min);
+      if (r && r.ok) {
+        if (r.topic_locks) setTopicLocks(r.topic_locks);
+        if (clampIdleMinutes(r.idle_logout_min)) return setIdleMinutes(r.idle_logout_min);
+      }
     } catch (e) {}
     return getIdleMinutes();
   }
@@ -217,6 +283,10 @@
     sha256Hex,
     getIdleMinutes,
     setIdleMinutes,
+    getTopicLocks,
+    setTopicLocks,
+    getTopicLockState,
+    isTopicUnlocked,
     touchActivity,
     isIdleExpired,
     refreshIdleSettings
@@ -317,6 +387,18 @@
     document.documentElement.classList.add('djj-locked');
     window.location.replace('index.html');
     return;
+  }
+
+  // Pre-paint Topic Lock & Sequential Access gate for students (Staff/Admin always bypass)
+  const topicPageMatch = fileName.match(/^topic([2-5])\.html$/);
+  const currentTopicNum = topicPageMatch ? Number(topicPageMatch[1]) : (fileName === 'bonus-functions.html' ? 6 : 0);
+  if (currentTopicNum >= 2 && !hasStaffAccess(session.user)) {
+    const st = getTopicLockState(currentTopicNum, session.user);
+    if (!st.unlocked) {
+      document.documentElement.classList.add('djj-locked');
+      window.location.replace('index.html?topic_locked=' + currentTopicNum + '&reason=' + encodeURIComponent(st.reason));
+      return;
+    }
   }
 
   window.DJJ_AUTH_USER = session.user;

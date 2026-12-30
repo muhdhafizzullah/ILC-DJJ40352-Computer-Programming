@@ -109,6 +109,7 @@ for (const gsRel of ['google-sheets/Code.gs']) {
   }
   check(gs.includes("'verify_code': { access:") && gs.includes("'list': { access:"), `${gsRel} supports GET verify_code and list`);
   check(gs.includes("'get_settings': { access:") && gs.includes("'admin_set_idle_timeout': { access:") && gs.includes('IDLE_LOGOUT_PROP'), `${gsRel} supports idle auto-logout settings (get_settings, admin_set_idle_timeout)`);
+  check(gs.includes("'admin_set_topic_locks': { access:") && gs.includes('TOPIC_LOCK_PROP') && gs.includes('toMyTs_('), `${gsRel} supports Topic Lock controls and Asia/Kuala_Lumpur timestamps`);
   check(gs.includes("'request_tac': { access:") && gs.includes("'verify_register': { access:") && gs.includes('checkTac_('), `${gsRel} supports 6-digit email TAC registration`);
   check(gs.includes("'admin_add_user': { access:") && gs.includes("'admin_edit_user': { access:") && gs.includes("'admin_remove_user': { access:"), `${gsRel} supports Admin user CRUD (add, edit/role, remove)`);
   check(gs.includes("'admin_create_session': { access:") && gs.includes("'admin_edit_session': { access:") && gs.includes("'admin_remove_session': { access:") && gs.includes('normalizeTargetClasses_'), `${gsRel} supports Admin session CRUD + target_classes`);
@@ -153,6 +154,7 @@ check(dashTxt.includes('isStudentRole') && dashTxt.includes('isStaffOrAdminRole'
 check(dashTxt.includes('id="kpiStudents"') && dashTxt.includes('id="kpiRecords"') && dashTxt.includes('id="kpiClasses"') && dashTxt.includes('id="kpiCodes"'), 'lecturer_dashboard.html includes all 4 KPI cards');
 check(dashTxt.includes('btnCopyInvite') && dashTxt.includes('codeGsPre'), 'lecturer_dashboard.html includes Invite Link and Code.gs copy panel');
 check(dashTxt.includes('id="sec-idle-logout"') && dashTxt.includes('admin_set_idle_timeout'), 'lecturer_dashboard.html includes admin-only Auto-Logout After Inactivity card');
+check(dashTxt.includes('id="sec-topic-locks"') && dashTxt.includes('admin_set_topic_locks'), 'lecturer_dashboard.html includes admin-only Topic Lock & Sequential Access Control card');
 check(dashTxt.includes('id="userModal"') && dashTxt.includes('admin_add_user') && dashTxt.includes('admin_edit_user') && dashTxt.includes('admin_remove_user'), 'lecturer_dashboard.html includes Admin User CRUD modal');
 check(dashTxt.includes('id="sec-sessions"') && dashTxt.includes('admin_create_session') && dashTxt.includes('admin_edit_session') && dashTxt.includes('admin_remove_session') && dashTxt.includes('data-sess-edit') && dashTxt.includes('data-sess-remove') && dashTxt.includes('sessClassCheckboxes') && dashTxt.includes('btnQuickAssignClass'), 'lecturer_dashboard.html includes Academic Session Add/Edit/Remove + Class Selector');
 check(dashTxt.includes('id="sec-codes"') && dashTxt.includes('admin_edit_access_code') && dashTxt.includes('admin_remove_access_code') && dashTxt.includes('data-code-edit') && dashTxt.includes('data-code-remove'), 'lecturer_dashboard.html includes Access Code Add/Edit/Remove Manager');
